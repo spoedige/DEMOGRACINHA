@@ -19,4 +19,8 @@ function carregarMotor() {
 // Objetos vêm de outro realm: comparar pela forma JSON.
 const plano = (x) => JSON.parse(JSON.stringify(x));
 
-module.exports = { carregarMotor, plano };
+// D92-C: testes de fluxo que não tratam acontecimentos do mundo os bloqueiam marcando as oito famílias como recentes.
+const FAMILIAS = ["imprensa", "partido", "territorio", "relacoes", "conjuntura", "oportunidade", "vidaPublica", "eleitoral"];
+function mundoQuieto(e) { FAMILIAS.forEach((f) => { if (!e.eventosRecentes[f]) e.eventosRecentes[f] = { ano: e.tempo.ano, janela: e.tempo.janela }; }); return e; }
+
+module.exports = { carregarMotor, plano, mundoQuieto };

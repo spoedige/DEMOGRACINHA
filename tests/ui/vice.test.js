@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const URL_ = "file://" + path.join(RAIZ, "public", "index.html");
@@ -19,7 +19,7 @@ const VICE = '[data-grupo=cand][data-valor="vice:2028|PREFEITO|EX001|1"]';
 function estado(semente, ano, janela) {
   const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "express"; c.semente = semente;
   const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado));
-  e.tempo = { ano, janela };
+  e.tempo = { ano, janela }; mundoQuieto(e);
   return e;
 }
 function sementePara(confirmado) {

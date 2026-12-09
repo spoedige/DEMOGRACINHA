@@ -588,3 +588,12 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 6. Etapa 2: cinco personagens fictícios em `data/catalogo/personagens.json` (Osvaldo Teixeira, Cida Ramos, Renato Faria, Lúcia Prado, Jairo Mendes). Relação interna de -2 a 2 em `relacoesPessoais`, sem barra na tela; o cartão do evento mostra só nome e papel de quem fala. Save 7 com `migrar[6]` (relações neutras). Seis arcos: primeira oportunidade, promessa no bairro, disputa interna, exposição pública, primeira derrota e peso do mandato. Marcas de arco como etiqueta `arco:<id>`.
 7. Etapa 3: 24 cartas novas (8, 6, 5, 3 e 2 nos degraus 1 a 5). Pool com `cargos` e `nomeacao` passa a ser alternativa. Adaptações: ofício ao Ministério Público custa relação com o Executivo e exige a demanda assumida (`arco:promessa`); mutirões municipal e estadual custam Capital de Entrega; caravana custa só caixa e soma grupo político; "base estadual" virou popularidade estadual ou grupo político; bloco suprapartidário troca credibilidade por grupo político (uma relação por carta); LDO só em C2 e C3 do ano calmo.
 8. Etapa 4: sexta origem Família política (`familiaPolitica`, calibrada no lote até ficar perto do Servidor). Assessor com caixa de R$ 5.000 e relação com o Executivo de 0,32, mais a carta "Abrir caminho na prefeitura", para alcançar nomeações municipais. Sinergias como dados em `estilos.json`. Talento nato pela semente em `RNG.criar(semente, "mundo", "talentoNato")`, sem deslocar outros sorteios. Carreira mostra origem, afinidade e talento, sem números.
+
+## D92. Mundo vivo, progressão e troca de partido explícita, 09/12/2026
+
+1. Nomeação: a prévia considera a troca marcada; escolha que deixou de valer volta como pendência com aviso; o motor recusa a decisão velha com erro de domínio "decisão desatualizada".
+2. Troca de partido: semântica de confirmação acoplada (a troca vale com a ação do período, D83). Aviso de janela e painel na Jornada, confirmação, cancelamento e rascunho local fora do save.
+3. Acontecimentos autônomos: tipo `autonomo`, oito famílias, fluxo derivado próprio (eventos/autonomo/ano/janela), limite por janela e bloqueios por família e por evento (calibrar).
+4. Progressão: potencial por semente em quatro faixas; experiência e capacidade crescem com a prática; rede e poder institucional derivados; fase de carreira de 1 a 5 lida do histórico. Sem campo novo: o save continua na versão 7.
+5. Ações de bastidor liberadas por fase (`pool.faseMin`), não por idade.
+6. Fórmulas eleitorais inalteradas. Detalhes e números em `docs/PLANO-D92.md`.

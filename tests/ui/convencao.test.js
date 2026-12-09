@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const URL_ = "file://" + path.join(RAIZ, "public", "index.html");
@@ -18,7 +18,7 @@ const CEN = ler("carreira.json"), CAND = ler("candidatura-exemplo.json");
 function estadoEm2028(semente) {
   const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "express"; c.semente = semente;
   const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado));
-  e.tempo = { ano: 2028, janela: "J3" };
+  e.tempo = { ano: 2028, janela: "J3" }; mundoQuieto(e);
   return e;
 }
 // primeira semente cujo sorteio de indicação para prefeito dá o desfecho pedido

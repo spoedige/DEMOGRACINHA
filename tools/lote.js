@@ -33,8 +33,11 @@ function partidoLocal(ctx, m, semente) {
   const top = Object.keys(v).sort((a, b) => v[b] - v[a] || (a < b ? -1 : 1)).slice(0, 5);
   return top.length ? escolher(top, semente + "p") : escolher(ctx.reg.partidos, semente + "p").id;
 }
+// D92-F: o jogador automático pesa ganho eleitoral; bastidor e experiência valem pelo que mudam no voto (zero direto)
+const ELEITORAL = /^(indicadores\.|base\.local\.forca|relacoes\.)/;
 function ganho(carta) {
   if (!carta || carta.segura) return 0;
+  if (POLITICA !== "padrao" && carta.pool && carta.pool.faseMin) return -1; // escada: constrói voto antes de bastidor
   const s = (xs) => (xs || []).reduce((a, x) => a + (x.alvo.includes("rejeicao") ? -x.delta : x.delta), 0);
   const p = carta.sucesso ? carta.sucesso.base : 0.5, r = carta.risco ? carta.risco.probBase : 0;
   return p * s(carta.efeitos) + (1 - p) * s(carta.efeitosFalha) + r * s(carta.risco && carta.risco.efeitos);

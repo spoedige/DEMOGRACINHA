@@ -9,7 +9,7 @@ const ler = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8"));
 
 function consolidar() {
   const lotes = fs.readdirSync(DIR).filter((f) => /^degrau-\d\.json$/.test(f)).sort().map(ler);
-  const comuns = ler("eventos-comuns.json"), autonomos = ler("eventos-autonomos.json"); // D92-C
+  const comuns = ler("eventos-comuns.json"), autonomos = ler("eventos-autonomos.json"), bastidores = ler("bastidores.json"); // D92-C e D92-D
   const pd = JSON.stringify(lotes[0].parametrosDegrau);
   if (lotes.some((l) => JSON.stringify(l.parametrosDegrau) !== pd)) throw new Error("parametrosDegrau diferente entre lotes");
   const out = {
@@ -20,7 +20,7 @@ function consolidar() {
     parametrosDegrau: lotes[0].parametrosDegrau,
     parametrosAutonomos: autonomos.parametrosAutonomos,
     parametrosProgressao: autonomos.parametrosProgressao,
-    cartas: [].concat(...lotes.map((l) => l.cartas), comuns.cartas || []),
+    cartas: [].concat(...lotes.map((l) => l.cartas), comuns.cartas || [], bastidores.cartas),
     eventos: [].concat(...lotes.map((l) => l.eventos), comuns.eventos, autonomos.eventos),
     posicoes: [].concat(...lotes.map((l) => l.posicoes)),
     personagens: ler("personagens.json").personagens

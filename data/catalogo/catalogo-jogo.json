@@ -4064,6 +4064,894 @@
     "prob": 0.1,
     "condicao": null
    }
+  },
+  {
+   "id": "conversa-reservada-com-dirigente",
+   "titulo": "Conversa reservada com o dirigente",
+   "texto": "Você pede meia hora com quem manda no diretório. Sem plateia, explica o que pretende e pergunta o que o partido espera de você. Conversa assim abre porta e cria expectativa.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 1
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.01
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.cupula",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-questiona",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "trabalhar-na-campanha-de-aliado",
+   "titulo": "Trabalhar na campanha de um aliado",
+   "texto": "Você vira voluntário na campanha de um candidato do partido: panfleto, reunião de rua, planilha de apoiadores. Aprende como uma campanha funciona por dentro.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 1,
+    "tiposAno": [
+     "eleitoral"
+    ],
+    "janelas": [
+     "J4",
+     "J5"
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.03
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.7,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.15
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.08
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.005
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "pedido-de-bastidor",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "montar-chapa-do-diretorio",
+   "titulo": "Montar chapa para o diretório",
+   "texto": "Você reúne nomes para disputar a direção do diretório municipal. Cada vaga na chapa é uma negociação, e quem fica de fora lembra.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 2000
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.04
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.005
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.cupula",
+      "delta": -0.03
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "disputa-no-diretorio",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-apoio-cruzado",
+   "titulo": "Negociar apoio cruzado",
+   "texto": "Você combina com um grupo vizinho: um pede voto para o outro onde cada um é mais forte. Funciona se os dois cumprirem.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.005
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "composicao-oferecida",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "abrir-frente-em-outro-bairro",
+   "titulo": "Construir presença em outro bairro",
+   "texto": "Você começa a frequentar reuniões numa região onde ninguém conhece você. É preciso ouvir antes de propor.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 3000
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.01
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.004
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "indicadores.local.notoriedade",
+      "delta": -0.003
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "perda-de-base",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "atrair-operador-politico",
+   "titulo": "Atrair um operador político",
+   "texto": "Um operador experiente aceita trabalhar com você. Ele conhece cartórios, diretórios e quem decide de verdade, mas tem métodos próprios.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 5000
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.credibilidade",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "jairo-cobra",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "reorganizar-grupo-apos-derrota",
+   "titulo": "Reorganizar o grupo depois da derrota",
+   "texto": "Você chama quem ficou ao seu lado depois da eleição perdida, revisa o que deu errado e redistribui tarefas. Grupo que sobrevive à derrota fica mais forte.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2,
+    "cargos": "semCargo",
+    "condicao": [
+     {
+      "alvo": "carreira.derrotas",
+      "op": ">=",
+      "valor": 1
+     }
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "resiliencia",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "lideranca-reconhece",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "articular-frente-parlamentar",
+   "titulo": "Articular uma frente parlamentar",
+   "texto": "Você reúne colegas de partidos diferentes em torno de uma pauta comum. A frente dá voz coletiva, mas exige ceder protagonismo.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.bancada",
+     "delta": 0.04
+    },
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.006
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.bancada",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.bancada",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-limita",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-presidencia-de-comissao",
+   "titulo": "Negociar a presidência de uma comissão",
+   "texto": "Você conversa com líderes para presidir uma comissão. Quem preside controla a pauta, e quem controla a pauta é procurado.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "bancada",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.03
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "manobra-exposta",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "montar-equipe-tecnica",
+   "titulo": "Montar uma equipe técnica",
+   "texto": "Você contrata gente que entende de orçamento, saúde e obras. Equipe boa transforma promessa em projeto; custa dinheiro e tempo.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 4000
+   },
+   "aptidao": "gestao",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "relacoes.credibilidade",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.04
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.credibilidade",
+      "delta": -0.005
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "proposta-de-grupo-de-interesse",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "construir-relacao-com-prefeitos",
+   "titulo": "Construir relação com prefeitos",
+   "texto": "Você visita prefeitos da região, ouve as demandas e promete levar os pedidos adiante. Prefeito aliado vale votos e cobra resultado.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.006
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.005
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "cobranca-de-prefeitos",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "costurar-coalizao",
+   "titulo": "Costurar uma coalizão",
+   "texto": "Você negocia com três partidos uma base comum: cargos, pautas e calendário. Coalizão ampla governa, mas cada sócio quer sua parte.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4
+   },
+   "custo": {
+    "recurso": "cupula",
+    "quantidade": 0.03
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.05
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "crise-de-coalizao",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "coordenar-campanha-estadual",
+   "titulo": "Coordenar campanha estadual",
+   "texto": "O partido pede que você coordene a campanha na sua região. Você monta agenda, distribui material e resolve brigas entre candidatos.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4,
+    "tiposAno": [
+     "eleitoral"
+    ],
+    "janelas": [
+     "J4",
+     "J5"
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.04
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.01
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "pedido-de-bastidor",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "preparar-sucessor",
+   "titulo": "Preparar um sucessor",
+   "texto": "Você escolhe alguém do grupo e passa a levá-lo às reuniões importantes. Sucessão bem feita prolonga sua influência; mal feita, cria um rival.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.01
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-questiona",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "disputar-lideranca-da-bancada",
+   "titulo": "Disputar a liderança da bancada",
+   "texto": "Você se apresenta para liderar a bancada do partido. O cargo dá voz nas negociações com o governo e expõe você a cada derrota em plenário.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "bancada",
+    "quantidade": 0.03
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.45,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.006
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.03
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "indicadores.estadual.notoriedade",
+      "delta": -0.003
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-limita",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-composicao-de-governo",
+   "titulo": "Negociar a composição de um governo",
+   "texto": "Você senta à mesa para dividir secretarias e ministérios entre aliados. Cada indicação é uma promessa de lealdade.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 5
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 10000
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.05
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "crise-ministerial",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "definir-estrategia-de-sucessao",
+   "titulo": "Definir a estratégia de sucessão",
+   "texto": "Você reúne o núcleo do grupo para decidir quem disputa o quê nos próximos ciclos. A decisão organiza o grupo e desagrada quem ficou para depois.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 5
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.nacional.notoriedade",
+     "delta": 0.006
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "composicao-oferecida",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
   }
  ],
  "eventos": [

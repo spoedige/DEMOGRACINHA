@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const URL_ = "file://" + path.join(RAIZ, "public", "index.html");
@@ -16,7 +16,7 @@ const CEN = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", "car
 function save(ano, janela, mod) {
   const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "normal";
   const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado));
-  e.tempo = { ano, janela }; if (mod) mod(e);
+  e.tempo = { ano, janela }; mundoQuieto(e); if (mod) mod(e);
   return Motor.Save.serializar(e);
 }
 async function abrir(nav, s) {
@@ -181,6 +181,30 @@ test("D92: nomeação escolhida e troca de partido depois; a oferta é revista c
     assert.doesNotMatch(await pg.textContent("main"), /Erro do motor/);
     const salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
     assert.equal(salvo.personagem.partidoId, "P2");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+
+test("D92: acontecimento do mundo marcado na Jornada; Carreira mostra fase, potencial e rede sem números", { timeout: 60000 }, async () => {
+  const CAT = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "catalogo-jogo.json"), "utf8"));
+  const d = { eventos: CAT.eventos, cartas: CAT.cartas, personagens: CAT.personagens, parametrosDegrau: CAT.parametrosDegrau, posicoes: CAT.posicoes, parametrosAutonomos: CAT.parametrosAutonomos };
+  const auto = new Set(CAT.eventos.filter((x) => x.tipo === "autonomo" && x.opcoes.length > 1).map((x) => x.id));
+  let s = null;
+  for (let i = 0; i < 300 && !s; i++) {
+    const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "normal"; c.semente = "v1-MUNDO-" + i;
+    const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); e.tempo = { ano: 2028, janela: "J1" };
+    const r = Motor.Eventos.resolverJanela(e, d, { manual: true, previa: true, decisoes: {} });
+    if (r.pendentes.length === 1 && auto.has(r.pendentes[0].eventoId)) s = Motor.Save.serializar(e);
+  }
+  assert.ok(s, "sem semente com acontecimento do mundo");
+  const nav = await chromium.launch();
+  try {
+    const { pg, erros } = await abrir(nav, s);
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:eventos");
+    assert.match(await pg.textContent("[data-autonomo]"), /aconteceu sem depender de você/);
+    await pg.click("[data-aba=carreira]");
+    const t = await pg.textContent("[data-desenvolvimento]");
+    assert.match(t, /Fase da carreira: entrada na vida pública/); assert.match(t, /potencial/); assert.doesNotMatch(t, /\d/);
     assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
