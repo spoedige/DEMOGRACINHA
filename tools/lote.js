@@ -19,7 +19,7 @@ function contexto(Motor) {
   const cand = J("tools/cenarios/candidatura-exemplo.json"), car = J("tools/cenarios/carreira.json"), orig = J("data/catalogo/origens.json");
   const est = J("data/catalogo/estilos.json"), mun = J("public/data/municipios.json").municipios, br = J("public/data/eleicoes/BR.json"), bases = {};
   const base = (uf) => bases[uf] || (bases[uf] = J("public/data/eleicoes/" + uf + ".json"));
-  const dados = { cartas: cat.cartas, ambicoes: cat.ambicoes, parametrosCartas: cat.parametrosCartas, parametrosDegrau: cat.parametrosDegrau,
+  const dados = { cartas: cat.cartas, ambicoes: cat.ambicoes, parametrosCartas: cat.parametrosCartas, parametrosDegrau: cat.parametrosDegrau, parametrosAutonomos: cat.parametrosAutonomos, parametrosProgressao: cat.parametrosProgressao,
     eventos: cat.eventos, personagens: cat.personagens, posicoes: cat.posicoes, regrasIndicacao: cand.regrasIndicacao, faixasFicha: cand.faixasFicha, ambicoesCargos: cand.ambicoesCargos,
     regrasCargo: cfg.regrasCargo, governos: {}, estilos: est, clausula: Object.assign({ base: br.deputadoFederal2022, registro: reg }, cfg.clausula) };
   return { Motor, reg, cfg, cat, car, orig, est, mun, br, base, dados, porId: new Map(cat.cartas.map((c) => [c.id, c])) };
@@ -39,7 +39,11 @@ function ganho(carta) {
   const p = carta.sucesso ? carta.sucesso.base : 0.5, r = carta.risco ? carta.risco.probBase : 0;
   return p * s(carta.efeitos) + (1 - p) * s(carta.efeitosFalha) + r * s(carta.risco && carta.risco.efeitos);
 }
-function oferta(ofs) {
+// D92-F: política "escada" (construção consistente): só disputa cargo municipal até vencer a primeira eleição
+let POLITICA = "padrao";
+const MUNICIPAL = { VEREADOR: true, PREFEITO: true, VICE_PREFEITO: true };
+function oferta(ofs, eleito) {
+  if (POLITICA === "escada" && !eleito) { const m = ofs.filter((o) => MUNICIPAL[o.cargo.replace(/^VICE_/, "VICE_")] || MUNICIPAL[o.cargo]); if (!m.length) return null; ofs = m; }
   const nivel = (o) => ESCADA.indexOf(o.cargo.replace(/^VICE_/, "")) * 2 + (o.tipo === "vice" ? 0 : 1);
   // majoritário só com chance alta e competitividade não baixa; senão, a lista proporcional
   const boas = ofs.filter((o) => o.tipo === "proporcional" || (o.ficha.chanceIndicacao === "alta" && o.ficha.competitividade !== "baixa"));
@@ -57,6 +61,7 @@ function carreira(ctx, origemId, municipio, ambicao, semente, anos, estiloId) {
   cen.inicio.personagem.ambicao = [ambicao];
   if (estiloId) M.Origens.aplicarEstilo(cen.inicio, ctx.est.estilos.find((x) => x.id === estiloId));
   M.Origens.aplicarTalento(cen.inicio, semente, estiloId, ctx.est.talentoNato);                          // D91
+  M.Origens.aplicarPotencial(cen.inicio, semente, ctx.orig.potencial);                                   // D92
   let e = M.Carreira.criar({}, cen, null).resultado;
   const fim = e.tempo.ano + anos, opcoes = { opcoesEleicao: (c) => M.Distribuicoes.opcoesDoCenario(c) }, cache = {};
   const prep = () => {
@@ -73,8 +78,9 @@ function carreira(ctx, origemId, municipio, ambicao, semente, anos, estiloId) {
     if (p.eventos.length) { p.eventos.forEach((x) => { const ev = dados.eventos.find((y) => y.id === x.eventoId); const ok = new Set(x.opcoes.map((o) => o.id)); const ops = ev.opcoes.filter((o) => ok.has(o.id)).sort((a, b) => soma(b) - soma(a)); dec.eventos[x.id] = ops[0].id; }); p = pv(); }
     if (p.desincompatibilizacao) { dec.desincompatibilizacao = "sair"; p = pv(); }
     if (p.nomeacoes) { dec.nomeacao = p.nomeacoes.length ? p.nomeacoes[0].id : "recusar"; p = pv(); }
-    if (p.candidaturas) { dec.candidatura = p.candidaturas.length ? oferta(p.candidaturas) : "naoConcorrer"; p = pv(); }
-    if (p.indicacaoNegada) { const ls = p.candidaturas || []; dec.alternativa = ls.length ? oferta(ls) : "naoConcorrer"; p = pv(); }
+    const jaEleito = e.historico.some((h) => h.tipo === "eleicao" && h.personagemEleito);
+    if (p.candidaturas) { dec.candidatura = (p.candidaturas.length && oferta(p.candidaturas, jaEleito)) || "naoConcorrer"; p = pv(); }
+    if (p.indicacaoNegada) { const ls = p.candidaturas || []; dec.alternativa = (ls.length && oferta(ls, jaEleito)) || "naoConcorrer"; p = pv(); }
     const ops = [p.mao.segura].concat(p.mao.acoes);
     dec.carta = ops.slice().sort((a, b) => ganho(ctx.porId.get(b)) - ganho(ctx.porId.get(a)) || (a < b ? -1 : 1))[0];
     return dec;
@@ -85,12 +91,25 @@ function carreira(ctx, origemId, municipio, ambicao, semente, anos, estiloId) {
     e = r.resultado.estado;
   }
   const cargos = e.cargos.mandatos.map((m) => m.cargo);
+  // D92: medidas de mundo vivo, progressão e eleições (calibragem)
+  const autos = new Set(dados.eventos.filter((x) => x.tipo === "autonomo").map((x) => x.id));
+  const evs = e.historico.filter((h) => h.tipo === "evento" && autos.has(h.eventoId));
+  const janelas = e.historico.filter((h) => h.tipo === "janela").length;
+  const porEvento = {}; evs.forEach((h) => { porEvento[h.eventoId] = (porEvento[h.eventoId] || 0) + 1; });
+  const familias = {}; evs.forEach((h) => { const f = dados.eventos.find((x) => x.id === h.eventoId).familia; familias[f] = (familias[f] || 0) + 1; });
+  const disputas = e.historico.filter((h) => h.tipo === "eleicao" && h.votos !== null && h.votos !== undefined);
+  const cands = e.historico.filter((h) => h.tipo === "candidatura");
   return { origem: origemId, cargos, nivel: Math.max(0, ...cargos.map((c) => NIVEL[c] || 0)),
     inelegivel: e.personagem.statusJuridico === "inelegibilidadeReconhecida", nomeado: e.cargos.nomeacoes.length > 0,
-    talento: e.personagem.tags.includes("talento:nato") };
+    talento: e.personagem.tags.includes("talento:nato"), potencial: M.Progressao.faixaPotencial(e),
+    fase: M.Progressao.fase(e), experiencia: e.personagem.experiencia, janelas, autonomos: evs.length, porEvento, familias,
+    disputas: disputas.length, primeiraVitoria: disputas.length ? disputas[0].personagemEleito : null,
+    vitoriaAteSegunda: disputas.slice(0, 2).some((h) => h.personagemEleito), registrou: cands.some((h) => h.ofertaId) || disputas.length > 0,
+    derrotasSeguidas: disputas.reduce((a, h) => (h.personagemEleito ? { c: 0, m: a.m } : { c: a.c + 1, m: Math.max(a.m, a.c + 1) }), { c: 0, m: 0 }).m };
 }
 
-function lote(Motor, n, anos, sementeBase) {
+function lote(Motor, n, anos, sementeBase, politica) {
+  POLITICA = politica || "padrao";
   const ctx = contexto(Motor), origens = ctx.orig.origens.map((o) => o.id), ambs = ctx.cat.ambicoes;
   const comEleicao = ctx.mun.filter((m) => !["5300108", "2605459"].includes(m.id));
   const porPorte = {}; Object.keys(PORTES).forEach((k) => { porPorte[k] = comEleicao.filter((m) => m.eleitorado >= PORTES[k][0] && m.eleitorado <= PORTES[k][1]); });
@@ -104,8 +123,14 @@ function lote(Motor, n, anos, sementeBase) {
   const pct = (xs, f) => (xs.length ? Math.round(1000 * xs.filter(f).length / xs.length) / 10 : 0);
   const resumo = (xs) => ({ n: xs.length, eleitoAlgumaVez: pct(xs, (x) => x.nivel >= 1), deputadoOuSenador: pct(xs, (x) => x.nivel >= 2),
     governadorOuPresidente: pct(xs, (x) => x.nivel >= 3), semCargo: pct(xs, (x) => x.nivel === 0 && !x.nomeado), inelegivel: pct(xs, (x) => x.inelegivel),
-    talento: pct(xs, (x) => x.talento), nomeado: pct(xs, (x) => x.nomeado) });
+    talento: pct(xs, (x) => x.talento), nomeado: pct(xs, (x) => x.nomeado),
+    registrouCandidatura: pct(xs, (x) => x.registrou), vitoriaPrimeira: pct(xs.filter((x) => x.disputas >= 1), (x) => x.primeiraVitoria),
+    vitoriaAteSegunda: pct(xs.filter((x) => x.disputas >= 1), (x) => x.vitoriaAteSegunda), tresDerrotasSeguidas: pct(xs, (x) => x.derrotasSeguidas >= 3),
+    faseMedia: xs.length ? Math.round(10 * xs.reduce((a, x) => a + x.fase, 0) / xs.length) / 10 : 0,
+    autonomosPorJanela: Math.round(1000 * xs.reduce((a, x) => a + x.autonomos, 0) / Math.max(1, xs.reduce((a, x) => a + x.janelas, 0))) / 1000 });
   const por = (k) => Object.fromEntries([...new Set(linhas.map((x) => x[k]))].sort().map((v) => [v, resumo(linhas.filter((x) => x[k] === v))]));
-  return { n, anos, sementeBase, geral: resumo(linhas), porOrigem: por("origem"), porPorte: por("porte"), porEstilo: por("estilo") };
+  const fams = {}; linhas.forEach((x) => Object.keys(x.familias).forEach((f) => { fams[f] = (fams[f] || 0) + x.familias[f]; }));
+  return { n, anos, sementeBase, politica: POLITICA, geral: resumo(linhas), porOrigem: por("origem"), porPorte: por("porte"), porEstilo: por("estilo"), porPotencial: por("potencial"),
+    familiasAutonomas: fams, maiorRepeticao: Math.max(0, ...linhas.map((x) => Math.max(0, ...Object.values(x.porEvento)))) };
 }
 module.exports = { lote, carreira, contexto, PORTES };
