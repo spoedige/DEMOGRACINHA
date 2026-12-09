@@ -48,7 +48,7 @@
       "condicao": [{ "alvo": "personagem.statusJuridico", "op": "==", "valor": "regular" }],
       "opcoes": [{ "id": "investigacao", "texto": "Investigação aberta", "efeitos": [{ "alvo": "indicadores.nacional.rejeicao", "delta": 0.015 }],
         "juridico": "investigar", "estadoTemporario": { "tipo": "investigado", "duracaoJanelas": 8 }, "agendar": { "eventoId": "denuncia-oferecida", "emJanelas": 3, "prob": 0.4 } }] },
-    { "id": "embate-no-congresso", "degrau": 4, "familia": "embate-congresso", "titulo": "Embate no plenário", "texto": "Uma votação apertada divide a sua bancada. Os líderes cobram lealdade e a imprensa conta os votos.", "tipo": "atrasado",
+    { "id": "embate-no-congresso", "degrau": 4, "familia": "embate-congresso", "titulo": "Embate no plenário", "texto": "Uma votação apertada divide a sua bancada. Os líderes cobram lealdade e a imprensa conta os votos.", "tipo": "atrasado", "condicao": [{"alvo": "cargos.ativo", "op": "==", "valor": true}],
       "opcoes": [{ "id": "recuar", "texto": "Seguir a orientação da liderança", "contencao": true, "efeitos": [{ "alvo": "relacoes.bancada", "delta": 0.005 }] },
         { "id": "enfrentar", "texto": "Votar contra a liderança", "efeitos": [{ "alvo": "relacoes.bancada", "delta": -0.03 }, { "alvo": "indicadores.nacional.notoriedade", "delta": 0.01 }] }] },
     { "id": "pedido-de-bastidor", "degrau": 4, "familia": "bastidor-federal", "titulo": "Pedido de bastidor", "texto": "Um intermediário pede que você destrave um contrato. Em troca, promete apoio quando você precisar.", "tipo": "atrasado",

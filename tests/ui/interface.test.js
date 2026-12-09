@@ -224,3 +224,18 @@ test("teclado e movimento reduzido: setas no grupo de ações, sem animação de
     assert.equal(await pg.evaluate(() => document.getElementById("carimbo").classList.contains("is-visible")), false);
   } finally { await navegador.close(); }
 });
+
+test("mobile abaixo de 520 px sem moldura e na largura toda; desktop com moldura (Lote 1)", { timeout: 60000 }, async () => {
+  const navegador = await chromium.launch();
+  try {
+    for (const w of [390, 430, 1024]) {
+      const pg = await (await navegador.newContext({ viewport: { width: w, height: 800 } })).newPage();
+      await pg.goto(URL_);
+      const r = await pg.evaluate(() => { const f = getComputedStyle(document.querySelector(".phone-frame")); return { scroll: document.documentElement.scrollWidth,
+        largura: document.querySelector(".phone-frame").getBoundingClientRect().width, raio: f.borderTopLeftRadius, borda: f.borderTopWidth }; });
+      assert.ok(r.scroll <= w, w + ": rolagem horizontal " + r.scroll);
+      if (w < 520) { assert.equal(Math.round(r.largura), w); assert.equal(r.raio, "0px"); assert.equal(r.borda, "0px"); }
+      else { assert.equal(Math.round(r.largura), 360); assert.notEqual(r.raio, "0px"); }
+    }
+  } finally { await navegador.close(); }
+});
