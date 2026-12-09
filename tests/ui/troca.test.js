@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const URL_ = "file://" + path.join(RAIZ, "public", "index.html");
@@ -16,7 +16,7 @@ const CEN = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", "car
 function save(ano, janela, mod) {
   const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "normal";
   const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado));
-  e.tempo = { ano, janela }; if (mod) mod(e);
+  e.tempo = { ano, janela }; mundoQuieto(e); if (mod) mod(e);
   return Motor.Save.serializar(e);
 }
 async function abrir(nav, s) {
@@ -33,13 +33,18 @@ test("J1 do ano eleitoral: troca de partido e de domicílio junto com a ação; 
   try {
     const { pg, erros } = await abrir(nav, save(2028, "J1"));
     assert.equal(await pg.textContent("h1.dossier-title"), "Qual é o seu próximo passo?");
-    await pg.click("[data-acao=ir-carreira]");                                        // troca de partido fica na aba Carreira (etapa UX)
-    assert.match(await pg.textContent("main"), /Filiação e domicílio/);
+    assert.equal(await pg.textContent("[data-janela-partidaria]"), "Janela partidária aberta");   // D92: troca visível na Jornada
+    assert.match(await pg.textContent(".painel-mudancas > summary"), /Avaliar mudança de partido/);
     await pg.click(".painel-mudancas > summary");                                    // painel recolhido por padrão
+    assert.match(await pg.textContent("[data-consequencias]"), /Credibilidade cai/);
     await pg.selectOption("#troca-partido", "P2"); await pg.selectOption("#troca-domicilio", "EY001");
+    assert.equal(await pg.locator(".mudanca-marcada").count(), 0);                   // escolher não é marcar
+    await pg.click("[data-acao=troca-marcar]");
     await shot(pg, "troca-painel");
-    await pg.click("[data-aba=jornada]");
-    assert.match(await pg.textContent(".mudanca-marcada"), /filiação ao P2, domicílio em EY001/);
+    assert.match(await pg.locator(".mudanca-marcada").first().textContent(), /filiação ao P2, domicílio em EY001/);
+    await pg.click("[data-aba=carreira]"); await pg.click("[data-aba=jornada]");    // navegar entre abas não perde
+    await pg.reload(); await pg.click("[data-acao=continuar-salvo]");                // reabrir também não
+    assert.match(await pg.locator(".mudanca-marcada").first().textContent(), /filiação ao P2, domicílio em EY001/);
     await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
     await pg.waitForFunction(() => document.querySelector("h1.dossier-title").textContent === "O que aconteceu");
     const txt = await pg.textContent("main");
@@ -122,12 +127,11 @@ test("domicílio recusado pelo motor ao confirmar: domicílio mantido, seleção
   const nav = await chromium.launch();
   try {
     const { pg } = await abrir(nav, save(2028, "J1"));
-    await pg.click("[data-aba=carreira]"); await pg.click(".painel-mudancas > summary");
+    await pg.click(".painel-mudancas > summary");
     await pg.evaluate(() => { const s = document.getElementById("troca-domicilio"); s.add(new Option("Fora do catálogo", "EZ999")); s.value = "EZ999"; s.dispatchEvent(new Event("change", { bubbles: true })); });
-    await pg.click("[data-aba=jornada]");
-    await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
-    await pg.waitForSelector(".erro");
-    assert.match(await pg.textContent(".erro"), /município de destino inválido/);
+    await pg.click("[data-acao=troca-marcar]");                                               // D92: a prévia já testa a mudança
+    await pg.waitForSelector("[data-aviso]");
+    assert.match(await pg.textContent("[data-aviso]"), /não vale neste período/);
     assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:mao");                  // período não avançou
     assert.equal(await pg.locator(".mudanca-marcada").count(), 0);                             // seleção limpa
     let salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
@@ -157,5 +161,50 @@ test("Jornada em 390 e 430 px: largura útil, sem rolagem horizontal, confirmar 
       assert.ok(r.topo >= 0 && r.base <= r.nav && r.base <= r.alto, w + ": confirmar fora da vista " + JSON.stringify(r));
       assert.equal(await pg.isEnabled("[data-acao=confirmar]"), true);
     }
+  } finally { await nav.close(); }
+});
+
+test("D92: nomeação escolhida e troca de partido depois; a oferta é revista com aviso, sem erro do motor", { timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    const { pg, erros } = await abrir(nav, save(2027, "C1", (e) => { e.relacoes.credibilidade = 0.42; }));
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:nomeacoes");
+    await pg.click("[data-grupo=nom][data-valor=conselheiro-saude-municipal]"); await pg.click("[data-acao=detalhe-escolher]"); await pg.click("[data-acao=confirmar]");
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:mao");
+    await pg.click(".painel-mudancas > summary"); await pg.selectOption("#troca-partido", "P2"); await pg.click("[data-acao=troca-marcar]");
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:nomeacoes");             // volta para a lista nova
+    assert.match(await pg.textContent("[data-aviso]"), /conselheiro municipal de saúde deixou de valer/);
+    assert.equal(await pg.locator("[data-grupo=nom][data-valor=conselheiro-saude-municipal]").count(), 0);
+    await pg.click("[data-grupo=nom][data-valor=recusar]"); await pg.click("[data-acao=confirmar]");
+    await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
+    await pg.waitForSelector(".fase[data-tela='jornada:resumo']");
+    assert.doesNotMatch(await pg.textContent("main"), /Erro do motor/);
+    const salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
+    assert.equal(salvo.personagem.partidoId, "P2");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+
+test("D92: acontecimento do mundo marcado na Jornada; Carreira mostra fase, potencial e rede sem números", { timeout: 60000 }, async () => {
+  const CAT = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "catalogo-jogo.json"), "utf8"));
+  const d = { eventos: CAT.eventos, cartas: CAT.cartas, personagens: CAT.personagens, parametrosDegrau: CAT.parametrosDegrau, posicoes: CAT.posicoes, parametrosAutonomos: CAT.parametrosAutonomos };
+  const auto = new Set(CAT.eventos.filter((x) => x.tipo === "autonomo" && x.opcoes.length > 1).map((x) => x.id));
+  let s = null;
+  for (let i = 0; i < 300 && !s; i++) {
+    const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "normal"; c.semente = "v1-MUNDO-" + i;
+    const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); e.tempo = { ano: 2028, janela: "J1" };
+    const r = Motor.Eventos.resolverJanela(e, d, { manual: true, previa: true, decisoes: {} });
+    if (r.pendentes.length === 1 && auto.has(r.pendentes[0].eventoId)) s = Motor.Save.serializar(e);
+  }
+  assert.ok(s, "sem semente com acontecimento do mundo");
+  const nav = await chromium.launch();
+  try {
+    const { pg, erros } = await abrir(nav, s);
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:eventos");
+    assert.match(await pg.textContent("[data-autonomo]"), /aconteceu sem depender de você/);
+    await pg.click("[data-aba=carreira]");
+    const t = await pg.textContent("[data-desenvolvimento]");
+    assert.match(t, /Fase da carreira: entrada na vida pública/); assert.match(t, /potencial/); assert.doesNotMatch(t, /\d/);
+    assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });

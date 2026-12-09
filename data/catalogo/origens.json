@@ -216,6 +216,17 @@
    "baseForca": 0.12
   }
  ],
+ "potencial": {
+  "_nota": "D92: potencial inicial por semente, independente da origem. Define a velocidade de aprendizado e ajusta o teto das aptidões; não entra na eleição (D34). Faixas e teto (calibrar).",
+  "faixas": [
+   {"id": "limitado", "prob": 0.15, "min": 20, "max": 34, "teto": -0.04},
+   {"id": "comum", "prob": 0.62, "min": 35, "max": 64, "teto": 0},
+   {"id": "alto", "prob": 0.18, "min": 65, "max": 84, "teto": 0.03},
+   {"id": "excepcional", "prob": 0.05, "min": 85, "max": 98, "teto": 0.06}
+  ],
+  "aptidoesAfetadas": 2,
+  "minimoComTalento": 65
+ },
  "escalaPorte": {
   "_nota": "Indicadores locais iniciais escalados pelo eleitorado do município: fator = min(1, (referencia / eleitorado) ^ expoente), com piso (calibrar).",
   "referencia": 2000,

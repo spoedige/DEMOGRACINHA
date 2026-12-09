@@ -7,7 +7,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const http = require("node:http");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const PUB = path.join(RAIZ, "public");
@@ -61,7 +61,7 @@ test("convenção de 2026 com modelos reais: cargos gerais da UF e nomes reais n
     const c = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", "carreira.json"), "utf8")); delete c.eleicoes; c.ritmo = "express";
     Object.assign(c.inicio.personagem, { municipioInicial: "3550308", ufInicial: "SP", partidoId: "PT" });
     c.inicio.base.municipios = { 3550308: { forca: 0.2, custoManutencao: 0 } };
-    const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); e.tempo = { ano: 2026, janela: "J3" };
+    const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); e.tempo = { ano: 2026, janela: "J3" }; mundoQuieto(e);
     const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/index.html`);
     await pg.evaluate((s) => localStorage.setItem("demogracinha.save", s), Motor.Save.serializar(e));
     await pg.reload(); await pg.click("[data-acao=continuar-salvo]");

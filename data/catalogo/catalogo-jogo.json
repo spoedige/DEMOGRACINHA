@@ -14,6 +14,25 @@
   "notoriedadeEstadual": 0.3,
   "notoriedadeNacional": 0.3
  },
+ "parametrosAutonomos": {
+  "probJanela": {
+   "comum": 0.15,
+   "raro": 0.05,
+   "crise": 0.02
+  },
+  "limitePorJanela": 2,
+  "cooldownFamilia": 3,
+  "cooldownEvento": 14,
+  "bonusExposicao": 0.1
+ },
+ "parametrosProgressao": {
+  "experienciaAcao": 0.08,
+  "experienciaSegura": 0.03,
+  "experienciaCampanha": 0.25,
+  "experienciaMandato": 0.06,
+  "aprendizado": 0.06,
+  "pesoPotencial": 0.5
+ },
  "cartas": [
   {
    "id": "ouvir-a-base",
@@ -4045,6 +4064,894 @@
     "prob": 0.1,
     "condicao": null
    }
+  },
+  {
+   "id": "conversa-reservada-com-dirigente",
+   "titulo": "Conversa reservada com o dirigente",
+   "texto": "Você pede meia hora com quem manda no diretório. Sem plateia, explica o que pretende e pergunta o que o partido espera de você. Conversa assim abre porta e cria expectativa.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 1
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.01
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.cupula",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-questiona",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "trabalhar-na-campanha-de-aliado",
+   "titulo": "Trabalhar na campanha de um aliado",
+   "texto": "Você vira voluntário na campanha de um candidato do partido: panfleto, reunião de rua, planilha de apoiadores. Aprende como uma campanha funciona por dentro.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 1,
+    "tiposAno": [
+     "eleitoral"
+    ],
+    "janelas": [
+     "J4",
+     "J5"
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.03
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.7,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.15
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.08
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.005
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "pedido-de-bastidor",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "montar-chapa-do-diretorio",
+   "titulo": "Montar chapa para o diretório",
+   "texto": "Você reúne nomes para disputar a direção do diretório municipal. Cada vaga na chapa é uma negociação, e quem fica de fora lembra.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 2000
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.cupula",
+     "delta": 0.04
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.005
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.cupula",
+      "delta": -0.03
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "disputa-no-diretorio",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-apoio-cruzado",
+   "titulo": "Negociar apoio cruzado",
+   "texto": "Você combina com um grupo vizinho: um pede voto para o outro onde cada um é mais forte. Funciona se os dois cumprirem.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.005
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "composicao-oferecida",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "abrir-frente-em-outro-bairro",
+   "titulo": "Construir presença em outro bairro",
+   "texto": "Você começa a frequentar reuniões numa região onde ninguém conhece você. É preciso ouvir antes de propor.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 3000
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.01
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.004
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "indicadores.local.notoriedade",
+      "delta": -0.003
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "perda-de-base",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "atrair-operador-politico",
+   "titulo": "Atrair um operador político",
+   "texto": "Um operador experiente aceita trabalhar com você. Ele conhece cartórios, diretórios e quem decide de verdade, mas tem métodos próprios.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 5000
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.credibilidade",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "jairo-cobra",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "reorganizar-grupo-apos-derrota",
+   "titulo": "Reorganizar o grupo depois da derrota",
+   "texto": "Você chama quem ficou ao seu lado depois da eleição perdida, revisa o que deu errado e redistribui tarefas. Grupo que sobrevive à derrota fica mais forte.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 2,
+    "cargos": "semCargo",
+    "condicao": [
+     {
+      "alvo": "carreira.derrotas",
+      "op": ">=",
+      "valor": 1
+     }
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "resiliencia",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "lideranca-reconhece",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "articular-frente-parlamentar",
+   "titulo": "Articular uma frente parlamentar",
+   "texto": "Você reúne colegas de partidos diferentes em torno de uma pauta comum. A frente dá voz coletiva, mas exige ceder protagonismo.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.bancada",
+     "delta": 0.04
+    },
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "delta": 0.006
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.bancada",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.bancada",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-limita",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-presidencia-de-comissao",
+   "titulo": "Negociar a presidência de uma comissão",
+   "texto": "Você conversa com líderes para presidir uma comissão. Quem preside controla a pauta, e quem controla a pauta é procurado.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "bancada",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.03
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "manobra-exposta",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "montar-equipe-tecnica",
+   "titulo": "Montar uma equipe técnica",
+   "texto": "Você contrata gente que entende de orçamento, saúde e obras. Equipe boa transforma promessa em projeto; custa dinheiro e tempo.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 4000
+   },
+   "aptidao": "gestao",
+   "sucesso": {
+    "base": 0.6,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "relacoes.credibilidade",
+     "delta": 0.01
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.04
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "relacoes.credibilidade",
+      "delta": -0.005
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "proposta-de-grupo-de-interesse",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "construir-relacao-com-prefeitos",
+   "titulo": "Construir relação com prefeitos",
+   "texto": "Você visita prefeitos da região, ouve as demandas e promete levar os pedidos adiante. Prefeito aliado vale votos e cobra resultado.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 3
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.006
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.02
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.005
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "cobranca-de-prefeitos",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "costurar-coalizao",
+   "titulo": "Costurar uma coalizão",
+   "texto": "Você negocia com três partidos uma base comum: cargos, pautas e calendário. Coalizão ampla governa, mas cada sócio quer sua parte.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4
+   },
+   "custo": {
+    "recurso": "cupula",
+    "quantidade": 0.03
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.05
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "crise-de-coalizao",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "coordenar-campanha-estadual",
+   "titulo": "Coordenar campanha estadual",
+   "texto": "O partido pede que você coordene a campanha na sua região. Você monta agenda, distribui material e resolve brigas entre candidatos.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4,
+    "tiposAno": [
+     "eleitoral"
+    ],
+    "janelas": [
+     "J4",
+     "J5"
+    ]
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.04
+   },
+   "aptidao": "mobilizacao",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.01
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.01
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "pedido-de-bastidor",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "preparar-sucessor",
+   "titulo": "Preparar um sucessor",
+   "texto": "Você escolhe alguém do grupo e passa a levá-lo às reuniões importantes. Sucessão bem feita prolonga sua influência; mal feita, cria um rival.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.01
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    },
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.05
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-questiona",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "disputar-lideranca-da-bancada",
+   "titulo": "Disputar a liderança da bancada",
+   "texto": "Você se apresenta para liderar a bancada do partido. O cargo dá voz nas negociações com o governo e expõe você a cada derrota em plenário.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 4,
+    "cargos": "comMandato"
+   },
+   "custo": {
+    "recurso": "bancada",
+    "quantidade": 0.03
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.45,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.1
+    },
+    {
+     "alvo": "indicadores.estadual.notoriedade",
+     "delta": 0.006
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "personagem.experiencia",
+     "delta": 0.03
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "indicadores.estadual.notoriedade",
+      "delta": -0.003
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "rival-limita",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "negociar-composicao-de-governo",
+   "titulo": "Negociar a composição de um governo",
+   "texto": "Você senta à mesa para dividir secretarias e ministérios entre aliados. Cada indicação é uma promessa de lealdade.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 5
+   },
+   "custo": {
+    "recurso": "caixaPessoal",
+    "quantidade": 10000
+   },
+   "aptidao": "articulacao",
+   "sucesso": {
+    "base": 0.5,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.05
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "relacoes.executivo",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "crise-ministerial",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
+  },
+  {
+   "id": "definir-estrategia-de-sucessao",
+   "titulo": "Definir a estratégia de sucessão",
+   "texto": "Você reúne o núcleo do grupo para decidir quem disputa o quê nos próximos ciclos. A decisão organiza o grupo e desagrada quem ficou para depois.",
+   "segura": false,
+   "pool": {
+    "peso": 0.6,
+    "faseMin": 5
+   },
+   "custo": {
+    "recurso": "saude",
+    "quantidade": 0.02
+   },
+   "aptidao": "estrategia",
+   "sucesso": {
+    "base": 0.55,
+    "pesoCapacidade": 0.3
+   },
+   "efeitos": [
+    {
+     "alvo": "indicadores.nacional.notoriedade",
+     "delta": 0.006
+    },
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.03
+    }
+   ],
+   "efeitosFalha": [
+    {
+     "alvo": "grupo.influencia",
+     "delta": 0.01
+    }
+   ],
+   "risco": {
+    "probBase": 0.15,
+    "pesoCapacidade": 0.1,
+    "efeitos": [
+     {
+      "alvo": "grupo.influencia",
+      "delta": -0.02
+     }
+    ]
+   },
+   "atraso": {
+    "eventoId": "composicao-oferecida",
+    "emJanelas": 3,
+    "prob": 0.25,
+    "condicao": null
+   }
   }
  ],
  "eventos": [
@@ -6631,6 +7538,1074 @@
       }
      ],
      "adicionarTag": "justaCausaClausula"
+    }
+   ]
+  },
+  {
+   "id": "radio-comunitaria-convida",
+   "familia": "imprensa",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 1,
+   "titulo": "Convite da rádio comunitária",
+   "texto": "A rádio do bairro quer você no programa da manhã para falar dos problemas da região. A audiência é pequena, mas fiel.",
+   "variantes": [
+    {
+     "condicao": [
+      {
+       "alvo": "cargos.exercicio",
+       "op": "contem",
+       "valor": "VEREADOR"
+      }
+     ],
+     "texto": "A rádio do bairro quer ouvir o vereador sobre a pauta da Câmara nesta semana. O apresentador avisa que vai abrir o telefone para ouvintes."
+    },
+    {
+     "condicao": [
+      {
+       "alvo": "cargos.exercicio",
+       "op": "contem",
+       "valor": "PREFEITO"
+      }
+     ],
+     "texto": "A rádio do bairro quer o prefeito ao vivo, com perguntas dos ouvintes sobre os serviços da cidade."
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "ir-ao-programa",
+     "texto": "Ir ao programa e falar das pautas do bairro",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.008
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.002
+      }
+     ]
+    },
+    {
+     "id": "mandar-nota",
+     "texto": "Agradecer e mandar uma nota por escrito",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "fala-antiga-circula",
+   "familia": "imprensa",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.8,
+   "titulo": "Uma fala antiga volta a circular",
+   "texto": "Um trecho de uma fala sua, tirado de contexto, circula em grupos de mensagem. Lúcia Prado pergunta se você quer comentar antes de publicar a matéria.",
+   "pessoa": "jornalista",
+   "condicao": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "op": ">=",
+     "valor": 0.15
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "explicar",
+     "texto": "Dar a entrevista e explicar o contexto",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.01
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.01
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "jornalista",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "deixar-passar",
+     "texto": "Não comentar e esperar a onda passar",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.004
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "convite-debate-universidade",
+   "familia": "imprensa",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.6,
+   "titulo": "Convite para debate na universidade",
+   "texto": "Um centro acadêmico organiza um debate sobre a cidade e convida nomes de partidos diferentes. Vai ter transmissão e plateia exigente.",
+   "condicao": [
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "debater",
+     "texto": "Aceitar e preparar os números",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.01
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.008
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.015
+      }
+     ]
+    },
+    {
+     "id": "indicar-outro",
+     "texto": "Indicar outra pessoa do partido",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "racha-no-diretorio",
+   "familia": "partido",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 1,
+   "titulo": "Disputa no diretório",
+   "texto": "Duas alas disputam o comando do diretório municipal. Renato Faria pede seu voto para a chapa de oposição à direção atual.",
+   "pessoa": "rival",
+   "condicao": [
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "apoiar-direcao",
+     "texto": "Ficar com a direção atual",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.03
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "rival",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "id": "apoiar-renato",
+     "texto": "Votar na chapa de Renato",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.03
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "rival",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "neutro",
+     "texto": "Não declarar voto",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "nova-direcao-estadual",
+   "familia": "partido",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.7,
+   "titulo": "Nova direção estadual",
+   "texto": "O partido troca a direção estadual. Os novos dirigentes chegam com aliados próprios e revisam quem terá espaço na próxima eleição.",
+   "opcoes": [
+    {
+     "id": "procurar-direcao",
+     "texto": "Pedir uma conversa com a nova direção",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.02
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.01
+      }
+     ]
+    },
+    {
+     "id": "esperar",
+     "texto": "Esperar a poeira baixar",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.02
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "sondagem-para-chapa",
+   "familia": "partido",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.9,
+   "titulo": "Sondagem para a chapa",
+   "texto": "A direção quer saber se você estará na chapa deste ano. Quem confirma cedo ganha espaço na distribuição de tempo e material.",
+   "condicao": [
+    {
+     "alvo": "tempo.anoEleitoral",
+     "op": "==",
+     "valor": true
+    },
+    {
+     "alvo": "tempo.janela",
+     "op": "==",
+     "valor": "J1"
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "confirmar-cedo",
+     "texto": "Confirmar interesse desde já",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.02
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.01
+      }
+     ]
+    },
+    {
+     "id": "ainda-nao",
+     "texto": "Pedir mais tempo para decidir",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "posto-sem-medico",
+   "familia": "territorio",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 1,
+   "titulo": "Posto de saúde sem médico",
+   "texto": "O posto do bairro está há três semanas sem médico. Moradores fazem fila de madrugada e pedem que alguém resolva.",
+   "variantes": [
+    {
+     "condicao": [
+      {
+       "alvo": "cargos.exercicio",
+       "op": "contem",
+       "valor": "VEREADOR"
+      }
+     ],
+     "texto": "O posto do bairro está há três semanas sem médico. Moradores lotam a galeria da Câmara e cobram o seu mandato."
+    },
+    {
+     "condicao": [
+      {
+       "alvo": "cargos.exercicio",
+       "op": "contem",
+       "valor": "PREFEITO"
+      }
+     ],
+     "texto": "O posto de um bairro está há três semanas sem médico. A fila de madrugada virou notícia e a oposição convoca a imprensa."
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "cobrar-publicamente",
+     "texto": "Cobrar a prefeitura em público",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.006
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.02
+      }
+     ]
+    },
+    {
+     "id": "mediar",
+     "texto": "Levar os moradores à secretaria e mediar",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.01
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "obra-paralisada",
+   "familia": "territorio",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.8,
+   "titulo": "Obra parada",
+   "texto": "A creche prometida para o bairro está com a obra parada. A empreiteira culpa o atraso nos repasses; a prefeitura culpa a empreiteira.",
+   "opcoes": [
+    {
+     "id": "fiscalizar",
+     "texto": "Visitar a obra e cobrar um cronograma",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.006
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.01
+      }
+     ]
+    },
+    {
+     "id": "acompanhar",
+     "texto": "Acompanhar de longe e esperar a resposta oficial",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "temporal-alaga-bairros",
+   "familia": "territorio",
+   "tipo": "autonomo",
+   "raridade": "crise",
+   "peso": 1,
+   "titulo": "Temporal alaga bairros",
+   "texto": "Uma chuva forte alaga ruas e casas na parte baixa da cidade. Famílias estão desalojadas e a Defesa Civil pede voluntários.",
+   "opcoes": [
+    {
+     "id": "mutirao",
+     "texto": "Organizar mutirão e arrecadação",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.03
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.01
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.01
+      }
+     ]
+    },
+    {
+     "id": "solidariedade",
+     "texto": "Divulgar os canais oficiais de ajuda",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "cida-pede-apoio",
+   "familia": "relacoes",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 1,
+   "titulo": "Cida pede apoio",
+   "texto": "Cida Ramos organiza um abaixo-assinado pela reforma da praça e quer seu nome na lista de apoiadores.",
+   "pessoa": "lideranca",
+   "opcoes": [
+    {
+     "id": "assinar",
+     "texto": "Assinar e ajudar a recolher assinaturas",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.01
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "lideranca",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "recusar",
+     "texto": "Explicar que agora não dá",
+     "contencao": true,
+     "relacoes": [
+      {
+       "pessoa": "lideranca",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renato-muda-de-partido",
+   "familia": "relacoes",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.6,
+   "titulo": "Renato muda de partido",
+   "texto": "Renato Faria deixa o partido e leva parte do grupo dele. Na direção, abre-se espaço para quem ficou.",
+   "pessoa": "rival",
+   "condicao": [
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "espaco",
+     "texto": "Espaço aberto na direção",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "padrinho-perde-forca",
+   "familia": "relacoes",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.7,
+   "titulo": "Osvaldo perde força",
+   "texto": "Osvaldo Teixeira perdeu a disputa interna e saiu enfraquecido. Ele liga pedindo que você não se afaste agora.",
+   "pessoa": "padrinho",
+   "condicao": [
+    {
+     "alvo": "pessoa.padrinho.confianca",
+     "op": ">=",
+     "valor": 1
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "manter-lealdade",
+     "texto": "Manter-se ao lado dele",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.02
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "padrinho",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "afastar",
+     "texto": "Tomar distância com cuidado",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.01
+      }
+     ],
+     "contencao": true,
+     "relacoes": [
+      {
+       "pessoa": "padrinho",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jairo-oferece-ponte",
+   "familia": "relacoes",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.8,
+   "titulo": "Jairo oferece uma ponte",
+   "texto": "Jairo Mendes diz que um grupo de lideranças de outro bairro quer conversar. Ele pode marcar o encontro, mas vai lembrar do favor.",
+   "pessoa": "articulador",
+   "condicao": [
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "aceitar-ponte",
+     "texto": "Aceitar a conversa",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.02
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.004
+      }
+     ],
+     "relacoes": [
+      {
+       "pessoa": "articulador",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "id": "agradecer",
+     "texto": "Agradecer e deixar para depois",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "desemprego-sobe",
+   "familia": "conjuntura",
+   "tipo": "autonomo",
+   "raridade": "crise",
+   "peso": 0.8,
+   "titulo": "Desemprego em alta",
+   "texto": "Duas fábricas da região anunciam demissões. A cidade inteira discute emprego, e o governo é cobrado todos os dias.",
+   "opcoes": [
+    {
+     "id": "cobrar-governo",
+     "texto": "Cobrar o governo pelas demissões",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.02
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.006
+      }
+     ]
+    },
+    {
+     "id": "propor",
+     "texto": "Apresentar propostas de qualificação",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.005
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "polarizacao-nas-redes",
+   "familia": "conjuntura",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.9,
+   "titulo": "Polarização nas redes",
+   "texto": "Uma discussão nacional toma as redes e todos cobram posição. Quem fala ganha seguidores e inimigos na mesma medida.",
+   "opcoes": [
+    {
+     "id": "posicionar",
+     "texto": "Tomar posição publicamente",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.008
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.006
+      }
+     ]
+    },
+    {
+     "id": "foco-local",
+     "texto": "Manter o foco nas pautas da cidade",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "governo-em-alta",
+   "familia": "conjuntura",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.6,
+   "titulo": "Governo em alta",
+   "texto": "Uma entrega bem-sucedida levanta a aprovação do governo local. Aliados do prefeito sondam quem quer se aproximar.",
+   "opcoes": [
+    {
+     "id": "aproximar",
+     "texto": "Aproximar-se do governo",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.03
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.005
+      }
+     ]
+    },
+    {
+     "id": "independencia",
+     "texto": "Manter independência",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "coordenar-campanha-aliado",
+   "familia": "oportunidade",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.8,
+   "titulo": "Coordenar a campanha de um aliado",
+   "texto": "Um aliado candidato pede que você coordene a campanha dele no bairro. É trabalho pesado, mas ensina como uma campanha funciona por dentro.",
+   "condicao": [
+    {
+     "alvo": "tempo.anoEleitoral",
+     "op": "==",
+     "valor": true
+    },
+    {
+     "alvo": "carreira.fase",
+     "op": "<=",
+     "valor": 3
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "coordenar",
+     "texto": "Aceitar a coordenação",
+     "efeitos": [
+      {
+       "alvo": "personagem.experiencia",
+       "delta": 0.3
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.03
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.02
+      }
+     ]
+    },
+    {
+     "id": "ajudar-de-longe",
+     "texto": "Ajudar só nos fins de semana",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "convite-assessoria",
+   "familia": "oportunidade",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.7,
+   "titulo": "Convite para assessoria",
+   "texto": "Uma vereadora do partido precisa de alguém para cuidar da relação com os bairros. O salário é modesto, mas o gabinete abre portas.",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": false
+    },
+    {
+     "alvo": "carreira.fase",
+     "op": "<=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "aceitar-assessoria",
+     "texto": "Aceitar o convite",
+     "efeitos": [
+      {
+       "alvo": "personagem.experiencia",
+       "delta": 0.2
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.02
+      }
+     ]
+    },
+    {
+     "id": "recusar-assessoria",
+     "texto": "Recusar e manter a independência",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "relatoria-de-projeto",
+   "familia": "oportunidade",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.8,
+   "titulo": "Relatoria de projeto",
+   "texto": "A presidência da comissão oferece a você a relatoria de um projeto que mexe com muitos interesses. Dá visibilidade e dá trabalho.",
+   "condicao": [
+    {
+     "alvo": "carreira.mandatosEletivos",
+     "op": ">=",
+     "valor": 1
+    },
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 3
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "relatar",
+     "texto": "Aceitar a relatoria",
+     "efeitos": [
+      {
+       "alvo": "personagem.experiencia",
+       "delta": 0.2
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.03
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.02
+      }
+     ]
+    },
+    {
+     "id": "declinar",
+     "texto": "Declinar e apoiar outro relator",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "familia-exposta",
+   "familia": "vidaPublica",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.6,
+   "titulo": "Família exposta",
+   "texto": "Um perfil anônimo publica fotos da sua família com comentários maldosos. Parentes pedem que você reaja.",
+   "condicao": [
+    {
+     "alvo": "indicadores.local.notoriedade",
+     "op": ">=",
+     "valor": 0.25
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "responder",
+     "texto": "Responder com firmeza e pedir respeito",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.005
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.03
+      }
+     ]
+    },
+    {
+     "id": "silencio",
+     "texto": "Não alimentar a provocação",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.003
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "homenagem-de-entidade",
+   "familia": "vidaPublica",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.5,
+   "titulo": "Homenagem inesperada",
+   "texto": "Uma entidade de moradores decide homenagear quem ajudou o bairro nos últimos anos. Seu nome está na lista.",
+   "condicao": [
+    {
+     "alvo": "carreira.fase",
+     "op": ">=",
+     "valor": 2
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "receber",
+     "texto": "Receber a homenagem",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.01
+      },
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.005
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agenda-em-conflito",
+   "familia": "vidaPublica",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.8,
+   "titulo": "Duas agendas no mesmo dia",
+   "texto": "A reunião com o governo e o encontro com a sua base caíram no mesmo horário. Não dá para estar nos dois.",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": true
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "base",
+     "texto": "Ir ao encontro com a base",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.004
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.01
+      }
+     ]
+    },
+    {
+     "id": "governo",
+     "texto": "Ir à reunião com o governo",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.01
+      }
+     ],
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "pesquisa-aperta",
+   "familia": "eleitoral",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 1,
+   "titulo": "Pesquisa aperta o cenário",
+   "texto": "Uma pesquisa mostra a disputa mais apertada do que se imaginava. A equipe pede uma decisão sobre onde concentrar esforço.",
+   "condicao": [
+    {
+     "alvo": "tempo.anoEleitoral",
+     "op": "==",
+     "valor": true
+    },
+    {
+     "alvo": "tempo.janela",
+     "op": "==",
+     "valor": "J4"
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "reforcar-rua",
+     "texto": "Reforçar o corpo a corpo",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.02
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.006
+      }
+     ]
+    },
+    {
+     "id": "manter-plano",
+     "texto": "Manter o plano original",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "aliado-desiste",
+   "familia": "eleitoral",
+   "tipo": "autonomo",
+   "raridade": "raro",
+   "peso": 0.6,
+   "titulo": "Aliado desiste e oferece apoio",
+   "texto": "Um aliado desiste da própria candidatura e diz que vai pedir voto para você. O grupo dele conhece bem a sua região.",
+   "condicao": [
+    {
+     "alvo": "tempo.anoEleitoral",
+     "op": "==",
+     "valor": true
+    },
+    {
+     "alvo": "tempo.janela",
+     "op": "==",
+     "valor": "J3"
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "receber-apoio",
+     "texto": "Receber o apoio",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.02
+      },
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.006
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adversario-forte-entra",
+   "familia": "eleitoral",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.8,
+   "titulo": "Adversário forte entra na disputa",
+   "texto": "Um nome conhecido da cidade anuncia candidatura e disputa o mesmo eleitorado que você.",
+   "condicao": [
+    {
+     "alvo": "tempo.anoEleitoral",
+     "op": "==",
+     "valor": true
+    },
+    {
+     "alvo": "tempo.janela",
+     "op": "==",
+     "valor": "J2"
+    }
+   ],
+   "opcoes": [
+    {
+     "id": "diferenciar",
+     "texto": "Mostrar o que só você entrega",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.006
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.01
+      }
+     ]
+    },
+    {
+     "id": "seguir",
+     "texto": "Seguir a campanha como estava",
+     "contencao": true
+    }
+   ]
+  },
+  {
+   "id": "lideranca-ganha-forca",
+   "familia": "territorio",
+   "tipo": "autonomo",
+   "raridade": "comum",
+   "peso": 0.7,
+   "titulo": "Nova liderança no bairro",
+   "texto": "Uma liderança jovem ganha força nas reuniões do bairro e começa a disputar a atenção dos moradores com você.",
+   "opcoes": [
+    {
+     "id": "trazer-para-perto",
+     "texto": "Chamar para trabalhar junto",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.015
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.003
+      }
+     ]
+    },
+    {
+     "id": "ignorar",
+     "texto": "Seguir com o seu trabalho",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": -0.003
+      }
+     ],
+     "contencao": true
     }
    ]
   }

@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { carregarMotor } = require("../motor/carregar");
+const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
 const HTML = path.join(RAIZ, "public", "index.html");
@@ -17,6 +17,8 @@ const FONTE = fs.readFileSync(HTML, "utf8");
 const ler = (n) => JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", n), "utf8"));
 const titulo = (pg) => pg.textContent("h1.dossier-title");
 const tela = (pg) => pg.getAttribute(".fase", "data-tela");
+// D92-C: acontecimento do mundo na janela; responde com a primeira opção e segue
+async function passarEventos(pg) { while ((await tela(pg)) === "jornada:eventos") { await pg.locator("#conteudo [role=radio]").first().click(); await pg.click("[data-acao=confirmar]"); } }
 const seguir = (pg) => pg.click("[data-acao=passo-seguinte]");
 
 test("dados embutidos: catálogo do jogo consolidado (D85) e modelos de tools/cenarios; partidos só fictícios e sem logo", () => {
@@ -207,6 +209,7 @@ test("teclado e movimento reduzido: setas no grupo de ações, sem animação de
     await pg.click(".avancadas > summary"); await pg.fill("#semente", "v1-TECLADO-01");
     await pg.click("button[type=submit]");
     await pg.keyboard.press("Tab"); await pg.keyboard.press("Enter");                // o foco vai ao título; Tab chega ao "Entendi"
+    await passarEventos(pg);
     assert.equal(await tela(pg), "jornada:mao");
     assert.equal(await pg.locator(".phase-enter").count(), 0);
     const primeiro = pg.locator("[data-grupo=carta]").first();

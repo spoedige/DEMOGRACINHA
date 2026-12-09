@@ -86,7 +86,7 @@ test("crise manual: prévia lista a pendência sem mão; com a escolha, mão; av
   const e = novo(); e.indicadores.local.rejeicao = 0.05;                            // J1, manual no Express
   const p = Carreira.previa(e, d, { decisoes: {} });
   assert.equal(p.mao, null);
-  assert.deepEqual(plano(p.eventos), [{ id: "crise-gestao:2026J1", eventoId: "crise-gestao", titulo: "Crise de imagem",
+  assert.deepEqual(plano(p.eventos), [{ id: "crise-gestao:2026J1", eventoId: "crise-gestao", titulo: "Crise de imagem", familia: "crise", autonomo: false,
     texto: "A rejeição cresce e a imprensa pede explicações.", opcoes: [{ id: "nota", texto: "Divulgar nota de esclarecimento", contencao: true },
       { id: "enfrentar", texto: "Enfrentar a imprensa", contencao: false }, { id: "culpar-aliado", texto: "Atribuir a culpa a um aliado", contencao: false }] }]);
   const dec = { eventos: { "crise-gestao:2026J1": "culpar-aliado" } };
