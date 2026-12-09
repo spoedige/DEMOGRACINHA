@@ -111,6 +111,10 @@ Motor, regras, determinismo e save 7 intactos. Única mudança no motor: a fila 
 - Cabeçalho do jogo passou de 166 px para 96 px; o teste do brilho da posse aceita a nova altura.
 - Testes: motor 243 / 0; UI 20 / 0; pipeline OK.
 
+## Lote 2: aprovado
+
+No degrau 1 a mão passa a ter três ações no total (a segura e duas do pool); os demais degraus seguem com `acoesPorMao` (calibrar). Com isso, a sequência de cartas sorteadas no degrau 1 pode mudar em relação à versão anterior para a mesma semente. O determinismo se mantém: mesma semente e mesmas escolhas geram a mesma sequência. Piloto de consequência: a opção `procurar-osvaldo` do evento de reconstrução só aparece para quem entrou na chapa do padrinho (`arco:afilhado`). O caminho B não recebe texto alternativo.
+
 ## Pendências registradas
 
 - Eventos de opção única restantes (jurídicos, operações e sucessão) continuam como notícia, por decisão de projeto.

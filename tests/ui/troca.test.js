@@ -117,3 +117,45 @@ test("save 7 com campos opcionais vazios abre na Jornada e na Carreira sem erro 
     assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+
+test("domicílio recusado pelo motor ao confirmar: domicílio mantido, seleção limpa, aviso e próximo confirmar livre (Lote 1)", { timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    const { pg } = await abrir(nav, save(2028, "J1"));
+    await pg.click("[data-aba=carreira]"); await pg.click(".painel-mudancas > summary");
+    await pg.evaluate(() => { const s = document.getElementById("troca-domicilio"); s.add(new Option("Fora do catálogo", "EZ999")); s.value = "EZ999"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+    await pg.click("[data-aba=jornada]");
+    await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
+    await pg.waitForSelector(".erro");
+    assert.match(await pg.textContent(".erro"), /município de destino inválido/);
+    assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:mao");                  // período não avançou
+    assert.equal(await pg.locator(".mudanca-marcada").count(), 0);                             // seleção limpa
+    let salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
+    assert.equal(salvo.personagem.municipioLocal, "EX001");
+    await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
+    await pg.waitForSelector(".fase[data-tela='jornada:resumo']");
+    salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
+    assert.equal(salvo.personagem.municipioLocal, "EX001"); assert.equal(salvo.tempo.janela, "J2");
+  } finally { await nav.close(); }
+});
+
+test("Jornada em 390 e 430 px: largura útil, sem rolagem horizontal, confirmar alcançável (Lote 1)", { timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    for (const w of [390, 430]) {
+      const pg = await (await nav.newContext({ viewport: { width: w, height: 800 } })).newPage();
+      await pg.goto(URL_); await pg.evaluate((v) => localStorage.setItem("demogracinha.save", v), save(2028, "J1"));
+      await pg.reload(); await pg.click("[data-acao=continuar-salvo]");
+      assert.equal(await pg.getAttribute(".fase", "data-tela"), "jornada:mao");
+      assert.equal(await pg.locator("[data-grupo=carta]").count(), 3);                          // Lote 2: três ações no degrau 1
+      assert.equal(await pg.locator("#conteudo [role=radio]").count(), 3);                      // nenhuma ação fora da lista
+      await pg.locator("[data-grupo=carta]").first().click();
+      const r = await pg.evaluate(() => { const b = document.querySelector("[data-acao=confirmar]").getBoundingClientRect(), n = document.getElementById("abas").getBoundingClientRect();
+        return { scroll: document.documentElement.scrollWidth, frame: document.querySelector(".phone-frame").getBoundingClientRect().width,
+          desk: document.getElementById("conteudo").getBoundingClientRect().width, topo: b.top, base: b.bottom, nav: n.top, alto: innerHeight }; });
+      assert.ok(r.scroll <= w, w + ": rolagem " + r.scroll); assert.equal(Math.round(r.frame), w); assert.ok(r.desk >= w - 1, w + ": largura útil " + r.desk);
+      assert.ok(r.topo >= 0 && r.base <= r.nav && r.base <= r.alto, w + ": confirmar fora da vista " + JSON.stringify(r));
+      assert.equal(await pg.isEnabled("[data-acao=confirmar]"), true);
+    }
+  } finally { await nav.close(); }
+});

@@ -73,3 +73,27 @@ test("convenção de 2026 com modelos reais: cargos gerais da UF e nomes reais n
     assert.deepEqual(erros, []);
   } finally { await nav.close(); srv.close(); }
 });
+
+test("domicílio: busca só oferece destinos aceitos; município fora da lista não trava; 2409100 aceito (Lote 1)", { timeout: 90000 }, async () => {
+  const srv = await servidor(), nav = await chromium.launch();
+  try {
+    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/index.html`);
+    await pg.click("[data-acao=criar-tela]"); await pg.fill("#nome", "Domicílio");
+    for (let i = 0; i < 3; i++) await pg.click("[data-acao=passo-seguinte]");
+    await pg.selectOption("#uf-novo", "RN"); await pg.fill("#municipio-novo", "Natal (RN)"); await pg.click("#criacao button[type=submit]");
+    await pg.waitForSelector("[data-acao=fechar-guia], .fase[data-tela='jornada:mao']");
+    if (await pg.locator("[data-acao=fechar-guia]").count()) await pg.click("[data-acao=fechar-guia]");
+    await pg.click("[data-aba=carreira]"); await pg.click(".painel-mudancas > summary");
+    const ops = await pg.locator("#troca-domicilio-lista option").evaluateAll((x) => x.map((o) => o.value));
+    assert.ok(ops.includes("Passa e Fica (RN)")); assert.ok(!ops.includes("Natal (RN)"));          // o atual não é destino
+    await pg.fill("#troca-domicilio", "Natal (RN)"); await pg.press("#troca-domicilio", "Tab");       // fora da lista
+    assert.equal(await pg.getAttribute("#troca-domicilio", "aria-invalid"), "true");
+    await pg.click("[data-aba=jornada]");
+    assert.equal(await pg.locator(".mudanca-marcada").count(), 0);
+    await pg.locator("[data-grupo=carta]").first().click(); await pg.click("[data-acao=confirmar]");
+    await pg.waitForSelector(".fase[data-tela='jornada:resumo']");                                    // avanço não trava
+    let salvo = JSON.parse(await pg.evaluate(() => localStorage.getItem("demogracinha.save")));
+    assert.equal(salvo.personagem.municipioLocal, "2408102");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); srv.close(); }
+});

@@ -5271,7 +5271,8 @@
     },
     {
      "id": "procurar-osvaldo",
-     "texto": "Procurar Osvaldo Teixeira para a próxima disputa",
+     "texto": "Voltar a Osvaldo Teixeira, que já levou você na chapa dele",
+     "exigeTag": "arco:afilhado",
      "efeitos": [
       {
        "alvo": "relacoes.cupula",
@@ -5552,6 +5553,13 @@
    "titulo": "Cobrança dos bairros",
    "texto": "Lideranças dos bairros dizem que você sumiu depois de eleito. A conversa começa a circular entre quem fez campanha por você.",
    "tipo": "atrasado",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": true
+    }
+   ],
    "opcoes": [
     {
      "id": "voltar-aos-bairros",
@@ -5818,6 +5826,13 @@
    "titulo": "Cobrança dos prefeitos aliados",
    "texto": "Prefeitos que apoiaram você avisam que o apoio na próxima eleição depende do que chegar aos municípios.",
    "tipo": "atrasado",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": true
+    }
+   ],
    "opcoes": [
     {
      "id": "atender",
@@ -6076,6 +6091,13 @@
    "titulo": "Embate no plenário",
    "texto": "Uma votação apertada divide a sua bancada. Os líderes cobram lealdade e a imprensa conta os votos.",
    "tipo": "atrasado",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": true
+    }
+   ],
    "opcoes": [
     {
      "id": "recuar",
@@ -6191,6 +6213,13 @@
    "titulo": "Escândalo no ministério",
    "texto": "Uma reportagem acusa a cúpula de um ministério do governo. A oposição pede demissões e a base espera um sinal seu.",
    "tipo": "atrasado",
+   "condicao": [
+    {
+     "alvo": "cargos.ativo",
+     "op": "==",
+     "valor": true
+    }
+   ],
    "opcoes": [
     {
      "id": "afastar-envolvidos",
