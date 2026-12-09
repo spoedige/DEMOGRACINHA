@@ -255,6 +255,10 @@ code { font-family: var(--font-mono); overflow-wrap: anywhere; }
 .card-linha { margin: 2px 0 0; font-size: 13px; color: var(--ink-secondary); }
 .risco-linha { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; padding: 2px 7px; }
 .alto-risco { margin: 6px 0 0; font-size: 12px; font-weight: 800; color: var(--bad-ink); background: var(--bad-bg); border: 1px solid var(--bad-border); border-radius: 6px; padding: 3px 8px; display: inline-block; }
+.aviso-janela { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--civic-navy); background: var(--civic-tint); border-left: 4px solid var(--civic-navy); border-radius: 6px; padding: 8px 10px; }
+.aviso-janela.is-alerta { border-left-color: #9b2c2c; }
+.acoes-troca { display: grid; gap: 8px; margin-top: 8px; }
+.consequencias { padding-left: 18px; }
 .mudanca-marcada { margin: 0; font-size: 13px; font-weight: 700; color: var(--civic-navy); background: var(--civic-tint); border: 1px solid rgba(19, 64, 116, 0.24); border-radius: 9px; padding: 8px 10px; }
 .sinal-mais { font-weight: 800; color: var(--good-ink); } .sinal-menos { font-weight: 800; color: var(--bad-ink); }
 .urna-carimbo { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 4px 0 12px; padding: 12px; border: 3px solid var(--bad-ink); outline: 2px solid var(--brass); outline-offset: -7px; border-radius: 10px; background: var(--bad-bg); color: var(--bad-ink); text-align: center; transform: rotate(-1.5deg); }
@@ -2443,18 +2447,18 @@ var Carreira = (function () {
     var en = copia(entrada || {}); en.opcoes = (entrada || {}).opcoes; en.previa = true;
     var vc = compromissosDaJanela(estado), dc = (en.decisoes && en.decisoes.compromissos) || {};
     var faltam = vc.filter(function (c) { var x = Comum.proprio(dc, c.id); return x !== "cumprir" && x !== "romper"; });
-    var nulo = { compromissos: [], eventos: [], desincompatibilizacao: null, nomeacoes: null, candidaturas: null, indicacaoNegada: null, mao: null, mudancas: null };
+    var nulo = { compromissos: [], eventos: [], desincompatibilizacao: null, nomeacoes: null, candidaturas: null, indicacaoNegada: null, mao: null, mudancas: null, desatualizada: null };
     var fase = function (k, v) { var r = copia(nulo); r[k] = v; if (k === "compromissos") r.eventos = null; return r; };
     if (faltam.length) return fase("compromissos", vc);
     var a = abrir(estado, dados, en);
     if (a.pendentes.length) return fase("eventos", a.pendentes);
     var mud = a.manual ? Mudancas.opcoes(a.e, dados) : null; // opções de troca de partido e de domicílio da janela (D83)
     Mudancas.aplicar(a.e, dados, a.manual, en.decisoes, a.oc);
-    var g = decidirCargos(a.e, dados, a.manual, en.decisoes, a.oc, true);
-    if (g.pendente) return fase(Object.keys(g.pendente)[0], g.pendente[Object.keys(g.pendente)[0]]);
+    var g = decidirCargos(a.e, dados, a.manual, en.decisoes, a.oc, true), desat = g.desatualizada ? { nomeacao: g.desatualizada } : null;
+    if (g.pendente) { var rg = fase(Object.keys(g.pendente)[0], g.pendente[Object.keys(g.pendente)[0]]); rg.desatualizada = desat; rg.mudancas = mud; return rg; }
     var c = decidirCandidatura(g.estado, dados, a.manual, en.decisoes, a.oc, true);
-    if (c.pendente) { var rc = fase("candidaturas", c.ofertas); rc.indicacaoNegada = c.indicacaoNegada || null; return rc; }
-    var fm = fase("mao", Cartas.montarMao(c.estado, dados, c.estado.rng.cartas).resultado); fm.mudancas = mud; return fm;
+    if (c.pendente) { var rc = fase("candidaturas", c.ofertas); rc.indicacaoNegada = c.indicacaoNegada || null; rc.desatualizada = desat; rc.mudancas = mud; return rc; }
+    var fm = fase("mao", Cartas.montarMao(c.estado, dados, c.estado.rng.cartas).resultado); fm.mudancas = mud; fm.desatualizada = desat; return fm;
   }
   // Ritmo no menu (D79): função pura; o ritmo não altera a simulação (D75).
   function mudarRitmo(estado, ritmo) {
@@ -2500,7 +2504,11 @@ var Carreira = (function () {
       return { estado: e }; // quem sai por vontade própria não recebe oferta na mesma janela
     }
     var ofs = Nomeacoes.ofertas(e, dados), esco = manual ? d.nomeacao : "recusar";
-    if (ofs.length === 0) { if (d.nomeacao !== undefined && d.nomeacao !== "recusar") erro("decisão de nomeação sem oferta"); return { estado: e }; }
+    // D92: a escolha feita antes de uma mudança na mesma janela (troca de partido ou de estilo) pode deixar de valer; a prévia devolve a lista nova
+    var vale = esco === undefined || esco === "recusar" || ofs.some(function (x) { return x.id === esco; });
+    if (!vale && ehPrevia) return ofs.length ? { estado: e, pendente: { nomeacoes: ofs }, desatualizada: esco } : { estado: e, desatualizada: esco };
+    if (!vale) erro("decisão desatualizada: oferta de nomeação inexistente: " + esco);
+    if (ofs.length === 0) return { estado: e };
     if (esco === undefined) { if (ehPrevia) return { estado: e, pendente: { nomeacoes: ofs } }; erro("decisão de nomeação obrigatória (oferta ou recusar)"); }
     if (esco === "recusar") { oc.push({ tipo: "nomeacaoRecusada" }); e.historico.push({ ano: t.ano, janela: t.janela, tipo: "nomeacao", acao: "recusada", ofertas: ofs.map(function (o) { return o.id; }) }); return { estado: e }; }
     var o = ofs.filter(function (x) { return x.id === esco; })[0] || erro("oferta de nomeação inexistente: " + esco);
@@ -2620,6 +2628,10 @@ var Carreira = (function () {
     if (t.janela === "J5" && dados && dados.clausula && Comum.proprio(dados.clausula.regras, String(t.ano))) aplicarClausula(e, dados, oc);
     // 5b. exercício da nomeação (D80): ganhos por janela, valores do catálogo (calibrar)
     if (dados && dados.posicoes !== undefined) Nomeacoes.exercer(e, dados, oc);
+    // 5c. aprendizado da janela (D92): experiência e capacidade crescem com a prática
+    var fase0 = Progressao.fase(e);
+    Progressao.aprender(e, dados, oc);
+    if (Progressao.fase(e) > fase0) { oc.push({ tipo: "novaFase", fase: Progressao.fase(e) }); e.historico.push({ ano: t.ano, janela: t.janela, tipo: "fase", fase: Progressao.fase(e) }); }
     // 6. manutenção no fim do ano (calibrar, injetada); sem função, registrada como não modelada
     var js = janelasDo(t.ano), ultima = js[js.length - 1] === t.janela;
     if (ultima) {
@@ -2809,6 +2821,71 @@ var Degraus = (function () {
   return Object.freeze({ validar: validar, atual: atual, fator: fator, params: params });
 })();
 
+/* == PROGRESSAO == */
+// D92: cinco dimensões separadas. Potencial (personagem.potencial, fixo) dá velocidade de aprendizado; aptidões
+// (personagem.aptidoes) são o teto; capacidade efetiva cresce com a prática; experiência cresce com ações, campanhas,
+// mandatos e nomeações; rede vem das relações construídas; poder institucional vem dos cargos. Fase é leitura derivada
+// do histórico, sem campo novo no save. Limiares e taxas (calibrar) em dados.parametrosProgressao; sem eles, nada cresce.
+var Progressao = (function () {
+  var erro = Comum.erro;
+  // limiares de fase (calibrar): experiência acumulada e rede mínima para cada fase sem cargo que a garanta
+  var FASE = { b: { exp: 0.8, rede: 1 }, c: { exp: 2 }, d: { exp: 3.5, rede: 2, influencia: 0.4 }, e: { exp: 6, rede: 3 } };
+  var FEDERAL = { DEPUTADO_FEDERAL: true, SENADOR: true, GOVERNADOR: true, VICE_GOVERNADOR: true, PRESIDENTE: true, VICE_PRESIDENTE: true };
+  var ESTADUAL = { DEPUTADO_ESTADUAL: true, DEPUTADO_DISTRITAL: true, PREFEITO: true };
+  function faixaPotencial(e) { var v = e.personagem.potencial; return v < 35 ? "limitado" : v < 65 ? "comum" : v < 85 ? "alto" : "excepcional"; }
+  // rede: pessoas recorrentes que confiam em você e o grupo político que você reuniu (não cresce com a idade)
+  function rede(e) {
+    var n = Object.keys(e.relacoesPessoais || {}).filter(function (k) { return e.relacoesPessoais[k].confianca >= 1; }).length;
+    return n + (e.grupo.relacoes >= 0.3 ? 1 : 0) + (e.grupo.influencia >= 0.3 ? 1 : 0);
+  }
+  function mandatosExercidos(e) { return e.cargos.mandatos.filter(function (m) { return m.situacao !== "eleito"; }); }
+  // poder institucional: acesso que vem da posição, não da fama (0 a 5)
+  function poder(e) {
+    var v = 0;
+    e.cargos.mandatos.forEach(function (m) { if (m.situacao === "exercicio" && !m.licenciado) v = Math.max(v, FEDERAL[m.cargo] ? 4 : ESTADUAL[m.cargo] ? 3 : 2); });
+    e.cargos.nomeacoes.forEach(function (n) { if (n.situacao === "exercicio") v = Math.max(v, n.escopo === "federal" ? 4 : n.escopo === "estadual" ? 3 : n.tipo === "partidaria" ? 1 : 2); });
+    if (e.grupo.papel) v += 1;
+    return Math.min(5, v);
+  }
+  function fase(e) {
+    var p = e.personagem, x = p.experiencia, r = rede(e), ms = mandatosExercidos(e), ns = e.cargos.nomeacoes;
+    if (ms.some(function (m) { return FEDERAL[m.cargo]; }) || ns.some(function (n) { return n.escopo === "federal"; }) || (x >= FASE.e.exp && r >= FASE.e.rede)) return 5;
+    if (ms.length >= 2 || ms.some(function (m) { return ESTADUAL[m.cargo]; }) || ns.some(function (n) { return n.escopo === "estadual"; }) ||
+      (x >= FASE.d.exp && r >= FASE.d.rede) || e.grupo.influencia >= FASE.d.influencia) return 4;
+    if (ms.length >= 1 || ns.some(function (n) { return n.tipo === "governamental"; }) || x >= FASE.c.exp) return 3;
+    if (x >= FASE.b.exp || ns.length || r >= FASE.b.rede || e.candidaturas.length) return 2;
+    return 1;
+  }
+  var NOMES = ["Entrada na vida pública", "Construção de influência", "Entrada institucional", "Liderança e articulação", "Liderança de grande escala"];
+  function params(dados) {
+    var p = dados.parametrosProgressao;
+    if (!p) return null;
+    ["experienciaAcao", "experienciaSegura", "experienciaCampanha", "experienciaMandato", "aprendizado", "pesoPotencial"].forEach(function (k) { Comum.real(p[k], "parametrosProgressao." + k + " (calibrar)", 0, 1); });
+    return p;
+  }
+  // fim da janela: o que se fez ensina. Sem RNG, para não mexer em nenhuma sequência sorteada.
+  function aprender(e, dados, oc) {
+    var p = params(dados || {});
+    if (!p) return;
+    var pe = e.personagem, ganho = 0;
+    oc.forEach(function (o) {
+      if (o.tipo === "carta") {
+        var c = (dados.cartas || []).filter(function (x) { return x.id === o.id; })[0];
+        ganho += c && c.segura ? p.experienciaSegura : p.experienciaAcao;
+        if (c && c.aptidao && !c.segura) { // prática: a capacidade se aproxima da aptidão, mais rápido com potencial maior e mais devagar quando falha
+          var teto = pe.aptidoes[c.aptidao], cap = pe.capacidade[c.aptidao];
+          var vel = p.aprendizado * (1 - p.pesoPotencial + p.pesoPotencial * pe.potencial / 50) * (o.sucesso ? 1 : 0.5) * (pe.tags.indexOf("talento:nato") >= 0 ? 1.25 : 1);
+          if (teto > cap) pe.capacidade[c.aptidao] = Math.min(teto, cap + vel * (teto - cap));
+        }
+      }
+      if (o.tipo === "eleicao") ganho += p.experienciaCampanha; // derrota também ensina
+    });
+    if (Cartas.cargosAtuais(e).length) ganho += p.experienciaMandato;
+    pe.experiencia += ganho;
+  }
+  return Object.freeze({ fase: fase, rede: rede, poder: poder, faixaPotencial: faixaPotencial, aprender: aprender, params: params, NOMES: NOMES, FASE: FASE });
+})();
+
 /* == CARTAS == */
 // Cartas e ações por janela (GDD 4; D76). Carta é dado: o catálogo traz textos e todas as magnitudes (calibrar).
 // O motor valida a regra de acoplamento, monta a mão no fluxo cartas e resolve a carta jogada.
@@ -2844,6 +2921,8 @@ var Cartas = (function () {
     if (typeof c.segura !== "boolean") erro(campo + ".segura: booleano");
     var pool = c.pool || {};
     if (pool.peso !== undefined) Comum.real(pool.peso, campo + ".pool.peso", 0);
+    if (pool.faseMin !== undefined) { Comum.inteiro(pool.faseMin, campo + ".pool.faseMin", 1); if (pool.faseMin > 5) erro(campo + ".pool.faseMin: de 1 a 5"); } // D92
+    if (pool.condicao !== undefined) Eventos.validarCondicao(pool.condicao, campo + ".pool.condicao");
     Degraus.validar(c, campo);
     if (pool.nomeacao !== undefined && pool.nomeacao !== "governamental" && pool.nomeacao !== "partidaria" &&
       !(Array.isArray(pool.nomeacao) && pool.nomeacao.length && pool.nomeacao.every(function (x) { return Comum.ehId(x); }))) erro(campo + ".pool.nomeacao: governamental, partidaria ou lista de posições");
@@ -2935,6 +3014,8 @@ var Cartas = (function () {
     if (p.tagsExigidas && !p.tagsExigidas.every(function (x) { return e.personagem.tags.indexOf(x) >= 0; })) return false;
     if (p.tagsVedadas && p.tagsVedadas.some(function (x) { return e.personagem.tags.indexOf(x) >= 0; })) return false;
     if (p.statusJuridico && p.statusJuridico.indexOf(e.personagem.statusJuridico) < 0) return false;
+    if (p.faseMin && Progressao.fase(e) < p.faseMin) return false; // D92: ação de bastidor exige trajetória, não idade
+    if (p.condicao && !Eventos.vale(e, p.condicao)) return false;
     if (p.nomeacao !== undefined) { // cartas do cargo de nomeação (D80)
       var na = e.cargos.nomeacoes.filter(function (n) { return n.situacao === "exercicio"; })[0];
       var porNomeacao = !!na && (p.nomeacao === na.tipo || (Array.isArray(p.nomeacao) && p.nomeacao.indexOf(na.posicaoId) >= 0));
@@ -3067,9 +3148,12 @@ var Eventos = (function () {
   };
   var ESPECIAIS = { "personagem.statusJuridico": "texto", "personagem.denunciaRegistrada": "bool", "personagem.condenacaoEnquadrada": "bool",
     "personagem.tags": "lista", "personagem.arquivoVermelho.length": "num", "cargos.exercicio": "lista", "cargos.nomeacaoAtiva": "bool", "cargos.vice": "bool", "cargos.ativo": "bool",
-    "carreira.derrotas": "num", "carreira.mandatosEletivos": "num" }; // D91: memória da carreira para arcos
+    "carreira.derrotas": "num", "carreira.mandatosEletivos": "num", // D91: memória da carreira para arcos
+    "tempo.anoEleitoral": "bool", "tempo.janela": "texto", "personagem.origem": "texto", "carreira.fase": "num" }; // D92: acontecimentos do mundo e fases da carreira
   var PESSOA = /^pessoa\.([a-z0-9-]+)\.confianca$/; // D91: relação interna com personagem recorrente, de -2 a 2
   var CONFIANCA_MAX = 2;
+  // D92: famílias de acontecimentos autônomos (PLANO-D92, seção C)
+  var FAMILIAS_AUTONOMAS = ["imprensa", "partido", "territorio", "relacoes", "conjuntura", "oportunidade", "vidaPublica", "eleitoral"];
 
   function tipoAlvo(alvo) {
     if (ESPECIAIS[alvo]) return ESPECIAIS[alvo];
@@ -3091,6 +3175,10 @@ var Eventos = (function () {
       case "base.local.forca": var b = Comum.proprio(e.base.municipios, p.municipioLocal); return b ? b.forca : 0;
       case "carreira.derrotas": return e.historico.filter(function (h) { return h.tipo === "eleicao" && h.votos !== null && h.votos !== undefined && !h.personagemEleito; }).length;
       case "carreira.mandatosEletivos": return Cartas.cargosAtuais(e).length;
+      case "tempo.anoEleitoral": return Carreira.tipoAno(e.tempo.ano) === "eleitoral";
+      case "tempo.janela": return e.tempo.janela;
+      case "personagem.origem": return p.origem;
+      case "carreira.fase": return Progressao.fase(e);
       case "cargos.ativo": return Cartas.cargosAtuais(e).length > 0 || e.cargos.nomeacoes.some(function (n) { return n.situacao === "exercicio"; }); // Lote 1: cobrança de gestão
     }
     var mp = PESSOA.exec(alvo);
@@ -3131,7 +3219,17 @@ var Eventos = (function () {
     if (ev.arco !== undefined) { Comum.idv(ev.arco.id, campo + ".arco.id"); Comum.inteiro(ev.arco.passo, campo + ".arco.passo", 1); }
     Comum.idv(ev.familia, campo + ".familia");
     if (typeof ev.titulo !== "string" || ev.titulo === "" || typeof ev.texto !== "string") erro(campo + ": titulo e texto obrigatórios");
-    if (ev.tipo !== "atrasado" && ev.tipo !== "gatilho") erro(campo + ".tipo: atrasado ou gatilho");
+    if (ev.tipo !== "atrasado" && ev.tipo !== "gatilho" && ev.tipo !== "autonomo") erro(campo + ".tipo: atrasado, gatilho ou autonomo");
+    if (ev.tipo === "autonomo") { // D92: acontecimento do mundo, sem ação prévia do jogador
+      if (FAMILIAS_AUTONOMAS.indexOf(ev.familia) < 0) erro(campo + ".familia: " + FAMILIAS_AUTONOMAS.join(", "));
+      if (["comum", "raro", "crise"].indexOf(ev.raridade) < 0) erro(campo + ".raridade: comum, raro ou crise");
+      Comum.real(ev.peso, campo + ".peso (calibrar)", Number.MIN_VALUE, 10);
+      if (ev.limiar !== undefined || ev.probBase !== undefined) erro(campo + ": autônomo sem limiar nem probBase (frequência em parametrosAutonomos)");
+    } else if (ev.raridade !== undefined || ev.peso !== undefined) erro(campo + ": raridade e peso só em evento autonomo");
+    (ev.variantes || []).forEach(function (v, i) { // D92: redação por cargo e trajetória; a primeira que vale substitui o texto
+      if (typeof v.texto !== "string" || v.texto === "") erro(campo + ".variantes[" + i + "].texto obrigatório");
+      validarCondicao(v.condicao, campo + ".variantes[" + i + "].condicao");
+    });
     Degraus.validar(ev, campo);
     var cond = validarCondicao(ev.condicao, campo + ".condicao");
     if (ev.tipo === "gatilho") {
@@ -3139,7 +3237,7 @@ var Eventos = (function () {
       if (tipoAlvo(l.alvo) !== "num" || ["<", "<=", ">", ">="].indexOf(l.op) < 0) erro(campo + ".limiar: alvo numérico e comparação de ordem");
       Comum.real(l.valor, campo + ".limiar.valor", -Infinity); Comum.real(l.escala, campo + ".limiar.escala", Number.MIN_VALUE);
       Comum.real(ev.probBase, campo + ".probBase", 0, 1);
-    } else if (ev.limiar !== undefined || ev.probBase !== undefined) erro(campo + ": atrasado sem limiar nem probBase (a prob vem do agendamento)");
+    } else if (ev.tipo === "atrasado" && (ev.limiar !== undefined || ev.probBase !== undefined)) erro(campo + ": atrasado sem limiar nem probBase (a prob vem do agendamento)");
     if (ev.bloqueioJanelas !== undefined) Comum.inteiro(ev.bloqueioJanelas, campo + ".bloqueioJanelas", 0);
     if (ev.reagendar) {
       Comum.inteiro(ev.reagendar.emJanelas, campo + ".reagendar.emJanelas", 1);
@@ -3202,8 +3300,42 @@ var Eventos = (function () {
       var k = c.custo && c.custo.compromisso;
       if (k && k.retaliacao && !ids.has(k.retaliacao.eventoId)) erro("carta " + c.id + ": retaliação para evento desconhecido " + k.retaliacao.eventoId);
     });
+    if (evs.some(function (ev) { return ev.tipo === "autonomo"; })) parametrosAutonomos(dados);
     var m = new Map(); evs.forEach(function (ev) { m.set(ev.id, ev); });
     return m;
+  }
+  function parametrosAutonomos(dados) {
+    var p = dados.parametrosAutonomos || erro("parametrosAutonomos obrigatório com eventos autônomos (calibrar)");
+    ["comum", "raro", "crise"].forEach(function (k) { Comum.real(p.probJanela[k], "parametrosAutonomos.probJanela." + k + " (calibrar)", 0, 1); });
+    Comum.inteiro(p.limitePorJanela, "parametrosAutonomos.limitePorJanela (calibrar)", 0);
+    Comum.inteiro(p.cooldownFamilia, "parametrosAutonomos.cooldownFamilia (calibrar)", 0);
+    Comum.inteiro(p.cooldownEvento, "parametrosAutonomos.cooldownEvento (calibrar)", 0);
+    Comum.real(p.bonusExposicao, "parametrosAutonomos.bonusExposicao (calibrar)", 0, 1);
+    return p;
+  }
+  function texto(e, ev) { var v = (ev.variantes || []).filter(function (x) { return vale(e, x.condicao); })[0]; return v ? v.texto : ev.texto; }
+  // D92: no máximo um sorteio de raridade e uma escolha ponderada por janela, em fluxo derivado próprio
+  // (eventos/autonomo/ano/janela): não consome o fluxo de eventos, então as cadeias e gatilhos seguem como antes.
+  function autonomos(e, dados, t, jaDisparados) {
+    var evs = dados.eventos.filter(function (ev) { return ev.tipo === "autonomo"; });
+    if (!evs.length) return [];
+    var p = parametrosAutonomos(dados);
+    if (jaDisparados >= p.limitePorJanela) return [];
+    var rng = RNG.criar(e.semente, "eventos", "autonomo", t.ano, t.janela);
+    var ind = e.indicadores, expo = Math.max(ind.local.notoriedade, ind.estadual.notoriedade, ind.nacional.notoriedade);
+    var u = RNG.decimal(rng); rng = u.rngStateNext;
+    var pc = p.probJanela, extra = p.bonusExposicao * expo, raridade = null, acc = 0;
+    [["crise", pc.crise], ["raro", pc.raro], ["comum", pc.comum + extra]].some(function (r) { acc += r[1]; if (u.valor < acc) { raridade = r[0]; return true; } return false; });
+    if (!raridade) return []; // janela tranquila também conta a história
+    var recentes = e.eventosRecentes, livre = function (chave, n) { var u2 = Comum.proprio(recentes, chave); return !u2 || Carreira.cmpTempo(t, Carreira.deslocar(u2, n)) >= 0; };
+    var cand = evs.filter(function (ev) {
+      return ev.raridade === raridade && vale(e, ev.condicao) && Degraus.fator(e, dados, ev) > 0 &&
+        livre(ev.familia, p.cooldownFamilia) && livre("a-" + ev.id, ev.bloqueioJanelas !== undefined ? ev.bloqueioJanelas : p.cooldownEvento);
+    }).sort(Comum.porId);
+    if (!cand.length) return [];
+    var total = cand.reduce(function (s, ev) { return s + ev.peso * Degraus.fator(e, dados, ev); }, 0), w = RNG.decimal(rng).valor * total, ac2 = 0;
+    var esc = cand.filter(function (ev) { ac2 += ev.peso * Degraus.fator(e, dados, ev); return w < ac2; })[0] || cand[cand.length - 1];
+    return [{ id: esc.id + ":" + t.ano + t.janela, ev: esc, item: null, autonomo: true }];
   }
 
   function agendas(o) { return !o.agendar ? [] : Array.isArray(o.agendar) ? o.agendar : [o.agendar]; }
@@ -3248,6 +3380,7 @@ var Eventos = (function () {
       if (habilitado && u.valor < chance) disparados.push({ id: ev.id + ":" + t.ano + t.janela, ev: ev, item: null });
     });
     e.rng.eventos = rng;
+    autonomos(e, dados, t, disparados.length).forEach(function (d) { disparados.push(d); });
     var dec = (ctx.decisoes && ctx.decisoes.eventos) || {};
     disparados.forEach(function (d) {
       var ops = d.ev.opcoes.filter(function (o) { return !o.exigeTag || e.personagem.tags.indexOf(o.exigeTag) >= 0; }), op;
@@ -3258,7 +3391,7 @@ var Eventos = (function () {
         op = ops.filter(function (o) { return o.id === esc; })[0];
         if (!op) {
           if (!ctx.previa) erro("decisão ausente ou inválida para o evento " + d.id);
-          var pe = { id: d.id, eventoId: d.ev.id, titulo: d.ev.titulo, texto: d.ev.texto,
+          var pe = { id: d.id, eventoId: d.ev.id, titulo: d.ev.titulo, texto: texto(e, d.ev), familia: d.ev.familia, autonomo: !!d.autonomo,
             opcoes: ops.map(function (o) { var x = { id: o.id, texto: o.texto, contencao: o.contencao === true }; if (o.textoSemMandato) x.textoSemMandato = o.textoSemMandato; return x; }) }; // texto alternativo só de exibição (etapa UX)
           if (d.ev.pessoa) pe.pessoa = d.ev.pessoa; // D91: quem fala no evento
           pend.push(pe);
@@ -3294,13 +3427,15 @@ var Eventos = (function () {
         rp.confianca = Math.max(-CONFIANCA_MAX, Math.min(CONFIANCA_MAX, rp.confianca + x.delta));
       });
       e.eventosRecentes[d.ev.familia] = { ano: t.ano, janela: t.janela };
+      if (d.autonomo) e.eventosRecentes["a-" + d.ev.id] = { ano: t.ano, janela: t.janela }; // D92: memória por evento autônomo
       e.historico.push({ ano: t.ano, janela: t.janela, tipo: "evento", id: d.id, eventoId: d.ev.id, opcaoId: op.id, juridico: op.juridico || null });
       oc.push({ tipo: "evento", id: d.id, eventoId: d.ev.id, opcaoId: op.id });
       if (ocVice) oc.push(ocVice); // depois do evento, para o boletim ler na ordem
     });
     return { estado: e, ocorrencias: oc, pendentes: pend };
   }
-  return Object.freeze({ validarCatalogo: validarCatalogo, resolverJanela: resolverJanela, JURIDICO: JURIDICO, validarCondicao: validarCondicao, vale: vale });
+  return Object.freeze({ validarCatalogo: validarCatalogo, resolverJanela: resolverJanela, JURIDICO: JURIDICO, validarCondicao: validarCondicao, vale: vale,
+    FAMILIAS_AUTONOMAS: FAMILIAS_AUTONOMAS, texto: texto });
 })();
 
 /* == CANDIDATURA == */
@@ -4318,18 +4453,48 @@ var ceu = (function () {
 })();
 
 // ---------- motor ----------
-function previa() { prepararDados(app.estado); return M.Carreira.previa(app.estado, DADOS, { opcoes: OPCOES, decisoes: app.decisoes }); }
+// D92: a prévia já considera a mudança marcada, para que as ofertas exibidas e as validadas na confirmação venham do mesmo estado
+function decisoesComTroca() {
+  var d = JSON.parse(JSON.stringify(app.decisoes || {})), t = app.troca || {};
+  if (t["troca-partido"]) d.trocaPartido = t["troca-partido"];
+  if (t["troca-domicilio"]) d.domicilio = t["troca-domicilio"];
+  if (t["troca-estilo"]) d.estilo = t["troca-estilo"];
+  return d;
+}
+function previa() { prepararDados(app.estado); return M.Carreira.previa(app.estado, DADOS, { opcoes: OPCOES, decisoes: decisoesComTroca() }); }
 function faseAtual() {
   var e = app.estado;
   if (app.resumo) return { nome: "resumo" };
   if (!M.Carreira.ehManual(e)) return { nome: "automatica" };
-  var p = previa();
+  var p;
+  try { p = previa(); } catch (x) {
+    if (!app.troca || !Object.keys(app.troca).some(function (k) { return app.troca[k]; })) throw x;
+    app.troca = {}; app.aviso = "A mudança marcada não vale neste período e foi desfeita. Confira as opções de novo."; guardarRascunho(); p = previa();
+  }
+  if (p.desatualizada && p.desatualizada.nomeacao) { // a oferta escolhida deixou de valer: volta para a lista atual, com aviso
+    var po = posicaoPorId(p.desatualizada.nomeacao);
+    delete app.decisoes.nomeacao; guardarRascunho();
+    app.aviso = "O convite para " + (po ? po.titulo.charAt(0).toLowerCase() + po.titulo.slice(1) : "o cargo escolhido") + " deixou de valer depois da mudança marcada: o cargo pede credibilidade ou apoio do governo que você não terá mais. Escolha de novo.";
+    p = previa();
+  }
   if (p.compromissos.length) return { nome: "compromissos", lista: p.compromissos };
   if (p.eventos.length) return { nome: "eventos", lista: p.eventos };
   if (p.desincompatibilizacao) return { nome: "desincompatibilizacao", pend: p.desincompatibilizacao };
   if (p.nomeacoes) return { nome: "nomeacoes", lista: p.nomeacoes };
   if (p.candidaturas) return { nome: "candidatura", lista: p.candidaturas, negada: p.indicacaoNegada };
   return { nome: "mao", mao: p.mao, mudancas: p.mudancas };
+}
+// D92: escolhas da janela ainda não confirmadas sobrevivem à troca de aba e ao fechamento do jogo (rascunho local, nunca no save)
+var CHAVE_RASCUNHO = "demogracinha.rascunho";
+function guardarRascunho() {
+  try { if (app.estado) localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ semente: app.estado.semente, tempo: app.estado.tempo, decisoes: app.decisoes || {}, troca: app.troca || {} })); } catch (x) { /* sem armazenamento: segue na memória */ }
+}
+function lerRascunho(e) {
+  try {
+    var r = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO) || "null");
+    if (r && r.semente === e.semente && r.tempo.ano === e.tempo.ano && r.tempo.janela === e.tempo.janela) return r;
+  } catch (x) { /* rascunho ilegível é ignorado */ }
+  return null;
 }
 function textoOcorrencia(o, e) {
   switch (o.tipo) {
@@ -4381,8 +4546,11 @@ function executar(decisoes) {
     var itens = [avancarUma(decisoes)], n = 0;
     while (!M.Carreira.ehManual(app.estado) && n++ < LIMITE_LOTE) itens.push(avancarUma(undefined));
     salvar();
-    app.resumo = itens; app.decisoes = {}; app.sel = {}; app.deixar = false; app.troca = {}; app.erro = null;
-  } catch (x) { app.erro = "Erro do motor: " + x.message; app.troca = {}; } // mudança recusada não prende o próximo período
+    app.resumo = itens; app.decisoes = {}; app.sel = {}; app.deixar = false; app.troca = {}; app.rascunhoTroca = {}; app.erro = null; app.aviso = null; guardarRascunho();
+  } catch (x) { // D92: decisão recusada volta à escolha, sem prender o período nem mostrar texto interno do motor
+    app.erro = /desatualizada/.test(x.message) ? "Uma escolha deste período deixou de valer. Confira as opções e confirme de novo." : "Não foi possível concluir o período: " + x.message;
+    app.troca = {}; app.rascunhoTroca = {}; if (/nomeação/.test(x.message)) delete app.decisoes.nomeacao; guardarRascunho();
+  }
   render(true);
 }
 
@@ -4561,23 +4729,43 @@ function campoMunicipio(id, rotulo, uf, bloq, destinos) {
 }
 function painelMudancas(m) {
   if (!m) return "";
-  var e = app.estado, pa = partido(e.personagem.partidoId), t = app.troca || {};
+  var e = app.estado, pa = partido(e.personagem.partidoId), t = app.rascunhoTroca || app.troca || {};
   var sel = function (id, rotulo, manter, ops, bloq) {
     return '<div class="field-group"><label class="field-label" for="' + id + '">' + esc(rotulo) + '</label><select class="field-select" id="' + id + '" data-troca="' + id + '"' + (bloq || !ops.length ? " disabled" : "") + ">" +
       '<option value="">' + esc(manter) + "</option>" + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (t[id] === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>" +
       (bloq ? '<span class="dossier-subtitle">' + esc(bloq) + "</span>" : "") + "</div>";
   };
-  var aberto = app.troca && Object.keys(app.troca).some(function (k) { return app.troca[k]; });
+  var marcada = app.troca && Object.keys(app.troca).some(function (k) { return app.troca[k]; });
+  var aberto = marcada || (app.rascunhoTroca && Object.keys(app.rascunhoTroca).some(function (k) { return app.rascunhoTroca[k]; }));
   var resumo = pa.sigla + " · " + ((estiloDe(e) || { nome: "sem estilo" }).nome);
-  return '<details class="dossier-card painel-mudancas"' + (aberto ? " open" : "") + '><summary class="btn btn-secondary">' + esc("Alterar partido, domicílio ou estilo") +
+  return '<details class="dossier-card painel-mudancas"' + (aberto ? " open" : "") + '><summary class="btn btn-secondary">' + esc(m.partidos.length && !m.bloqueioPartido ? "Avaliar mudança de partido" : "Alterar partido, domicílio ou estilo") +
     '<span class="dossier-subtitle">' + esc(resumo) + "</span></summary>" + cabecalho("Janela partidária", "Filiação e domicílio", m.dentroDaJanela ? "Prazo: 04/04" : "Ano calmo", false) +
     dica(m.dentroDaJanela ? "Na janela partidária, a troca de partido custa menos e não tira mandato proporcional. Mudar de domicílio para outro estado começa do zero lá." : "Fora da janela, a troca de partido custa mais credibilidade.") +
     sel("troca-partido", "Partido", "Manter " + pa.sigla, m.partidos.map(function (x) { var q = partido(x); return [x, q.sigla + " (" + q.nome + ")"]; }), m.bloqueioPartido) +
     (m.estilos && m.estilos.length ? sel("troca-estilo", "Estilo de atuação", "Manter " + (estiloDe(e) || { nome: "o atual" }).nome,
       m.estilos.map(function (id) { var x = BRUTO.estilos.estilos.filter(function (y) { return y.id === id; })[0]; return [id, x.nome]; }), null) : "") +
+    consequenciasTroca(m) +
     (REAL && m.municipios.length ? campoMunicipio("troca-domicilio", "Domicílio eleitoral (manter " + nomeUnidade(e.personagem.municipioLocal) + ")", null, m.bloqueioDomicilio, m.municipios) :
     m.municipios.length || m.dentroDaJanela ? sel("troca-domicilio", "Domicílio eleitoral", "Manter " + nomeUnidade(e.personagem.municipioLocal), m.municipios.map(function (x) { return [x.id, nomeUnidade(x.id) + (REAL ? "" : " (" + x.uf + ")")]; }), m.bloqueioDomicilio) : "") +
-    "</details>";
+    (marcada ? '<p class="mudanca-marcada" role="status">' + esc("Mudança marcada. Ela só vale quando você confirmar a ação do período; até lá, pode cancelar.") + "</p>" : "") +
+    '<div class="acoes-troca">' + botao("troca-marcar", "Confirmar mudança junto com a ação do período", "btn-primary") + botao("troca-cancelar", "Cancelar", "btn-secondary") +
+    botao("troca-manter", "Manter partido atual", "btn-secondary") + "</div></details>";
+}
+// D92: consequências em linguagem natural, com os parâmetros do catálogo (calibrar)
+function consequenciasTroca(m) {
+  var c = DADOS.trocaPartido, e = app.estado, mand = e.cargos.mandatos.some(function (x) { return x.situacao === "exercicio"; }), out = [];
+  if (!m.partidos.length || m.bloqueioPartido) return m.bloqueioPartido ? "" : "";
+  var pc = function (x) { return Math.round(x * 100) + " pontos"; };
+  out.push("Credibilidade cai " + pc(m.dentroDaJanela ? c.perdaCredibilidadeJanela : c.perdaCredibilidadeFora) + (m.dentroDaJanela ? ", menos do que fora da janela." : ": fora da janela o eleitor vê oportunismo."));
+  out.push("No novo partido, a relação com a direção recomeça do zero e a bancada perde " + pc(c.perdaBancada) + ".");
+  if (mand && !m.dentroDaJanela) out.push("Com mandato, a troca fora da janela pode ser vista como infidelidade partidária.");
+  out.push("Base local, grupo político e as pessoas que você conhece continuam com você.");
+  if (app.decisoes && app.decisoes.nomeacao && app.decisoes.nomeacao !== "recusar") out.push("Se o convite de nomeação escolhido depender do partido ou da credibilidade, ele será revisto.");
+  return '<ul class="card-desc consequencias" data-consequencias>' + out.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+}
+function avisoJanela(m) {
+  if (!m || !m.partidos.length || m.bloqueioPartido) return "";
+  return '<p class="aviso-janela" role="status" data-janela-partidaria>' + esc(m.dentroDaJanela ? "Janela partidária aberta" : "Mudança de partido possível neste período, com custo maior") + "</p>";
 }
 function telaMao(mao, mudancas) {
   var t = app.troca || {}, marcadas = [];
@@ -4591,7 +4779,6 @@ function telaMao(mao, mudancas) {
       if (!n) return "";
       return '<div class="choice-box" role="checkbox" tabindex="0" data-deixar="1" aria-checked="' + !!app.deixar + '">' + esc("Deixar o cargo de " + (posicaoPorId(n.posicaoId) || { titulo: n.posicaoId }).titulo + " neste período") + "</div>";
     })() + (marcadas.length ? '<p class="mudanca-marcada" role="status">' + esc("Junto com a decisão: " + marcadas.join(", ") + ".") + "</p>" : "") +
-    (mudancas ? botao("ir-carreira", marcadas.length ? "Revisar partido e filiação" : "Partido, domicílio e estilo", "btn-secondary") : "") +
     confirmar("mao", "Confirmar decisão", ["carta"]);
 }
 function cartaoUrna(u) {
@@ -4625,9 +4812,11 @@ function telaJanela() {
   if (app.guia) { app.faseNome = "guia"; return telaGuia(); }
   var f = faseAtual();
   app.faseNome = f.nome;
-  return ({ resumo: telaResumo, automatica: telaAutomatica, compromissos: function () { return telaCompromissos(f.lista); }, eventos: function () { return telaEventos(f.lista); },
+  var av = app.aviso ? '<p class="aviso-janela is-alerta" role="alert" data-aviso>' + esc(app.aviso) + "</p>" : "";
+  var troca = f.mudancas && (f.nome === "mao" || f.nome === "nomeacoes" || f.nome === "candidatura") ? painelMudancas(f.mudancas) : "";
+  return av + (f.mudancas && f.mudancas.partidos.length && !f.mudancas.bloqueioPartido ? avisoJanela(f.mudancas) : "") + ({ resumo: telaResumo, automatica: telaAutomatica, compromissos: function () { return telaCompromissos(f.lista); }, eventos: function () { return telaEventos(f.lista); },
     candidatura: function () { return telaCandidatura(f.lista, f.negada); }, mao: function () { return telaMao(f.mao, f.mudancas); },
-    desincompatibilizacao: function () { return telaDesincompatibilizacao(f.pend); }, nomeacoes: function () { return telaNomeacoes(f.lista); } })[f.nome]();
+    desincompatibilizacao: function () { return telaDesincompatibilizacao(f.pend); }, nomeacoes: function () { return telaNomeacoes(f.lista); } })[f.nome]() + troca;
 }
 
 function trajetoria(e) {
@@ -4673,7 +4862,7 @@ function telaCarreira() {
   var eleicoes = e.historico.filter(function (x) { return x.tipo === "eleicao"; }).map(function (x) {
     return kv(x.ano + " - " + (CARGOS[x.cargo] || x.disputaId), (x.personagemEleito ? "Eleito" : "Não eleito") + (x.votos !== null && x.votos !== undefined ? ", " + inteiro(x.votos) + " votos (" + x.posicao + "º)" : "")); }).join("");
   var f = app.tela === "jogo" && !app.resumo && M.Carreira.ehManual(e) ? faseAtual() : null;
-  var troca = f && f.nome === "mao" && f.mudancas ? painelMudancas(f.mudancas) : '<p class="vazio">Troca de partido, domicílio e estilo abre nos períodos de decisão em que a lei e o calendário permitem.</p>';
+  var troca = f && f.mudancas ? painelMudancas(f.mudancas) : '<p class="vazio">Troca de partido, domicílio e estilo abre nos períodos de decisão em que a lei e o calendário permitem.</p>';
   return '<article class="dossier-card">' + cabecalho("Registro biográfico", "Carreira", (cargoAtual(e)), false) + biografia(e) + "</article>" +
     secao("trajetoria", "Trajetória", '<ol class="party-timeline" aria-label="Linha do tempo da carreira">' + linha + "</ol>" +
       '<h3 class="secao">Eleições disputadas</h3>' + (eleicoes ? '<ul class="kv-list">' + eleicoes + "</ul>" : '<p class="vazio">Nenhuma eleição disputada.</p>'), true) +
@@ -4824,6 +5013,7 @@ function render(mudouFase) {
     if (app.carregando !== uf) { app.carregando = uf; carregarBase(uf).then(function () { app.carregando = null; render(mudouFase); }, function (x) { app.carregando = null; app.erro = "Dados de " + uf + " indisponíveis: " + x.message; app.estado = null; app.tela = "inicio"; render(true); }); }
     return;
   }
+  if (app.tela === "jogo" && mudouFase) guardarRascunho();
   var dov = document.getElementById("detalhe"); if (dov) { dov.hidden = true; origemDetalhe = null; }
   var e = app.estado, emJogo = app.tela === "jogo";
   var palco = document.getElementById("sky-stage"), desk = document.getElementById("conteudo"), abas = document.getElementById("abas"), html;
@@ -4928,7 +5118,10 @@ gaveta.addEventListener("keydown", function (ev) {
 });
 
 // ---------- ações ----------
-function iniciarJogo(estado) { app.estado = estado; app.tela = "jogo"; app.aba = "jornada"; app.decisoes = {}; app.sel = {}; app.resumo = null; app.erro = null; app.exportado = null; app.hudAnterior = null; }
+function iniciarJogo(estado) {
+  app.estado = estado; app.tela = "jogo"; app.aba = "jornada"; app.decisoes = {}; app.sel = {}; app.resumo = null; app.erro = null; app.exportado = null; app.hudAnterior = null;
+  var r = lerRascunho(estado); app.troca = r ? r.troca : {}; app.rascunhoTroca = JSON.parse(JSON.stringify(app.troca)); if (r) app.decisoes = r.decisoes;
+}
 function confirmarFase(b) {
   var fase = b.dataset.fase, grupos = b.dataset.grupos.split(" ");
   if (fase === "compromissos") { app.decisoes.compromissos = app.decisoes.compromissos || {}; grupos.forEach(function (g) { app.decisoes.compromissos[g.slice(2)] = app.sel[g]; delete app.sel[g]; }); render(true); }
@@ -4939,14 +5132,11 @@ function confirmarFase(b) {
     if (pr.indicacaoNegada) { var nv = pr.indicacaoNegada.vice; b.disabled = true; carimbo(nv ? "A chapa preferiu outro nome" : "O partido preferiu outro nome", function () { render(true); }, nv ? "CONVITE DESFEITO" : "INDICAÇÃO NEGADA"); } else render(true);
   }
   else if (fase === "alternativa") { app.decisoes.alternativa = app.sel.alt; delete app.sel.alt; render(true); }
-  else if (fase === "nomeacoes") { app.decisoes.nomeacao = app.sel.nom; delete app.sel.nom; render(true); }
+  else if (fase === "nomeacoes") { app.decisoes.nomeacao = app.sel.nom; delete app.sel.nom; app.aviso = null; guardarRascunho(); render(true); }
   else if (fase === "desincompatibilizacao") { app.decisoes.desincompatibilizacao = app.sel.des; delete app.sel.des; render(true); }
   else {
-    var d = JSON.parse(JSON.stringify(app.decisoes)), t = app.estado.tempo; d.carta = app.sel.carta; b.disabled = true;
+    var d = decisoesComTroca(), t = app.estado.tempo; d.carta = app.sel.carta; b.disabled = true;
     if (app.deixar) d.deixarNomeacao = true;
-    if (app.troca && app.troca["troca-partido"]) d.trocaPartido = app.troca["troca-partido"];
-    if (app.troca && app.troca["troca-domicilio"]) d.domicilio = app.troca["troca-domicilio"];
-    if (app.troca && app.troca["troca-estilo"]) d.estilo = app.troca["troca-estilo"];
     carimbo("Período " + t.janela + " de " + t.ano + " concluído", function () { executar(d); });
   }
 }
@@ -4971,6 +5161,10 @@ var ACOES = {
   "fechar-guia": function () { pref.guiaVisto = true; salvarPref(); app.guia = false; render(true); },
   "abrir-guia": function () { app.guia = true; app.aba = "jornada"; render(true); },
   "ir-carreira": function () { app.aba = "carreira"; render(true); },
+  // D92: a troca fica marcada só com confirmação explícita e é aplicada junto com a ação do período (semântica B, D83)
+  "troca-marcar": function () { app.troca = JSON.parse(JSON.stringify(app.rascunhoTroca || {})); app.aviso = null; render(true); },
+  "troca-cancelar": function () { app.rascunhoTroca = JSON.parse(JSON.stringify(app.troca || {})); render(true); },
+  "troca-manter": function () { app.troca = {}; app.rascunhoTroca = {}; render(true); },
   "passo-anterior": function () { lerForm(); app.erro = null; app.form.passo = Math.max(1, app.form.passo - 1); render(true); },
   "passo-seguinte": function () {
     var v = lerForm();
@@ -5029,7 +5223,7 @@ document.addEventListener("change", function (ev) {
       ev.target.setCustomValidity(v || !ev.target.value ? "" : "Escolha um município da lista.");
       ev.target.setAttribute("aria-invalid", String(!v && !!ev.target.value)); ev.target.reportValidity();
     }
-    app.troca = app.troca || {}; app.troca[ev.target.dataset.troca] = v; return;
+    app.rascunhoTroca = app.rascunhoTroca || {}; app.rascunhoTroca[ev.target.dataset.troca] = v; return; // D92: só vale depois de "Confirmar mudança"
   }
   if (ev.target.id === "uf-novo" && REAL) { // só a lista de municípios muda; o resto do formulário fica como está
     var uf = ev.target.value, lista = document.getElementById("municipio-novo-lista"), campo = document.getElementById("municipio-novo");
