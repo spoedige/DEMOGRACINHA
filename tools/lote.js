@@ -22,7 +22,8 @@ function contexto(Motor) {
   const dados = { cartas: cat.cartas, ambicoes: cat.ambicoes, parametrosCartas: cat.parametrosCartas, parametrosDegrau: cat.parametrosDegrau, parametrosAutonomos: cat.parametrosAutonomos, parametrosProgressao: cat.parametrosProgressao,
     eventos: cat.eventos, personagens: cat.personagens, posicoes: cat.posicoes, regrasIndicacao: cand.regrasIndicacao, faixasFicha: cand.faixasFicha, ambicoesCargos: cand.ambicoesCargos,
     regrasCargo: cfg.regrasCargo, governos: {}, estilos: est, clausula: Object.assign({ base: br.deputadoFederal2022, registro: reg }, cfg.clausula) };
-  return { Motor, reg, cfg, cat, car, orig, est, mun, br, base, dados, porId: new Map(cat.cartas.map((c) => [c.id, c])) };
+  const troca = J("tools/cenarios/troca-exemplo.json");
+  return { Motor, reg, cfg, cat, car, orig, est, mun, br, base, dados, troca, porId: new Map(cat.cartas.map((c) => [c.id, c])) };
 }
 // amostra determinística: município do porte pela semente, entre os que têm eleição municipal
 function escolher(lista, chave) { let h = 0; for (const ch of chave) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return lista[h % lista.length]; }

@@ -40,20 +40,23 @@ test("catálogo de momentos: 12 momentos, 8 formatos, opções curtas, chance nu
   assert.throws(() => M.Turno.validarCatalogo(ruim), /12 palavras/);
 });
 
-test("cooldown por momento e por família; dedupe de agendamento", () => {
+test("momento único não volta; momento de partido tem intervalo de 6 turnos; dedupe de agendamento", () => {
   let e = iniciar(ctx, "v1-COOL-3", "normal");
   e.tempo = { ano: 2027, janela: "C1" };
   const m = ctx.dados.momentos.find((x) => x.id === "grafica-sem-nota");
+  assert.equal(m.unico, true);
   assert.ok(M.Turno.elegiveis(e, ctx.dados, "turno").some((x) => x.id === m.id));
   e = M.Turno.resolver(e, ctx.dados, m.id, "pagar-preco-cheio").estado;
-  assert.ok(!M.Turno.elegiveis(e, ctx.dados, "turno").some((x) => x.id === m.id), "mesmo momento em cooldown");
-  const outro = JSON.parse(JSON.stringify(e)); outro.tempo = { ano: 2029, janela: "C1" };
-  assert.ok(!M.Turno.elegiveis(outro, ctx.dados, "turno").some((x) => x.id === m.id), "cooldown de 3 turnos");
-  outro.tempo = { ano: 2033, janela: "C1" };
-  assert.ok(M.Turno.elegiveis(outro, ctx.dados, "turno").some((x) => x.id === m.id), "volta depois do cooldown");
-  const unico = ctx.dados.momentos.find((x) => x.id === "curso-de-gestao-publica");
-  const u = M.Turno.resolver(outro, ctx.dados, unico.id, "ficar-na-rua").estado; u.tempo = { ano: 2051, janela: "C1" };
-  assert.ok(!M.Turno.elegiveis(u, ctx.dados, "turno").some((x) => x.id === unico.id), "momento único não volta");
+  const longe = JSON.parse(JSON.stringify(e)); longe.tempo = { ano: 2051, janela: "C1" };
+  assert.ok(!M.Turno.elegiveis(longe, ctx.dados, "turno").some((x) => x.id === m.id), "tentação: uma vez por carreira");
+  const r = ctx.dados.momentos.find((x) => x.id === "racha-no-diretorio-municipal");
+  assert.equal(r.cooldownTurnos, 6);
+  const c = JSON.parse(JSON.stringify(e)); c.eventosRecentes["m-" + r.id] = { ano: 2027, janela: "C1" };
+  c.tempo = { ano: 2037, janela: "C1" };
+  assert.ok(!M.Turno.elegiveis(c, ctx.dados, "turno").some((x) => x.id === r.id), "dentro de 6 turnos");
+  c.tempo = { ano: 2039, janela: "C1" };
+  assert.ok(M.Turno.elegiveis(c, ctx.dados, "turno").some((x) => x.id === r.id), "volta depois de 6 turnos");
+  ctx.dados.momentos.filter((x) => ["aposta", "tentacao", "disputa"].includes(x.formato)).forEach((x) => assert.equal(x.unico, true, x.id));
   const x = JSON.parse(JSON.stringify(e)); x.filaEventos = [];
   assert.equal(M.Turno.agendar(x, "a", { eventoId: "cobranca-por-autonomia", emJanelas: 2, prob: 1 }), true);
   assert.equal(M.Turno.agendar(x, "b", { eventoId: "cobranca-por-autonomia", emJanelas: 3, prob: 1 }), false);
@@ -74,7 +77,7 @@ test("hierarquia: com mandato, nenhuma candidatura abaixo do cargo atual; oposi�
   assert.deepEqual(M.Turno.filtrarCandidaturas(e, ofs).map((o) => o.id), ["c", "d"]);
   const dados = Object.assign({}, ctx.dados, { governos: { estadual: { [e.personagem.partidoId]: "oposicao" } } });
   assert.equal(M.Turno.alinhamento(e, dados).estadual, "oposicao");
-  assert.equal(M.Turno.alinhamento(e, ctx.dados).estadual, "independente");             // sem dado: independente
+  assert.equal(M.Turno.alinhamento(e, Object.assign({}, ctx.dados, { governos: {} })).estadual, "independente"); // sem dado: independente
   const conv = [{ id: "s", tipo: "governamental", escopo: "estadual" }, { id: "p", tipo: "partidaria", escopo: "estadual" }, { id: "m", tipo: "governamental", escopo: "municipal" }];
   assert.deepEqual(M.Turno.filtrarNomeacoes(e, dados, conv).map((o) => o.id), ["p", "m"]);
   assert.ok(!M.Turno.elegiveis(e, dados, "semCandidatura").some((m) => m.id === "secretaria-com-licenca"));

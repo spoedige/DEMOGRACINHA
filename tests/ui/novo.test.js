@@ -53,6 +53,7 @@ async function conferirTempo(pg) {
     const lh = (el) => parseFloat(getComputedStyle(el).lineHeight);
     return { anos: ls.map((x) => x.querySelector(".nv-anos").textContent), ops: ls.map((x) => Number(getComputedStyle(x).opacity)),
       linhasFrase: ls.map((x) => { const f = x.querySelector(".nv-frase"); return Math.round(f.getBoundingClientRect().height / lh(f)); }),
+      frases: ls.map((x) => x.querySelector(".nv-frase").textContent),
       corte: ls.some((x) => { const f = x.querySelector(".nv-frase"); return f.scrollWidth > f.clientWidth + 1 || getComputedStyle(f).textOverflow === "ellipsis"; }),
       texto: t.textContent, overflowY: getComputedStyle(t).overflowY, rola: t.scrollHeight > t.clientHeight, topo: t.scrollTop,
       fundo: getComputedStyle(pn).backgroundColor, zP: Number(getComputedStyle(pn).zIndex), zT: Number(getComputedStyle(t).zIndex),
@@ -63,7 +64,7 @@ async function conferirTempo(pg) {
   for (let i = 1; i < r.anos.length; i++) assert.ok(Number(r.anos[i]) < Number(r.anos[i - 1]), "ordem decrescente: " + r.anos);
   assert.equal(r.ops.filter((o) => o === 1).length, 5, "5 linhas plenas: " + r.ops);
   assert.ok(r.ops.slice(5).every((o, i, a) => o <= 0.6 && o >= 0.25 && (i === 0 || o <= a[i - 1])), "esmaecimento: " + r.ops);
-  assert.ok(r.linhasFrase.every((n) => n <= 2), "frase em até 2 linhas: " + r.linhasFrase);
+  assert.ok(r.linhasFrase.every((n) => n <= 2), "frase em até 2 linhas: " + r.linhasFrase + " | " + r.frases.filter((f, i) => r.linhasFrase[i] > 2).join(" | "));
   assert.equal(r.corte, false);
   assert.equal(r.overflowY, "scroll"); assert.ok(r.rola, "lista rola"); assert.equal(r.topo, 0);
   const a = Number((r.fundo.match(/rgba?\(([^)]+)\)/)[1].split(",")[3] || "1"));
@@ -73,7 +74,11 @@ async function conferirTempo(pg) {
 async function passo(pg) { // escolhe a primeira opção da pausa, ou avança
   const tipo = await pg.getAttribute(".nv-painel", "data-pausa");
   if (tipo === "fimTurno") await pg.click("[data-acao=nv-seguir]");
-  else if (tipo === "apuracao") await pg.click("[data-acao=nv-apuracao-ok]");
+  else if (tipo === "apuracao") {
+    assert.doesNotMatch(await pg.textContent(".nv-painel"), /(^|\D)0% dos votos/);    // pesquisa sem "0%"
+    await pg.click("[data-acao=nv-apuracao-ok]");
+  }
+  else if (tipo === "desincompatibilizacao") { assert.match(await pg.textContent("[data-custo-saida]"), /^Disputar exige deixar o cargo de .+: Cacife do cargo/); await pg.locator(".nv-opcao").first().click(); }
   else if (tipo === "fim") return tipo;
   else await pg.locator(".nv-opcao").first().click();
   await pg.waitForSelector(".nv-painel");
@@ -92,12 +97,17 @@ test("?novo=1: tela única com cartão, linha do tempo e decisão; joga vários 
     assert.equal(await pg.locator(".nv-linha-tempo.is-atual").count(), 1);
     assert.match(await pg.textContent(".nv-linha-tempo.is-atual"), /Eleição geral 2026|Decisão de carreira/);
     assert.match(await pg.textContent("[data-proxima-eleicao]"), /^Próxima eleição: 2026, geral$/);
+    const et = await pg.evaluate(() => { const c = document.querySelector(".nv-etiquetas"), xs = [...c.children].map((x) => x.getBoundingClientRect().top);
+      return { linhas: new Set(xs.map(Math.round)).size, cartao: document.querySelector(".nv-cartao").getBoundingClientRect().height }; });
+    assert.equal(et.linhas, 1, "etiquetas em uma linha");
+    assert.ok(et.cartao <= 110, "cartão compacto: " + et.cartao);
     const n = await pg.locator(".nv-opcao").count();
     assert.ok(n >= 2 && n <= 4, "opções na primeira pausa: " + n);
     await conferirLayout(pg);
     if (CAPTURAS) await pg.screenshot({ path: path.join(CAPTURAS, "novo-inicio.png"), fullPage: true });
     const vistos = new Set();
-    for (let i = 0; i < 24; i++) { vistos.add(await passo(pg)); await conferirLayout(pg); }
+    for (let i = 0; i < 40; i++) { vistos.add(await passo(pg)); await conferirLayout(pg); }
+    assert.ok(vistos.has("rotina") || vistos.has("evento"), "rotina ou acontecimento na tela: " + [...vistos]);
     assert.ok(vistos.has("fimTurno"), "nenhum turno concluído: " + [...vistos]);
     assert.ok(await pg.locator(".nv-linha-tempo.is-feito").count() >= 1);
     for (let i = 0; i < 40 && (await pg.locator(".nv-linha-tempo").count()) < 8; i++) await passo(pg);
@@ -125,5 +135,20 @@ test("sem a flag, o jogo atual abre com as abas e a Jornada", { timeout: 60000 }
     assert.equal(await pg.isVisible("#abas"), true);
     assert.equal(await pg.locator(".nv").count(), 0);
     assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+
+test("identidade na tela nova: só o ano, padrão de 18 anos e o último nome lembrado", { timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    const ctx = await nav.newContext({ viewport: { width: 360, height: 800 } }), pg = await ctx.newPage();
+    await pg.goto(URL_ + "?novo=1"); await pg.evaluate(() => localStorage.setItem("demogracinha.nome", "Rosa Teste"));
+    await pg.reload(); await pg.click("[data-acao=criar-tela]");
+    assert.equal(await pg.locator("#nasc-mes").count(), 0);
+    assert.equal(await pg.inputValue("#nasc-ano"), "2008");
+    assert.equal(await pg.inputValue("#nome"), "Rosa Teste");
+    assert.ok(await pg.locator("#nasc-ano option[value='2010']").count() === 1, "pode começar mais jovem");
+    const larg = await pg.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(larg <= 360);
   } finally { await nav.close(); }
 });
