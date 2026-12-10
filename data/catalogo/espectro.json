@@ -1,0 +1,16 @@
+{
+  "_nota": "Simplificação revisável pelo autor (D93). Posição de cada partido real numa escala de 5 pontos, só para o custo da troca de partido no jogo. Não é classificação oficial nem juízo sobre os partidos. Valores (calibrar).",
+  "escala": ["esquerda", "centro-esquerda", "centro", "centro-direita", "direita"],
+  "partidos": {
+    "PSTU": 0, "PCO": 0, "PCB": 0, "UP": 0, "PSOL": 0, "PCDOB": 0, "PT": 0,
+    "REDE": 1, "PDT": 1, "PSB": 1, "PV": 1, "SOLIDARIEDADE": 1,
+    "CIDADANIA": 2, "MDB": 2, "PSD": 2, "PSDB": 2, "AVANTE": 2, "PODE": 2, "AGIR": 2, "PMB": 2, "MOBILIZA": 2,
+    "UNIAO": 3, "PP": 3, "REPUBLICANOS": 3, "PRD": 3, "DC": 3,
+    "PL": 4, "NOVO": 4, "PRTB": 4
+  },
+  "custo": {
+    "_nota": "Multiplicador do custo de credibilidade por distância na escala (calibrar).",
+    "ate1": 1, "dois": 2, "tresOuMais": 3,
+    "papelDois": -1, "rejeicaoTres": 0.03, "influenciaTres": -0.1, "cacifeMaxTres": 25
+  }
+}

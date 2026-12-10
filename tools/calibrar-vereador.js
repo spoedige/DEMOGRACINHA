@@ -89,7 +89,7 @@ function calibrar(Motor, n, munId) {
   }
   return { amostra: bases.length + " estados (" + partidos.join(", ") + " x origens)", out };
 }
-module.exports = { calibrar };
+module.exports = { calibrar, base, rodar };
 if (require.main === module) {
   const a = process.argv, arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
   const fs = require("fs"), html = fs.readFileSync(__dirname + "/../public/index.html", "utf8"), vm = require("vm");

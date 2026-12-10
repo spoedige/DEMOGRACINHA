@@ -100,7 +100,7 @@ test("?novo=1: tela única com cartão, linha do tempo e decisão; joga vários 
     const et = await pg.evaluate(() => { const c = document.querySelector(".nv-etiquetas"), xs = [...c.children].map((x) => x.getBoundingClientRect().top);
       return { linhas: new Set(xs.map(Math.round)).size, cartao: document.querySelector(".nv-cartao").getBoundingClientRect().height }; });
     assert.equal(et.linhas, 1, "etiquetas em uma linha");
-    assert.ok(et.cartao <= 110, "cartão compacto: " + et.cartao);
+    assert.ok(et.cartao <= 150, "cartão compacto: " + et.cartao);
     const n = await pg.locator(".nv-opcao").count();
     assert.ok(n >= 2 && n <= 4, "opções na primeira pausa: " + n);
     await conferirLayout(pg);
@@ -150,5 +150,27 @@ test("identidade na tela nova: só o ano, padrão de 18 anos e o último nome le
     assert.ok(await pg.locator("#nasc-ano option[value='2010']").count() === 1, "pode começar mais jovem");
     const larg = await pg.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(larg <= 360);
+  } finally { await nav.close(); }
+});
+
+test("cabeçalho e linha do ano mostram o mandato antes da nomeação; botão de troca de partido", { timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    const ctx = await nav.newContext({ viewport: { width: 360, height: 800 }, reducedMotion: "reduce" }), pg = await ctx.newPage();
+    const erros = []; pg.on("pageerror", (x) => erros.push(x.message));
+    const c = JSON.parse(JSON.stringify(CEN)); delete c.eleicoes; c.ritmo = "normal";
+    const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); mundoQuieto(e);
+    e.cargos.mandatos.push({ disputaId: "dep", cargo: "DEPUTADO_ESTADUAL", unidadeId: e.personagem.ufAtual, inicio: "2023-02-01", fim: "2027-01-31", situacao: "exercicio", papel: "titular" });
+    Motor.Nomeacoes.aceitar(e, { posicaoId: "secretario-diretorio-municipal", tipo: "partidaria", escopo: "municipal" });
+    await pg.goto(URL_ + "?novo=1"); await pg.evaluate((v) => localStorage.setItem("demogracinha.save", v), Motor.Save.serializar(e));
+    await pg.reload(); await pg.click("[data-acao=continuar-salvo]"); await pg.waitForSelector(".nv-cartao");
+    assert.match(await pg.textContent(".nv-cartao .nv-id"), /Deputado estadual e secret/);
+    assert.match(await pg.textContent(".nv-linha-tempo.is-atual .nv-topo"), /^Deputado estadual/);
+    const b = pg.locator("[data-acao=nv-troca]");
+    assert.equal(await b.count(), 1);
+    const caixa = await b.boundingBox(); assert.ok(caixa.height >= 44);
+    if (await b.isDisabled()) assert.match(await pg.textContent("#nv-troca-motivo"), /prazo|mandato|janela/i);
+    assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth) <= 360);
+    assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });

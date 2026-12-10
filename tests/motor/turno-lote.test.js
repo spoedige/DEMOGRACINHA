@@ -21,18 +21,23 @@ function sorteada(sem, migrar) {
     if (p.tipo === "rotina") return pick(p.cartas);
     if (p.tipo === "evento") return pick(p.pendencia.opcoes).id;
     if (p.tipo === "desincompatibilizacao") return pick(["sair", "permanecer"]);
-    if (p.tipo === "janelaPartidaria") return migrar ? p.destinos[0] : pick(["ficar", "ficar", "ficar"].concat(p.destinos));
+    if (p.tipo === "janelaPartidaria" || p.tipo === "trocaPartido") return migrar ? p.destinos[0] : pick(["ficar", "ficar", "ficar", "ficar", "ficar"].concat(p.destinos));
     return pick(p.ofertas).id;
   };
 }
 
-const R = { cartas: new Set(), eventos: new Set(), repUnico: 0, maior: { k: null, v: 0 }, alinh: {}, execOpos: 0, abaixo: 0, pos: {}, nivel: {} };
+const R = { trava: [], prop: 0, propSemExp: 0, pesq: [], cartas: new Set(), eventos: new Set(), repUnico: 0, maior: { k: null, v: 0 }, alinh: {}, execOpos: 0, abaixo: 0, pos: {}, nivel: {} };
 const seguras = new Set(ctx.cat.cartas.filter((c) => c.segura).map((c) => c.id));
 const unicos = new Set(ctx.cat.momentos.filter((m) => m.unico).map((m) => "m-" + m.id));
 for (const r of RITMOS) for (let i = 0; i < N; i++) {
   const sem = "v1-LOTE-" + r + i, vis = {};
   const res = carreiraTurnos(ctx, sem, r, ANOS, sorteada(sem, false), (e, x) => {
     const p = x.pausa;
+    const deg = (id) => (ctx.cat.posicoes.find((y) => y.id === id) || {}).degrau || 1;
+    const turno = e.historico.filter((h) => h.tipo === "turno").length + 1, cac = M.Turno.cacife(e).total;
+    const altos = p.tipo === "nomeacao" ? p.ofertas.filter((o) => deg(o.posicaoId) >= 3).map((o) => o.posicaoId)
+      : p.momento ? (p.momento.opcoes || []).filter((o) => o.nomear && deg(o.nomear) >= 3).map((o) => o.nomear) : [];
+    if (altos.length && (turno < 3 || cac < 40)) R.trava.push({ sem, turno, cac, altos });
     if (p.tipo === "nomeacao") {
       const g = M.Turno.alinhamento(e, ctx.dados);
       p.ofertas.forEach((o) => {
@@ -54,7 +59,14 @@ for (const r of RITMOS) for (let i = 0; i < N; i++) {
     if (p.tipo === "cronica" || p.tipo === "momento") k = "m-" + p.id;
     if (k) vis[k] = (vis[k] || 0) + 1;
   });
-  res.estado.historico.forEach((h) => { if (h.tipo === "carta") R.cartas.add(h.cartaId); });
+  res.estado.historico.forEach((h) => {
+    if (h.tipo === "carta") R.cartas.add(h.cartaId);
+    if (h.tipo === "eleicao" && h.votos !== null && h.votos !== undefined && /VEREADOR|DEPUTADO/.test(h.cargo) && h.papel !== "vice") {
+      R.prop++; const ex = M.Turno.explicarProporcional(h, (id) => id);
+      if (!ex || ex.length < 2 || ex.length > 3) R.propSemExp++;
+      const q = M.Turno.pesquisa(res.estado, h); if (q) R.pesq.push({ est: q.estimativa, real: h.votos / h.validos });
+    }
+  });
   for (const [k, v] of Object.entries(vis)) { if (v > 1 && unicos.has(k)) R.repUnico++; if (v > R.maior.v) R.maior = { k, v }; }
 }
 
@@ -81,7 +93,7 @@ test("situação e oposição dos dados reais: convite do Executivo nunca vai pa
 test("convites: variedade de posições e de níveis", () => {
   console.log("# posições oferecidas: " + JSON.stringify(R.pos) + " por nível: " + JSON.stringify(R.nivel));
   assert.ok(Object.keys(R.pos).length >= 6, Object.keys(R.pos).join(","));
-  assert.ok(Object.keys(R.nivel).length >= 3);
+  assert.ok(Object.keys(R.nivel).length >= 2); // trava da rodada 3 segura o nível 3 no começo da carreira
 });
 
 test("hierarquia: nenhuma candidatura abaixo do cargo exercido", () => { assert.equal(R.abaixo, 0); });
@@ -138,4 +150,30 @@ test("menor de 18: sem candidatura, decisão vem de momento com aviso", () => {
   }
   assert.equal(cand, false);
   assert.equal(aviso, true);
+});
+
+test("convites: nenhum nível 3 ou mais antes do terceiro turno nem com Cacife abaixo de 40", () => {
+  assert.deepEqual(R.trava, []);
+});
+
+test("apuração proporcional: explicação em 100% das eleições; pesquisa na mesma ordem de grandeza", () => {
+  console.log("# eleições proporcionais: " + R.prop + ", pesquisas: " + R.pesq.length);
+  assert.ok(R.prop > 50);
+  assert.equal(R.propSemExp, 0);
+  R.pesq.forEach((q) => { assert.ok(q.est > 0 && q.est >= q.real * 0.5 && q.est <= q.real * 2 + 0.06, JSON.stringify(q)); });
+});
+
+test("troca de partido: prazo, distância no espectro e bloqueio da troca extrema", () => {
+  const e = iniciar(ctx, "v1-TROCA", "normal");
+  e.tempo = { ano: 2027, janela: "C1" };
+  const fora = M.Turno.podeTrocar(e, ctx.dados);
+  assert.equal(fora.pode, false); assert.match(fora.motivo, /prazo/);
+  e.tempo = { ano: 2028, janela: "J1" };
+  assert.equal(M.Turno.podeTrocar(e, ctx.dados).pode, true);
+  e.personagem.partidoId = "PSB";
+  assert.equal(M.Turno.custoTroca(e, ctx.dados, "PDT").mult, 1);
+  const dois = M.Turno.custoTroca(e, ctx.dados, "UNIAO"); assert.equal(dois.mult, 2); assert.ok(dois.textos.some((t) => /Papel/.test(t)));
+  M.Nomeacoes.aceitar(e, { posicaoId: "assessor-camara-municipal", tipo: "governamental", escopo: "municipal" });
+  const pl = M.Turno.custoTroca(e, ctx.dados, "PL");
+  assert.equal(pl.distancia, 3); assert.equal(pl.permitido, false); assert.match(pl.motivo, /histórico no partido/);
 });

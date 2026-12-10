@@ -21,7 +21,7 @@ function contexto(Motor) {
   const base = (uf) => bases[uf] || (bases[uf] = J("public/data/eleicoes/" + uf + ".json"));
   const dados = { cartas: cat.cartas, ambicoes: cat.ambicoes, parametrosCartas: cat.parametrosCartas, parametrosDegrau: cat.parametrosDegrau, parametrosAutonomos: cat.parametrosAutonomos, parametrosProgressao: cat.parametrosProgressao,
     eventos: cat.eventos, personagens: cat.personagens, posicoes: cat.posicoes, regrasIndicacao: cand.regrasIndicacao, faixasFicha: cand.faixasFicha, ambicoesCargos: cand.ambicoesCargos,
-    regrasCargo: cfg.regrasCargo, governos: {}, estilos: est, clausula: Object.assign({ base: br.deputadoFederal2022, registro: reg }, cfg.clausula) };
+    regrasCargo: cfg.regrasCargo, governos: {}, estilos: est, espectro: J("data/catalogo/espectro.json"), clausula: Object.assign({ base: br.deputadoFederal2022, registro: reg }, cfg.clausula) };
   const troca = J("tools/cenarios/troca-exemplo.json");
   return { Motor, reg, cfg, cat, car, orig, est, mun, br, base, dados, troca, porId: new Map(cat.cartas.map((c) => [c.id, c])) };
 }
