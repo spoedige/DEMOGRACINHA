@@ -132,6 +132,10 @@ function principal(argv) {
     const n = Number(arg("--n") || 300), anos = Number(arg("--anos") || 12);
     return JSON.stringify(require("./lote.js").lote(carregarMotor(), n, anos, arg("--semente-base") || "v1-LOTE", arg("--politica")), null, 1);
   }
+  if (argv.indexOf("--turnos") >= 0) { // D93: tela nova, turnos por ritmo, com dados reais
+    const n = Number(arg("--n") || 30), anos = Number(arg("--anos") || 30);
+    return JSON.stringify(require("./turnos.js").lote(carregarMotor(), n, anos, arg("--semente-base") || "v1-TURNO"), null, 1);
+  }
   const arq = arg("--cenario");
   if (!arq) throw new Error("uso: node tools/sim.js --cenario <arquivo.json> [--semente S] [--rodadas N --semente-base S] [--carreira --anos N]");
   const cen = JSON.parse(fs.readFileSync(arq, "utf8"));

@@ -23,9 +23,10 @@ function consolidar() {
     cartas: [].concat(...lotes.map((l) => l.cartas), comuns.cartas || [], bastidores.cartas),
     eventos: [].concat(...lotes.map((l) => l.eventos), comuns.eventos, autonomos.eventos),
     posicoes: [].concat(...lotes.map((l) => l.posicoes)),
-    personagens: ler("personagens.json").personagens
+    personagens: ler("personagens.json").personagens,
+    momentos: ler("momentos.json").momentos // D93: tela nova (?novo=1)
   };
-  for (const k of ["cartas", "eventos", "posicoes", "personagens"]) {
+  for (const k of ["cartas", "eventos", "posicoes", "personagens", "momentos"]) {
     const ids = new Set();
     for (const x of out[k]) { if (ids.has(x.id)) throw new Error(k + ": id repetido " + x.id); ids.add(x.id); }
   }
