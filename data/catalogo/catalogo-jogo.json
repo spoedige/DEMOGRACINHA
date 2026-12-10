@@ -9089,7 +9089,7 @@
    "id": "racha-no-diretorio-municipal",
    "formato": "dilema",
    "familia": "partido",
-   "cooldownTurnos": 4,
+   "cooldownTurnos": 6,
    "titulo": "Racha no diretório",
    "texto": "Osvaldo quer mais um mandato na presidência do diretório. Um grupo novo, com metade dos filiados, quer tirar ele de lá.",
    "condicoes": {
@@ -9150,6 +9150,9 @@
        "alvo": "relacoes.cupula",
        "delta": -0.05
       }
+     ],
+     "tags": [
+      "racha:grupo-novo"
      ]
     },
     {
@@ -9253,7 +9256,8 @@
       }
      ]
     }
-   ]
+   ],
+   "unico": true
   },
   {
    "id": "copa-de-formatura",
@@ -9310,7 +9314,8 @@
       }
      ]
     }
-   ]
+   ],
+   "unico": true
   },
   {
    "id": "sindico-carro-de-som",
@@ -9377,13 +9382,14 @@
      },
      "efeitos": []
     }
-   ]
+   ],
+   "unico": true
   },
   {
    "id": "relatoria-polemica",
    "formato": "missao",
    "familia": "mandato",
-   "cooldownTurnos": 2,
+   "cooldownTurnos": 6,
    "titulo": "Relatoria que ninguém quer",
    "texto": "O projeto que muda o horário do comércio está parado na comissão. O presidente oferece a relatoria a você.",
    "condicoes": {
@@ -9439,7 +9445,6 @@
    "id": "mesma-vaga-que-renato",
    "formato": "disputa",
    "familia": "rival",
-   "cooldownTurnos": 3,
    "titulo": "A mesma vaga",
    "texto": "Renato também quer coordenar a campanha do partido na cidade. A executiva vai decidir no voto, na quinta-feira.",
    "condicoes": {},
@@ -9502,7 +9507,8 @@
       }
      ]
     }
-   ]
+   ],
+   "unico": true
   },
   {
    "id": "curso-de-gestao-publica",
@@ -9554,7 +9560,6 @@
    "id": "grafica-sem-nota",
    "formato": "tentacao",
    "familia": "corrupcao",
-   "cooldownTurnos": 3,
    "titulo": "Material pela metade",
    "texto": "O dono da gráfica imprime todo o seu material pela metade do preço. A condição é não ter nota.",
    "condicoes": {},
@@ -9623,13 +9628,14 @@
       }
      ]
     }
-   ]
+   ],
+   "unico": true
   },
   {
    "id": "pauta-do-bairro-ou-da-cidade",
    "formato": "prioridade",
    "familia": "mandato",
-   "cooldownTurnos": 2,
+   "cooldownTurnos": 6,
    "titulo": "Onde pôr o tempo",
    "texto": "O ano tem poucas semanas livres. Cida quer você nas reuniões do bairro, a bancada quer você nas comissões.",
    "condicoes": {
