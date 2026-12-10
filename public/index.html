@@ -302,12 +302,18 @@ code { font-family: var(--font-mono); overflow-wrap: anywhere; }
 .nv-secao summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; cursor: pointer; color: var(--civic-navy); }
 .nv-gaveta .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 .nv-gaveta select { min-height: 44px; font-size: 14px; }
-.nv-tempo { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 8px 12px; }
+.nv-tempo { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 8px 12px 40px; max-height: 44vh; max-height: 44dvh; overflow-y: scroll;
+  scrollbar-width: thin; scrollbar-color: var(--border-card) var(--bg-subtle); position: relative; z-index: 1; }
+.nv-tempo::-webkit-scrollbar { width: 8px; }
+.nv-tempo::-webkit-scrollbar-track { background: var(--bg-subtle); border-radius: 8px; }
+.nv-tempo::-webkit-scrollbar-thumb { background: var(--border-card); border-radius: 8px; }
+.nv-tempo:focus-visible { outline: 3px solid var(--civic-blue); outline-offset: 2px; }
+.nv-painel { position: relative; z-index: 2; margin-top: -36px; background: rgba(250, 248, 244, 0.96); }
 .nv-ocultos { font-size: 12px; color: var(--ink-secondary); margin: 4px 0; }
 .nv-lista { list-style: none; margin: 0; padding: 0; }
 .nv-linha-tempo { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border-card); }
 .nv-linha-tempo:last-child { border-bottom: 0; }
-.nv-anos { flex: 0 0 76px; font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--ink-secondary); padding-top: 2px; }
+.nv-anos { flex: 0 0 40px; font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--ink-secondary); padding-top: 2px; }
 .nv-corpo { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .nv-topo { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 13px; font-weight: 800; }
 .nv-c { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--brass-dark); }
@@ -315,8 +321,6 @@ code { font-family: var(--font-mono); overflow-wrap: anywhere; }
 .nv-eleicao { font-size: 12px; font-weight: 700; color: var(--warn-ink); }
 .nv-linha-tempo.is-atual { background: var(--civic-tint); margin: 0 -12px; padding: 8px 12px; border-left: 4px solid var(--civic-blue); }
 .nv-linha-tempo.is-atual .nv-frase { font-style: italic; }
-.nv-linha-tempo.is-futuro { color: var(--ink-secondary); }
-.nv-linha-tempo.is-futuro .nv-frase, .nv-linha-tempo.is-futuro .nv-anos { color: #5A6270; font-weight: 600; }
 .nv-titulo { font-size: 18px; font-weight: 800; margin: 0 0 6px; color: var(--civic-navy); }
 .nv-texto { font-size: 14.5px; margin: 0 0 12px; }
 .nv-resultado { font-size: 13px; font-weight: 700; background: var(--good-bg); color: var(--good-ink); border: 1px solid var(--good-border); border-radius: 9px; padding: 8px 10px; margin: 0 0 10px; }
@@ -4448,6 +4452,10 @@ var Turno = (function () {
     dec.carta = p.mao.segura; // a mão de cartas não é mais o laço principal: joga a segura
     return { decisoes: dec };
   }
+  function registrarAno(e, ano) { // fim de cada ano: cargo e Cacife para a linha do tempo da tela nova
+    var m = mandato(e), nm = Nomeacoes.ativa(e);
+    e.historico.push({ ano: ano, janela: "ano", tipo: "ano", cacife: cacife(e).total, cargo: m ? m.cargo : null, posicaoId: nm ? nm.posicaoId : null, partidoId: e.personagem.partidoId });
+  }
   function registrarTurno(e, a0, n) {
     var m = mandato(e), nm = Nomeacoes.ativa(e);
     e.historico.push({ ano: a0, janela: "turno", tipo: "turno", anos: n, cacife: cacife(e).total, cargo: m ? m.cargo : null,
@@ -4469,6 +4477,7 @@ var Turno = (function () {
       var t = aqui(e), k = indice(e), r = Carreira.avancar(e, dados, { opcoes: en.opcoes, decisoes: d.decisoes });
       e = r.resultado.estado; dec = {};
       if (convite) e.eventosRecentes["mx-nomeacao"] = t;
+      if (e.tempo.ano !== t.ano) registrarAno(e, t.ano);
       oc.push({ ano: t.ano, janela: t.janela, itens: r.resultado.ocorrencias });
       if (inicioDoTurno(e)) { registrarTurno(e, anoInicial(e, k), anos(e)); return { estado: Carreira.validar(e), ocorrencias: oc, pausa: { tipo: "fimTurno" }, decisoes: {} }; }
     }
@@ -5422,6 +5431,7 @@ function render(mudouFase) {
   // fase nova começa no topo, com o horizonte à vista (fogos da posse incluídos); o foco vai ao título sem rolar
   if (mudouFase || chave !== app.ultimaFase) { window.scrollTo(0, 0); var h = desk.querySelector("h1.dossier-title"); if (h) h.focus({ preventScroll: true }); }
   app.ultimaFase = chave;
+  var lt = desk.querySelector(".nv-tempo"); if (lt) lt.scrollTop = 0; // D93: ano atual no topo
 }
 // seleção no lugar: só classes e atributos mudam (sem flash e sem perder o foco)
 function sincronizarGrupo(grupo) {
@@ -5539,11 +5549,6 @@ function nvFrase(e, h) {
   return l.length ? l.slice(0, 2).join(". ") + "." : "Seguiu construindo base, sem grandes mudanças.";
 }
 function nvMomento(id) { return (DADOS.momentos || []).filter(function (m) { return m.id === id; })[0]; }
-function nvEleicoes(a0, n) {
-  var out = [];
-  for (var a = a0; a < a0 + n; a++) if (M.Carreira.tipoAno(a) === "eleitoral") out.push((a - 2026) % 4 === 0 ? "Eleição geral " + a : "Eleição municipal " + a);
-  return out;
-}
 function nvCartao(e) {
   var c = M.Turno.cacife(e), p = e.personagem, pa = partido(p.partidoId), al = M.Turno.alinhamento(e, DADOS), esc0 = escopoAtual(e), s = nv();
   return '<section class="nv-cartao dossier-card" aria-label="Seu personagem"><button type="button" class="nv-cartao-btn" data-acao="nv-gaveta" aria-expanded="' + s.gaveta +
@@ -5552,7 +5557,7 @@ function nvCartao(e) {
     '<span class="nv-linha">' + esc(nomeUnidade(p.municipioLocal)) + " · " + idade(e) + " anos</span></span>" +
     '<span class="nv-abrir" aria-hidden="true">' + (s.gaveta ? "Fechar" : "Detalhes") + "</span></button>" +
     '<div class="chip-row nv-etiquetas"><span class="impact-chip" data-papel>' + esc(M.Turno.PAPEIS[M.Turno.papel(e)]) + '</span><span class="impact-chip" data-alinhamento>' +
-    esc(ALINH[al[esc0]] + " " + ESFERA[esc0]) + "</span></div></section>";
+    esc(ALINH[al[esc0]] + " " + ESFERA[esc0]) + '</span><span class="impact-chip" data-proxima-eleicao>' + esc(nvProximaEleicao(e)) + "</span></div></section>";
 }
 function nvGaveta(e) {
   if (!nv().gaveta) return "";
@@ -5564,20 +5569,61 @@ function nvGaveta(e) {
     sec("Indicadores", parte(telaIndicadores)) + sec("Partido", parte(telaPartido)) + sec("Histórico", parte(telaCarreira)) + sec("Menu e save", parte(telaMenu)) +
     '<div class="btn-stack">' + botao("nv-encerrar", "Encerrar a carreira e ver o legado", "btn-secondary") + "</div></section>";
 }
-function nvLinha(cls, anos, cargo, sigla, cacife, frase, extra) {
-  return '<li class="nv-linha-tempo ' + cls + '"><span class="nv-anos">' + esc(anos) + '</span><span class="nv-corpo"><span class="nv-topo">' + esc(cargo) + (sigla ? " · " + esc(sigla) : "") +
-    (cacife !== null ? '<span class="nv-c">Cacife ' + cacife + "</span>" : "") + '</span><span class="nv-frase">' + esc(frase) + "</span>" + (extra || "") + "</span></li>";
+// D93 (ajuste): uma linha por ano, o ano atual no topo. A decisão do turno fica no primeiro ano dele.
+function nvEstado(cargo, posicaoId) {
+  if (posicaoId) return (posicaoPorId(posicaoId) || {}).tipo === "governamental" ? "Governando" : "Mandato em curso";
+  if (!cargo) return "Sem cargo";
+  return /PREFEITO$|GOVERNADOR$|PRESIDENTE$/.test(cargo) && cargo.indexOf("VICE_") !== 0 ? "Governando" : "Mandato em curso";
+}
+function nvTipoEleicao(a) { return (a - 2026) % 4 === 0 ? "geral" : "municipal"; }
+function nvDecisao(e, de, ate) { // decisões do turno: renúncia, nomeação ou momento, em uma frase
+  var dentro = function (x) { return x.ano >= de && x.ano < ate; }, l = [];
+  e.historico.filter(function (x) { return dentro(x) && x.tipo === "renuncia"; }).forEach(function (x) { l.push("Renunciou ao mandato de " + nvCargo(x.cargo).toLowerCase()); });
+  e.historico.filter(function (x) { return dentro(x) && x.tipo === "nomeacao" && x.acao === "aceita"; }).forEach(function (x) { l.push("Assumiu: " + (posicaoPorId(x.posicaoId) || { titulo: x.posicaoId }).titulo.toLowerCase()); });
+  if (!l.length) e.historico.filter(function (x) { return dentro(x) && x.tipo === "momento"; }).slice(-1).forEach(function (x) {
+    var m = nvMomento(x.momentoId), o = m && m.opcoes.filter(function (y) { return y.id === x.opcaoId; })[0];
+    if (o) l.push(o.texto);
+  });
+  return l[0] || "";
+}
+function nvEleicaoAno(e, a) {
+  var hs = e.historico.filter(function (x) { return x.ano === a && x.tipo === "eleicao" && x.votos !== null && x.votos !== undefined; });
+  if (!hs.length) return null;
+  return hs.map(function (x) { var c = nvCargo(x.cargo).toLowerCase();
+    return x.papel === "vice" ? (x.personagemEleito ? "Eleito vice para " + c : "Chapa derrotada para " + c) : x.personagemEleito ? "Eleito " + c + ", " + inteiro(x.votos) + " votos" : "Não eleito para " + c + ", " + x.posicao + "º lugar"; }).join(". ");
+}
+function nvLinha(cls, ano, cargo, sigla, cacife, frase, estilo) {
+  return '<li class="nv-linha-tempo ' + cls + '" data-ano="' + ano + '"' + (estilo ? ' style="' + estilo + '"' : "") + '><span class="nv-anos">' + ano + '</span><span class="nv-corpo"><span class="nv-topo">' + esc(cargo) + (sigla ? " · " + esc(sigla) : "") +
+    (cacife !== null ? '<span class="nv-c">Cacife ' + cacife + "</span>" : "") + '</span><span class="nv-frase">' + esc(frase) + "</span></span></li>";
 }
 function nvTempo(e) {
-  var n = M.Turno.ANOS[M.Turno.ritmo(e)], k = M.Turno.indice(e), a0 = M.Turno.anoInicial(e, k), anosTxt = function (a) { return n === 1 ? String(a) : a + " a " + (a + n - 1); };
-  var feitos = e.historico.filter(function (h) { return h.tipo === "turno"; }), ocultos = Math.max(0, feitos.length - 5);
-  var html = feitos.slice(ocultos).map(function (h) {
-    return nvLinha("is-feito", anosTxt(h.ano), h.posicaoId ? (posicaoPorId(h.posicaoId) || { titulo: "Nomeação" }).titulo : h.cargo ? nvCargo(h.cargo) : "Sem cargo", partido(h.partidoId).sigla, h.cacife, nvFrase(e, h));
-  }).join("");
-  var el = nvEleicoes(a0, n), atual = nv().fim ? "Carreira encerrada." : "Decisão de carreira...";
-  html += nvLinha("is-atual", anosTxt(a0), cargoAtual(e), partido(e.personagem.partidoId).sigla, M.Turno.cacife(e).total, atual, el.length ? '<span class="nv-eleicao">' + esc(el.join(" · ")) + "</span>" : "");
-  if (!nv().fim) for (var i = 1; i <= 3; i++) { var af = a0 + i * n, ef = nvEleicoes(af, n); html += nvLinha("is-futuro", anosTxt(af), "", "", null, ef.length ? ef.join(" · ") : "Sem eleição", ""); }
-  return '<section class="nv-tempo" aria-label="Linha do tempo">' + (ocultos ? '<p class="nv-ocultos">' + ocultos + " turnos anteriores no Histórico.</p>" : "") + '<ol class="nv-lista">' + html + "</ol></section>";
+  var n = M.Turno.ANOS[M.Turno.ritmo(e)], atual = e.tempo.ano, s = nv(), linhas = [];
+  var fotos = {}; e.historico.forEach(function (h) { if (h.tipo === "ano") fotos[h.ano] = h; });
+  var turnos = e.historico.filter(function (h) { return h.tipo === "turno"; });
+  turnos.forEach(function (h) { for (var a = h.ano; a < h.ano + h.anos; a++) if (!fotos[a]) fotos[a] = h; }); // carreiras antigas: o turno vale para os seus anos
+  var primeiro = Math.min.apply(null, [atual].concat(Object.keys(fotos).map(Number)));
+  for (var a = atual; a >= primeiro; a--) {
+    var ehAtual = a === atual, f = fotos[a], cargo, pos, sigla, cac;
+    if (ehAtual) { var m = mandatoAtual(e), nm = nomeacaoAtiva(e); cargo = m ? m.cargo : null; pos = nm ? nm.posicaoId : null; sigla = partido(e.personagem.partidoId).sigla; cac = M.Turno.cacife(e).total; }
+    else if (f) { cargo = f.cargo; pos = f.posicaoId; sigla = partido(f.partidoId).sigla; cac = f.cacife; }
+    else continue;
+    var inicioTurno = ((a - 2026) % n + n) % n === 0, partes = [], el = nvEleicaoAno(e, a);
+    if (el) partes.push(el);
+    else if (M.Carreira.tipoAno(a) === "eleitoral" && ehAtual) partes.push("Eleição " + nvTipoEleicao(a) + " " + a);
+    if (inicioTurno) { var d = nvDecisao(e, a, a + n); if (d) partes.push(d); }
+    if (ehAtual && !s.fim && !partes.length) partes.push("Decisão de carreira...");
+    if (ehAtual && s.fim) partes.push("Carreira encerrada");
+    if (!partes.length) partes.push(nvEstado(cargo, pos));
+    var i = linhas.length, op = i < 5 ? null : Math.max(0.25, 0.6 - (i - 5) * 0.05);
+    linhas.push(nvLinha((ehAtual ? "is-atual" : "is-feito") + (op ? " is-antiga" : ""), a, pos ? (posicaoPorId(pos) || { titulo: "Nomeação" }).titulo : cargo ? nvCargo(cargo) : "Sem cargo",
+      sigla, cac, partes.join(". ").replace(/\.$/, "") + ".", op ? "opacity:" + op.toFixed(2) : ""));
+  }
+  return '<section class="nv-tempo" aria-label="Linha do tempo, do ano atual para trás" tabindex="0"><ol class="nv-lista" reversed>' + linhas.join("") + "</ol></section>";
+}
+function nvProximaEleicao(e) {
+  var t = e.tempo, a = t.ano, ja = e.historico.some(function (x) { return x.tipo === "eleicao" && x.ano === a; });
+  if (!(M.Carreira.tipoAno(a) === "eleitoral" && !ja && /^J[1-5]$/.test(t.janela))) { a = a + 1; while (M.Carreira.tipoAno(a) !== "eleitoral") a++; }
+  return "Próxima eleição: " + a + ", " + nvTipoEleicao(a);
 }
 function nvRotulos(m, o) {
   var r = o.rotulos || {}, l = [];
@@ -5636,7 +5682,7 @@ function nvLegado(e) {
     vit.length + (vit.length === 1 ? " vitória em " : " vitórias em ") + eleicoes.length + (eleicoes.length === 1 ? " eleição" : " eleições") + ". Cacife máximo: " + max + ". " + partido(p.partidoId).sigla + ", " + nomeUnidade(p.municipioLocal) + ". DEMOGRACINHA.";
   return '<h2 class="nv-titulo" tabindex="-1">Legado</h2><div class="nv-legado" data-legado><p class="nv-legado-nome">' + esc(p.nome || "Sem nome") + "</p>" +
     '<p class="nv-texto">' + esc(cargos.length ? cargos.join(" · ") : "Nenhum mandato") + "</p>" +
-    '<dl class="nv-legado-n"><div><dt>Vitórias</dt><dd>' + vit.length + " de " + eleicoes.length + "</dd></div><div><dt>Cacife máximo</dt><dd>" + max + "</dd></div><div><dt>Turnos</dt><dd>" + turnos.length + "</dd></div></dl></div>" +
+    '<dl class="nv-legado-n"><div><dt>' + (vit.length === 1 ? "Vitória" : "Vitórias") + "</dt><dd>" + vit.length + " em " + eleicoes.length + (eleicoes.length === 1 ? " eleição" : " eleições") + "</dd></div><div><dt>Cacife máximo</dt><dd>" + max + "</dd></div><div><dt>Turnos</dt><dd>" + turnos.length + "</dd></div></dl></div>" +
     '<label class="sr-only" for="nv-legado-txt">Resumo para compartilhar</label><textarea id="nv-legado-txt" class="nv-legado-txt" readonly rows="3">' + esc(txt) + "</textarea>" +
     '<div class="btn-stack">' + botao("nv-copiar", "Copiar resumo", "btn-primary") + botao("nova", app.confirmarNova ? "Confirmar: apagar e começar outra" : "Nova carreira", "btn-secondary") + "</div>";
 }
