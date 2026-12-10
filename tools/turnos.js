@@ -64,7 +64,7 @@ function carreiraTurnos(ctx, semente, ritmo, anos, politica, observar) {
     const tu = dec.turno = dec.turno || {};
     if (p.tipo === "cronica" || p.tipo === "momento") e = M.Turno.resolver(e, dados, p.momento.id, escolha).estado;
     else if (p.tipo === "rotina") { dec.carta = escolha; tu.rotina = true; }
-    else if (p.tipo === "evento") { dec.eventos = dec.eventos || {}; dec.eventos[p.pendencia.id] = escolha; tu.rotina = true; }
+    else if (p.tipo === "evento") { dec.eventos = dec.eventos || {}; dec.eventos[p.pendencia.id] = escolha; tu[p.extra ? "eventoExtra" : "rotina"] = true; }
     else if (p.tipo === "desincompatibilizacao") { dec.desincompatibilizacao = escolha; if (escolha === "permanecer") tu.escolheuFicar = true; }
     else if (p.tipo === "janelaPartidaria") { if (escolha === "ficar") tu.ficarPartido = true; else dec.trocaPartido = escolha; }
     else if (p.tipo === "nomeacao") { const o = p.ofertas.filter((x) => x.id === escolha)[0]; if (o && o.extra) tu.nomearExtra = o.posicaoId; else if (escolha === "recusar") tu.recusouConvite = true; else dec.nomeacao = escolha; }

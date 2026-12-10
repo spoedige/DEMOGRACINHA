@@ -4504,8 +4504,10 @@ var Turno = (function () {
       if (inval.length) { inval.forEach(function (x) { delete dec.eventos[x.id]; }); p = pv(); }
       var abertos = p.eventos.filter(function (x) { return !Comum.proprio(dec.eventos, x.id); });
       // um acontecimento por turno vira momento (o primeiro ainda não mostrado); os demais seguem a regra de janela pulada
-      var mostrar = livre(e, "mx-rotina") && !tu.rotina ? abertos.filter(function (x) { return !jaVisto(e, "v-" + x.eventoId); })[0] : null;
-      if (mostrar) return fora({ pausa: { tipo: "evento", pendencia: mostrar } });
+      // acontecimento inédito na carreira aparece mesmo depois da rotina, no máximo um extra por turno (calibrar)
+      var extra = livre(e, "mx-evento") && !tu.eventoExtra, livreR = livre(e, "mx-rotina") && !tu.rotina;
+      var mostrar = livreR || extra ? abertos.filter(function (x) { return !jaVisto(e, "v-" + x.eventoId); })[0] : null;
+      if (mostrar) return fora({ pausa: { tipo: "evento", pendencia: mostrar, extra: !livreR } });
       abertos.forEach(function (x) {
         var ev = dados.eventos.filter(function (y) { return y.id === x.eventoId; })[0], ok = x.opcoes.map(function (o) { return o.id; });
         var ops = ev.opcoes.filter(function (o) { return ok.indexOf(o.id) >= 0; }).sort(function (a, b) { return soma(b) - soma(a) || (a.id < b.id ? -1 : 1); });
@@ -4613,6 +4615,7 @@ var Turno = (function () {
       e = r.resultado.estado; dec = {};
       if (convite) e.eventosRecentes["mx-nomeacao"] = t0;
       if (tt.rotina) e.eventosRecentes["mx-rotina"] = t0;
+      if (tt.eventoExtra) e.eventosRecentes["mx-evento"] = t0;
       if (e.tempo.ano !== t0.ano) registrarAno(e, t0.ano);
       oc.push({ ano: t0.ano, janela: t0.janela, itens: r.resultado.ocorrencias });
       if (inicioDoTurno(e)) { registrarTurno(e, anoInicial(e, k), anos(e)); return { estado: Carreira.validar(e), ocorrencias: oc, pausa: { tipo: "fimTurno" }, decisoes: {} }; }
@@ -5945,7 +5948,7 @@ function nvEscolher(b) {
     var tu = s.dec.turno = s.dec.turno || {}, of = p.ofertas.filter(function (x) { return x.id === v; })[0];
     if (v === "recusar") tu.recusouConvite = true; else if (of && of.extra) tu.nomearExtra = of.posicaoId; else s.dec.nomeacao = v;
   } else if (p.tipo === "rotina") { s.dec.carta = v; (s.dec.turno = s.dec.turno || {}).rotina = true; }
-  else if (p.tipo === "evento") { s.dec.eventos = s.dec.eventos || {}; s.dec.eventos[p.pendencia.id] = v; (s.dec.turno = s.dec.turno || {}).rotina = true; }
+  else if (p.tipo === "evento") { s.dec.eventos = s.dec.eventos || {}; s.dec.eventos[p.pendencia.id] = v; (s.dec.turno = s.dec.turno || {})[p.extra ? "eventoExtra" : "rotina"] = true; }
   else if (p.tipo === "desincompatibilizacao") { s.dec.desincompatibilizacao = v; if (v === "permanecer") (s.dec.turno = s.dec.turno || {}).escolheuFicar = true; }
   else if (p.tipo === "janelaPartidaria") { if (v === "ficar") (s.dec.turno = s.dec.turno || {}).ficarPartido = true; else s.dec.trocaPartido = v; }
   else if (p.tipo === "candidatura") s.dec.candidatura = v;
