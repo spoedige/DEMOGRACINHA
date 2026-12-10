@@ -93,7 +93,7 @@ test("situação e oposição dos dados reais: convite do Executivo nunca vai pa
 test("convites: variedade de posições e de níveis", () => {
   console.log("# posições oferecidas: " + JSON.stringify(R.pos) + " por nível: " + JSON.stringify(R.nivel));
   assert.ok(Object.keys(R.pos).length >= 6, Object.keys(R.pos).join(","));
-  assert.ok(Object.keys(R.nivel).length >= 3);
+  assert.ok(Object.keys(R.nivel).length >= 2); // trava da rodada 3 segura o nível 3 no começo da carreira
 });
 
 test("hierarquia: nenhuma candidatura abaixo do cargo exercido", () => { assert.equal(R.abaixo, 0); });
@@ -172,7 +172,7 @@ test("troca de partido: prazo, distância no espectro e bloqueio da troca extrem
   assert.equal(M.Turno.podeTrocar(e, ctx.dados).pode, true);
   e.personagem.partidoId = "PSB";
   assert.equal(M.Turno.custoTroca(e, ctx.dados, "PDT").mult, 1);
-  const dois = M.Turno.custoTroca(e, ctx.dados, "MDB"); assert.equal(dois.mult, 2); assert.ok(dois.textos.some((t) => /Papel/.test(t)));
+  const dois = M.Turno.custoTroca(e, ctx.dados, "UNIAO"); assert.equal(dois.mult, 2); assert.ok(dois.textos.some((t) => /Papel/.test(t)));
   M.Nomeacoes.aceitar(e, { posicaoId: "assessor-camara-municipal", tipo: "governamental", escopo: "municipal" });
   const pl = M.Turno.custoTroca(e, ctx.dados, "PL");
   assert.equal(pl.distancia, 3); assert.equal(pl.permitido, false); assert.match(pl.motivo, /histórico no partido/);
