@@ -29,7 +29,7 @@ function politicaPadrao(p) {
   if (p.tipo === "rotina") return p.cartas[0];
   if (p.tipo === "evento") return p.pendencia.opcoes[0].id;
   if (p.tipo === "desincompatibilizacao") return "sair";
-  if (p.tipo === "janelaPartidaria") return "ficar";
+  if (p.tipo === "janelaPartidaria" || p.tipo === "trocaPartido") return "ficar";
   const nivel = (o) => (o.tipo === "proporcional" ? 1 : 0) + 2 * (["VEREADOR", "PREFEITO", "DEPUTADO_ESTADUAL", "DEPUTADO_FEDERAL", "SENADOR", "GOVERNADOR", "PRESIDENTE"].indexOf(o.cargo.replace(/^VICE_/, "")));
   return p.ofertas.slice().sort((a, b) => (a.tipo === "proporcional" ? 0 : 1) - (b.tipo === "proporcional" ? 0 : 1) || nivel(b) - nivel(a) || (a.id < b.id ? -1 : 1))[0].id;
 }
@@ -57,7 +57,16 @@ function carreiraTurnos(ctx, semente, ritmo, anos, politica, observar) {
     if (observar) observar(e, r);
     const p = r.pausa;
     if (p.tipo === "fim") break;
-    if (p.tipo === "fimTurno") { turnos.push(nesta); nesta = 0; continue; }
+    if (p.tipo === "fimTurno") {
+      turnos.push(nesta); nesta = 0;
+      const pt = M.Turno.podeTrocar(e, dados); // botão "Mudar de partido": a política decide se usa
+      if (pt.pode) {
+        const ds = pt.partidos.filter((x) => M.Turno.custoTroca(e, dados, x).permitido).sort((a, b) => ((dados.forcaMunicipal || {})[b] || 0) - ((dados.forcaMunicipal || {})[a] || 0) || (a < b ? -1 : 1)).slice(0, 3);
+        const esc = ds.length ? decide({ tipo: "trocaPartido", destinos: ds }, e) : "ficar";
+        if (esc && esc !== "ficar") { dec.trocaPartido = esc; pausas.push({ tipo: "trocaPartido", id: null, ano: e.tempo.ano, janela: e.tempo.janela, escolha: esc, pausa: null }); }
+      }
+      continue;
+    }
     nesta++;
     const escolha = decide(p, e);
     pausas.push({ tipo: p.tipo, id: p.momento ? p.momento.id : p.tipo === "evento" ? p.pendencia.eventoId : null, ano: e.tempo.ano, janela: e.tempo.janela, escolha, pausa: p });
