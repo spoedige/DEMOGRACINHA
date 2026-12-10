@@ -5,7 +5,7 @@ Guia para quem trabalha neste repositório. Leia antes de qualquer alteração.
 ## Regras invioláveis
 
 1. **Nunca usar travessão** (" — ", "—" ou "–" como pontuação) em texto do jogo, da documentação, de commits ou de comentários. Use vírgula, dois-pontos, parênteses ou ponto. Hífen em palavras compostas e em intervalos "AAAA - AAAA" do resumo é permitido.
-2. Texto em português do Brasil, UTF-8, acentuação correta. Tom sério, sem sátira.
+2. Texto em português do Brasil, UTF-8, acentuação correta. Ironia leve nas micro-crônicas e nos comentários do mundo; ofertas, dilemas e tentações com texto sóbrio. Sem sátira de partido, sem pessoa ou político real, sem humor às custas de grupos (D93).
 3. Partidos, federações, municípios e instituições públicas reais (ministérios, secretarias, autarquias e estatais, como Embratur e BNDES). Pessoas, agentes, ocupantes de cargos e eventos fictícios. Nenhum nome ou rosto de pessoa real no jogo.
 4. Nunca inventar número oficial. Marcar "(a confirmar)" o que não foi verificado em fonte oficial e "(calibrar)" todo parâmetro de balanceamento.
 5. Não copiar código, texto ou imagem do Copero. copero-99-ovr não é referência.
@@ -34,7 +34,7 @@ Guia para quem trabalha neste repositório. Leia antes de qualquer alteração.
 | Decisões aprovadas | `docs/decisoes.md` |
 | Fontes, coleta e pipeline de dados | `docs/coleta-estatistica.md`, `docs/pipeline-dados.md`, `data/fontes.json` |
 
-Testes do pipeline de dados: `python3 -m unittest discover -s tests -v`, da raiz. Testes do motor: `node --test tests/motor/*.test.js`, da raiz. Simulação headless: `node tools/sim.js --cenario tools/cenarios/vereador.json` (ver `docs/especificacao-motor.md` 6.9). Testes de interface: `node --test tests/ui/*.test.js`, da raiz (Chromium a 360 px).
+Testes do pipeline de dados: `python3 -m unittest discover -s tests -v`, da raiz. Testes do motor: `node --test tests/motor/*.test.js`, da raiz. Simulação headless: `node tools/sim.js --cenario tools/cenarios/vereador.json` (ver `docs/especificacao-motor.md` 6.9). Testes de interface: `node --test tests/ui/*.test.js`, da raiz (Chromium a 360 px). Tela nova (D93): `public/index.html?novo=1`, seção `/* == TURNO == */` do motor e `data/catalogo/momentos.json`; turnos headless com `node tools/sim.js --turnos --n 30 --anos 30`.
 
 Para economizar contexto: leia só o documento da área da tarefa. Fonte única por regra: calendário e ritmos no `GDD.md`; regras legais em `docs/regras-e-mundo.md`; fórmulas em `docs/motor-eleitoral.md`. Outros documentos citam e não redefinem. O GDD é o índice.
 

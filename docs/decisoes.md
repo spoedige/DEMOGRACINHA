@@ -597,3 +597,14 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 4. Progressão: potencial por semente em quatro faixas; experiência e capacidade crescem com a prática; rede e poder institucional derivados; fase de carreira de 1 a 5 lida do histórico. Sem campo novo: o save continua na versão 7.
 5. Ações de bastidor liberadas por fase (`pool.faseMin`), não por idade.
 6. Fórmulas eleitorais inalteradas. Detalhes e números em `docs/PLANO-D92.md`.
+
+## D93. Reforma de ritmo, decisões e tela, Etapa A (protótipo), 10/12/2026
+
+1. Tela única atrás de `?novo=1`, desligada por padrão: cartão do personagem no topo, linha do tempo com uma linha por turno (futuras apagadas, eleições marcadas), painel com 2 ou 3 opções, carimbo "Apurando..." ou "Governando...", apuração por etapas e cartão de legado. Consultas (indicadores, partido, histórico, menu e save) numa gaveta aberta pelo cartão. Mesma identidade visual.
+2. Ritmo da tela nova é o tamanho do turno: Intenso 1 ano, Normal 2, Expresso 4. Fica na etiqueta `turno:<ritmo>`; o motor roda com todas as janelas manuais e a simulação é a mesma nos três (D75). Sem campo novo: save continua na versão 7.
+3. Turno: momento principal no ano sem eleição (ou um convite de nomeação no lugar dele, no máximo um por turno), janela de candidaturas em cada ano eleitoral e, às vezes, uma micro-crônica no início (35%, calibrar). Sem candidatura possível, entra uma oferta de bastidor ou um momento do catálogo. O resto da janela segue a regra de janela pulada; a mão de cartas joga a segura.
+4. Cacife (0 a 99) e Papel: leituras derivadas, só de leitura, em módulo isolado (`Motor.Turno`). Não entram em nenhuma fórmula de voto. Contradiz o pilar 9 do GDD (variável nova só com função nova) e a escolha de não ter número síntese: decisão pendente do autor.
+5. Hierarquia (A2b): com mandato em curso, nenhuma candidatura abaixo do cargo atual. Ofertas de bastidor com licença e com renúncia reais (Nomeacoes e encerramento do mandato). Alinhamento por esfera lido de `dados.governos`; sem dado, independente. Oposição não recebe secretaria.
+6. Momentos em `data/catalogo/momentos.json` (12 na Etapa A, 8 formatos). Chance em número só em aposta e tentação; demais efeitos em palavras. Cooldown por momento e por família; agendamento com dedupe por evento.
+7. Pesquisa de véspera na apuração: resultado do próprio motor com erro de amostra de 3 pontos (calibrar), em fluxo derivado.
+8. Tom: regra 2 do CLAUDE.md atualizada (ironia leve nas micro-crônicas).

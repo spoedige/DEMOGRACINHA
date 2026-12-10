@@ -8968,5 +8968,723 @@
    "papel": "Articulador de bastidores",
    "descricao": "Foi chefe de gabinete na Câmara e na Assembleia. Conhece os caminhos e cobra cada favor."
   }
+ ],
+ "momentos": [
+  {
+   "id": "janela-candidaturas",
+   "formato": "oferta",
+   "familia": "candidatura",
+   "gerado": "candidatura",
+   "titulo": "Janela de candidaturas",
+   "texto": "As convenções abrem a lista. Quem quer disputar precisa dizer agora, e o partido decide quem leva a vaga.",
+   "condicoes": {}
+  },
+  {
+   "id": "secretaria-com-licenca",
+   "formato": "oferta",
+   "familia": "bastidor",
+   "unico": false,
+   "cooldownTurnos": 3,
+   "titulo": "Convite para o secretariado",
+   "texto": "O governo do estado quer um deputado na Secretaria de Desenvolvimento Regional. Você se licencia e o suplente assume a cadeira.",
+   "condicoes": {
+    "ponto": "semCandidatura",
+    "mandato": "acimaMunicipal",
+    "semNomeacao": true,
+    "naoOposicao": "estadual",
+    "minCacife": 20
+   },
+   "opcoes": [
+    {
+     "id": "aceitar-licenca",
+     "texto": "Aceitar e pedir licença da cadeira",
+     "nomear": "secretario-estadual-desenvolvimento-regional",
+     "cacife": 4,
+     "rotulos": {
+      "ganho": "Máquina e obras para mostrar",
+      "custo": "O suplente ocupa seu espaço na bancada"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.06
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.04
+      }
+     ]
+    },
+    {
+     "id": "recusar-secretaria",
+     "texto": "Agradecer e ficar no mandato",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Sem mudança na bancada",
+      "custo": "O governo procura outro nome"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "estatal-com-renuncia",
+   "formato": "oferta",
+   "familia": "bastidor",
+   "unico": true,
+   "titulo": "Presidência de estatal",
+   "texto": "A Companhia de Habitação do estado precisa de presidente. O cargo não admite licença: só assume quem renunciar ao mandato.",
+   "condicoes": {
+    "ponto": "semCandidatura",
+    "mandato": "acimaMunicipal",
+    "semNomeacao": true,
+    "naoOposicao": "estadual",
+    "minCacife": 30
+   },
+   "opcoes": [
+    {
+     "id": "renunciar-e-assumir",
+     "texto": "Renunciar ao mandato e assumir a companhia",
+     "renunciar": true,
+     "nomear": "presidente-companhia-habitacao",
+     "cacife": 2,
+     "rotulos": {
+      "ganho": "Orçamento grande e obra com seu nome",
+      "custo": "Sem volta para a cadeira"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.08
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.08
+      }
+     ]
+    },
+    {
+     "id": "manter-mandato",
+     "texto": "Manter o mandato até o fim",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Continua com voto e tribuna",
+      "custo": "O governo lembra da recusa"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "racha-no-diretorio-municipal",
+   "formato": "dilema",
+   "familia": "partido",
+   "cooldownTurnos": 4,
+   "titulo": "Racha no diretório",
+   "texto": "Osvaldo quer mais um mandato na presidência do diretório. Um grupo novo, com metade dos filiados, quer tirar ele de lá.",
+   "condicoes": {
+    "teste": [
+     {
+      "alvo": "carreira.fase",
+      "op": "<=",
+      "valor": 3
+     }
+    ]
+   },
+   "opcoes": [
+    {
+     "id": "ficar-com-osvaldo",
+     "texto": "Ficar com Osvaldo e segurar a chapa dele",
+     "cacife": 1,
+     "rotulos": {
+      "ganho": "Osvaldo fica devendo",
+      "custo": "O grupo novo marca seu nome"
+     },
+     "relacoes": [
+      {
+       "pessoa": "padrinho",
+       "delta": 1
+      }
+     ],
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.04
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": -0.02
+      }
+     ]
+    },
+    {
+     "id": "ir-com-o-grupo-novo",
+     "texto": "Assinar a chapa do grupo novo",
+     "cacife": 2,
+     "rotulos": {
+      "ganho": "Espaço na nova direção, se ela vencer",
+      "custo": "Rompimento com Osvaldo"
+     },
+     "relacoes": [
+      {
+       "pessoa": "padrinho",
+       "delta": -2
+      }
+     ],
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.05
+      }
+     ]
+    },
+    {
+     "id": "nao-assinar-nada",
+     "texto": "Não assinar nenhuma chapa",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Ninguém te cobra agora",
+      "custo": "Os dois lados notam a ausência"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.01
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "live-microfone-aberto",
+   "formato": "aposta",
+   "familia": "cronica",
+   "titulo": "A live não tinha acabado",
+   "texto": "Você achou que a transmissão tinha terminado e comentou o corte de cabelo do prefeito. Trezentas pessoas ainda assistiam.",
+   "condicoes": {
+    "ponto": "cronica"
+   },
+   "opcoes": [
+    {
+     "id": "desculpa-ao-vivo",
+     "texto": "Voltar ao ar e pedir desculpa",
+     "rotulos": {
+      "ganho": "Pode parecer sincero",
+      "custo": "Mais um dia de assunto"
+     },
+     "risco": {
+      "chance": 0.7,
+      "bom": "passa como sinceridade",
+      "ruim": "vira figurinha nos grupos",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.local.notoriedade",
+        "delta": 0.006
+       },
+       {
+        "alvo": "indicadores.local.popularidade",
+        "delta": 0.003
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "indicadores.local.notoriedade",
+        "delta": 0.008
+       },
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.004
+       }
+      ],
+      "cacifeRuim": -2
+     }
+    },
+    {
+     "id": "foi-editado",
+     "texto": "Dizer que o vídeo foi editado",
+     "rotulos": {
+      "ganho": "Encerra o assunto se colar",
+      "custo": "Mentira com testemunha"
+     },
+     "risco": {
+      "chance": 0.5,
+      "bom": "a história cola",
+      "ruim": "alguém tem a gravação inteira",
+      "efeitosBom": [],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.credibilidade",
+        "delta": -0.05
+       },
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.006
+       }
+      ],
+      "cacifeRuim": -4
+     }
+    },
+    {
+     "id": "sumir-uma-semana",
+     "texto": "Sumir das redes por uma semana",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Sem risco",
+      "custo": "A oposição ocupa o espaço"
+     },
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": -0.003
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copa-de-formatura",
+   "formato": "aposta",
+   "familia": "cronica",
+   "titulo": "Paraninfo da formatura",
+   "texto": "A escola técnica te convidou para paraninfo. O discurso é amanhã, a copa de formatura tem 600 lugares e o microfone chia.",
+   "condicoes": {
+    "ponto": "cronica"
+   },
+   "opcoes": [
+    {
+     "id": "discurso-de-improviso",
+     "texto": "Falar de improviso, sem papel",
+     "rotulos": {
+      "ganho": "Momento para lembrar",
+      "custo": "Improviso nem sempre ajuda"
+     },
+     "risco": {
+      "chance": 0.55,
+      "bom": "aplauso de pé",
+      "ruim": "o microfone ganha a disputa",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.local.popularidade",
+        "delta": 0.006
+       },
+       {
+        "alvo": "base.local.forca",
+        "delta": 0.01
+       }
+      ],
+      "cacifeBom": 1,
+      "efeitosRuim": [
+       {
+        "alvo": "indicadores.local.notoriedade",
+        "delta": 0.002
+       }
+      ]
+     }
+    },
+    {
+     "id": "discurso-lido",
+     "texto": "Ler um discurso curto e sair cedo",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Cumpre o convite",
+      "custo": "Ninguém comenta"
+     },
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.002
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sindico-carro-de-som",
+   "formato": "aposta",
+   "familia": "cronica",
+   "titulo": "O síndico e o carro de som",
+   "texto": "O síndico do maior condomínio do bairro ameaça chamar a polícia por causa do carro de som. Ele também organiza a eleição do conselho do prédio.",
+   "condicoes": {
+    "ponto": "cronica"
+   },
+   "opcoes": [
+    {
+     "id": "subir-para-conversar",
+     "texto": "Subir e conversar com o síndico",
+     "rotulos": {
+      "ganho": "Pode virar aliado",
+      "custo": "Ele fala muito"
+     },
+     "risco": {
+      "chance": 0.6,
+      "bom": "ele libera o salão de festas para reunião",
+      "ruim": "uma hora de reclamações e nada",
+      "efeitosBom": [
+       {
+        "alvo": "base.local.forca",
+        "delta": 0.015
+       }
+      ],
+      "efeitosRuim": []
+     }
+    },
+    {
+     "id": "aumentar-o-som",
+     "texto": "Mandar aumentar o volume",
+     "rotulos": {
+      "ganho": "Rende vídeo engraçado",
+      "custo": "Vizinho irritado vota"
+     },
+     "risco": {
+      "chance": 0.3,
+      "bom": "o vídeo roda e o bairro ri junto",
+      "ruim": "abaixo-assinado contra você no grupo do prédio",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.local.notoriedade",
+        "delta": 0.008
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.006
+       }
+      ]
+     }
+    },
+    {
+     "id": "trocar-de-rua",
+     "texto": "Trocar de rua e seguir",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Sem confusão",
+      "custo": "Perde o condomínio hoje"
+     },
+     "efeitos": []
+    }
+   ]
+  },
+  {
+   "id": "relatoria-polemica",
+   "formato": "missao",
+   "familia": "mandato",
+   "cooldownTurnos": 2,
+   "titulo": "Relatoria que ninguém quer",
+   "texto": "O projeto que muda o horário do comércio está parado na comissão. O presidente oferece a relatoria a você.",
+   "condicoes": {
+    "mandato": "legislativo"
+   },
+   "opcoes": [
+    {
+     "id": "assumir-relatoria",
+     "texto": "Assumir a relatoria",
+     "cacife": 3,
+     "rotulos": {
+      "ganho": "Seu nome no projeto do ano",
+      "custo": "Comerciante e sindicato vão cobrar"
+     },
+     "agenda": {
+      "eventoId": "jornalista-recupera",
+      "emJanelas": 3,
+      "prob": 0.3
+     },
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.012
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.005
+      },
+      {
+       "alvo": "personagem.experiencia",
+       "delta": 0.2
+      }
+     ]
+    },
+    {
+     "id": "indicar-colega",
+     "texto": "Indicar um colega de bancada",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Colega fica devendo",
+      "custo": "Menos espaço na comissão"
+     },
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.03
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesma-vaga-que-renato",
+   "formato": "disputa",
+   "familia": "rival",
+   "cooldownTurnos": 3,
+   "titulo": "A mesma vaga",
+   "texto": "Renato também quer coordenar a campanha do partido na cidade. A executiva vai decidir no voto, na quinta-feira.",
+   "condicoes": {},
+   "opcoes": [
+    {
+     "id": "disputar-no-voto",
+     "texto": "Levar para o voto na executiva",
+     "rotulos": {
+      "ganho": "Coordenação e agenda do partido",
+      "custo": "Disputa parelha, quem perde sai menor"
+     },
+     "relacoes": [
+      {
+       "pessoa": "rival",
+       "delta": -1
+      }
+     ],
+     "risco": {
+      "chance": 0.5,
+      "bom": "a executiva fica com você",
+      "ruim": "Renato leva",
+      "efeitosBom": [
+       {
+        "alvo": "relacoes.cupula",
+        "delta": 0.05
+       },
+       {
+        "alvo": "grupo.influencia",
+        "delta": 0.03
+       }
+      ],
+      "cacifeBom": 3,
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.cupula",
+        "delta": -0.03
+       }
+      ],
+      "cacifeRuim": -2
+     }
+    },
+    {
+     "id": "ceder-com-acordo",
+     "texto": "Ceder em troca do apoio dele na próxima",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Renato fica devendo",
+      "custo": "Ele aparece mais por um ciclo"
+     },
+     "relacoes": [
+      {
+       "pessoa": "rival",
+       "delta": 1
+      }
+     ],
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.01
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso-de-gestao-publica",
+   "formato": "investimento",
+   "familia": "formacao",
+   "unico": true,
+   "titulo": "Especialização à noite",
+   "texto": "A universidade estadual abriu turma de gestão pública. São dois anos de aula à noite, três vezes por semana.",
+   "condicoes": {},
+   "opcoes": [
+    {
+     "id": "fazer-o-curso",
+     "texto": "Fazer o curso inteiro",
+     "rotulos": {
+      "ganho": "Preparo para cargo de gestão",
+      "custo": "Menos rua e menos reunião por um tempo"
+     },
+     "tags": [
+      "formacao:gestao-publica"
+     ],
+     "efeitos": [
+      {
+       "alvo": "personagem.experiencia",
+       "delta": 0.6
+      },
+      {
+       "alvo": "base.local.forca",
+       "delta": -0.02
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ]
+    },
+    {
+     "id": "ficar-na-rua",
+     "texto": "Deixar para depois",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Agenda livre",
+      "custo": "Sem mudança"
+     },
+     "efeitos": []
+    }
+   ]
+  },
+  {
+   "id": "grafica-sem-nota",
+   "formato": "tentacao",
+   "familia": "corrupcao",
+   "cooldownTurnos": 3,
+   "titulo": "Material pela metade",
+   "texto": "O dono da gráfica imprime todo o seu material pela metade do preço. A condição é não ter nota.",
+   "condicoes": {},
+   "opcoes": [
+    {
+     "id": "aceitar-sem-nota",
+     "texto": "Aceitar o desconto sem nota",
+     "corrupcao": 1,
+     "rotulos": {
+      "ganho": "Sobra dinheiro no caixa",
+      "custo": "O dono da gráfica sabe"
+     },
+     "efeitos": [
+      {
+       "alvo": "bolsos.caixaPessoal",
+       "delta": 150000
+      }
+     ],
+     "risco": {
+      "chance": 0.7,
+      "bom": "ninguém fica sabendo",
+      "ruim": "vira rumor no bairro",
+      "efeitosBom": [],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.credibilidade",
+        "delta": -0.04
+       },
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.005
+       }
+      ]
+     }
+    },
+    {
+     "id": "pagar-preco-cheio",
+     "texto": "Pagar o preço cheio, com nota",
+     "segura": true,
+     "rotulos": {
+      "ganho": "Conta limpa",
+      "custo": "Caixa mais curto"
+     },
+     "efeitos": [
+      {
+       "alvo": "bolsos.caixaPessoal",
+       "delta": -50000
+      }
+     ]
+    },
+    {
+     "id": "pedir-doacao-oficial",
+     "texto": "Pedir que ele faça uma doação oficial",
+     "rotulos": {
+      "ganho": "Ajuda declarada",
+      "custo": "Leva dois meses e ele pode desistir"
+     },
+     "efeitos": [
+      {
+       "alvo": "bolsos.caixaPessoal",
+       "delta": 50000
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.01
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pauta-do-bairro-ou-da-cidade",
+   "formato": "prioridade",
+   "familia": "mandato",
+   "cooldownTurnos": 2,
+   "titulo": "Onde pôr o tempo",
+   "texto": "O ano tem poucas semanas livres. Cida quer você nas reuniões do bairro, a bancada quer você nas comissões.",
+   "condicoes": {
+    "mandato": "qualquer"
+   },
+   "opcoes": [
+    {
+     "id": "priorizar-bairro",
+     "texto": "Priorizar o bairro e as associações",
+     "rotulos": {
+      "ganho": "Base mais firme",
+      "custo": "Menos peso na Casa"
+     },
+     "relacoes": [
+      {
+       "pessoa": "lideranca",
+       "delta": 1
+      }
+     ],
+     "efeitos": [
+      {
+       "alvo": "base.local.forca",
+       "delta": 0.03
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.03
+      }
+     ]
+    },
+    {
+     "id": "priorizar-comissoes",
+     "texto": "Priorizar comissões e bancada",
+     "rotulos": {
+      "ganho": "Mais influência no plenário",
+      "custo": "Cida sente falta"
+     },
+     "relacoes": [
+      {
+       "pessoa": "lideranca",
+       "delta": -1
+      }
+     ],
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.05
+      },
+      {
+       "alvo": "base.local.forca",
+       "delta": -0.02
+      }
+     ]
+    }
+   ]
+  }
  ]
 }
