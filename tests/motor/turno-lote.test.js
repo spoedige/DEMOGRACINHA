@@ -60,9 +60,11 @@ for (const r of RITMOS) for (let i = 0; i < N; i++) {
 
 test("cartas e acontecimentos antigos voltam como momentos: ao menos 70% de cada", () => {
   const cartas = ctx.cat.cartas.filter((c) => !c.segura).length, vistas = [...R.cartas].filter((c) => !seguras.has(c)).length;
-  console.log("# cartas " + vistas + "/" + cartas + ", acontecimentos " + R.eventos.size + "/" + ctx.cat.eventos.length);
+  // acontecimento de opção única não pede decisão: resolve sozinho e não conta como momento
+  const comEscolha = ctx.cat.eventos.filter((x) => x.opcoes.filter((o) => !o.exigeTag).length >= 2).length;
+  console.log("# cartas " + vistas + "/" + cartas + ", acontecimentos " + R.eventos.size + "/" + comEscolha + " com escolha (" + ctx.cat.eventos.length + " no catálogo)");
   assert.ok(vistas / cartas >= 0.7, "cartas " + vistas + "/" + cartas);
-  assert.ok(R.eventos.size / ctx.cat.eventos.length >= 0.7, "acontecimentos " + R.eventos.size);
+  assert.ok(R.eventos.size / comEscolha >= 0.7, "acontecimentos " + R.eventos.size + "/" + comEscolha);
 });
 
 test("repetição: crônica, tentação e disputa nunca repetem; maior repetição fora da carta segura", () => {
