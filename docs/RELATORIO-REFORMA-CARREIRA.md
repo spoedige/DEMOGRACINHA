@@ -1,0 +1,68 @@
+# Relatório da Reforma de Carreira do DEMOGRACINHA
+
+Este documento registra todas as correções, recalibrações e novos sistemas implementados na reforma do simulador político **DEMOGRACINHA**, inspirada no ritmo de carreira de tela única do Copero e adaptada à dinâmica política e eleitoral brasileira.
+
+## 1. Diagnóstico inicial e correções estruturais (Fase 1)
+
+### 1.1 Bugs corrigidos no motor e na interface
+- **Escolha de partido no Passo 4 (criação de personagem):** corrigido o bug em que selecionar manualmente um partido no Passo 4 era sobrescrito ao recarregar os dados reais da UF ou iniciar a partida. A seleção manual (`partidoManual`) agora é preservada inclusive após o carregamento assíncrono dos dados eleitorais do estado.
+- **Loop infinito de cargos de entrada (Assessoria):** corrigido o travamento em que o personagem recebia convites de nível 1 repetidamente sem conseguir subir para cargos de nível 2 a 5. Foram adicionados trava antirregressão para quem já atingiu nível 2+, intervalo de repetição de 4 anos para nível 1 e redução dos patamares de destravamento (`TRAVA` em `32`/`45` e `CACIFE_DEGRAU` em `0/18/28/40/52`).
+- **Mudança de domicílio eleitoral:** corrigida a ausência de inicialização de `base.municipios[dest.id]` ao trocar de cidade.
+- **Fundo Eleitoral (FEFC) na campanha:** `Candidatura.maquinaDe` passou a somar `bolsos.fundoCampanha` na mobilização real da campanha, além da distribuição dinâmica do FEFC em `J4` (respeitando partidos que não recebem fundo, como o `NOVO`, e partidos que caíram na cláusula de barreira).
+- **Fluxo de caixa pessoal e crescimento orgânico:** `Turno.manutencaoAnual` passou a creditar subsídio/renda anual determinística conforme o cargo ou função, evitando que o caixa pessoal zere automaticamente, e a gerar crescimento orgânico de `capitalEntrega` e conversão de notoriedade em popularidade durante mandatos com baixa rejeição.
+- **Texto e calendário:** corrigido `"credibilidade -"` para `"credibilidade cai"` em `Turno.custoTroca`; corrigida a duplicação de `"Agosto"` em `quando(t)` (`J5` agora exibe `"Setembro de AAAA"`); corrigido o rótulo de nomeações para `"Cargo de confiança"` / `"Atuação partidária"` (em vez de `"Mandato em curso"`); corrigida a pontuação dupla na linha do tempo (`"Decisão de carreira"`).
+- **Apuração de votos mais ágil:** reduzido o tempo de atraso da animação em `nvApuracao` para manter o ritmo fluido entre ciclos.
+- **Gating de evento fora de contexto:** em `data/catalogo/degrau-2.json`, o evento `proposta-de-grupo-de-interesse` passou a exigir `carreira.mandatosEletivos >= 1`, evitando propostas de emenda parlamentar para personagens sem mandato.
+
+### 1.2 Recalibração eleitoral por porte de município
+- **`data/catalogo/origens.json`:** `escalaPorte` recalibrado de `{ referencia: 2000, expoente: 0.6, piso: 0.05 }` para `{ referencia: 8000, expoente: 0.35, piso: 0.18 }`, reduzindo a punição excessiva sobre municípios médios, grandes e capitais.
+- **`Modelos.montar`:** rivais sintéticos na disputa de `VEREADOR` passaram a escalar suavemente conforme o eleitorado (`fpSint = Math.max(0.55, Math.pow(30000 / ctx.eleitorado, 0.18))`), refletindo o voto de nicho em grandes cidades.
+- **`Turno.apoioCampanha`:** reduzido `APOIO_REF` de `24` para `14`, viabilizando a primeira eleição proporcional quando o jogador investe em base e articulação.
+
+#### Resultado verificado em simulação de 16 anos (2026 a 2042, 4 portes de cidade)
+| Município | Eleitorado | Vitórias / Disputas | Cacife final | Trajetória observada |
+| :--- | :--- | :--- | :--- | :--- |
+| Passa e Fica (RN) | 10 mil | 4 / 7 | 41 | Progressão local consistente |
+| Barreiras (BA) | 107 mil | 4 / 8 | 55 | Ascensão municipal para estadual |
+| Feira de Santana (BA) | 427 mil | 4 / 8 | 49 | Competitividade em cidade grande |
+| São Paulo (SP) | 9,3 milhões | 4 / 6 | 45 | `VEREADOR x2 -> DEPUTADO_ESTADUAL x2` |
+
+## 2. Coalizões políticas, Situação/Oposição e Cláusula de Barreira viva (Fase 2)
+
+- **Coalizões em três blocos (`Turno.governosReais`):** o governo municipal, estadual e federal deixou de ser tratado como bloco de um único partido. A montagem agora forma coalizões realistas em três posições (`situacao`, `independente` e `oposicao`) com base no espectro partidário (`espectro.json`), renovadas a cada ciclo eleitoral.
+- **Cláusula de barreira em todas as eleições gerais (`Carreira.avancar` / `aplicarClausula`):** a avaliação passou a rodar em `2026, 2030, 2034, 2038...` (usando o patamar permanente de 2030 a partir de 2030).
+- **Reacomodação partidária (`Turno.reacomodarPartidos`):** partidos pequenos que não superam a cláusula de barreira podem ser incorporados por legendas maiores (até 2 por ciclo, com migração automática e justa causa sem perda de mandato se atingir o partido do jogador), e novas legendas fictícias (`NOVOS_PARTIDOS`) podem surgir periodicamente no tabuleiro nacional.
+- **Identidade visual dos partidos:** atualizadas as cores dos 29 partidos em `data/consolidado/partidos.json` e no JSON embutido em `public/index.html`, removendo rótulos congelados de `"em 2024"` nos painéis de mercado e candidatura.
+- **Aposentadoria voluntária:** `Turno.PAR.aposentadoriaVoluntaria = true`, permitindo que o jogador escolha quando encerrar a carreira, sem corte compulsório aos 75 anos.
+
+## 3. Tela única unificada, Mercado de Cidades e Bastidor ativo (Fase 3)
+
+- **Tela única como padrão em `/`:** a interface unificada estilo Copero passou a ser a entrada principal do jogo (`NOVO = true` por padrão), mantendo a tela antiga acessível por `?classico=1`.
+- **Cartão de carreira com identidade visual:** destaque de **Cacife (0 a 99)** com cinco faixas visuais (`tier-grafite`, `tier-bronze`, `tier-prata`, `tier-ouro`, `tier-real`), borda colorida na cor do partido atual, indicador de saúde, faixa de troféus de mandatos (`nvTrofeus`), quebra limpa das etiquetas no celular (sem rolagem horizontal) e barra direta de 3 botões (`Partido | Cidade | Bastidor`).
+- **Gaveta simplificada:** removidas duplicidades da gaveta (`Mudar de partido`, `Ritmo` conflitante e aba clássica embutida).
+- **Bastidor ativo (`Turno.jogadasBastidor` / `Turno.executarBastidor`):** 1 jogada estratégica por ciclo usando Cacife, caixa ou saúde:
+  - Limpas: *Pressionar a direção do partido*, *Apadrinhar aliado*, *Ofensiva de oposição contra o governo* (para oposição), *Pleitear espaço na coalizão* (para base/independentes) e *Tirar licença e cuidar da saúde*.
+  - Trilha do Vilão (`Arquivo Vermelho`): *Caixa 2 e esquema de bastidor* (+R\$ 80.000 imediatos com risco de investigação futura) e *Dossiê contra adversário / Articular blindagem na bancada* (reduz rejeição ou tenta arquivar investigação em curso).
+- **Mudança estratégica de domicílio (`Turno.podeMudarDomicilio` / `nvPainelDomicilio`):** botão `Cidade` no cartão principal com busca livre de municípios e 3 sugestões estratégicas (*Recomeço no interior*, *Subir de palco na UF* e *Outro estado*).
+  - **Fuga estratégica para município menor (`recomeco:interior`):** quando o jogador se muda para uma cidade significativamente menor, reduz a rejeição local pela metade, permitindo reconstruir a imagem após crises ou escândalos.
+
+## 4. Imprensa viva, 36 Momentos, Envelhecimento e Trilha do Vilão (Fase 4)
+
+- **Imprensa viva (`Turno.manchete`):** faixa editorial `.nv-imprensa` no topo do painel de decisão com três níveis de cobertura conforme o escopo do personagem (*Gazeta de \<Cidade\>*, *Diário do Estado* e *Bastidor Brasília*), reagindo a resultados eleitorais, incorporações/novos partidos, desgaste de saúde, oposição/situação e entradas no Arquivo Vermelho.
+- **Expansão do catálogo de momentos (`data/catalogo/momentos.json`):** ampliado de 12 para **36 momentos** distintos (sincronizados em `data/catalogo/catalogo-jogo.json` e `public/index.html`), cobrindo:
+  - CPIs e embates de oposição;
+  - entrevistas, vazamentos e crises de imprensa;
+  - tentações, dossiês e blindagens da trilha do vilão;
+  - disputas de liderança partidária e sucessão;
+  - lapsos de envelhecimento e saúde debilitada (`lapso-na-entrevista`, `pressao-alta-na-votacao`, `agenda-embaralhada`) para personagens idosos com saúde baixa;
+  - ajuste em `grafica-sem-nota` para ocorrer apenas em anos eleitorais.
+
+## 5. Títulos de carreira, Grau de Legado e Verificação (Fase 5)
+
+- **Títulos e Grau de Legado (`Turno.titulos` e `nvLegado`):** ao encerrar a carreira, o resumo exibe o grau final (`Discreta`, `Regional`, `Relevante`, `Destacada`, `Histórica`), até 3 títulos conquistados (como *O Presidente*, *O Governador*, *O Escalador*, *O Incombustível*, *O Fiel*, *O Andarilho*, *O Paraquedista*, *O Recomeço*, *O Persistente*, *O Articulador*) e o histórico colorido de passagens por partidos.
+- **Testes automatizados e verificação em navegador:**
+  - `node tools/catalogo.js --verificar`: aprovado sem erros.
+  - Verificação editorial (`CLAUDE.md`): zero ocorrências de travessão nos arquivos modificados.
+  - Suíte unitária do motor (`tests/motor/*.test.js`, incluindo novos testes em `tests/motor/turno.test.js` para Bastidor, Fuga para o Interior, Imprensa e Títulos): **276 testes executados, 276 aprovados, 0 falhas**.
+  - Testes de interface (`tests/ui/*.test.js`): atualizados para apontar os testes clássicos de regressão para `?classico=1` e `tests/ui/novo.test.js` para a tela unificada padrão `/`.
+  - Verificação ponta a ponta em navegador real na rota `/`: criação de personagem com escolha explícita de partido, carregamento da tela única sem barra `#abas`, funcionamento dos painéis `Partido`, `Cidade` e `Bastidor`, manchetes da `Imprensa`, avanço de múltiplos ciclos e zero erros de JavaScript.

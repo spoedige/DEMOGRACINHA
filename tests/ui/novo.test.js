@@ -88,7 +88,7 @@ async function passo(pg) { // escolhe a primeira opção da pausa, ou avança
 test("?novo=1: tela única com cartão, linha do tempo e decisão; joga vários turnos sem erro", { timeout: 120000 }, async () => {
   const nav = await chromium.launch();
   try {
-    const { pg, erros } = await abrir(nav, "?novo=1");
+    const { pg, erros } = await abrir(nav, "");
     assert.equal(await pg.isHidden("#abas"), true);                                  // sem barra de cinco abas
     assert.equal(await pg.isHidden("#hud"), true);
     assert.match(await pg.textContent("[data-cacife]"), /^\d{1,2}$/);

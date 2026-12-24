@@ -47,7 +47,7 @@
         { "id": "culpar-prefeitura", "texto": "Cobrar a prefeitura em público", "efeitos": [{ "alvo": "relacoes.executivo", "delta": -0.03 }, { "alvo": "indicadores.local.popularidade", "delta": 0.005 }] },
         {"id": "denunciar-sabotagem", "texto": "Denunciar sabotagem da prefeitura", "exigeTag": "estilo:combativo", "efeitos": [{"alvo": "relacoes.executivo", "delta": -0.04}, {"alvo": "indicadores.local.popularidade", "delta": 0.01}]}] },
     { "id": "proposta-de-grupo-de-interesse", "degrau": 2, "familia": "grupo-de-interesse", "titulo": "Proposta de um grupo de interesse", "texto": "O representante de uma empresa interessada no projeto procura você. Oferece apoio na próxima campanha se o texto mudar em alguns pontos.", "tipo": "atrasado",
-      "condicao": [{ "alvo": "personagem.statusJuridico", "op": "==", "valor": "regular" }],
+      "condicao": [{ "alvo": "personagem.statusJuridico", "op": "==", "valor": "regular" }, { "alvo": "carreira.mandatosEletivos", "op": ">=", "valor": 1 }],
       "opcoes": [{ "id": "recusar", "texto": "Recusar a proposta", "contencao": true, "efeitos": [{ "alvo": "relacoes.bancada", "delta": -0.01 }] },
         { "id": "aceitar", "texto": "Aceitar o acordo", "efeitos": [{ "alvo": "relacoes.bancada", "delta": 0.02 }, { "alvo": "indicadores.local.rejeicao", "delta": 0.01 }],
           "agendar": { "eventoId": "investigacao-do-acordo", "emJanelas": 3, "prob": 0.4 } }] },

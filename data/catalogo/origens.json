@@ -229,8 +229,8 @@
  },
  "escalaPorte": {
   "_nota": "Indicadores locais iniciais escalados pelo eleitorado do município: fator = min(1, (referencia / eleitorado) ^ expoente), com piso (calibrar).",
-  "referencia": 2000,
-  "expoente": 0.6,
-  "piso": 0.05
+  "referencia": 8000,
+  "expoente": 0.35,
+  "piso": 0.18
  }
 }

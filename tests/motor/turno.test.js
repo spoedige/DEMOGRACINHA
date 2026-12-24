@@ -29,9 +29,9 @@ test("turnos por carreira batem com o ritmo e nenhum turno fica sem decisão", (
   }
 });
 
-test("catálogo de momentos: 12 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
+test("catálogo de momentos: 36 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
   const ms = M.Turno.validarCatalogo(ctx.dados);
-  assert.equal(ms.length, 12);
+  assert.ok(ms.length >= 36);
   assert.deepEqual([...new Set(ms.map((m) => m.formato))].sort(), [...M.Turno.FORMATOS].sort());
   assert.ok(ms.filter((m) => m.formato === "aposta").length >= 2 && ms.filter((m) => m.formato === "oferta").length >= 2);
   assert.ok(ms.filter((m) => !m.gerado).every((m) => m.opcoes.some((o) => o.segura) || m.formato === "prioridade"));
@@ -42,16 +42,19 @@ test("catálogo de momentos: 12 momentos, 8 formatos, opções curtas, chance nu
 
 test("momento único não volta; momento de partido tem intervalo de 6 turnos; dedupe de agendamento", () => {
   let e = iniciar(ctx, "v1-COOL-3", "normal");
-  e.tempo = { ano: 2027, janela: "C1" };
+  e.tempo = { ano: 2028, janela: "J1" };
   const m = ctx.dados.momentos.find((x) => x.id === "grafica-sem-nota");
   assert.equal(m.unico, true);
   assert.ok(M.Turno.elegiveis(e, ctx.dados, "turno").some((x) => x.id === m.id));
   e = M.Turno.resolver(e, ctx.dados, m.id, "pagar-preco-cheio").estado;
-  const longe = JSON.parse(JSON.stringify(e)); longe.tempo = { ano: 2051, janela: "C1" };
+  const longe = JSON.parse(JSON.stringify(e)); longe.tempo = { ano: 2052, janela: "J1" };
   assert.ok(!M.Turno.elegiveis(longe, ctx.dados, "turno").some((x) => x.id === m.id), "tentação: uma vez por carreira");
   const r = ctx.dados.momentos.find((x) => x.id === "racha-no-diretorio-municipal");
   assert.equal(r.cooldownTurnos, 6);
-  const c = JSON.parse(JSON.stringify(e)); c.eventosRecentes["m-" + r.id] = { ano: 2027, janela: "C1" };
+  const c = JSON.parse(JSON.stringify(e));
+  // marca demais momentos do mesmo formato como vistos para isolar a regra de cooldown de 6 turnos
+  ctx.dados.momentos.filter((x) => x.formato === r.formato && x.id !== r.id).forEach((x) => { c.eventosRecentes["m-" + x.id] = { ano: 2026, janela: "C1" }; });
+  c.eventosRecentes["m-" + r.id] = { ano: 2027, janela: "C1" };
   c.tempo = { ano: 2037, janela: "C1" };
   assert.ok(!M.Turno.elegiveis(c, ctx.dados, "turno").some((x) => x.id === r.id), "dentro de 6 turnos");
   c.tempo = { ano: 2039, janela: "C1" };
@@ -103,3 +106,55 @@ test("licença e renúncia de verdade nas ofertas de bastidor", () => {
   assert.equal(r.cargos.nomeacoes[0].posicaoId, "presidente-companhia-habitacao");
   assert.ok(r.historico.some((h) => h.tipo === "renuncia"));
 });
+
+test("bastidor ativo: jogadas limpas, trilha do vilão e limite de uma jogada por turno", () => {
+  const e = iniciar(ctx, "v1-BAST-8", "normal");
+  e.relacoes.cupula = 0.6;
+  e.relacoes.bancada = 0.5;
+  e.relacoes.executivo = 0.5;
+  const jogs = M.Turno.jogadasBastidor(e, ctx.dados);
+  assert.ok(jogs.length >= 4, "deve listar jogadas de bastidor");
+  const caixa2 = jogs.find((j) => j.id === "caixa-dois-bastidor");
+  assert.ok(caixa2 && caixa2.vilao === true && caixa2.disponivel === true, "deve oferecer jogada de vilão disponível");
+  const res = M.Turno.executarBastidor(e, ctx.dados, "caixa-dois-bastidor");
+  assert.ok(res.estado.bolsos.caixaPessoal > e.bolsos.caixaPessoal, "caixa dois aumenta caixa");
+  assert.ok(res.estado.personagem.arquivoVermelho.some((x) => x.cartaId === "caixa-dois-bastidor"), "caixa dois registra no Arquivo Vermelho");
+  assert.equal(M.Turno.jogadasBastidor(res.estado, ctx.dados).filter((j) => j.disponivel).length, 0, "máximo de uma jogada disponível por turno");
+});
+
+test("mudança estratégica de domicílio: fuga para município menor reduz rejeição local pela metade", () => {
+  const e = iniciar(ctx, "v1-DOM-9", "normal");
+  e.tempo = { ano: 2028, janela: "J1" };
+  const orig = e.personagem.municipioLocal;
+  const uf = e.personagem.ufAtual;
+  e.indicadores.local.rejeicao = 0.5;
+  e.indicadores.estadual.rejeicao = 0.5;
+  const dadosDom = Object.assign({}, ctx.dados, {
+    trocaPartido: Object.assign({}, ctx.dados.trocaPartido, {
+      municipios: [{ id: orig, uf }, { id: "DEST001", uf }],
+    }),
+    eleitoradoPorMunicipio: { [orig]: 400000, DEST001: 10000 },
+  });
+  assert.equal(M.Turno.podeMudarDomicilio(e, dadosDom).pode, true);
+  M.Mudancas.aplicar(e, dadosDom, true, { domicilio: "DEST001" }, []);
+  assert.equal(e.personagem.municipioLocal, "DEST001");
+  assert.ok(e.base.municipios.DEST001, "deve inicializar base no município destino");
+  assert.ok(e.indicadores.local.rejeicao <= 0.26, "rejeição cai pela metade na fuga para o interior");
+  assert.ok(e.personagem.tags.includes("recomeco:interior"), "deve registrar tag de recomeço");
+});
+
+test("imprensa viva e títulos de carreira: manchete contextual e grau de legado", () => {
+  const e = iniciar(ctx, "v1-IMP-10", "normal");
+  const m = M.Turno.manchete(e, ctx.dados, "Passa e Fica", "MDB");
+  assert.ok(m && m.veiculo && m.texto, "manchete deve ter veículo e texto");
+  e.personagem.arquivoVermelho.push(
+    { cartaId: "a", nivel: 2, ano: 2027, janela: "C1" },
+    { cartaId: "b", nivel: 2, ano: 2029, janela: "C1" },
+    { cartaId: "c", nivel: 2, ano: 2031, janela: "C1" }
+  );
+  e.historico.push({ tipo: "eleicao", ano: 2028, cargo: "VEREADOR", votos: 1200, personagemEleito: true });
+  const t = M.Turno.titulos(e);
+  assert.ok(t && t.grau && Array.isArray(t.lista), "titulos deve retornar grau e lista");
+  assert.ok(t.lista.includes("O Incombustível"), "deve premiar sobrevivente com 3+ entradas no Arquivo Vermelho");
+});
+

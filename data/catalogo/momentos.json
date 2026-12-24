@@ -593,7 +593,15 @@
       "familia": "corrupcao",
       "titulo": "Material pela metade",
       "texto": "O dono da gráfica imprime todo o seu material pela metade do preço. A condição é não ter nota.",
-      "condicoes": {},
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "tempo.anoEleitoral",
+            "op": "==",
+            "valor": true
+          }
+        ]
+      },
       "opcoes": [
         {
           "id": "aceitar-sem-nota",
@@ -718,6 +726,1473 @@
             {
               "alvo": "base.local.forca",
               "delta": -0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpi-no-plenario",
+      "formato": "dilema",
+      "familia": "oposicao",
+      "cooldownTurnos": 5,
+      "titulo": "Assinaturas para uma CPI",
+      "texto": "A oposição colhe assinaturas para investigar contratos do Executivo. Seu nome pode virar manchete ou fechar portas no governo.",
+      "condicoes": {
+        "mandato": "legislativo"
+      },
+      "opcoes": [
+        {
+          "id": "assinar-cpi",
+          "texto": "Assinar e liderar a cobrança na tribuna",
+          "cacife": 3,
+          "rotulos": {
+            "ganho": "Holofote e apoio nas ruas",
+            "custo": "Rompe de vez com o governo"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.025
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.015
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": -0.08
+            }
+          ]
+        },
+        {
+          "id": "negociar-saida",
+          "texto": "Exigir explicações técnicas antes de assinar",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Mantém diálogo com os dois lados",
+            "custo": "Menos repercussão imediata"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.02
+            }
+          ]
+        },
+        {
+          "id": "barrar-cpi",
+          "texto": "Ajudar a base a esvaziar o pedido",
+          "cacife": 1,
+          "rotulos": {
+            "ganho": "Governo e bancada agradecem",
+            "custo": "Imprensa e eleitor cobram"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.executivo",
+              "delta": 0.07
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.015
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tarifa-de-onibus",
+      "formato": "dilema",
+      "familia": "territorio",
+      "cooldownTurnos": 5,
+      "titulo": "Reajuste na tarifa de ônibus",
+      "texto": "A passagem sobe na segunda-feira e os terminais amanhecem lotados de protesto. A cidade quer saber de que lado você está.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": "<=",
+            "valor": 3
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "ir-protesto",
+          "texto": "Ir ao terminal e puxar discurso contra o aumento",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Ganha rua e manchete local",
+            "custo": "Atrito direto com a prefeitura"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.015
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": -0.05
+            }
+          ]
+        },
+        {
+          "id": "propor-estudo",
+          "texto": "Publicar planilha propondo subsídio gradual",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Postura responsável e credibilidade",
+            "custo": "Pouco barulho nas redes"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obra-parada-hospital",
+      "formato": "missao",
+      "familia": "mandato",
+      "cooldownTurnos": 5,
+      "titulo": "Obra parada no hospital",
+      "texto": "A reforma do pronto-socorro travou por falta de repasse e virou assunto em toda a região. Você pode assumir a cobrança.",
+      "condicoes": {
+        "mandato": "qualquer"
+      },
+      "opcoes": [
+        {
+          "id": "puxar-mutirao-verba",
+          "texto": "Articular emendas e cobrar cronograma público",
+          "cacife": 3,
+          "rotulos": {
+            "ganho": "Entrega concreta e popularidade",
+            "custo": "Desgaste se atrasar de novo"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.025
+            },
+            {
+              "alvo": "personagem.saude",
+              "delta": -0.03
+            }
+          ]
+        },
+        {
+          "id": "cobrar-por-oficio",
+          "texto": "Enviar ofício formal e acompanhar à distância",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Sem risco de desgaste pessoal",
+            "custo": "Impacto pequeno no bairro"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entrevista-ao-vivo-dura",
+      "formato": "aposta",
+      "familia": "imprensa",
+      "unico": true,
+      "titulo": "Pergunta-armadilha ao vivo",
+      "texto": "No jornal do meio-dia, o apresentador puxa uma fala antiga sua ao vivo. Lúcia Prado acompanha a repercussão direto da redação.",
+      "condicoes": {
+        "ponto": "cronica"
+      },
+      "opcoes": [
+        {
+          "id": "rebater-firme",
+          "texto": "Rebater firme e virar o jogo no estúdio",
+          "rotulos": {
+            "ganho": "Pode viralizar a seu favor",
+            "custo": "Se perder a calma, vira meme"
+          },
+          "risco": {
+            "chance": 0.55,
+            "bom": "o corte viraliza e rende aplausos",
+            "ruim": "você se enrola e a rejeição dispara",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.local.notoriedade",
+                "delta": 0.03
+              },
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.02
+              }
+            ],
+            "cacifeBom": 3,
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.02
+              }
+            ],
+            "cacifeRuim": -2
+          }
+        },
+        {
+          "id": "responder-sereno",
+          "texto": "Responder curto e mudar para suas entregas",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Sai inteiro da entrevista",
+            "custo": "Não gera grande destaque"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.015
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viral-no-mercado",
+      "formato": "aposta",
+      "familia": "cronica",
+      "unico": true,
+      "titulo": "Vídeo na feira viraliza",
+      "texto": "Um feirante gravou você discutindo o preço do tomate e o vídeo passou de cem mil visualizações em poucas horas.",
+      "condicoes": {
+        "ponto": "cronica"
+      },
+      "opcoes": [
+        {
+          "id": "surfar-viral",
+          "texto": "Gravar sequência visitando outros mercados",
+          "rotulos": {
+            "ganho": "Dispara o alcance na cidade",
+            "custo": "Pode parecer oportunismo"
+          },
+          "risco": {
+            "chance": 0.65,
+            "bom": "a série emplaca e multiplica seguidores",
+            "ruim": "adversários ironizam a encenação",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.local.notoriedade",
+                "delta": 0.03
+              },
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.018
+              }
+            ],
+            "cacifeBom": 2,
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.012
+              }
+            ],
+            "cacifeRuim": -1
+          }
+        },
+        {
+          "id": "deixar-organico",
+          "texto": "Agradecer o feirante e não forçar a barra",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Imagem autêntica preservada",
+            "custo": "Onda esfria em dois dias"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.008
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coluna-bastidores-brasilia",
+      "formato": "dilema",
+      "familia": "imprensa",
+      "cooldownTurnos": 5,
+      "titulo": "Off para a coluna política",
+      "texto": "Lúcia Prado quer confirmar um racha na bancada antes de fechar a edição. Se você confirmar em off, ganha espaço garantido.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 2
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "vazar-em-off",
+          "texto": "Confirmar os bastidores em off para a coluna",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Imprensa vira aliada e seu nome cresce",
+            "custo": "Se desconfiarem, a bancada cobra"
+          },
+          "relacoes": [
+            {
+              "pessoa": "jornalista",
+              "delta": 2
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "relacoes.bancada",
+              "delta": -0.04
+            }
+          ]
+        },
+        {
+          "id": "manter-sigilo",
+          "texto": "Dizer que só fala em público sobre a bancada",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Confiança intacta entre colegas",
+            "custo": "Outro nome ganha a manchete"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empreiteira-oferece-atalho",
+      "formato": "tentacao",
+      "familia": "corrupcao",
+      "unico": true,
+      "titulo": "Proposta fora do contrato",
+      "texto": "O diretor de uma construtora oferece reforçar sua pré-campanha por fora em troca de agilizar aditivos de uma obra pública.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 2
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "aceitar-construtora",
+          "texto": "Aceitar o reforço por fora",
+          "corrupcao": 2,
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "+R$ 120.000 em caixa imediatamente",
+            "custo": "Marca pesada no Arquivo Vermelho"
+          },
+          "efeitos": [
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": 12000000
+            }
+          ],
+          "risco": {
+            "chance": 0.65,
+            "bom": "o acerto passa longe dos radares",
+            "ruim": "o boato vaza e a imprensa fareja",
+            "efeitosBom": [],
+            "efeitosRuim": [
+              {
+                "alvo": "relacoes.credibilidade",
+                "delta": -0.06
+              },
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.02
+              }
+            ],
+            "cacifeRuim": -4
+          }
+        },
+        {
+          "id": "recusar-construtora",
+          "texto": "Recusar e exigir tudo dentro do edital",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Ficha limpa e credibilidade em alta",
+            "custo": "Caixa continua apertado"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emenda-sem-carimbo",
+      "formato": "tentacao",
+      "familia": "corrupcao",
+      "unico": true,
+      "titulo": "Emenda para entidade amiga",
+      "texto": "Um operador político sugere direcionar sua emenda para uma associação ligada a aliados, com retorno garantido em estrutura eleitoral.",
+      "condicoes": {
+        "mandato": "legislativo"
+      },
+      "opcoes": [
+        {
+          "id": "direcionar-emenda",
+          "texto": "Assinar o repasse e colher a estrutura",
+          "corrupcao": 2,
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Base local e grupo político saltam",
+            "custo": "Risco alto de investigação futura"
+          },
+          "efeitos": [
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.06
+            },
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.05
+            }
+          ],
+          "risco": {
+            "chance": 0.6,
+            "bom": "a entrega rende votos sem alarde",
+            "ruim": "tribunal de contas abre apuração",
+            "efeitosBom": [],
+            "efeitosRuim": [
+              {
+                "alvo": "relacoes.credibilidade",
+                "delta": -0.05
+              },
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.015
+              }
+            ],
+            "cacifeRuim": -3
+          }
+        },
+        {
+          "id": "enviar-para-saude",
+          "texto": "Destinar a verba direto ao fundo municipal",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Transparência total",
+            "custo": "Menos retorno imediato para seu grupo"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rachadinha-no-gabinete",
+      "formato": "tentacao",
+      "familia": "corrupcao",
+      "unico": true,
+      "titulo": "Vaquinha no gabinete",
+      "texto": "Um assessor de confiança sugere cobrar parte do salário da equipe para manter um caixa fixo de rua durante o mandato.",
+      "condicoes": {
+        "mandato": "qualquer"
+      },
+      "opcoes": [
+        {
+          "id": "autorizar-vaquinha",
+          "texto": "Autorizar o esquema em silêncio",
+          "corrupcao": 3,
+          "rotulos": {
+            "ganho": "+R$ 90.000 no caixa pessoal",
+            "custo": "Bomba-relógio no Arquivo Vermelho"
+          },
+          "efeitos": [
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": 9000000
+            }
+          ],
+          "risco": {
+            "chance": 0.55,
+            "bom": "a equipe mantém segredo por enquanto",
+            "ruim": "ex-assessor procura a imprensa",
+            "efeitosBom": [],
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.03
+              },
+              {
+                "alvo": "relacoes.credibilidade",
+                "delta": -0.08
+              }
+            ],
+            "cacifeRuim": -5
+          }
+        },
+        {
+          "id": "cortar-na-raiz",
+          "texto": "Proibir na hora e advertir o assessor",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Mandato blindado contra escândalo",
+            "custo": "Sem verba extra para a rua"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acordo-para-abafar-cpi",
+      "formato": "dilema",
+      "familia": "bastidor",
+      "cooldownTurnos": 6,
+      "titulo": "Troca de blindagem no plenário",
+      "texto": "Líderes influentes oferecem blindar seu grupo numa apuração se você entregar um voto impopular no projeto da semana.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "personagem.arquivoVermelho.length",
+            "op": ">=",
+            "valor": 1
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "fechar-blindagem",
+          "texto": "Entregar o voto em troca da blindagem",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Ganha proteção pesada na bancada",
+            "custo": "Rejeição sobe nas redes"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.08
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.05
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.015
+            }
+          ]
+        },
+        {
+          "id": "votar-contra-acordo",
+          "texto": "Recusar a troca e enfrentar o desgaste",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Discurso limpo preservado",
+            "custo": "Fica mais exposto a rivais"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.03
+            },
+            {
+              "alvo": "relacoes.bancada",
+              "delta": -0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lideranca-de-bancada",
+      "formato": "disputa",
+      "familia": "mandato",
+      "unico": true,
+      "titulo": "Disputa pela liderança da bancada",
+      "texto": "A liderança da bancada ficou vaga e seu nome apareceu nas rodas de conversa. Quem lidera negocia direto com o Executivo.",
+      "condicoes": {
+        "mandato": "legislativo",
+        "minCacife": 30
+      },
+      "opcoes": [
+        {
+          "id": "disputar-lideranca",
+          "texto": "Lançar seu nome e pedir voto aos colegas",
+          "rotulos": {
+            "ganho": "Salto de Cacife e acesso ao governo",
+            "custo": "Derrota expõe falta de apoio"
+          },
+          "risco": {
+            "chance": 0.55,
+            "bom": "você assume a liderança da bancada",
+            "ruim": "a maioria fecha com outro deputado",
+            "efeitosBom": [
+              {
+                "alvo": "relacoes.bancada",
+                "delta": 0.1
+              },
+              {
+                "alvo": "relacoes.executivo",
+                "delta": 0.06
+              }
+            ],
+            "cacifeBom": 5,
+            "efeitosRuim": [
+              {
+                "alvo": "relacoes.bancada",
+                "delta": -0.04
+              }
+            ],
+            "cacifeRuim": -2
+          }
+        },
+        {
+          "id": "apoiar-colega-lider",
+          "texto": "Apoiar o favorito em troca de uma comissão",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Aliado forte sem desgaste",
+            "custo": "Fica como coadjuvante no plenário"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.04
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frente-de-prefeitos",
+      "formato": "missao",
+      "familia": "territorio",
+      "cooldownTurnos": 5,
+      "titulo": "Caravana com prefeitos do interior",
+      "texto": "Prefeitos de oito cidades da região querem que você leve a pauta de estradas e saúde ao governo do estado.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 3
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "liderar-frente-prefeitos",
+          "texto": "Encabeçar a comitiva e rodar a região",
+          "cacife": 4,
+          "rotulos": {
+            "ganho": "Projeção estadual e rede de prefeitos",
+            "custo": "Custa R$ 20.000 e exige fôlego"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.035
+            },
+            {
+              "alvo": "indicadores.estadual.popularidade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.05
+            },
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": -2000000
+            }
+          ]
+        },
+        {
+          "id": "enviar-representante",
+          "texto": "Mandar um assessor e assinar a carta",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Sem custo de caixa nem saúde",
+            "custo": "Outro político vira o porta-voz"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.006
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "articulacao-em-brasilia",
+      "formato": "missao",
+      "familia": "nacional",
+      "cooldownTurnos": 5,
+      "titulo": "Mesa fechada em Brasília",
+      "texto": "A cúpula nacional do partido convida você para a negociação do pacote econômico no Congresso. Os jornais de Brasília observam.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 4
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "entrar-na-mesa",
+          "texto": "Assumir papel central na negociação",
+          "cacife": 5,
+          "rotulos": {
+            "ganho": "Visibilidade nacional e peso na cúpula",
+            "custo": "Alta exposição se o acordo azedar"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.nacional.notoriedade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.nacional.popularidade",
+              "delta": 0.02
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.06
+            }
+          ]
+        },
+        {
+          "id": "acompanhar-discreto",
+          "texto": "Acompanhar nos bastidores sem ir às câmeras",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Mantém rede sem risco nacional",
+            "custo": "Pouco ganho de imagem pública"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disputa-executiva-estadual",
+      "formato": "disputa",
+      "familia": "partido",
+      "unico": true,
+      "titulo": "Comando do diretório estadual",
+      "texto": "Renato Faria articula para controlar o diretório estadual e decidir quem recebe Fundo Eleitoral. Você tem base para enfrentá-lo.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 3
+          }
+        ],
+        "minCacife": 32
+      },
+      "opcoes": [
+        {
+          "id": "chapa-estadual",
+          "texto": "Montar chapa própria contra Renato",
+          "rotulos": {
+            "ganho": "Controle real do partido no estado",
+            "custo": "Racha pesado se perder a eleição"
+          },
+          "relacoes": [
+            {
+              "pessoa": "rival",
+              "delta": -2
+            }
+          ],
+          "risco": {
+            "chance": 0.5,
+            "bom": "sua chapa vence e você manda no estado",
+            "ruim": "Renato vence e reduz seu espaço",
+            "efeitosBom": [
+              {
+                "alvo": "relacoes.cupula",
+                "delta": 0.14
+              },
+              {
+                "alvo": "grupo.influencia",
+                "delta": 0.08
+              }
+            ],
+            "cacifeBom": 6,
+            "efeitosRuim": [
+              {
+                "alvo": "relacoes.cupula",
+                "delta": -0.07
+              }
+            ],
+            "cacifeRuim": -3
+          }
+        },
+        {
+          "id": "compor-estadual",
+          "texto": "Negociar a vice-presidência sem confronto",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Garante legenda e fundo sem guerra",
+            "custo": "Renato segue dando as cartas"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lapso-na-entrevista",
+      "formato": "aposta",
+      "familia": "saude",
+      "unico": true,
+      "titulo": "Lapso ao vivo por cansaço",
+      "texto": "Depois de semanas sem descanso, você troca o nome do bairro e esquece o número do próprio projeto ao vivo na rádio.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "personagem.saude",
+            "op": "<=",
+            "valor": 0.65
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "rir-do-lapso",
+          "texto": "Rir do próprio cansaço e seguir falando",
+          "rotulos": {
+            "ganho": "Pode humanizar sua imagem",
+            "custo": "Adversários podem questionar seu vigor"
+          },
+          "risco": {
+            "chance": 0.55,
+            "bom": "o público acha simpático e vira página",
+            "ruim": "o corte roda com comentários sobre sua saúde",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.008
+              }
+            ],
+            "cacifeBom": 1,
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.015
+              }
+            ],
+            "cacifeRuim": -3
+          }
+        },
+        {
+          "id": "encerrar-entrevista",
+          "texto": "Pedir desculpas, encerrar e descansar",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Recupera saúde e evita outro tropeço",
+            "custo": "Clima estranho no estúdio"
+          },
+          "efeitos": [
+            {
+              "alvo": "personagem.saude",
+              "delta": 0.12
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.005
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pressao-alta-na-votacao",
+      "formato": "dilema",
+      "familia": "saude",
+      "cooldownTurnos": 4,
+      "titulo": "Mal-estar antes da votação",
+      "texto": "Sua pressão sobe na véspera de uma sessão importante. O médico recomenda repouso imediato, mas a bancada conta com sua presença.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "personagem.saude",
+            "op": "<=",
+            "valor": 0.55
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "ir-mesmo-cansado",
+          "texto": "Ignorar o médico e comparecer à sessão",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Cumpre o compromisso com a bancada",
+            "custo": "Saúde despenca e risco de crise"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.05
+            },
+            {
+              "alvo": "personagem.saude",
+              "delta": -0.14
+            }
+          ]
+        },
+        {
+          "id": "delegar-e-repousar",
+          "texto": "Afastar-se por uma semana e delegar",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Recupera +18% de saúde",
+            "custo": "Aliados ocupam o seu espaço"
+          },
+          "efeitos": [
+            {
+              "alvo": "personagem.saude",
+              "delta": 0.18
+            },
+            {
+              "alvo": "relacoes.bancada",
+              "delta": -0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agenda-embaralhada",
+      "formato": "prioridade",
+      "familia": "saude",
+      "cooldownTurnos": 4,
+      "titulo": "Agenda embaralhada",
+      "texto": "O ritmo pesado cobrou a conta: você marcou dois encontros cruciais no mesmo horário e só consegue ir a um deles.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "personagem.saude",
+            "op": "<=",
+            "valor": 0.65
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "ir-ao-comicio",
+          "texto": "Ir ao encontro popular no bairro",
+          "rotulos": {
+            "ganho": "Mantém a rua aquecida",
+            "custo": "A cúpula do partido estranha o bolo"
+          },
+          "efeitos": [
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.025
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": -0.03
+            },
+            {
+              "alvo": "personagem.saude",
+              "delta": -0.03
+            }
+          ]
+        },
+        {
+          "id": "ir-a-cupula",
+          "texto": "Ir à reunião fechada do partido",
+          "rotulos": {
+            "ganho": "Acalma os dirigentes",
+            "custo": "Lideranças locais reclamam da ausência"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.03
+            },
+            {
+              "alvo": "base.local.forca",
+              "delta": -0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sucessao-do-grupo",
+      "formato": "investimento",
+      "familia": "legado",
+      "unico": true,
+      "titulo": "Formar um sucessor político",
+      "texto": "Uma jovem liderança do seu grupo tem carisma e pode herdar parte da sua base. Investir nela agora fortalece seu legado.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 3
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "apadrinhar-sucessor",
+          "texto": "Dividir palanque e bancar a formação dela",
+          "cacife": 3,
+          "rotulos": {
+            "ganho": "Grupo político dispara e base dura mais",
+            "custo": "Divide parte dos holofotes"
+          },
+          "efeitos": [
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.1
+            },
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.04
+            },
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": -1000000
+            }
+          ]
+        },
+        {
+          "id": "guardar-espaco",
+          "texto": "Manter todo o protagonismo com você",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Sem concorrência interna",
+            "custo": "Grupo não se renova"
+          },
+          "efeitos": []
+        }
+      ]
+    },
+    {
+      "id": "cida-pede-socorro-bairro",
+      "formato": "dilema",
+      "familia": "relacoes",
+      "cooldownTurnos": 5,
+      "titulo": "Cida cobra posição sobre o posto",
+      "texto": "Cida Ramos avisa que a prefeitura quer fechar o posto de saúde do bairro à noite. Ela quer você na linha de frente amanhã cedo.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": "<=",
+            "valor": 3
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "fechar-com-cida",
+          "texto": "Ir com Cida e comprar a briga pelo posto",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Base local e Cida fecham com você",
+            "custo": "Atrito direto com o Executivo"
+          },
+          "relacoes": [
+            {
+              "pessoa": "lideranca",
+              "delta": 2
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.035
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.015
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": -0.04
+            }
+          ]
+        },
+        {
+          "id": "mediar-com-secretaria",
+          "texto": "Tentar acordo nos bastidores com a secretaria",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Sem desgaste com a prefeitura",
+            "custo": "Cida esperava mais firmeza"
+          },
+          "relacoes": [
+            {
+              "pessoa": "lideranca",
+              "delta": -1
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "relacoes.executivo",
+              "delta": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jairo-propoe-frente-ampla",
+      "formato": "dilema",
+      "familia": "articulador",
+      "cooldownTurnos": 6,
+      "titulo": "Jairo propõe aliança improvável",
+      "texto": "Jairo Mendes traz uma costura ousada: juntar dois campos rivais em torno de uma pauta comum para destravar verbas no estado.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 3
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "entrar-na-frente",
+          "texto": "Assinar a costura de Jairo",
+          "cacife": 3,
+          "rotulos": {
+            "ganho": "Força institucional e entregas",
+            "custo": "Base mais fiel estranha a aliança"
+          },
+          "relacoes": [
+            {
+              "pessoa": "articulador",
+              "delta": 2
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.06
+            },
+            {
+              "alvo": "bolsos.capitalEntrega",
+              "delta": 2
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.01
+            }
+          ]
+        },
+        {
+          "id": "ficar-no-campo",
+          "texto": "Manter coerência e ficar de fora",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Credibilidade intacta com a base",
+            "custo": "Perde espaço na negociação"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osvaldo-passa-o-bastao",
+      "formato": "investimento",
+      "familia": "padrinho",
+      "unico": true,
+      "titulo": "Osvaldo oferece a rede de cabos",
+      "texto": "Osvaldo Teixeira fala em reduzir o ritmo e sugere passar a agenda de lideranças dele para você, em troca de espaço para o grupo dele.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 2
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "herdar-rede-osvaldo",
+          "texto": "Aceitar o acordo e absorver a rede dele",
+          "cacife": 3,
+          "rotulos": {
+            "ganho": "Salto grande em base local e grupo",
+            "custo": "Credibilidade cai um pouco pelo acerto"
+          },
+          "relacoes": [
+            {
+              "pessoa": "padrinho",
+              "delta": 2
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "base.local.forca",
+              "delta": 0.06
+            },
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.05
+            },
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": -0.03
+            }
+          ]
+        },
+        {
+          "id": "construir-sozinho",
+          "texto": "Agradecer e manter independência total",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Autonomia e imagem limpa",
+            "custo": "Crescimento mais lento"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convite-sigla-maior",
+      "formato": "oferta",
+      "familia": "partido",
+      "cooldownTurnos": 6,
+      "titulo": "Sondagem de partido maior",
+      "texto": "Um dirigente estadual de outra legenda procura você para sondar seu passe. Promete fundo e espaço se você mudar na janela.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 2
+          }
+        ],
+        "minCacife": 24
+      },
+      "opcoes": [
+        {
+          "id": "abrir-conversa-passe",
+          "texto": "Abrir conversa e valorizar o seu passe",
+          "cacife": 2,
+          "rotulos": {
+            "ganho": "Seu partido atual corre para te agradar",
+            "custo": "Direção desconfia da sua fidelidade"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": -0.02
+            },
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.04
+            }
+          ]
+        },
+        {
+          "id": "reafirmar-fidelidade",
+          "texto": "Reafirmar compromisso com a sigla atual",
+          "segura": true,
+          "rotulos": {
+            "ganho": "Direção valoriza sua lealdade",
+            "custo": "Sem ganho fora do partido"
+          },
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.04
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dossie-na-redacao",
+      "formato": "dilema",
+      "familia": "imprensa",
+      "cooldownTurnos": 5,
+      "titulo": "Ligação da redação antes de fechar",
+      "texto": "Lúcia Prado avisa que recebeu documentos ligando um aliado seu a contrato irregular. A matéria sai amanhã cedo.",
+      "condicoes": {
+        "teste": [
+          {
+            "alvo": "carreira.fase",
+            "op": ">=",
+            "valor": 2
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "soltar-nota-firme",
+          "texto": "Afastar o aliado e abrir os dados à imprensa",
+          "segura": true,
+          "cacife": 1,
+          "rotulos": {
+            "ganho": "Credibilidade e boa relação com a mídia",
+            "custo": "Perde força no grupo político"
+          },
+          "relacoes": [
+            {
+              "pessoa": "jornalista",
+              "delta": 1
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.03
+            },
+            {
+              "alvo": "grupo.influencia",
+              "delta": -0.04
+            }
+          ]
+        },
+        {
+          "id": "defender-aliado",
+          "texto": "Defender o aliado e atacar a reportagem",
+          "cacife": -1,
+          "rotulos": {
+            "ganho": "Grupo fecha fileira com você",
+            "custo": "Rejeição sobe e imprensa endurece"
+          },
+          "relacoes": [
+            {
+              "pessoa": "jornalista",
+              "delta": -2
+            }
+          ],
+          "efeitos": [
+            {
+              "alvo": "grupo.influencia",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orcamento-apertado",
+      "formato": "prioridade",
+      "familia": "mandato",
+      "cooldownTurnos": 5,
+      "titulo": "Cobertor curto no orçamento",
+      "texto": "A arrecadação caiu e não há verba para tudo este ano. Você precisa escolher onde colocar o foco político da gestão.",
+      "condicoes": {
+        "mandato": "qualquer"
+      },
+      "opcoes": [
+        {
+          "id": "priorizar-saude-fila",
+          "texto": "Priorizar remédios e zerar filas nos postos",
+          "rotulos": {
+            "ganho": "Apoio popular sobe e rejeição cai",
+            "custo": "Menos obra grande para inaugurar"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.025
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": -0.01
+            }
+          ]
+        },
+        {
+          "id": "priorizar-obra-vitrine",
+          "texto": "Priorizar obra grande de infraestrutura",
+          "rotulos": {
+            "ganho": "Mais notoriedade e apoio empresarial",
+            "custo": "Reclamação nos serviços básicos"
+          },
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.025
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.008
             }
           ]
         }

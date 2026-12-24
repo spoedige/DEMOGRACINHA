@@ -7,203 +7,203 @@
    "sigla": "REPUBLICANOS",
    "numero": 10,
    "nome": "REPUBLICANOS",
-   "cor": "#4A5568"
+   "cor": "#0F766E"
   },
   {
    "id": "PP",
    "sigla": "PP",
    "numero": 11,
    "nome": "PROGRESSISTAS",
-   "cor": "#2C5282"
+   "cor": "#1D4ED8"
   },
   {
    "id": "PDT",
    "sigla": "PDT",
    "numero": 12,
    "nome": "Partido Democrático Trabalhista",
-   "cor": "#285E61"
+   "cor": "#0D9488"
   },
   {
    "id": "PT",
    "sigla": "PT",
    "numero": 13,
    "nome": "Partido dos Trabalhadores",
-   "cor": "#744210"
+   "cor": "#B91C1C"
   },
   {
    "id": "MDB",
    "sigla": "MDB",
    "numero": 15,
    "nome": "Movimento Democrático Brasileiro",
-   "cor": "#553C9A"
+   "cor": "#15803D"
   },
   {
    "id": "PSTU",
    "sigla": "PSTU",
    "numero": 16,
    "nome": "Partido Socialista dos Trabalhadores Unificado",
-   "cor": "#2F855A"
+   "cor": "#991B1B"
   },
   {
    "id": "REDE",
    "sigla": "REDE",
    "numero": 18,
    "nome": "Rede Sustentabilidade",
-   "cor": "#9B2C2C"
+   "cor": "#059669"
   },
   {
    "id": "PODE",
    "sigla": "PODE",
    "numero": 20,
    "nome": "Podemos",
-   "cor": "#2B6CB0"
+   "cor": "#0284C7"
   },
   {
    "id": "PCB",
    "sigla": "PCB",
    "numero": 21,
    "nome": "Partido Comunista Brasileiro",
-   "cor": "#4A5568"
+   "cor": "#881337"
   },
   {
    "id": "PL",
    "sigla": "PL",
    "numero": 22,
    "nome": "Partido Liberal",
-   "cor": "#2C5282"
+   "cor": "#1E3A8A"
   },
   {
    "id": "CIDADANIA",
    "sigla": "CIDADANIA",
    "numero": 23,
    "nome": "Cidadania",
-   "cor": "#285E61"
+   "cor": "#DB2777"
   },
   {
    "id": "PRD",
    "sigla": "PRD",
    "numero": 25,
    "nome": "Partido Renovação Democrática",
-   "cor": "#744210"
+   "cor": "#1E40AF"
   },
   {
    "id": "DC",
    "sigla": "DC",
    "numero": 27,
    "nome": "Democracia Cristã",
-   "cor": "#553C9A"
+   "cor": "#4338CA"
   },
   {
    "id": "PRTB",
    "sigla": "PRTB",
    "numero": 28,
    "nome": "Partido Renovador Trabalhista Brasileiro",
-   "cor": "#2F855A"
+   "cor": "#065F46"
   },
   {
    "id": "PCO",
    "sigla": "PCO",
    "numero": 29,
    "nome": "Partido da Causa Operária",
-   "cor": "#9B2C2C"
+   "cor": "#7C2D12"
   },
   {
    "id": "NOVO",
    "sigla": "NOVO",
    "numero": 30,
    "nome": "Partido Novo",
-   "cor": "#2B6CB0"
+   "cor": "#EA580C"
   },
   {
    "id": "MOBILIZA",
    "sigla": "MOBILIZA",
    "numero": 33,
    "nome": "Mobilização Nacional",
-   "cor": "#4A5568"
+   "cor": "#6D28D9"
   },
   {
    "id": "PMB",
    "sigla": "PMB",
    "numero": 35,
    "nome": "Partido da Mulher Brasileira",
-   "cor": "#2C5282"
+   "cor": "#9D174D"
   },
   {
    "id": "AGIR",
    "sigla": "AGIR",
    "numero": 36,
    "nome": "AGIR",
-   "cor": "#285E61"
+   "cor": "#4F46E5"
   },
   {
    "id": "PSB",
    "sigla": "PSB",
    "numero": 40,
    "nome": "Partido Socialista Brasileiro",
-   "cor": "#744210"
+   "cor": "#DC2626"
   },
   {
    "id": "PV",
    "sigla": "PV",
    "numero": 43,
    "nome": "Partido Verde",
-   "cor": "#553C9A"
+   "cor": "#16A34A"
   },
   {
    "id": "UNIAO",
    "sigla": "UNIÃO",
    "numero": 44,
    "nome": "União Brasil",
-   "cor": "#2F855A"
+   "cor": "#0369A1"
   },
   {
    "id": "PSDB",
    "sigla": "PSDB",
    "numero": 45,
    "nome": "Partido da Social Democracia Brasileira",
-   "cor": "#9B2C2C"
+   "cor": "#2563EB"
   },
   {
    "id": "PSOL",
    "sigla": "PSOL",
    "numero": 50,
    "nome": "Partido Socialismo e Liberdade",
-   "cor": "#2B6CB0"
+   "cor": "#7C3AED"
   },
   {
    "id": "PSD",
    "sigla": "PSD",
    "numero": 55,
    "nome": "Partido Social Democrático",
-   "cor": "#4A5568"
+   "cor": "#D97706"
   },
   {
    "id": "PCDOB",
    "sigla": "PC do B",
    "numero": 65,
    "nome": "Partido Comunista do Brasil",
-   "cor": "#2C5282"
+   "cor": "#991B1B"
   },
   {
    "id": "AVANTE",
    "sigla": "AVANTE",
    "numero": 70,
    "nome": "AVANTE",
-   "cor": "#285E61"
+   "cor": "#CA8A04"
   },
   {
    "id": "SOLIDARIEDADE",
    "sigla": "SOLIDARIEDADE",
    "numero": 77,
    "nome": "Solidariedade",
-   "cor": "#744210"
+   "cor": "#C2410C"
   },
   {
    "id": "UP",
    "sigla": "UP",
    "numero": 80,
    "nome": "Unidade Popular",
-   "cor": "#553C9A"
+   "cor": "#7F1D1D"
   }
  ],
  "federacoes": [
