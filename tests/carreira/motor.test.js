@@ -50,3 +50,17 @@ test("textos sem travessão", () => { assert.ok(!/[\u2013\u2014]/.test(html)); }
 test("ação sem opção válida não altera a partida nem lança erro", () => {
   jogar(4, (S) => { if (S.tela.ops || S.tela.t === "postura") for (const a of [{}, { i: 9 }, { i: -1 }]) assert.equal(JSON.stringify(M.agir(S, a, C).S), JSON.stringify(S)); });
 });
+test("Executivo: nunca três mandatos seguidos, nem com renúncia no meio", () => {
+  for (let i = 0; i < 240; i++) { const S = jogar(i); for (const id of ["PREF", "GOV", "PRES"]) { const b = id === "PREF" ? 1 : 3, per = new Set(S.linha.filter((l) => l.cargo === id).map((l) => Math.floor((l.ano - b) / 4))); for (const k of per) assert.ok(!(per.has(k + 1) && per.has(k + 2)), "carreira " + i + ": " + id + " três vezes seguidas"); } }
+});
+test("ninguém recebe oferta de degrau abaixo: prefeito não volta a vereador", () => {
+  for (let i = 0; i < 240; i++) jogar(i, (S) => {
+    if (S.tela.t !== "destino") return; const topo = M.topoEleito(S), ids = S.tela.ops.filter((o) => o.k === "disputar").map((o) => o.id);
+    if (["PREF", "EST", "FED", "SEN", "GOV", "PRES"].includes(topo)) assert.ok(!ids.includes("VER"), topo);
+    if (["FED", "SEN", "GOV", "PRES"].includes(topo)) assert.ok(!ids.includes("EST"), topo);
+  });
+});
+test("prefeito e vereador recebem a Assembleia como próximo degrau em eleição geral", () => {
+  let n = 0, com = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => { if (S.tela.t === "destino" && !S.tela.mun && !S.tela.ineleg && ["VER", "PREF"].includes(S.cargo.id) && M.topoEleito(S) === S.cargo.id) { n++; if (S.tela.ops.some((o) => o.id === "EST")) com++; } });
+  assert.ok(n > 60 && com / n > 0.8, com + " de " + n);
+});

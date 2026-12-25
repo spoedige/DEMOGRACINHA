@@ -639,3 +639,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 5. Trajetórias reais calculadas do TSE (2004 a 2024) em `data/consolidado/trajetorias.json`; parâmetros do jogo são (calibrar).
 6. Diagnóstico, retiradas e medições em `docs/REFORMA-CARREIRA-3.md`.
 7. Jogo sem rostos: ícone do cargo e do papel no lugar de avatar.
+8. Escada de cargos explícita, sem oferta de descida, e limite de dois mandatos seguidos no Executivo mesmo com renúncia.
+9. Legado em cartão de imagem. Nome, origem e cidade ficam guardados no navegador entre carreiras.
+10. Redação de cartas pode ser encomendada a outra ferramenta conforme `docs/BRIEFING-CARTAS.md`; motor, tela e testes não.

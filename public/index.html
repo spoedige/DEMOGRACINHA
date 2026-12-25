@@ -128,6 +128,11 @@ input { font: inherit; font-size: 16px; color: var(--tx); background: var(--c2);
 @media (max-height: 640px) { .pn { height: 304px; } .pn .tx { height: 60px; font-size: 14px; } .topo { height: 76px; } }
 @media (min-height: 860px) { .pn { height: 344px; } }
 @media (min-width: 520px) { body { display: grid; place-items: center; } #app { width: 420px; height: min(100dvh, 860px); border-radius: 28px; box-shadow: 0 30px 80px #000; } }
+.ufs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .ufs button { height: 44px; border-radius: 11px; background: var(--c1); text-align: center; font-weight: 750; box-shadow: inset 0 0 0 1px var(--ln); } .ufs .on { background: var(--am); color: #1B1503; }
+.lista { background: var(--c1); border-radius: 14px; overflow: hidden; } .lista button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--ln); font-weight: 650; } .lista small { color: var(--t2); font-weight: 500; }
+.lugar { justify-content: flex-start; padding: 0 14px; } .lugar span { flex: 1; } .lugar small { color: var(--t2); font-size: 13px; }
+.esc { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .esc span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 650; color: var(--t3); } .esc .ic { width: 38px; height: 38px; padding: 8px; border-radius: 12px; background: var(--c2); } .esc .ja { color: var(--tx); } .esc .ja .ic { background: var(--nv); color: #0A0D12; }
+img.leg { display: block; width: 100%; height: auto; padding: 0; background: none; box-shadow: 0 10px 30px #0009; border-radius: 18px; animation: carta .5s var(--mola); }
 /* Faixa livre para o selo que a Netlify põe no canto da página (plano gratuito). */
 @media (max-width: 519px) { .selo #app { height: calc(100dvh - 58px); } }
 @media (prefers-reduced-motion: reduce) { .jan { animation: none !important; } *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
@@ -230,8 +235,12 @@ var Motor = (function () {
     var h = S.ax.hon, c = S.ax.com, t = S.ax.tec;
     if (h <= -4) return c >= 2.5 ? "coronel" : c <= -1 ? "raposa" : "enrolado";
     if (h >= 4.5 && t < h + 1.5) return c >= 2.5 ? "justiceiro" : c <= -1.5 ? "pacificador" : "ficha";
-    if ((t >= 6 || t <= -2) && Math.abs(t) >= Math.abs(c)) return t > 0 ? "tecnico" : "populista";
+    if ((t >= 8 || t <= -2) && Math.abs(t) >= Math.abs(c)) return t > 0 ? "tecnico" : "populista";
     if (Math.abs(c) >= 3) return c > 0 ? "combativo" : "conciliador";
+    if (S.linha.length >= 5) { // depois de dez anos, todo mundo já tem opinião
+      var a = Math.abs(h), b = Math.abs(c), e = Math.abs(t) * 0.6, m = Math.max(a, b, e);
+      if (m >= 1) return m === b ? (c > 0 ? "combativo" : "conciliador") : m === a ? (h > 0 ? "ficha" : "enrolado") : t > 0 ? "tecnico" : "populista";
+    }
     return "iniciante";
   }
   function medida(S, k) { return k in S.ax ? lim(50 + S.ax[k] * 5, 0, 100) : S.st[k]; }
@@ -361,21 +370,36 @@ var Motor = (function () {
     var gov = dc.exe || (NOM.indexOf(dc.c) >= 0 && S.gov[esfera(S, C)].al === 1), c = S.clima;
     if (c === "antipolitica") f += S.max <= 2 ? 6 : dc.v >= 3 ? -5 : 0; if (c === "recessao" && gov) f -= 5; if (c === "bonanca" && gov) f += 5;
     if (c === "escandalo") f += S.ax.hon * 0.8; if (c === "polarizacao") f += Math.abs(S.ax.com) >= 3 ? 3 : -2; if (c === "seguranca") f += S.ax.com * 0.5;
+    if (d.exe) f -= 5 * Math.max(0, (S.eleitoEm[id] || 0) - 2); // desgaste de quem volta sempre à mesma cadeira (calibrar)
     f -= Math.max(0, x.opo - 30) * 0.11; if (S.marcas.investigado) f -= 5; if (S.marcas.condenado) f -= 4;
     var tam = Math.log10(Math.max(3000, S.cid.eleitorado) / 5000);
-    var req = { VER: 35 + 5 * tam, PREF: 49 + 5.5 * tam, EST: 57, FED: 60, SEN: 66, GOV: 72, PRES: 67 }[id];
+    var req = { VER: 35 + 5 * tam, PREF: 49 + 5.5 * tam, EST: 57, FED: 57, SEN: 65, GOV: 71, PRES: 64 }[id];
     return lim(1 / (1 + Math.exp(-(f - req) / 6.2)), 0.02, 0.9);
   }
+  // Escada de cargos eletivos: posição de cada um e o que cada topo já alcançado permite disputar.
+  var DEG = { VER: 1, VPREF: 2, PREF: 3, EST: 3, FED: 4, VGOV: 4, SEN: 5, GOV: 6, VPRES: 6, PRES: 7 };
+  var ALVOS = {
+    "": ["VER", "VPREF", "PREF", "EST", "FED"], VER: ["VER", "VPREF", "PREF", "EST", "FED"], VPREF: ["VPREF", "PREF", "EST", "FED"],
+    PREF: ["PREF", "EST", "FED", "VGOV", "SEN", "GOV"], EST: ["PREF", "EST", "FED", "VGOV", "SEN", "GOV"], FED: ["PREF", "FED", "VGOV", "SEN", "GOV", "PRES"],
+    VGOV: ["PREF", "FED", "VGOV", "SEN", "GOV"], SEN: ["PREF", "FED", "SEN", "GOV", "VPRES", "PRES"], GOV: ["FED", "SEN", "GOV", "VPRES", "PRES"], VPRES: ["SEN", "GOV", "VPRES", "PRES"], PRES: ["SEN", "GOV", "PRES"]
+  };
+  // Próximo degrau natural, por topo: eleição municipal e eleição geral.
+  var NATURAL = { "": ["VER", "EST"], VER: ["PREF", "EST"], VPREF: ["PREF", "EST"], PREF: ["PREF", "EST"], EST: ["PREF", "FED"], FED: ["PREF", "SEN"], VGOV: ["PREF", "GOV"], SEN: ["PREF", "GOV"], GOV: [null, "SEN"], VPRES: [null, "PRES"], PRES: [null, "SEN"] };
+  function topoEleito(S) { var t = ""; S.linha.concat([{ cargo: S.cargo.id }]).forEach(function (l) { if (DEG[l.cargo] && (!t || DEG[l.cargo] >= DEG[t])) t = l.cargo; }); return t; }
+  // Uma reeleição seguida no Executivo. Renunciar ou cair no segundo mandato não zera a conta: é preciso ficar um mandato fora.
+  function terceiroSeguido(S, id, ano) { var teve = function (a, b) { return S.linha.some(function (l) { return l.cargo === id && l.ano >= a && l.ano <= b; }); }; return teve(ano - 3, ano) && teve(ano - 7, ano - 4); }
   function podeDisputar(S, C, id, ano) {
     var d = EL[id], atual = S.cargo, dc = EL[atual.id];
     if ((S.ineleg || 0) >= ano || !!d.mun !== municipal(ano) || (d.mun && S.uf === "DF")) return false;
     if (ano + 1 - S.nasc < d.id) return false;
-    if (d.exe && atual.id === id && atual.man >= 2) return false;
+    if (d.exe && terceiroSeguido(S, id, ano)) return false;
+    if (d.vice && terceiroSeguido(S, d.tit, ano)) return false; // o vice pode herdar a cadeira
     if (d.exe && atual.id === id && atual.fim !== ano) return false;
     if (dc && atual.id === id && atual.fim > ano) return false; // senador no meio do mandato não disputa a própria cadeira
     if (S.lic && S.lic.id === id && S.lic.fim > ano) return false;
-    if (d.v < S.max - 5 && d.v < 4) return false;
-    if (id === "PRES" && S.eleitoEm.PRES >= 2 && atual.id === "PRES") return false;
+    var topo = topoEleito(S), semVoto = !topo && S.max >= 4;
+    if (atual.id !== id && ALVOS[topo].indexOf(id) < 0 && !(semVoto && S.max >= 6 && (id === "SEN" || id === "GOV"))) return false;
+    if (semVoto && (id === "VER" || id === "VPREF")) return false;
     return true;
   }
   function apurar(S, C, id, p) {
@@ -411,40 +435,47 @@ var Motor = (function () {
   function convites(S, C, n, soFora) {
     var cac = cacife(S, C) + (fama(S) === "tecnico" ? 6 : 0), atual = def(S, C, S.cargo.id); S.sorteTec = rnd(S, "cartas") < 0.45 ? 1 : 0; // governo neutro também chama
     var l = C.postos.filter(function (p) {
-      if (S.postos.indexOf(p.id) >= 0 || (S.ofertas[p.id] || 0) >= 2 || p.id === "profissao" || p.cac > cac || p.v > S.max + 2) return false;
+      if (S.postos.indexOf(p.id) >= 0 || (S.ofertas[p.id] || 0) >= 2 || p.id === "profissao" || p.cac > cac || p.v > Math.max(2, S.max + 1)) return false;
       if (S.uf === "DF" && p.es === "m" && p.c === "nmu") return false;
       if (p.c === "fora") return !!soFora || atual.c === "fora";
-      if (p.v < S.max - 3 && !soFora) return false; if (p.v < S.max - 4) return false;
+      if (p.v < S.max - (soFora ? 2 : 1)) return false;
       if (p.c === "bas") return S.st.part >= 30 && p.v >= atual.v - 1;
       if (S.gov[p.es].al < (S.sorteTec ? 0 : 1) || p.v < atual.v || (EXE.indexOf(atual.c) >= 0)) return false;
       return !(LEG.indexOf(atual.c) >= 0 && p.v < atual.v);
     }), out = [];
     while (l.length && out.length < n) {
-      var x = pesado(S, "cartas", l, function (p) { var w = Math.pow(0.4, Math.min(5, S.recentes["p:" + p.id] || 0)) * (1 + p.v * 0.35) * (p.c === "bas" ? 0.22 : p.c === "fora" && !soFora ? 0.4 : 1) * (S.ofertas[p.id] ? 0.3 : 1); if ((S.origem === "medico" && p.pa === "saude") || (S.origem === "professor" && p.pa === "educacao") || (S.origem === "agricultor" && p.pa === "agro") || (S.origem === "policial" && p.pa === "seguranca")) w *= 3; return w * (out.some(function (o) { return o.c === p.c; }) ? 0.3 : 1); });
+      var x = pesado(S, "cartas", l, function (p) { var w = Math.pow(0.4, Math.min(5, S.recentes["p:" + p.id] || 0)) * (1 + p.v * 0.35) * (p.c === "bas" ? 0.12 : p.c === "fora" && !soFora ? 0.4 : 1) * (S.ofertas[p.id] ? 0.3 : 1); if ((S.origem === "medico" && p.pa === "saude") || (S.origem === "professor" && p.pa === "educacao") || (S.origem === "agricultor" && p.pa === "agro") || (S.origem === "policial" && p.pa === "seguranca")) w *= 3; return w * (out.some(function (o) { return o.c === p.c; }) ? 0.3 : 1); });
       l.splice(l.indexOf(x), 1); out.push(x); S.ofertas[x.id] = (S.ofertas[x.id] || 0) + 1;
     }
     return out.map(function (p) { return { k: "posto", id: p.id, ic: p.ic, lic: LEG.indexOf(atual.c) >= 0 && NOM.indexOf(p.c) >= 0 ? 1 : 0 }; });
   }
+  // Como gastar os dois anos de quem fica no cargo.
+  var FOCO = { obras: { obra: 2, cx: -7, opo: 2 }, projeto: { obra: 1, tec: 1, nome: 2 }, apoios: { base: 9, hon: -0.5, cx: -2 }, rua: { pop: 7, sau: -3, nome: 2 }, caixa: { cx: 11, opo: 3, risco: 2 }, saude: { sau: 9, base: -3 } };
   function destino(S, C) {
     var ano = S.ano + 1, d = def(S, C, S.cargo.id), eleito = !!EL[S.cargo.id], vence = eleito && S.cargo.fim <= ano, ops = [], x = d.c;
     ops.push = function (o) { return ops.some(function (q) { return q.k === o.k && q.id === o.id; }) ? ops.length : Array.prototype.push.call(ops, o); };
     var ids = Object.keys(EL).filter(function (id) { return !EL[id].vice && podeDisputar(S, C, id, ano); });
-    var ree = ids.filter(function (id) { return id === S.cargo.id || (S.lic && S.lic.id === id && S.lic.fim <= ano); })[0];
+    var ree = ids.filter(function (id) { return id === S.cargo.id || (S.lic && S.lic.id === id && S.lic.fim <= ano); })[0], meio = eleito && !vence, topo = topoEleito(S), idd = idade(S);
+    var focos = Object.keys(FOCO).filter(function (k) { return (k !== "obras" || d.exe) && (k !== "projeto" || !d.exe && !d.vice); }).sort(function () { return rnd(S, "cartas") - 0.5; }), foco = function () { if (focos.length) ops.push({ k: "ficar", id: focos.shift(), ic: "relogio" }); };
     if (ree) ops.push(disputar(S, C, ree));
-    else if (eleito && !vence) ops.push({ k: "ficar", ic: "relogio" });
+    else if (meio) foco();
     else if (NOM.indexOf(x) >= 0 && S.gov[d.es].al === 1 && S.ano - S.cargo.ini < 4) ops.push({ k: "ficar", ic: "relogio" });
-    var outros = ids.filter(function (id) { return id !== ree && !(d.exe && EL[id].v <= d.v && !vence); }).map(function (id) { return disputar(S, C, id); }).sort(function (a, b) { return EL[b.id].v - EL[a.id].v; });
-    var via = outros.filter(function (o) { return o.p >= (o.id === "PRES" ? 4 : 9); }), alto = (via.length > 1 && rnd(S, "cartas") < 0.4 ? via[1] : via[0]) || outros[outros.length - 1], firme = outros.filter(function (o) { return o !== alto; }).sort(function (a, b) { return b.p - a.p; })[0];
-    if (alto) ops.push(alto);
-    var vices = ["VPREF", "VGOV", "VPRES"].filter(function (id) { var e = EL[id]; return podeDisputar(S, C, id, ano) && e.v <= S.max + 2 && e.v >= S.max - 2 && S.nm[e.es] > (e.es === "m" ? 28 : e.es === "e" ? 24 : 20) && !(d.exe && !vence); });
-    var idd = idade(S), espec = null;
-    if (idd >= 46 && S.max >= 4 && rnd(S, "cartas") < 0.22) { var dz = C.desfechos.filter(function (z) { return z[2] <= cacife(S, C) && S.gov[z[3]].al === 1; }); if (dz.length) { var z = um(S, "cartas", dz); espec = { k: "desfecho", id: z[0], ic: z[4] }; } }
-    if (!espec && idd >= 58 && (idd >= 66 || rnd(S, "cartas") < 0.4)) espec = { k: "aposentar", ic: "casa" };
-    if (espec) ops.push(espec);
-    else if (vices.length && rnd(S, "cartas") < 0.35) ops.push(disputar(S, C, vices[vices.length - 1]));
-    if (ops.length < 3 && firme && (!alto || firme.p > alto.p + 8 || rnd(S, "cartas") < 0.4) && firme.p >= 12) ops.push(firme);
-    if (ops.length < 3) convites(S, C, 3 - ops.length).forEach(function (o) { ops.push(o); });
-    if (ops.length < 3 && firme && ops.indexOf(firme) < 0) ops.push(firme);
+    if (d.exe && vence && !ree) ops.push({ k: "sucessor", ic: "aperto", p: Math.round(lim(18 + S.st.pop * 0.6 + S.st.base * 0.2 - S.st.opo * 0.15, 8, 88)) });
+    // No meio do mandato ninguém desce de degrau; prefeitura é exceção para deputado.
+    var outros = ids.filter(function (id) { return id !== ree && !(meio && DEG[id] < DEG[S.cargo.id] && id !== "PREF"); }).map(function (id) { return disputar(S, C, id); });
+    var nid = NATURAL[topo][municipal(ano) ? 0 : 1], nat = outros.filter(function (o) { return o.id === nid; })[0], piso = nid ? DEG[nid] : DEG[topo] || 0;
+    if (nid === "PREF" && (S.eleitoEm.PREF || 0) >= 2 && rnd(S, "cartas") < 0.6) nat = null; // ex-prefeito nem sempre quer a chave de volta
+    if (nat && nat.p >= 3) ops.push(nat);
+    if (idd >= 46 && S.max >= 4 && rnd(S, "cartas") < 0.22) { var dz = C.desfechos.filter(function (z) { return z[2] <= cacife(S, C) && S.gov[z[3]].al === 1; }); if (dz.length) { var z = um(S, "cartas", dz); ops.push({ k: "desfecho", id: z[0], ic: z[4] }); } }
+    if (idd >= 58 && (idd >= 66 || rnd(S, "cartas") < 0.4)) ops.push({ k: "aposentar", ic: "casa" });
+    var ousados = outros.filter(function (o) { return o !== nat && DEG[o.id] > piso && o.p >= 4; }), resto = outros.filter(function (o) { return o !== nat && o.p >= 12; }).sort(function (a, b) { return b.p - a.p; });
+    var vices = ["VPREF", "VGOV", "VPRES"].filter(function (id) { var e = EL[id]; return podeDisputar(S, C, id, ano) && id !== S.cargo.id && DEG[id] >= (DEG[topo] || 0) && e.v <= S.max + 2 && S.nm[e.es] > (e.es === "m" ? 28 : e.es === "e" ? 24 : 20) && !(d.exe && meio); });
+    var ousar = function () { if (ousados.length) ops.push(pesado(S, "cartas", ousados, function (o) { return 5 + o.p; })); }, chamar = function () { if (!(d.exe && meio)) convites(S, C, 1).forEach(function (o) { ops.push(o); }); }, chapa = function () { if (vices.length) ops.push(disputar(S, C, vices[vices.length - 1])); };
+    var sorte = rnd(S, "cartas"), ordem = sorte < 0.45 ? [ousar, chamar, chapa] : sorte < 0.65 ? [chapa, ousar, chamar] : [chamar, ousar, chapa];
+    ordem.forEach(function (f) { if (ops.length < 3) f(); });
+    while (meio && ops.length < 3 && focos.length) foco();
+    if (ops.length < 3 && resto.length) ops.push(resto[0]);
+    if (ops.length < 3) chamar();
     if (ops.length < 3 && !ops.some(function (o) { return o.k === "ficar"; })) ops.push((x === "fora" || x === "bas") ? { k: "ficar", ic: "relogio" } : { k: "sair", ic: "porta" });
     if (ops.length < 2) ops.push({ k: "sair", ic: "porta" });
     if (ops.length < 3 && idd >= 58) ops.push({ k: "aposentar", ic: "casa" });
@@ -466,6 +497,12 @@ var Motor = (function () {
       r = apurar(S, C, o.id, chance(S, C, o.id)); S.st.cx = lim(S.st.cx - (EL[o.id].v + 6), 0, 100);
       if (r.ok) { S.vit++; S.seq++; S.eleitoEm[o.id] = (S.eleitoEm[o.id] || 0) + 1; prox = { id: o.id, fim: ano + EL[o.id].anos, man: S.cargo.id === o.id ? S.cargo.man + 1 : 1 }; var g = { VER: [12, 3, 0], PREF: [20, 9, 1], VPREF: [10, 3, 0], EST: [8, 17, 1], FED: [6, 17, 5], SEN: [6, 22, 10], GOV: [8, 30, 14], VGOV: [4, 14, 3], VPRES: [4, 12, 22], PRES: [10, 20, 45] }[o.id]; ["m", "e", "n"].forEach(function (k, n) { S.nm[k] = lim(S.nm[k] + g[n] * (r.ree ? 0.4 : 1) * (1 - S.nm[k] / 130), 0, 100); }); S.st.pop = lim(S.st.pop + 3, 0, 100); if (r.puxador) S.marcas.puxador = { ano: ano, r: r.votos + " votos", t: "Votação" }; }
       else { S.der++; S.seq = 0; S.st.base = lim(S.st.base - 5, 0, 100); S.st.sau = lim(S.st.sau - 2, 0, 100); if (r.margem !== undefined && r.margem < eleitorado(S, o.id) * 0.01) S.marcas["por-pouco"] = { ano: ano, r: r.margem + " votos", t: "Derrota" }; }
+    }
+    if (o.k === "ficar" && FOCO[o.id]) aplicarNumeros(S, C, FOCO[o.id]);
+    if (o.k === "sucessor") {
+      var foi = rnd(S, "urna") * 100 < o.p, en = foi ? { base: 8, nome: 3, part: 5 } : { opo: 8, base: -5, pop: -3 }; aplicarNumeros(S, C, en);
+      S.sucessor = { es: esfera(S, C), ok: foi }; prox = { id: S.gov.f && esfera(S, C) !== "m" ? "diretorio-est" : "diretorio-mun", fim: 0 }; if (esfera(S, C) === "f") prox.id = "instituto";
+      S.historia.push({ ano: ano, t: "Sucessão", r: "Lançar sucessor", m: foi ? "Sucessor de " + S.nome + " vence" : "Oposição derrota o candidato de " + S.nome, ic: "aperto" });
     }
     // Quem segue no cargo: mandato em curso (legislativo) sobrevive à derrota; Executivo renunciou para disputar; indicado saiu.
     if (!prox) {
@@ -490,7 +527,8 @@ var Motor = (function () {
     if (rnd(S, "mundo") < 0.4) { var lad = Object.keys(EL).filter(function (k) { return Math.abs(EL[k].v - Math.max(2, S.max)) <= 1; }); S.rival.cargo = um(S, "mundo", lad); }
     S.ano += 2; S.ciclo++; S.clima = sortearClima(S, C);
     var g = municipal(ano) ? ["m"] : ["e", "f"]; g.forEach(function (k) { novoGoverno(S, C, k); });
-    var p = S.prox, motivo = null; S.prox = null; S.fila.forEach(function () {});
+    var suc = S.sucessor; S.sucessor = null; if (suc) { if (suc.ok) S.gov[suc.es] = { p: S.partido, al: 1, novo: 0 }; else S.gov[suc.es].al = -1; }
+    var p = S.prox, motivo = null; S.prox = null;
     if (p) {
       var pd = def(S, C, p.id), mesmo = antes.id === p.id;
       S.lic = p.lic || null;
@@ -503,7 +541,8 @@ var Motor = (function () {
     if (x.sau <= 0 || (id > 56 && rnd(S, "mundo") < (id - 56) * 0.008 + Math.max(0, 30 - x.sau) * 0.012)) { encerrar(S, C, "saude"); S.tela = legado(S, C); return; }
     if (id >= 67) { encerrar(S, C, "aposentadoria"); S.tela = legado(S, C); return; }
     montarRoteiro(S, C);
-    if (motivo) S.tela = recomeco(S, C, motivo); else proxima(S, C);
+    if (suc) S.tela = { t: "resultado", res: { ok: suc.ok, t: S.historia[S.historia.length - 1].m, e: suc.ok ? { base: 8, part: 5 } : { opo: 8, base: -5 }, cmd: [] } };
+    else if (motivo) S.tela = recomeco(S, C, motivo); else proxima(S, C);
   }
 
   /* == LEGADO == */
@@ -587,7 +626,7 @@ var Motor = (function () {
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { criar: criar, agir: agir, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { criar: criar, agir: agir, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -661,14 +700,29 @@ var Motor = (function () {
   function sorteio(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
   var PRI = { f: ["Dalva", "Teresa", "Ivone", "Cíntia", "Rosana", "Marlene", "Yara", "Lorena"], m: ["Nivaldo", "Jonas", "Raimundo", "Everaldo", "Tadeu", "Ariovaldo", "Cícero", "Moacir"] };
   function criacao() {
-    if (!F) { F = { genero: sorteio(2) ? "f" : "m", origem: C.origens[sorteio(10)][0], cid: null }; F.nome = nomeNovo(); }
-    pintarCriacao(); carregarCidades().then(function (l) { if (!F.cid) { var b = l.filter(function (m) { return m.eleitorado > 15000; }); F.cid = b[sorteio(b.length)]; } var i = document.getElementById("cid"); if (i) i.value = F.cid.nome + " (" + F.cid.uf + ")"; });
+    if (!F) {
+      var a = perfil.ult; F = a ? { genero: a.genero, origem: a.origem, nome: a.nome, cid: a.cid, uf: a.cid && a.cid.uf } : { genero: sorteio(2) ? "f" : "m", origem: C.origens[sorteio(10)][0], cid: null, uf: null };
+      if (!F.nome) F.nome = nomeNovo();
+    }
+    pintarCriacao(); carregarCidades();
+  }
+  var REG = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"];
+  function telaLugar() {
+    carregarCidades().then(function () {
+      var tem = {}; cidades.forEach(function (m) { tem[m.uf] = 1; });
+      tela('<div class="cab"><h1>' + (F.uf ? "Agora, a cidade" : "Primeiro, o estado") + '</h1><button class="qd" data-a="voltarC" aria-label="Voltar">' + ic("fechar") + '</button></div><div class="ufs">' + REG.filter(function (x) { return tem[x]; }).map(function (x) { return '<button data-a="uf" data-v="' + x + '" aria-pressed="' + (F.uf === x) + '" class="' + (F.uf === x ? "on" : "") + '">' + x + "</button>"; }).join("") + "</div>" + (F.uf ? '<div class="lin"><input id="cid" placeholder="Buscar cidade em ' + F.uf + '" autocomplete="off" aria-label="Buscar cidade"><button class="qd" data-a="cidade" aria-label="Sortear cidade">' + ic("dado") + '</button></div><div id="sug" class="lista"></div>' : ""));
+      if (F.uf) listarCidades("");
+    });
+  }
+  function listarCidades(q) {
+    q = semAcento(q); var l = cidades.filter(function (m) { return m.uf === F.uf && semAcento(m.nome).indexOf(q) >= 0; }).sort(function (a, b) { return (semAcento(b.nome).indexOf(q) === 0) - (semAcento(a.nome).indexOf(q) === 0) || b.eleitorado - a.eleitorado; }).slice(0, 6);
+    document.getElementById("sug").innerHTML = l.map(function (m) { return '<button data-a="cid" data-v="' + m.id + '"><span>' + esc(m.nome) + "</span><small>" + curto(m.eleitorado) + " eleitores</small></button>"; }).join("") || '<p class="fr">Nenhuma cidade com esse nome em ' + F.uf + ".</p>";
   }
   function nomeNovo() { return PRI[F.genero][sorteio(8)] + " " + ["Siqueira", "Pacheco Lins", "Vasques", "Amorim", "Bittar", "Louredo", "Nogueira", "Taveira"][sorteio(8)]; }
   function pintarCriacao() {
     var o = C.origens.filter(function (x) { return x[0] === F.origem; })[0], g = F.genero === "f" ? 1 : 0;
     tela('<h1>Quem vai para a urna?</h1><div class="idt"><div class="cp"><div class="lin"><input id="nome" maxlength="24" value="' + esc(F.nome) + '" aria-label="Nome" autocomplete="off"><button class="qd" data-a="nome" aria-label="Sortear nome">' + ic("dado") + '</button></div><div class="alt" role="group" aria-label="Tratamento"><button data-a="gen" data-v="f" class="' + (g ? "on" : "") + '">Vereadora</button><button data-a="gen" data-v="m" class="' + (g ? "" : "on") + '">Vereador</button></div></div></div><h3>O que você fazia antes</h3><div class="org">' +
-      C.origens.map(function (x) { return '<button data-a="org" data-v="' + x[0] + '" class="' + (x[0] === F.origem ? "on" : "") + '" aria-pressed="' + (x[0] === F.origem) + '">' + ic(x[2]) + (x[1].split("|")[g] || x[1].split("|")[0]) + "</button>"; }).join("") + '</div><p class="fr">' + esc(o[4]) + '</p><h3>Onde tudo começa</h3><div class="cid"><div class="lin"><input id="cid" placeholder="Digite sua cidade" autocomplete="off" aria-label="Cidade" value="' + (F.cid ? esc(F.cid.nome + " (" + F.cid.uf + ")") : "") + '"><button class="qd" data-a="cidade" aria-label="Sortear cidade">' + ic("dado") + '</button></div><div id="sug"></div></div><div style="flex:1"></div><button class="bt" data-a="criar">Escolher partido</button>');
+      C.origens.map(function (x) { return '<button data-a="org" data-v="' + x[0] + '" class="' + (x[0] === F.origem ? "on" : "") + '" aria-pressed="' + (x[0] === F.origem) + '">' + ic(x[2]) + (x[1].split("|")[g] || x[1].split("|")[0]) + "</button>"; }).join("") + '</div><p class="fr">' + esc(o[4]) + '</p><h3>Onde tudo começa</h3><button class="bt s lugar" data-a="lugar">' + ic("casa") + "<span>" + (F.cid ? esc(F.cid.nome) + ", " + F.cid.uf : "Escolher estado e cidade") + "</span>" + (F.cid ? "<small>trocar</small>" : "") + '</button><div style="flex:1"></div><button class="bt" data-a="criar">' + (F.cid ? "Escolher partido" : "Continuar") + "</button>");
   }
   function semAcento(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   var P = null;
@@ -733,8 +787,11 @@ var Motor = (function () {
   }
   function infoDestino(o) {
     var d = o.k === "posto" || o.k === "disputar" ? M.def(S, C, o.id) : null, at = M.nomeCargo(S, C, S.cargo.id), fim = S.cargo.fim;
-    if (o.k === "disputar") return { tp: o.ree ? "Reeleição" : M.EL[o.id].vice ? "Convite para vice" : "Disputar", n: M.nomeCargo(S, C, o.id), ic: d.ic, p: o.p, ds: o.custo === "renuncia" ? "Exige renunciar" : o.custo === "deixa" ? "Deixa o posto atual" : o.custo === "seguro" ? "Perdeu? Mantém o mandato" : "", nv: nivel(o.id) };
+    var tq = M.topoEleito(S), dg = o.k === "disputar" ? M.DEG[o.id] - (M.DEG[tq] || 0) : 0;
+    if (o.k === "disputar") return { tp: o.ree ? "Reeleição" : M.EL[o.id].vice ? "Convite para vice" : !tq ? (dg > 1 ? "Salto ousado" : "Primeiro degrau") : dg > 2 ? "Salto ousado" : dg > 0 ? "Próximo degrau" : dg === 0 && o.id !== tq ? "Mudar de palco" : "Voltar", n: M.nomeCargo(S, C, o.id), ic: d.ic, p: o.p, ds: o.custo === "renuncia" ? "Exige renunciar" : o.custo === "deixa" ? "Deixa o posto atual" : o.custo === "seguro" ? "Perdeu? Mantém o mandato" : "", nv: nivel(o.id) };
     if (o.k === "posto") return { tp: d.c === "bas" ? "Partido" : d.c === "fora" ? "Fora do cargo" : "Convite", n: M.nomeCargo(S, C, o.id), ic: d.ic, fx: d.fx, ds: o.lic ? "Licença do mandato" : "", nv: nivel(o.id) };
+    if (o.k === "sucessor") return { tp: "Fim de ciclo", n: "Eleger sucessor", ic: "aperto", p: o.p, ds: "Limite de dois seguidos", nv: nivel(S.cargo.id) };
+    if (o.k === "ficar" && M.FOCO[o.id]) return { tp: "Seguir no cargo", n: { obras: "Entregar obras", projeto: "Aprovar projetos", apoios: "Costurar apoios", rua: "Gastar sola", caixa: "Encher o caixa", saude: "Cuidar de si" }[o.id], ic: { obras: "trator", projeto: "documento", apoios: "aperto", rua: "povo", caixa: "caixa", saude: "saude" }[o.id], fx: M.FOCO[o.id], ds: "Mandato até " + fim, nv: nivel(S.cargo.id) };
     if (o.k === "ficar") return { tp: "Seguir como", n: at, ic: M.def(S, C, S.cargo.id).ic, ds: fim ? "Mandato até " + fim : "Mais dois anos", nv: nivel(S.cargo.id) };
     if (o.k === "sair") return { tp: "Sair de cena", n: "Não disputar", ic: "porta", ds: "Volta para casa por enquanto", nv: "n0" };
     if (o.k === "aposentar") return { tp: "Última página", n: "Encerrar a carreira", ic: "casa", ds: "O legado fica", nv: "n0" };
@@ -801,12 +858,16 @@ var Motor = (function () {
   function abrirGaveta() { clearTimeout(tempo); gaveta = 1; var v = document.createElement("div"); v.id = "gv"; app.appendChild(v); pintarGaveta(); }
   function fecharGaveta() { var v = document.getElementById("gv"); if (v) v.remove(); gaveta = null; if (S && S.tela.t === "resultado") armar(); var q = document.getElementById("quem"); if (q) q.focus(); }
   function rel(v) { var h = '<span class="cor5" aria-label="' + (v >= 0 ? "relação boa " : "relação ruim ") + Math.abs(v) + '">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= Math.abs(v) ? (v > 0 ? "b" : "m") : "") + '"></i>'; return h + "</span>"; }
+  function escada() {
+    var ja = {}; S.linha.forEach(function (l) { ja[l.cargo] = 1; }); ja[S.cargo.id] = 1;
+    return '<div><h3>Sua escada</h3><div class="esc">' + [["VER", "Vereança"], ["PREF", "Prefeitura"], ["EST", "Assembleia"], ["FED", "Câmara"], ["SEN", "Senado"], ["GOV", "Governo"], ["PRES", "Planalto"]].map(function (x) { return '<span class="' + nivel(x[0]) + (ja[x[0]] ? " ja" : "") + '">' + ic(M.EL[x[0]].ic) + x[1] + "</span>"; }).join("") + "</div></div>";
+  }
   function pintarGaveta() {
     var troca = !!document.querySelector("#gv .gav");
     var h = "", fm = C.famas[M.fama(S)], so = C.sonhos.filter(function (x) { return x[0] === S.sonho; })[0], e = S.elenco;
     if (aba === "ficha") {
       var ex = function (a, b, v, n) { return '<div class="eixo ' + (n || "") + '"><span>' + a + "</span><span>" + b + '</span><u><i style="left:' + (50 + v * 4.7) + '%"></i></u></div>'; }, pt = M.podeTrocar(S, C);
-      h = '<div style="display:flex;gap:12px;align-items:center"><span style="font-size:38px;color:var(--am)">' + ic(fm.ic) + '</span><div><h3 style="margin:0;font-size:18px">' + (S.genero === "f" ? fm.f : fm.m) + "</h3><p style='color:var(--t2);font-size:14px'>" + esc(fm.d) + '</p></div></div><div><h3>O que dizem de você</h3>' + ex("Desonesto", "Honesto", S.ax.hon) + ex("Conciliador", "Brigão", S.ax.com, "neu") + ex("Populista", "Técnico", S.ax.tec, "neu") + "<p style='font-size:13px;color:var(--t2)'>A fama abre uma jogada só sua nas crises e muda quem convida você.</p></div>" + (so ? "<div><h3>Seu sonho</h3><p style='display:flex;gap:8px;color:var(--t2)'>" + ic(so[2]) + "<span>" + esc(so[1] + ". " + M.texto(S, C, so[3])) + "</span></p></div>" : "") +
+      h = '<div style="display:flex;gap:12px;align-items:center"><span style="font-size:38px;color:var(--am)">' + ic(fm.ic) + '</span><div><h3 style="margin:0;font-size:18px">' + (S.genero === "f" ? fm.f : fm.m) + "</h3><p style='color:var(--t2);font-size:14px'>" + esc(fm.d) + '</p></div></div>' + escada() + '<div><h3>O que dizem de você</h3>' + ex("Desonesto", "Honesto", S.ax.hon) + ex("Conciliador", "Brigão", S.ax.com, "neu") + ex("Populista", "Técnico", S.ax.tec, "neu") + "<p style='font-size:13px;color:var(--t2)'>A fama abre uma jogada só sua nas crises e muda quem convida você.</p></div>" + (so ? "<div><h3>Seu sonho</h3><p style='display:flex;gap:8px;color:var(--t2)'>" + ic(so[2]) + "<span>" + esc(so[1] + ". " + M.texto(S, C, so[3])) + "</span></p></div>" : "") +
         '<div class="num"><div><b>' + S.vit + "</b>vitórias</div><div><b>" + S.der + "</b>derrotas</div><div><b>" + S.obra + "</b>feitos</div><div><b>" + S.partidos.length + '</b>partidos</div></div><button class="bt s" data-a="trocar"' + (pt.pode ? "" : " disabled") + ">" + (pt.pode ? "Trocar de partido" : "Troca de partido: só na hora da eleição") + "</button>";
     } else if (aba === "gente") {
       var rc = S.rival && S.rival.cargo ? M.EL[S.rival.cargo].n.split("|")[0].toLowerCase() : null;
@@ -817,11 +878,57 @@ var Motor = (function () {
     var v = document.getElementById("gv"); v.innerHTML = '<div class="veu" data-a="fecharG"' + (troca ? ' style="animation:none"' : "") + '></div><div class="gav" role="dialog" aria-label="Ficha"' + (troca ? ' style="animation:none"' : "") + '><div class="cab"><h2>' + esc(S.nome) + '</h2><button class="qd" data-a="fecharG" aria-label="Fechar">' + ic("fechar") + '</button></div><div class="abas">' + [["ficha", "Fama"], ["gente", "Gente"], ["memoria", "Memória"], ["opcoes", "Opções"]].map(function (a) { return '<button data-a="aba" data-v="' + a[0] + '" class="' + (aba === a[0] ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</div>" + h + "</div>";
   }
   var FIMT = { aposentadoria: "saiu pela porta da frente", saude: "parou quando o corpo pediu", vitalicio: "trocou o voto pela cadeira eterna" };
+  var imagem = null;
+  // Cartão final em canvas: a mesma imagem que aparece na tela é a que sai no compartilhamento.
+  function cartao(s) {
+    var t = s.tela, W = 1080, cv = document.createElement("canvas"), x = cv.getContext("2d"), fam = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', COR = { n0: "#8D99AB", nm: "#35C2A4", ne: "#5C9DFF", nf: "#FFC93C", np: "#FF9A3C" };
+    var fm = C.famas[t.fama], pt = C.partidos.filter(function (q) { return q.id === s.partido; })[0], so = C.sonhos.filter(function (q) { return q[0] === s.sonho; })[0], cor = COR[nivel(t.topo)], seg = [];
+    s.linha.forEach(function (l, k) {
+      var a = seg[seg.length - 1], an = s.linha[k - 1]; if (!a || a.id !== l.cargo) seg.push(a = { id: l.cargo, de: l.ano, v: 0, d: 0, f: 0, c: 0, func: null, o: k });
+      a.ate = l.ano + 2; a.f += l.feitos; a.c = Math.max(a.c, l.cac); if (l.func) a.func = l.func; if (an && an.res === 1) a.v++; if (an && an.res === 0) a.d++;
+    });
+    var cort = seg.length - 9, vis = seg.slice().sort(function (a, b) { return M.def(s, C, b.id).v - M.def(s, C, a.id).v || b.c - a.c; }).slice(0, 9).sort(function (a, b) { return a.o - b.o; });
+    var tt = t.titulos.map(function (k) { return M.TIT.filter(function (q) { return q[0] === k; })[0][1]; }), mm = s.historia.filter(function (q) { return q.m; }), man = (mm.filter(function (q) { return q.s; })[0] || mm[mm.length - 1] || {}).m;
+    function fonte(p, z) { x.font = p + " " + z + "px " + fam; }
+    function txt(a, X, Y, p, z, c, max, al) { fonte(p, z); while (max && x.measureText(a).width > max && z > 18) fonte(p, --z); x.fillStyle = c; x.textAlign = al || "left"; x.fillText(a, X, Y); var w = x.measureText(a).width; x.textAlign = "left"; return w; }
+    function cx(X, Y, w, h, q, c) { x.beginPath(); x.moveTo(X + q, Y); x.arcTo(X + w, Y, X + w, Y + h, q); x.arcTo(X + w, Y + h, X, Y + h, q); x.arcTo(X, Y + h, X, Y, q); x.arcTo(X, Y, X + w, Y, q); x.closePath(); if (c) { x.fillStyle = c; x.fill(); } }
+    function ico(n, X, Y, z, c, e) { x.save(); x.translate(X, Y); x.scale(z / 24, z / 24); x.strokeStyle = c; x.lineWidth = e || 1.9; x.lineCap = x.lineJoin = "round"; x.stroke(new Path2D(IC[n] || IC.estrela)); x.restore(); }
+    // Títulos em linhas, medidos antes para fechar a altura
+    fonte("700", 27); var tl = [[]], lw = 0; tt.forEach(function (a) { var w = x.measureText(a).width + 78; if (lw + w > 952) { tl.push([]); lw = 0; } tl[tl.length - 1].push([a, w]); lw += w + 12; }); if (!tt.length) tl = []; tl = tl.slice(0, 3);
+    var yT = 706, yM = yT + 44 + vis.length * 62 + (cort > 0 ? 34 : 0), yC = yM + (man ? 118 : 0), H = yC + (tl.length ? 40 + tl.length * 62 : 0) + (so ? 66 : 0) + 74;
+    cv.width = W; cv.height = H; x.textBaseline = "alphabetic";
+    var g = x.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, cor); g.addColorStop(0.03, "#1B2431"); g.addColorStop(1, "#0A0D12"); x.fillStyle = "#0A0D12"; x.fillRect(0, 0, W, H);
+    g = x.createRadialGradient(170, 210, 40, 170, 210, 900); g.addColorStop(0, cor); g.addColorStop(1, "rgba(10,13,18,0)"); x.globalAlpha = 0.34; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 0.07; ico(M.def(s, C, t.topo).ic, 560, 20, 560, "#fff", 1.6); x.globalAlpha = 1;
+    txt("DEMOGRACINHA", 64, 88, "850", 34, "#FFC93C"); txt(s.linha[0].ano + " a " + (s.linha[s.linha.length - 1].ano + 1), W - 64, 88, "700", 30, "#D3DAE5", 0, "right");
+    cx(64, 126, 168, 168, 40, cor); ico(M.def(s, C, t.topo).ic, 94, 156, 108, "#0A0D12", 2);
+    txt(s.nome, 262, 184, "850", 66, "#F3F5F8", 754); txt(M.nomeCargo(s, C, t.topo), 262, 234, "700", 38, cor, 754);
+    x.fillStyle = pt ? pt.cor : "#667"; cx(262, 262, 28, 28, 8, x.fillStyle); x.strokeStyle = "#fff8"; x.lineWidth = 2; x.stroke(); var w = txt(sig(s.partido) + ", " + s.cid.nome + " (" + s.uf + ")", 304, 287, "600", 28, "#D3DAE5", 420); ico(fm.ic, 330 + w, 260, 32, "#FFC93C", 2.2); txt(s.genero === "f" ? fm.f : fm.m, 372 + w, 287, "700", 28, "#FFC93C", W - 64 - 372 - w);
+    cx(64, 336, 952, 150, 20, "#fff"); cx(71, 343, 938, 136, 14, "#15428F"); txt("A cidade decidiu lembrar você como", W / 2, 392, "600", 27, "#E2EBFF", 0, "center"); txt(t.grau, W / 2, 452, "850", 56, "#fff", 880, "center");
+    [[t.cac, "cacife máximo"], [s.vit + " de " + (s.vit + s.der), "eleições vencidas"], [curto(t.votos), "votos na vida"], [s.obra, "feitos"]].forEach(function (q, k) { var X = 64 + k * 241; cx(X, 512, 229, 128, 22, "rgba(255,255,255,.07)"); txt(String(q[0]), X + 114, 576, "850", 48, "#F3F5F8", 205, "center"); txt(q[1], X + 114, 614, "600", 23, "#AEB9C9", 205, "center"); });
+    txt("A carreira", 64, yT, "800", 32, "#F3F5F8");
+    x.strokeStyle = "#323D4E"; x.lineWidth = 4; x.beginPath(); x.moveTo(90, yT + 46); x.lineTo(90, yT + 46 + (vis.length - 1) * 62); x.stroke();
+    vis.forEach(function (a, k) {
+      var Y = yT + 22 + k * 62, c = COR[nivel(a.id)], d = M.def(s, C, a.id), topo = a.id === t.topo; cx(64, Y, 52, 52, 16, topo ? c : "#141922"); x.strokeStyle = c; x.lineWidth = 3; x.stroke(); ico(d.ic, 75, Y + 11, 30, topo ? "#0A0D12" : c, 2.2);
+      txt(a.de + " a " + a.ate, 136, Y + 36, "600", 25, "#AEB9C9"); var fim = W - 64;
+      txt(String(a.c), fim - 35, Y + 36, "800", 28, c, 0, "center"); fim -= 86;
+      if (a.d) { ico("x", fim - 28, Y + 14, 28, "#FF6472", 3); if (a.d > 1) txt(String(a.d), fim - 32, Y + 36, "800", 26, "#FF6472", 0, "right"); fim -= a.d > 1 ? 62 : 38; }
+      if (a.v) { ico("ok", fim - 28, Y + 14, 28, "#35D68B", 3); if (a.v > 1) txt(String(a.v), fim - 32, Y + 36, "800", 26, "#35D68B", 0, "right"); fim -= a.v > 1 ? 62 : 38; }
+      if (a.f) { txt(String(a.f), fim - 34, Y + 36, "800", 26, "#D3DAE5", 0, "right"); ico("trator", fim - 28, Y + 13, 28, "#D3DAE5", 2); fim -= 78; }
+      txt(a.func || M.nomeCargo(s, C, a.id), 316, Y + 37, topo ? "800" : "650", 30, "#F3F5F8", fim - 326);
+    });
+    if (cort > 0) txt(cort === 1 ? "e mais uma passagem" : "e mais " + cort + " passagens", 136, yT + 50 + vis.length * 62, "600", 25, "#8E9AAC");
+    if (man) { cx(64, yM + 4, 952, 88, 10, "#F2EDE1"); x.fillStyle = "#17140E"; x.textAlign = "center"; var z = 34; do { x.font = "700 " + z + 'px Georgia, "Times New Roman", serif'; } while (x.measureText(man).width > 900 && --z > 20); x.fillText(man, W / 2, yM + 60); x.textAlign = "left"; }
+    var Y = yC + 24; if (tl.length) { txt("Conquistas", 64, Y, "800", 32, "#F3F5F8"); Y += 22; tl.forEach(function (l) { var X = 64; l.forEach(function (a) { cx(X, Y, a[1], 50, 16, "#28313F"); ico("trofeu", X + 14, Y + 10, 30, "#FFC93C", 2.2); txt(a[0], X + 54, Y + 35, "700", 27, "#F3F5F8"); X += a[1] + 12; }); Y += 62; }); }
+    if (so) { ico(t.sonho ? "ok" : "x", 64, Y + 8, 34, t.sonho ? "#35D68B" : "#8E9AAC", 3); txt("O sonho era: " + so[1] + ". " + (t.sonho ? "Cumprido." : "Ficou no caminho."), 112, Y + 35, "650", 28, t.sonho ? "#35D68B" : "#AEB9C9", 900); }
+    txt(/^http/.test(location.protocol) ? location.host : "DEMOGRACINHA", W / 2, H - 34, "650", 25, "#8E9AAC", 0, "center");
+    return cv;
+  }
   function pintarLegado(s, novo) {
     var t = s.tela, d = M.def(s, C, t.topo), fm = C.famas[t.fama], so = C.sonhos.filter(function (x) { return x[0] === s.sonho; })[0], velho = S; S = s;
     if (novo && !s.contado) { s.contado = 1; t.titulos.forEach(function (k) { perfil.titulos[k] = (perfil.titulos[k] || 0) + 1; }); Object.keys(perfil.recentes).forEach(function (k) { perfil.recentes[k] *= 0.6; if (perfil.recentes[k] < 0.2) delete perfil.recentes[k]; }); Object.keys(s.vistos).forEach(function (k) { perfil.recentes[k] = (perfil.recentes[k] || 0) + 1; }); s.postos.forEach(function (k) { perfil.recentes["p:" + k] = (perfil.recentes["p:" + k] || 0) + 1; }); perfil.carreiras.unshift({ n: s.nome, c: M.nomeCargo(s, C, t.topo), g: t.grau, p: t.pts, f: t.fama }); perfil.carreiras = perfil.carreiras.slice(0, 12); gravar(CHAVE_P, perfil); salvar(); SOM.bom(); }
-    var mem = s.historia.filter(function (x) { return x.m; }), alto = mem.filter(function (x) { return x.s; }).concat(mem).slice(0, 3);
-    tela('<div class="leg ' + nivel(t.topo) + '"><div class="cimo"><span class="em">' + ic(d.ic) + "</span><div><h1>" + esc(s.nome) + "</h1><p style='color:#D3DAE5'>" + esc(M.nomeCargo(s, C, t.topo)) + "<br>" + (S.genero === "f" ? fm.f : fm.m) + ", " + sig(s.partido) + '</p></div></div><div class="placa"><small>A cidade decidiu lembrar você como</small><b>' + esc(t.grau) + '</b></div><p style="color:#D3DAE5">Depois de ' + s.linha.length * 2 + " anos de vida pública, " + esc(s.nome) + " " + FIMT[t.motivo] + '.</p><div class="num"><div><b>' + t.cac + "</b>cacife máx.</div><div><b>" + s.vit + "/" + (s.vit + s.der) + "</b>eleições</div><div><b>" + curto(t.votos) + "</b>votos</div><div><b>" + s.obra + "</b>feitos</div></div>" + (so ? '<p style="display:flex;gap:8px;align-items:center">' + ic(t.sonho ? "ok" : "x") + "<span><b>" + esc(so[1]) + ".</b> " + (t.sonho ? "O sonho se cumpriu." : "O sonho ficou no caminho.") + "</span></p>" : "") + "</div>" + (t.titulos.length ? '<div class="tits">' + t.titulos.map(function (k) { var x = M.TIT.filter(function (q) { return q[0] === k; })[0]; return '<span class="tit" title="' + esc(x[2]) + '">' + ic("trofeu") + esc(x[1]) + "</span>"; }).join("") + "</div>" : "") + (alto.length ? '<div class="hist">' + alto.map(function (x) { return "<time>" + x.ano + "</time><div>" + esc(x.m) + "</div>"; }).join("") + "</div>" : "") + '<div class="lin"><button class="bt s" data-a="compartilhar">Compartilhar</button><button class="bt" data-a="nova">Outra vida</button></div><button class="bt s" data-a="capa">Capa</button>'); S = s || velho;
+    var cv = cartao(s), alt = s.nome + ": " + M.nomeCargo(s, C, t.topo) + ", " + s.vit + " vitórias, " + s.der + " derrotas, " + s.obra + " feitos. Legado: " + t.grau + ".";
+    imagem = null; cv.toBlob(function (b) { imagem = b; }, "image/png");
+    tela('<img class="leg" alt="' + esc(alt) + '" src="' + cv.toDataURL("image/png") + '" width="' + cv.width + '" height="' + cv.height + '"><div class="lin"><button class="bt" data-a="compartilhar">Compartilhar imagem</button></div><div class="lin"><button class="bt s" data-a="nova">Outra vida</button><button class="bt s" data-a="capa">Capa</button></div>', "fimT"); S = s || velho;
   }
   function estante() { tela('<div class="cab"><h1>Estante</h1><button class="qd" data-a="capa" aria-label="Voltar">' + ic("fechar") + "</button></div>" + (perfil.carreiras.length ? '<div class="hist">' + perfil.carreiras.map(function (c) { return "<time>" + c.p + "</time><div><b>" + esc(c.n) + "</b><small>" + esc(c.c) + ". " + esc(c.g) + "</small></div>"; }).join("") + "</div>" : "<p>Nenhuma carreira encerrada ainda. As placas aparecem aqui.</p>") + '<h3>Títulos</h3><div class="tits">' + M.TIT.map(function (x) { var t = perfil.titulos[x[0]]; return '<span class="tit ' + (t ? "" : "nao") + '">' + ic(t ? "trofeu" : "cadeado") + "<span>" + esc(x[1]) + '<br><small style="font-weight:500">' + esc(x[2]) + "</small></span></span>"; }).join("") + "</div>"); }
 
@@ -829,8 +936,8 @@ var Motor = (function () {
   var AC = {
     nova: function () { F = null; criacao(); }, continuar: function () { S = ler(CHAVE); if (S.tela.t === "partidos") { P = null; telaPartidos(); } else montar(); }, estante: estante, capa: capa, classico: function () { location.href = "classico.html"; },
     nome: function () { F.nome = nomeNovo(); pintarCriacao(); }, gen: function (v) { guardaNome(); F.genero = v; F.nome = nomeNovo(); pintarCriacao(); }, org: function (v) { guardaNome(); F.origem = v; pintarCriacao(); },
-    cidade: function () { guardaNome(); F.cid = null; criacao(); }, cid: function (v) { F.cid = cidades.filter(function (m) { return m.id === v; })[0]; pintarCriacaoCom(); },
-    criar: function (v, b) { guardaNome(); b.disabled = true; b.textContent = "Abrindo as urnas..."; carregarCidades().then(function () { if (!F.cid) F.cid = CAP[0]; return carregarForca(F.cid); }).then(function (d) { S = M.criar({ semente: "c1-" + (Date.now() % 1e8).toString(36).toUpperCase() + sorteio(1296).toString(36).toUpperCase(), nome: F.nome || "Fulano", genero: F.genero, origem: F.origem, uf: F.cid.uf, cid: { id: F.cid.id, nome: F.cid.nome, eleitorado: F.cid.eleitorado, vagas: d.vagas }, eleUF: d.eleUF, forca: d.forca, recentes: perfil.recentes }, C); salvar(); P = null; telaPartidos(); }); },
+    lugar: function () { guardaNome(); telaLugar(); }, voltarC: function () { pintarCriacao(); }, uf: function (v) { F.uf = v; telaLugar(); }, cidade: function () { var b = cidades.filter(function (m) { return m.uf === F.uf; }); F.cid = b[sorteio(b.length)]; pintarCriacao(); }, cid: function (v) { F.cid = cidades.filter(function (m) { return String(m.id) === v; })[0]; pintarCriacao(); },
+    criar: function (v, b) { guardaNome(); if (!F.cid) return telaLugar(); perfil.ult = { nome: F.nome, genero: F.genero, origem: F.origem, cid: F.cid }; gravar(CHAVE_P, perfil); b.disabled = true; b.textContent = "Abrindo as urnas..."; carregarCidades().then(function () { if (!F.cid) F.cid = CAP[0]; return carregarForca(F.cid); }).then(function (d) { S = M.criar({ semente: "c1-" + (Date.now() % 1e8).toString(36).toUpperCase() + sorteio(1296).toString(36).toUpperCase(), nome: F.nome || "Fulano", genero: F.genero, origem: F.origem, uf: F.cid.uf, cid: { id: F.cid.id, nome: F.cid.nome, eleitorado: F.cid.eleitorado, vagas: d.vagas }, eleUF: d.eleUF, forca: d.forca, recentes: perfil.recentes }, C); salvar(); P = null; telaPartidos(); }); },
     part: function (v) { P = v; SOM.tecla(); telaPartidos(); }, corrige: function () { P = null; SOM.tecla(); telaPartidos(); }, branco: function () { aviso("Voto em branco não elege ninguém. Nem você."); },
     confirma: function () { SOM.urna(); var ini = !S.partido, r = agir({ t: "partido", id: P }); montar(); if (!ini && r.res) aviso(r.res.t); },
     trocar: function () { gaveta = null; P = null; telaPartidos(); }, fecharP: function () { montar(); },
@@ -839,13 +946,18 @@ var Motor = (function () {
     exportar: function () { var t = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); copiar(t, "Código copiado."); },
     importar: function () { try { var s = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("cod").value.trim())))); if (s.v !== 1 || !s.tela || !s.cargo || !s.linha || !M.def(s, C, s.cargo.id)) throw new Error("formato"); S = s; salvar(); montar(); aviso("Partida carregada."); } catch (e) { aviso("Esse código não é de uma partida."); } },
     encerrar: function (v, b) { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Tocar de novo encerra de vez"; return; } agir({ t: "encerrar" }); pintar(); },
-    compartilhar: function () { var t = S.tela, x = S.nome + " (" + sig(S.partido) + "): " + M.nomeCargo(S, C, t.topo) + ", " + S.vit + " vitórias, " + S.der + " derrotas. Legado: " + t.grau + ".\nDEMOGRACINHA"; if (navigator.share) navigator.share({ text: x }).catch(function () {}); else copiar(x, "Resumo copiado."); }
+    compartilhar: function () {
+      if (!imagem) return aviso("A imagem ainda está sendo feita. Toque de novo.");
+      var f = new File([imagem], "demogracinha.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: "DEMOGRACINHA" }).catch(function (e) { if (e.name !== "AbortError") baixar(f); });
+      baixar(f);
+    }
   };
+  function baixar(f) { var a = document.createElement("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); aviso("Imagem salva."); }
   function copiar(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso(ok); }).catch(function () { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); var f = document.execCommand("copy"); a.remove(); aviso(f ? ok : "Não consegui copiar."); }); }
   function guardaNome() { var n = document.getElementById("nome"); if (n) F.nome = n.value.trim() || F.nome; }
-  function pintarCriacaoCom() { guardaNome(); pintarCriacao(); }
   app.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b && !b.disabled) AC[b.dataset.a](b.dataset.v, b); });
-  app.addEventListener("input", function (e) { if (e.target.id !== "cid") return; var q = semAcento(e.target.value), s = document.getElementById("sug"); if (q.length < 2 || !cidades) { s.innerHTML = ""; return; } var l = cidades.filter(function (m) { return semAcento(m.nome).indexOf(q) === 0; }).sort(function (a, b) { return b.eleitorado - a.eleitorado; }).slice(0, 5); s.innerHTML = l.length ? '<div class="sug">' + l.map(function (m) { return '<button data-a="cid" data-v="' + m.id + '"><span>' + esc(m.nome) + " (" + m.uf + ")</span><small>" + curto(m.eleitorado) + " eleitores</small></button>"; }).join("") + "</div>" : ""; });
+  app.addEventListener("input", function (e) { if (e.target.id === "cid" && cidades) listarCidades(e.target.value); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && gaveta) fecharGaveta(); });
   if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("selo");
   window.addEventListener("resize", rolar);

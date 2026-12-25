@@ -57,3 +57,13 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - Corrigido: o avanço automático mudava a partida sem redesenhar a tela, e o toque seguinte quebrava o jogo. Os testes usavam animação reduzida e não passavam por ali; há teste próprio agora.
 - Corrigido: sair da tela durante a apuração ou uma aposta gerava erro.
 - O jogo não tem mais rostos (decisão do autor). Ícone do cargo no cabeçalho e no legado, ícone do papel na aba Gente. A linha do tempo ganhou a altura.
+
+## Escada de cargos e legado (segundo teste do autor)
+- **Terceiro mandato seguido.** A contagem zerava com a renúncia no segundo mandato. Agora o jogo olha os dois períodos anteriores na linha do tempo: quem ocupou a cadeira nos dois precisa ficar um mandato fora, também como vice. Dois mandatos, um período fora e nova eleição continuam possíveis, como na lei; a partir da terceira eleição para a mesma cadeira há desgaste (calibrar).
+- **Escada explícita.** Vereador, vice-prefeito, prefeito ou deputado estadual, deputado federal ou vice-governador, senador, governador, presidente. Cada topo tem um próximo degrau natural, que aparece sempre que a lei e a chance permitem, e saltos ousados. Não há oferta de descida: prefeito não volta a vereador, federal não volta a estadual.
+- **Deputado estadual** sumia para prefeito no meio do mandato, porque os dois cargos tinham o mesmo nível.
+- **Meio de mandato** ganhou escolhas próprias: obras, projetos, apoios, rua, caixa ou saúde. **Fim do segundo mandato** no Executivo oferece eleger o sucessor, e o resultado muda quem governa.
+- **Fama** sai de "Em formação" depois de dez anos.
+- **Criação** pede o estado e depois a cidade, e guarda nome, origem e lugar para a próxima carreira.
+- **Legado** virou um cartão em imagem com cargos, eleições, feitos, manchete, conquistas e sonho. O mesmo cartão é compartilhado.
+- As tabelas de calibração acima são anteriores a esta mudança. Medição nova, 250 carreiras por perfil: ao acaso, prefeitura 78%, estadual 40%, federal 40%, Senado 19%, governo 9%, Presidência 4%; buscando a melhor chance, 93%, 39%, 59%, 29%, 15% e 2%.
