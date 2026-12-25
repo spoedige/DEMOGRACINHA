@@ -654,3 +654,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 20. Quem ocupa secretaria, ministério ou estatal só decide assunto da própria pasta (`se=pasta:`). O compilador recusa carta de pasta sem essa condição.
 21. Tratamento (ela ou ele) muda só o nome do cargo e fica em um botão pequeno ao lado do nome.
 22. Profissão nova: Líder religioso, sem religião definida e sem piada com fé.
+23. Velocidade se escolhe no cadastro e vale até o fim da carreira. O rodapé do jogo fica só com Redes e Partido.

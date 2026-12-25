@@ -95,7 +95,7 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - **Imprensa:** relação `im` muda em 8% por ponto o tamanho das crises de oposição, e soma meio ponto na urna (calibrar).
 - **Vice:** cabeça de chapa com nome, partido e força. Três acordos antes da apuração.
 - **Roleta:** saúde abaixo de 12 ou sorteio por idade, com intervalo de dois ciclos. Operar custa 18 de caixa.
-- **Velocidades** (`S.ritmo`): expressa usa uma carta por ciclo com efeito 1,4 vez maior, e debate só para governador e presidente. Medido: 57 toques contra 91 na normal e 108 na lenta.
+- **Velocidades** (`S.ritmo`, escolhida no cadastro): expressa usa uma carta por ciclo com efeito 1,4 vez maior, e debate só para governador e presidente. Medido: 57 toques contra 91 na normal e 108 na lenta.
 - **Repetição entre carreiras:** 14% das cartas vieram de uma das duas carreiras anteriores, contra 28% antes. Carreira abandonada agora conta como vista.
 - Exigências: EST 62, FED 65, SEN 78, GOV 88, PRES 79 (calibrar).
 
