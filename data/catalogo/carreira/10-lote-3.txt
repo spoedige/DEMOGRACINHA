@@ -1,0 +1,238 @@
+# Lote 3: prefeitura (emu), câmara (lmu), bastidor (bas), Assembleia (les), sem cargo (fora) e secretarias municipais (nmu).
+
+# --- PREFEITO (emu: 8 cartas + 3 consequências) ---
+
+@p-feira-domingo onde=emu ic=povo
+Feira às cinco da manhã | Moradores da avenida pedem o fim da feira de domingo pelo barulho. Os 180 feirantes ameaçam fechar o centro.
+- Mudar para o galpão :: tec+1 pop-3 base-2 obra+1 >feira-novo-ponto@2:70 :: Feirantes chamam o galpão novo de deserto
+- Manter na avenida :: pop+4 base+3 cx-3 :: Moradores da avenida penduram faixas nas janelas
+- Limitar som e horário :: base+2 tec+1 pop-1 :: Fiscalização das cinco da manhã irrita os dois lados
+
+@feira-novo-ponto onde=tod so ic=estrela
+O galpão lotou | A feira que você tirou da avenida virou ponto turístico de domingo, com estacionamento e banheiro limpo.
+- Ir tomar caldo de cana :: pop+6 nome+4 :: Feirante que xingou {nome} agora pede foto na barraca
+- Cobrar taxa de banca :: cx+6 pop-3 tec+1 :: Prefeitura descobre que sucesso também paga alvará
+
+@p-cemiterio-lotado onde=emu ic=predio
+Última quadra | O cemitério municipal chegou a 98% de ocupação. Só há um terreno vizinho livre, e pertence a {doador}.
+- Desapropriar no preço justo :: tec+1 hon+1 do-2 cx-6 obra+1 :: {doador} entra na Justiça contra a prefeitura
+- Comprar por acordo :: cx-10 do+2 risco+6 obra+1 :: Valor pago pelo terreno vira assunto na câmara
+- Verticalizar o cemitério :: tec~52 obra+2 cx-5 pop+2 :: Gavetas verticais resolvem dez anos de fila // pop-5 cx-5 :: Famílias protestam contra obra no meio das visitas
+
+@p-iluminacao-led onde=emu ic=foguete
+Poste sem custo | Um consórcio troca todos os postes por LED sem gasto inicial, mas cria taxa na conta de luz por quinze anos.
+- Assinar a parceria :: obra+2 pop+3 cx+4 risco+3 >led-apagao@2:65 :: {cidade} amanhece clara e a conta de luz também
+- Trocar com caixa próprio :: cx-9 obra+1 tec+1 hon+1 :: Metade da cidade ganha LED; a outra espera o próximo ano
+- Recusar o contrato :: pop-3 tec+1 :: Bairro escuro posta foto de vela acesa na avenida
+
+@led-apagao onde=tod so ic=fogo
+Lâmpada queimada | Metade dos postes de LED daquela parceria apagou antes do segundo ano. O consórcio culpa a rede elétrica.
+- Multar o consórcio :: hon+1 pop+4 do-2 tec+1 :: Contrato de LED vira briga de peritos no fórum
+- Pagar reparo por fora :: cx-8 risco+5 pop+2 :: Prefeitura paga duas vezes pela mesma lâmpada
+
+@p-ciclovia-comercio onde=emu ic=onibus
+Sessenta vagas a menos | A ciclovia da rua comercial tira 60 vagas de carro. Lojistas entregam abaixo-assinado antes do Dia das Mães.
+- Manter a ciclovia :: tec+1 obra+1 pop-3 do-2 com+1 :: Lojistas penduram pano preto nas vitrines da avenida
+- Arrancar a pintura :: pop-2 base+4 do+1 cx-3 :: Ciclistas pedalam devagar na frente da prefeitura
+- Virar meia pista nos fins :: base+2 pop+2 tec-1 :: Ninguém entende quando a faixa é de carro ou bicicleta
+
+@p-hospital-os onde=emu ic=saude
+Fila de cirurgia | Uma organização social promete zerar a fila de cirurgias em seis meses. O sindicato dos médicos marca ato na porta.
+- Contratar a entidade :: obra+2 pop+5 cx-6 base-3 >os-contrato-tce@2:70 :: Mutirão de cirurgias abre sábado e sindicato faz piquete
+- Chamar concursados :: tec+1 base+3 cx-7 pop-3 :: Concurso demora oito meses e a fila passa de mil
+- Fazer contrato de teste :: tec~50 obra+1 pop+3 base+1 :: Teste de noventa dias reduz a fila pela metade // pop-4 opo+4 :: Contrato curto trava e cirurgias são remarcadas
+
+@os-contrato-tce onde=tod so ic=lupa
+Notas da organização | O Tribunal de Contas achou aluguel de ambulância pelo triplo do preço na entidade que você contratou para o hospital.
+- Intervir na hora :: hon+1 pop+3 cx-5 obra-1 :: Prefeitura assume hospital às pressas na sexta-feira
+- Defender o contrato :: risco+7 base-3 opo+5 :: Planilha da organização social vai parar na capa do jornal
+
+@p-terreno-igreja onde=emu ic=casa
+Lote da esquina | Um terreno público está murado há dez anos. Um pastor pede cessão para templo; o bairro quer creche.
+- Fazer a creche :: obra+2 pop+4 cx-7 base-3 :: Creche ganha placa e templo fica sem terreno
+- Ceder para o templo :: base+7 pop-3 risco+4 :: Oposição pergunta por que o terreno público virou igreja
+- Dividir o terreno :: tec+1 base+2 pop+1 cx-5 :: Creche e templo dividem o muro e o estacionamento
+
+@p-iptu-planta onde=emu ic=caixa
+Planta de dezoito anos | O valor venal do IPTU não muda há dezoito anos. Atualizar dobra a receita e irrita os bairros centrais.
+- Atualizar a planta :: cx+13 tec+2 pop-9 opo+5 :: Carnê novo do IPTU vira tema único na padaria
+- Congelar mais um ano :: pop+4 cx-6 tec-1 :: Caixa aperta e a prefeitura adia reforma de dois postos
+- Subir só nos terrenos vazios :: tec+1 pop+3 cx+5 do-2 :: Donos de lotes vazios batem na porta da procuradoria
+
+@p-cachorros-abrigo onde=emu ic=povo
+Quarenta cães na porta | O canil municipal lotou. Protetores acamparam na entrada da prefeitura com quarenta cães e a TV ao vivo.
+- Abrir abrigo novo :: cx-7 pop+6 obra+1 :: Prefeitura aluga chácara e protetores desmontam barracas
+- Chamar a guarda :: com+1 pop-8 opo+6 nome+3 :: Guarda municipal tenta tirar cachorro ao vivo na TV
+- Fechar convênio com clínicas :: tec+1 cx-4 pop+4 :: Mutirão de castração lota ginásio no domingo
+
+# --- VEREADOR (lmu: 6 cartas + 2 consequências) ---
+
+@v-zona-azul onde=lmu ic=onibus
+Estacionamento pago | O Executivo manda projeto criando zona azul no centro inteiro. O líder quer votar em regime de urgência hoje.
+- Votar a favor :: base+5 cx+3 pop-7 :: Comerciante cola boleto da zona azul no vidro da câmara
+- Votar contra :: pop+6 base-5 com+1 :: Projeto trava e o centro segue sem vaga
+- Emendar com meia hora grátis :: tec~50 pop+5 tec+1 base+2 :: Emenda dos 30 minutos grátis passa por unanimidade // base-3 pop-2 :: Base derruba a emenda e aprova a cobrança cheia
+
+@v-carro-oficial onde=lmu ic=caixa
+Vinte e cinco sedãs | A câmara vai renovar a frota de carros com motorista para cada gabinete. O edital sai amanhã cedo.
+- Abrir mão do carro :: pop+7 hon+1 base-5 nome+4 >frota-devolvida@2:65 :: {nome} chega à sessão de ônibus e irrita colegas
+- Ficar com o carro :: base+3 sau+2 pop-4 :: Foto dos carros novos no estacionamento circula nos grupos
+- Propor corte na frota :: com+1 pop+4 base-4 tec+1 :: Proposta de cortar metade dos carros morre na comissão
+
+@frota-devolvida onde=tod so ic=estrela
+Sem carro na garagem | Três colegas seguiram o seu gesto daquela frota e a câmara economizou o valor de uma escola infantil.
+- Cobrar a creche :: pop+6 obra+1 nome+4 :: Sobra da câmara paga reforma de creche em {cidade}
+- Deixar a mesa anunciar :: base+5 hon+1 :: Presidente da câmara colhe aplauso por economia que não quis
+
+@v-horario-bares onde=lmu ic=megafone
+Silêncio às dez | Projeto proíbe música ao vivo depois das 22h em toda a cidade. Músicos lotam a galeria; síndicos mandam recados.
+- Votar pelo silêncio :: base+3 pop-4 com-1 :: Violões tocam marcha fúnebre na escadaria da câmara
+- Liberar até meia-noite :: pop+4 base-3 com+1 :: Síndicos prometem campanha contra {nome} no bairro
+- Criar mapa de zonas :: tec+2 obra+1 pop+2 base-1 :: Lei cria mapa de decibéis que nenhum fiscal sabe medir
+
+@v-cpi-transporte onde=lmu ic=lupa
+Viagem fantasma | Motoristas entregam planilhas de ônibus que cobram por linha sem sair da garagem. Faltam duas assinaturas para a CPI.
+- Assinar a CPI :: hon+1 nome+6 pop+5 base-6 opo+4 >cpi-onibus-relatorio@2:70 :: CPI das viagens fantasmas atinge quórum na madrugada
+- Pedir explicação à empresa :: base+4 cx+5 risco+4 hon-1 :: Empresa promete revisar GPS e convida para café
+- Entregar ao Ministério Público :: tec+1 hon+2 nome+2 base-3 :: Promotoria abre inquérito sem holofote na câmara
+
+@cpi-onibus-relatorio onde=tod so ic=documento
+Relatório da garagem | A CPI das viagens fantasmas provou cobrança de 14 mil quilômetros não rodados. O relatório final depende do seu voto.
+- Pedir quebra do contrato :: pop+8 hon+2 nome+6 do-2 base-4 :: Câmara aprova relatório e empresa perde a concessão
+- Aprovar multa leve :: base+6 cx+6 pop-6 hon-2 :: Relatório termina em multa que a empresa parcela em dez anos
+
+@v-homenagem-rival onde=lmu ic=trofeu
+Medalha inconveniente | Um aliado apresenta título de cidadão honorário para um parente de {doador} investigado. Você preside a comissão.
+- Segurar na gaveta :: tec+1 hon+1 do-2 base-4 :: Medalha fica na gaveta até o fim da legislatura
+- Pautar e lavar as mãos :: base+4 do+1 pop-4 hon-1 :: Câmara aplaude homenageado que tem tornozeleira no tornozelo
+- Dar parecer contrário :: hon+2 com+1 nome+5 do-3 base-5 :: Parecer de {nome} derruba homenagem por um voto
+
+@v-sessao-online onde=lmu ic=tv
+Voto pelo celular | O presidente da câmara propõe votar projetos de sexta-feira por vídeo, sem público na galeria.
+- Bloquear no regimento :: pop+5 hon+1 com+1 base-4 :: Sessão segue presencial e a galeria volta a encher
+- Aceitar o formato :: sau+3 base+4 pop-5 :: Vereador aparece votando dentro do carro no trânsito
+
+# --- BASTIDOR E PARTIDO (bas: 5 cartas + 2 consequências) ---
+
+@b-cota-candidata onde=bas ic=documento
+Faltam dois nomes | Faltam 48 horas para o registro e a chapa proporcional não fechou a cota de gênero. Sugerem duas parentes "só para constar".
+- Barrar candidaturas laranjas :: hon+2 tec+1 part-5 base-4 :: Chapa entra menor, mas sem bomba-relógio na Justiça
+- Registrar assim mesmo :: part+5 base+4 risco+11 hon-3 >cota-cassada@2:75 :: Chapa fecha às 18h59 com duas candidatas sem foto
+- Sair atrás de lideranças :: base~48 part+4 pop+4 sau-3 :: Duas líderes de bairro entram na chapa de verdade // part-4 base-3 :: Ninguém aceita entrar faltando um dia
+
+@cota-cassada onde=tod so ic=algema
+Chapa derrubada | A Justiça Eleitoral provou que aquelas duas candidaturas não tiveram campanha e anulou todos os votos da legenda.
+- Assumir o erro interno :: hon+1 part-6 base-5 nome-3 :: Diretório troca a executiva após cassação da chapa
+- Recorrer até Brasília :: cx-8 risco+5 part+2 :: Recurso mantém a briga viva e o caixa vazio
+
+@b-sede-aluguel onde=bas ic=caixa
+Aluguel em família | O imóvel da sede do partido é do tio do tesoureiro e custa o dobro da rua. A prestação de contas vence sexta.
+- Trocar de sede :: hon+1 tec+1 cx+4 part-5 :: Partido muda para sala menor sem retrato na parede
+- Assinar a renovação :: part+5 risco+6 hon-2 cx-4 :: Auditoria do tribunal pergunta pelo preço do metro quadrado
+
+@b-marqueteiro-caro onde=bas ic=tv
+O gênio caro | O marqueteiro mais famoso da capital aceita sua campanha, mas exige metade do fundo e veto sobre seus discursos.
+- Contratar o marqueteiro :: nome+7 pop+4 cx-11 >marqueteiro-divida@2:65 :: Campanha ganha jingle chiclete e caixa no vermelho
+- Fazer com equipe da casa :: cx+4 part+4 tec-1 :: Vídeos tremem um pouco, mas falam a língua da rua
+- Fechar por meta de voto :: com~52 nome+6 cx-5 :: Marqueteiro aceita bônus por desempenho // part-2 :: Marqueteiro vai trabalhar para {rival} no dia seguinte
+
+@marqueteiro-divida onde=tod so ic=mala
+Nota protestada | A agência daquele marqueteiro protestou uma dívida de campanha e ameaça falar com o jornal se não receber até sexta.
+- Pagar parcelado :: cx-9 hon+1 :: Partido parcela jingle que ninguém lembra mais
+- Brigar na Justiça :: cx-3 nome-3 risco+4 :: Contrato da campanha vaza inteiro na coluna política
+
+@b-vaza-grupo onde=bas ic=telefone
+Print na coluna | Uma briga do grupo interno do diretório amanheceu na coluna política. Todos apontam para o seu assessor mais novo.
+- Demitir o assessor :: part+5 base+3 hon-1 :: Assessor demitido jura que o print veio de cima
+- Segurar e apurar :: hon+1 tec+1 part-4 :: Três dias depois, o verdadeiro autor pede licença do grupo
+- Fechar o grupo de vez :: base-2 com-1 :: Diretório volta a conversar por telefonema
+
+@b-filiacao-onibus onde=bas ic=onibus
+Três ônibus na porta | Um vereador de fora traz três ônibus de filiados na véspera da convenção para tomar o diretório municipal.
+- Impugnar as fichas :: com+1 part+5 base-4 :: Convenção termina à meia-noite sob liminar
+- Negociar metade da executiva :: base+6 part-2 com-1 :: Grupo invasor ganha a vice-presidência do diretório
+- Mobilizar sua base :: base~50 part+7 nome+3 :: Sua turma enche o ginásio e vence por quarenta votos // part-7 base-5 :: Três ônibus vencem a convenção sem suar
+
+# --- DEPUTADO ESTADUAL (les: 5 cartas + 1 consequência) ---
+
+@e-escola-militar onde=les ic=escola
+Farda no pátio | Projeto do governo transforma vinte escolas estaduais em colégios cívico-militares. Pais e professores dividem a galeria.
+- Votar a favor :: pop+4 base+4 com+1 opo+3 :: Metade da galeria aplaude e a outra vira de costas
+- Votar contra :: pop-3 base-4 hon+1 com+1 :: Professores aplaudem {nome} e base do governo anota o nome
+- Propor consulta por escola :: tec+2 pop+3 base-2 :: Emenda da consulta escolar irrita os dois lados da galeria
+
+@e-emenda-asfalto onde=les ic=trator
+Estrada de um dono só | Um prefeito aliado pede sua emenda estadual para asfaltar seis quilômetros que terminam na porteira do irmão dele.
+- Liberar a emenda :: base+8 cx+4 risco+8 hon-2 >estrada-fazenda@2:70 :: Asfalto novo brilha até a porteira da fazenda
+- Redirecionar para hospital :: hon+1 pop+4 base-7 obra+1 :: Prefeito aliado tira sua placa da entrada da cidade
+- Exigir trecho até a vila :: tec+1 obra+1 base+2 :: Asfalto chega à vila, mas custa o dobro do prazo
+
+@estrada-fazenda onde=tod so ic=lupa
+Foto de drone | Um drone filmou os seis quilômetros de asfalto da sua emenda terminando na porteira do irmão do prefeito.
+- Culpar a prefeitura :: base-6 nome-4 risco+3 :: Prefeito divulga o ofício com a sua assinatura
+- Pedir devolução da verba :: hon+1 cx-4 base-5 pop+2 :: Estado abre tomada de contas sobre o asfalto solitário
+
+@e-auxilio-paleto onde=les ic=caixa
+Pacote do recesso | A mesa diretora quer votar auxílio-moradia e verba extra de gabinete às 23h da véspera do recesso de julho.
+- Votar contra ao vivo :: pop+7 nome+5 hon+1 base-7 :: Vídeo de {nome} contra o pacote circula no estado inteiro
+- Acompanhar a mesa :: base+6 cx+6 pop-9 :: Pacote passa em silêncio e vira manchete na segunda
+- Pedir vista para travar :: tec+1 pop+4 base-4 :: Pedido de vista empurra o pacote para depois da eleição
+
+@e-concurso-pm onde=les ic=policia
+Acampamento na porta | Trezentos excedentes do concurso da polícia acampam há dez dias na frente da Assembleia. O governo diz que não há caixa.
+- Subir no carro de som :: pop+5 nome+4 base-5 com+1 :: Excedentes adotam {nome} como padrinho da turma
+- Costurar chamada escalonada :: tec~50 base+5 pop+4 obra+1 :: Acordo chama cem por ano e desmonta acampamento // base-3 pop-2 :: Fazenda recusa o calendário na última hora
+
+@e-isencao-industria onde=les ic=predio
+Dez anos sem ICMS | Uma fábrica ameaça mudar para o estado vizinho se a Assembleia não aprovar dez anos de isenção fiscal até quinta.
+- Aprovar a isenção :: base+5 do+2 pop+3 cx-6 :: Fábrica fica no estado e tributaristas reclamam
+- Exigir meta de empregos :: tec+2 obra+1 do-1 pop+3 :: Lei amarra isenção a dois mil empregos com carteira
+- Votar contra o privilégio :: hon+1 tec+1 pop-4 do-3 :: Fábrica anuncia estudo para cruzar a divisa
+
+# --- SEM CARGO (fora: 3 cartas + 1 consequência) ---
+
+@f-podcast-corte onde=fora ic=microfone
+Vinte segundos fora | Um corte seu de 20 segundos num podcast local passou de 200 mil visualizações, mas arrancou a frase do contexto.
+- Publicar o trecho inteiro :: tec+1 hon+1 nome+3 pop+1 :: Vídeo completo tem um décimo das visualizações do corte
+- Surfar na polêmica :: nome+8 com+2 pop-2 opo+4 :: {nome} vira assunto da semana sem gastar um real
+- Pedir desculpa rápido :: pop+2 com-1 nome-1 :: Polêmica morre antes do almoço de domingo
+
+@f-mutirao-posto onde=fora ic=povo
+Mato no posto | Moradores do seu antigo bairro chamam você para puxar um mutirão e limpar o terreno do posto de saúde abandonado.
+- Puxar o mutirão :: pop+5 base+4 sau-3 >mutirao-rendeu@2:65 :: {nome} aparece de enxada e o bairro inteiro comparece
+- Levar a imprensa sem enxada :: nome+4 pop-4 hon-1 :: Morador pergunta se {nome} veio trabalhar ou gravar
+- Mandar só a ferramenta :: cx-3 pop+1 sau+2 :: Mutirão acontece sem foto de político
+
+@mutirao-rendeu onde=tod so ic=saude
+O terreno limpo | Depois daquele mutirão, a prefeitura ficou sem desculpa e retomou a obra do posto de saúde do bairro.
+- Ir na inauguração :: pop+6 base+3 nome+3 :: Moradores aplaudem {nome} mais alto que o prefeito
+- Só mandar mensagem :: hon+1 pop+2 :: Bairro lembra quem levou a primeira enxada
+
+@f-convite-adversario onde=fora ic=aperto
+Vaga no outro lado | O gabinete de {rival} oferece uma vaga técnica discreta na equipe de transição. Suas contas estão no limite.
+- Aceitar a vaga :: cx+8 tec+1 base-7 hon-1 :: Antigos aliados chamam {nome} de vira-casaca
+- Recusar no osso :: hon+2 base+4 cx-4 :: {nome} recusa cargo de {rival} e parcela o aluguel
+
+# --- SECRETARIA MUNICIPAL (nmu: 3 cartas + 1 consequência) ---
+
+@s-frota-parada onde=nmu ic=onibus
+Pátio cheio de carro | Metade dos carros da sua secretaria está parada sem pneu há quatro meses. A oficina da licitação fechou as portas.
+- Compra emergencial :: obra+2 pop+3 cx-5 risco+5 >oficina-emergencial@2:65 :: Carros voltam à rua na quarta e o controle interno anota
+- Abrir nova licitação :: tec+2 hon+1 pop-4 :: Equipe faz vistoria de ônibus por noventa dias
+- Pedir carros emprestados :: base-3 obra+1 :: Outra secretaria empresta três kombis sem ar
+
+@oficina-emergencial onde=tod so ic=lupa
+Preço do pneu | A controladoria achou que o pneu daquela compra emergencial saiu 25% acima da tabela. O prefeito pede explicação.
+- Mostrar a urgência :: tec~52 hon+1 risco-4 :: Controladoria arquiva com recomendação de nova licitação // risco+6 base-4 :: Controladoria abre sindicância na sua pasta
+- Assumir e devolver diferença :: hon+2 cx-4 pop+2 :: Oficina devolve a diferença antes do relatório final
+
+@s-coletiva-sem-chefe onde=nmu ic=tv
+Câmera na porta | A TV local pede entrevista ao vivo sobre um atraso na sua secretaria. O prefeito está sem sinal desde ontem.
+- Dar a entrevista :: com~52 nome+6 pop+4 base-2 :: Secretário encara a TV e resolve a crise no ar // pop-4 base-5 :: Secretário gagueja ao vivo e o prefeito assiste no aeroporto
+- Soltar nota seca :: base+3 pop-3 nome-1 :: Apresentador lê nota de três linhas com ironia
+
+@s-sistema-caiu onde=nmu ic=grafico
+Tela azul às oito | O sistema de agendamentos da secretaria caiu na segunda às 8h. A fila dá volta no quarteirão e o fornecedor pede aditivo.
+- Voltar ao papel na hora :: pop+4 obra+1 sau-3 tec-1 :: Prancheta na calçada destrava a fila em duas horas
+- Pagar o aditivo :: cx-6 risco+5 pop+2 :: Sistema volta ao meio-dia e o contrato fica mais caro
+- Trocar o fornecedor :: tec+2 hon+1 pop-5 :: Secretaria passa duas semanas no papel para mudar o sistema
