@@ -45,7 +45,7 @@ function compilar() {
       cab.slice(1).forEach((x) => { const [k, v] = x.split(/=(.*)/); at[k] = v === undefined ? true : v; });
       if (!at.onde) return err("sem onde= (toda carta declara onde pode aparecer)");
       const onde = [...new Set(at.onde.split(",").flatMap((x) => GRUPOS[x] || [x]))];
-      onde.forEach((x) => { if (x !== "dit" && !GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
+      onde.forEach((x) => { if (x !== "dit" && x !== "jov" && !GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
       const [t, d] = ls[1].split(" | "); if (!d) return err("título | texto");
       if (t.length > LIM.titulo) err("título longo " + t.length); if (d.length > LIM.texto) err("texto longo " + d.length);
       const fato = ls.filter((l) => l.slice(0, 2) === "* ").map((l) => l.slice(2))[0]; if (fato && fato.length > LIM.fato) err("fato longo " + fato.length);
@@ -94,7 +94,7 @@ function compilar() {
   };
   const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]) })),
     famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), js: (f[5] || []).map((j) => jogada(j, k)) }])),
-    origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], js: o[9].map((j) => jogada(j, o[0])) })),
+    origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], ida: o[10], js: o[9].map((j) => jogada(j, o[0])) })),
     partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, fed: (feds.find((f) => f.partidos.includes(p.id)) || {}).id, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
   mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
   const cam = JSON.parse(fs.readFileSync(path.join(DIR, "14-campanha.json"), "utf8")), idsQ = new Set(), lon = (t, m, q) => { if (t.length > m) erros.push("14-campanha " + q + " longo " + t.length + ": " + t); };

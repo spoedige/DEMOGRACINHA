@@ -172,3 +172,13 @@ Contou só para você | Um aliado pediu conselho espiritual e contou de uma mala
 - Guardar o segredo :: base+6 hon-1 risco+5 :: {nome} guarda o segredo, e a mala guarda o resto
 - Convencer a devolver :: 55% hon+2 pop+5 base-2 :: Mala volta com bilhete e sem três maços // base-7 opo+3 :: Aliado troca de conselheiro e de número
 - Mandar ao advogado :: tec+1 base-3 :: Conselho de {nome} cobra por hora
+
+@p-des-curriculo onde=tod tipo=orig se=origem:desempregado ic=procura
+O currículo voltou | A empresa que nunca respondeu seu currículo agora quer uma reunião. Com café e pauta.
+- Levar dez currículos da fila :: base+9 pop+5 do-1 :: Empresa chama três dos dez e perde o café
+- Tratar só da doação :: cx+11 hon-1 pop-3 risco+3 :: Empresa lembra de {nome} com carinho retroativo
+
+@p-des-feirao onde=tod tipo=orig se=origem:desempregado ic=povo
+Feirão de emprego | Duas mil pessoas na fila para cento e vinte vagas. Você já esteve nela e te reconheceram.
+- Ficar na fila até o fim :: pop+9 base+3 sau-4 :: {nome} passa nove horas na fila e sai com duas mil histórias
+- Cobrar mais vagas das empresas :: tec~50 base+6 nome+6 cx-2 :: Empresas abrem mais oitenta vagas depois da conversa // opo+3 nome+2 :: Empresas prometem retorno em até cinco dias úteis

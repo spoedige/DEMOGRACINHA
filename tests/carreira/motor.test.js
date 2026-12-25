@@ -77,7 +77,7 @@ test("convite de partido não tira mandato nem base", () => {
 });
 test("toda profissão tem duas cartas próprias na carreira e muda o resultado", () => {
   const cx = {}; for (let i = 0; i < 320; i++) { const S = jogar(i), o = S.origem; if (S.linha.length >= 9 && !S.marcas.golpista) assert.equal(C.cartas.filter((c) => c.k === "orig" && S.vistos[c.id] !== undefined).length, 2, o); (cx[o] = cx[o] || []).push(S.vit); }
-  assert.equal(Object.keys(cx).length, 17);
+  assert.equal(Object.keys(cx).length, 18);
 });
 test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () => {
   let ok = 0, n = 0; const fins = {};
@@ -105,16 +105,16 @@ test("promessa é cobrada uma vez, no fim do mandato ou na saída, e algumas sã
   }); c += S.cump || 0; q += S.queb || 0; } assert.ok(c > 40 && q > 40, c + " e " + q); assert.ok(c + q <= feitas);
 });
 test("mandato no Senado só acaba antes da hora por escolha, queda ou saúde", () => {
-  let n = 0; for (let i = 0; i < 200; i++) { let saiu = false; const S = jogar(i, (x) => { if (x.tela.t === "destino") saiu = x.tela.ops.some((o) => o.k === "aposentar"); }, { faixa: ["jovem", "adulto", "veterano"][i % 3] }); let k = 0; S.linha.forEach((l, j) => { if (l.cargo === "SEN") { k++; n++; } else k = 0; if (j === S.linha.length - 1 && k % 4 && S.tela.motivo === "aposentadoria") { assert.ok(saiu || S.cargo.fim <= S.ano + 1, "mandato cortado na carreira " + i + " aos " + (S.ano - S.nasc)); } }); }
+  let n = 0; for (let i = 0; i < 320; i++) { let saiu = false; const S = jogar(i, (x) => { if (x.tela.t === "destino") saiu = x.tela.ops.some((o) => o.k === "aposentar"); }, { faixa: ["i24", "i35", "i50"][i % 3] }); let k = 0; S.linha.forEach((l, j) => { if (l.cargo === "SEN") { k++; n++; } else k = 0; if (j === S.linha.length - 1 && k % 4 && S.tela.motivo === "aposentadoria") { assert.ok(saiu || S.cargo.fim <= S.ano + 1, "mandato cortado na carreira " + i + " aos " + (S.ano - S.nasc)); } }); }
   assert.ok(n > 60, n);
 });
 test("quem perde a prefeitura ou o governo não é chamado pelo vencedor", () => {
   let n = 0; for (let i = 0; i < 200; i++) { let perdeu = null; jogar(i, (S) => { const t = S.tela; if (t.t === "apuracao" && !t.ok && ["PREF", "GOV"].includes(t.cargo)) perdeu = { es: t.cargo === "PREF" ? "nmu" : "nes", c: S.ciclo }; if (t.t === "recomeco" && perdeu && S.ciclo - perdeu.c <= 1) { n++; t.ops.forEach((o) => assert.notEqual(M.def(S, C, o.id).c, perdeu.es)); } }); } assert.ok(n > 30, n);
 });
 test("idade de entrada troca fama por saúde", () => {
-  const f = (x) => nova(4, { faixa: x }), j = f("jovem"), a = f("adulto"), v = f("veterano"); assert.equal(M.idade(j), 21); assert.equal(M.idade(v), 50); assert.ok(j.st.sau > v.st.sau + 20 && v.nm.m > a.nm.m && a.nm.m > j.nm.m);
+  const f = (x) => nova(4, { faixa: x }), j = f("i18"), a = f("i35"), v = f("i50"); assert.equal(M.idade(j), 18); assert.equal(M.idade(v), 50); assert.ok(j.st.sau > v.st.sau + 20 && v.nm.m > a.nm.m && a.nm.m > j.nm.m);
 });
-test("estudante se forma", () => { const S = nova(14, { origem: "estudante", faixa: "jovem" }); assert.equal(M.nomeCargo(S, C, "profissao"), "Estudante"); assert.match(M.nomeCargo(S, C, "profissao", 27), /Recém-formad/); assert.match(M.nomeCargo(S, C, "profissao", 40), /Bachare/); });
+test("estudante se forma", () => { const S = nova(14, { origem: "estudante", faixa: "i18" }); assert.equal(M.nomeCargo(S, C, "profissao"), "Estudante"); assert.match(M.nomeCargo(S, C, "profissao", 27), /Recém-formad/); assert.match(M.nomeCargo(S, C, "profissao", 40), /Bachare/); });
 test("redes: uma postagem por ciclo, e a ação não muda a tela", () => {
   let S = M.agir(nova(6), { t: "partido", id: C.partidos[0].id }, C).S; const t = JSON.stringify(S.tela), r = M.agir(S, { t: "postar", k: M.onda(S, C) }, C); assert.ok(r.res.t); assert.equal(JSON.stringify(r.S.tela), t); assert.equal(M.agir(r.S, { t: "postar", k: "meme" }, C).res, null);
 });
@@ -139,3 +139,18 @@ test("quem cuida de uma pasta só decide assunto da própria pasta", () => {
   }); assert.ok(n > 60 && vistas.size > 12, n + " e " + vistas.size);
 });
 test("toda pasta tem carta própria", () => { C.postos.filter((p) => ["nmu", "nes", "nfe", "est"].includes(p.c)).forEach((p) => assert.ok(C.cartas.some((c) => !c.so && c.o.includes(p.c) && (c.se || []).some((s) => s[0] === "pasta" && s.slice(2).includes(p.pa))), p.id)); });
+const ok = (f) => C.origens.filter((o) => M.faixaOk(o, f)), jf = (i, f, ver, x) => { const l = ok(f); return jogar(i, ver, Object.assign({ faixa: f, origem: l[i % l.length].id }, x)); };
+test("militante júnior: só carta de menor, nenhuma disputa nem convite antes dos 18, e concorre depois", () => {
+  let n = 0, cand = 0; for (let i = 0; i < 60; i++) { let d = 0; const S = jf(i, "i15", (S) => {
+    if (S.tela.t === "destino") S.tela.ops.forEach((o) => { if (o.k === "disputar") { d = 1; assert.ok((o.id === "VER" ? S.tela.ano : S.tela.ano + 1) - S.nasc >= M.EL[o.id].id, o.id + " cedo demais"); } });
+    if (M.idade(S) >= 18) return; assert.equal(S.cargo.id, "profissao"); assert.ok(["evento", "resultado", "destino"].includes(S.tela.t), S.tela.t);
+    if (S.tela.t === "evento") { n++; assert.ok(C.cartas.find((c) => c.id === S.tela.id).o.includes("jov"), S.tela.id); assert.ok(S.tela.ops.every((o) => typeof o === "number")); }
+    if (S.tela.t === "destino") { assert.ok(S.tela.ops.every((o) => o.k === "jov")); assert.equal(S.tela.urna, 2032); }
+  }, { ritmo: i % 3 }); cand += d; assert.equal(M.nomeCargo(S, C, "profissao", 15), "Militante júnior"); } assert.ok(n > 150 && cand > 50, n + " " + cand);
+});
+test("aos 65: cacife alto e só Executivo ou vice, já na primeira eleição", () => {
+  for (let i = 0; i < 60; i++) { let pri = 0; jf(i, "i65", (S) => { if (S.linha.length === 1) assert.ok(M.cacife(S, C) >= 50); if (S.tela.t !== "destino") return; const ds = S.tela.ops.filter((o) => o.k === "disputar"); if (!pri++) assert.ok(ds.some((o) => o.id === "PREF")); ds.forEach((o) => assert.ok(M.EL[o.id].exe || M.EL[o.id].vice, o.id)); }); }
+});
+test("profissão respeita a idade: estudante até 35, e aos 65 só quem pede experiência", () => {
+  const t = (f) => ok(f).map((o) => o.id); assert.ok(t("i35").includes("estudante") && !t("i50").includes("estudante")); ["empresario", "administrador", "policial"].forEach((o) => assert.ok(t("i65").includes(o) && !t("i15").includes(o))); Object.keys(M.FAIXA).forEach((f) => assert.ok(t(f).length >= 5, f));
+});

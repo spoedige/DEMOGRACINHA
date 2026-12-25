@@ -655,3 +655,8 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 21. Tratamento (ela ou ele) muda só o nome do cargo e fica em um botão pequeno ao lado do nome.
 22. Profissão nova: Líder religioso, sem religião definida e sem piada com fé.
 23. Velocidade se escolhe no cadastro e vale até o fim da carreira. O rodapé do jogo fica só com Redes e Partido.
+24. Seis idades de entrada: 15 (Militante Jr.), 18, 24, 35, 50 e 65. Substitui 21, 33 e 50.
+25. Antes dos 18 não há disputa, convite nem carta de adulto: contexto próprio `jov`. Vereador exige 18 anos no registro; os demais cargos, idade na posse.
+26. Aos 65 só há Executivo ou vice, com cacife alto desde o início. É a última chance, com poucas eleições.
+27. Cada profissão tem faixa de idade em `00-mundo.json` (último campo). Estudante até 35; aos 65, só profissões que pedem experiência.
+28. Tratamento virou dois bonecos lado a lado (substitui o item 21). Profissão nova: Desempregado. São 18, em 6 linhas de 3.

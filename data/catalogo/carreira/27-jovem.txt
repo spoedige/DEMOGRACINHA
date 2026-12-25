@@ -1,0 +1,72 @@
+# Militante júnior (jov): 15 a 17 anos, antes da idade de se candidatar.
+
+@j-gremio onde=jov ic=voto
+Chapa do grêmio | Duas chapas, uma urna de papelão e a escola inteira escolhendo lado. Querem você na cabeça.
+- Encabeçar a chapa :: pop~55 nome+7 base+5 opo+2 :: Chapa de {nome} vence por onze votos // nome+3 pop-2 :: {nome} perde o grêmio para a chapa do futsal
+- Montar a chapa e ficar fora :: base+8 com-1 part+2 :: Todo mundo no grêmio deve um favor a {nome}
+
+@j-passe onde=jov ic=onibus
+O passe subiu | A passagem aumentou na semana de prova. Vão descer até o terminal depois da aula.
+- Puxar a caminhada :: nome+7 com+1 opo+3 pop+3 :: {nome} para o terminal com um megafone emprestado
+- Pedir reunião na prefeitura :: base+4 tec+1 com-1 pop+2 :: Prefeitura recebe estudantes e promete estudar o assunto
+
+@j-merenda onde=jov ic=escola
+Bolacha de novo | Terceira semana de bolacha na merenda. A cozinheira conta que a entrega vem pela metade.
+- Pesar a entrega e publicar :: nome+6 hon+1 opo+3 tec+1 >j-cozinheira@1:80 :: Planilha da merenda feita por {nome} vira notícia
+- Avisar a direção :: base+4 com-1 >j-cozinheira@1:40 :: Direção agradece e pede discrição
+
+@j-cozinheira onde=jov so ic=povo
+A cozinheira sumiu da escala | Quem contou sobre a merenda foi transferida para o outro lado da cidade.
+- Fazer abaixo-assinado :: base+6 pop+4 opo+2 :: Escola inteira assina, e a cozinheira volta
+- Levar o caso à rádio :: nome+6 com+1 opo+4 :: Rádio dedica a manhã ao caso da merenda
+
+@j-titulo onde=jov ic=documento
+Dezesseis anos, um título | O cartório abre no sábado. Você pode levar a turma toda para tirar o título de eleitor.
+- Alugar uma van :: cx-4 base+8 nome+2 :: Van de {nome} leva dezoito eleitores novos ao cartório
+- Fazer campanha na sala :: pop+4 part+4 :: Fila do cartório tem mochila e fone de ouvido
+
+@j-santinho onde=jov ic=mascara
+Rosto da juventude | O partido quer sua foto no cartaz: "a voz dos jovens". Ninguém perguntou o que a voz diz.
+- Posar :: part+8 nome+5 hon-1 >j-cartaz@4:55 :: Cartaz com {nome} cobre a parada de ônibus
+- Só se puder escrever a frase :: hon+1 com+1 part-2 nome+3 :: Partido aceita a frase e diminui a letra
+
+@j-cartaz onde=tod so ic=lupa
+O cartaz dos quinze anos | {rival} achou o cartaz em que você, de aparelho nos dentes, prometia mudar tudo.
+- Colar um igual hoje :: pop+7 nome+4 opo-2 :: {nome} refaz a foto e a cidade compara o cabelo
+- Dizer que era outra época :: com-1 pop-2 opo+2 :: "Era outra época", diz {nome}, sobre a própria adolescência
+
+@j-prova onde=jov ic=livro
+Comício em dia de prova | O ato é às dez. A prova de matemática, também.
+- Ir ao ato :: part+6 nome+4 tec-1 :: {nome} discursa sobre educação e zera a prova
+- Fazer a prova :: tec+2 part-2 sau+2 :: {nome} tira oito e perde a foto com o candidato
+
+@j-video onde=jov ic=telefone
+Quarenta segundos | Seu vídeo sobre o banheiro da escola passou de cem mil visualizações. A direção quer conversar.
+- Gravar a conversa também :: nome+9 com+2 opo+4 >j-print@3:50 :: Segunda parte do banheiro rende mais que a primeira
+- Trocar o vídeo pela reforma :: base+5 pop+4 com-1 :: Banheiro ganha porta, e {nome}, respeito
+
+@j-print onde=tod so ic=telefone
+A internet guardou | Voltou a circular aquele seu vídeo do banheiro da escola. Agora com trilha sonora.
+- Repostar :: nome+6 pop+4 :: {nome} reposta o vídeo e avisa que a porta ainda fecha
+- Pedir para apagar :: opo+4 nome+2 pop-3 :: Pedido para apagar o vídeo vira o assunto
+
+@j-parlamento onde=jov ic=congresso
+Deputado por uma semana | Um programa para estudantes simula o Congresso. Seu projeto precisa de votos até sexta.
+- Trocar apoio por apoio :: base+7 com-1 part+2 :: Projeto de {nome} passa, junto com outros nove
+- Defender sozinho no microfone :: tec~50 nome+7 tec+1 pop+2 :: Plenário de estudantes levanta para {nome} // nome+2 com+1 :: Projeto cai por três votos e uma soneca
+
+@j-boca onde=jov ic=mala
+Cinquenta reais o turno | Um cabo eleitoral paga para entregar santinho na porta da escola no dia da votação.
+- Pegar o maço :: cx+5 risco+5 hon-1 :: Fiscal recolhe santinhos e anota os nomes
+- Recusar e contar ao fiscal :: hon+1 opo+3 nome+3 :: Boca de urna acaba antes do almoço em {cidade}
+* Propaganda de boca de urna no dia da eleição é crime.
+
+@j-familia onde=jov ic=familia
+Conversa na cozinha | Em casa, a pergunta é uma só: política dá futuro? O vestibular é em novembro.
+- Combinar um horário para cada :: sau+4 tec+1 base-2 :: {nome} milita até as oito e estuda depois
+- Levar a família à reunião :: base+6 part+3 :: Mãe de {nome} sai da reunião com um cargo
+
+@j-ocupacao onde=jov ic=escola
+Colchão na quadra | Fechar o turno da noite virou decreto. Os alunos querem ocupar a escola até alguém explicar.
+- Dormir na quadra :: base+7 nome+5 sau-4 opo+4 com+1 :: Sexta noite de ocupação tem aula de violão e uma negociação
+- Buscar o conselho escolar :: tec+1 base+4 com-1 :: Conselho segura o decreto por um semestre

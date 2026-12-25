@@ -105,3 +105,10 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - `se=pasta:` vale só para quem tem pasta. Prefeito, governador e presidente passam sempre.
 - `26-pastas.txt`: 23 cartas para as pastas sem carta própria. Correios e Porto de Santos ganharam pasta própria.
 - Lote 4 do Gemini integrado com um texto encurtado: 6 histórias em três níveis.
+
+## Nono pedido: idades
+
+- `FAIXA` no motor guarda as seis entradas; `JOV`, os caminhos de dois anos do Militante Jr.
+- `27-jovem.txt`: 12 cartas para menores (`onde=jov`) e duas que voltam na vida adulta.
+- Calibração (melhor chance, 160 carreiras por idade, tudo a calibrar): chegam a governador 55, 54, 48, 43, 8 e 44% (15, 18, 24, 35, 50, 65); a presidente 14, 11, 6, 3, 1 e 2%.
+- Depois de 28 anos de vida pública, disputas de Senado para cima ficam mais difíceis; sem isso, quem começava aos 15 virava presidente em metade das carreiras.
