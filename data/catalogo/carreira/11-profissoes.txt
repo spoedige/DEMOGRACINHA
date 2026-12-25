@@ -161,3 +161,14 @@ A conta não fecha | Você revisou as despesas do seu grupo político. Há um fo
 Meta e bônus | Querem que você implante metas para quem atende o público. O cafezinho virou indicador.
 - Implantar as metas :: tec~55 obra+2 tec+1 nome+3 :: Fila cai pela metade e o cafezinho sobrevive // base-8 opo+4 :: Indicador do cafezinho derruba o clima
 - Só organizar a fila :: pop+6 base+2 :: Senha de papel resolve o que a consultoria estudava
+
+@p-rel-microfone onde=tod tipo=orig se=origem:religioso ic=microfone
+Microfone aberto | Casa cheia e o microfone na sua mão. A lei proíbe propaganda dentro do templo. Todo mundo espera um sinal.
+- Falar só de fé :: hon+1 base+5 pop+2 :: {nome} fala de fé, e o silêncio pede voto por conta própria
+- Dar uma piscada :: com~48 nome+6 base+8 :: Piscada de {nome} dispensa legenda // risco+9 opo+5 pop-3 :: Piscada de {nome} é anexada ao processo
+
+@p-rel-confidencia onde=tod tipo=orig se=origem:religioso ic=vela
+Contou só para você | Um aliado pediu conselho espiritual e contou de uma mala. Quer perdão. Não falou em devolver.
+- Guardar o segredo :: base+6 hon-1 risco+5 :: {nome} guarda o segredo, e a mala guarda o resto
+- Convencer a devolver :: 55% hon+2 pop+5 base-2 :: Mala volta com bilhete e sem três maços // base-7 opo+3 :: Aliado troca de conselheiro e de número
+- Mandar ao advogado :: tec+1 base-3 :: Conselho de {nome} cobra por hora

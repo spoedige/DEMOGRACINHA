@@ -77,7 +77,7 @@ test("convite de partido não tira mandato nem base", () => {
 });
 test("toda profissão tem duas cartas próprias na carreira e muda o resultado", () => {
   const cx = {}; for (let i = 0; i < 320; i++) { const S = jogar(i), o = S.origem; if (S.linha.length >= 9 && !S.marcas.golpista) assert.equal(C.cartas.filter((c) => c.k === "orig" && S.vistos[c.id] !== undefined).length, 2, o); (cx[o] = cx[o] || []).push(S.vit); }
-  assert.equal(Object.keys(cx).length, 16);
+  assert.equal(Object.keys(cx).length, 17);
 });
 test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () => {
   let ok = 0, n = 0; const fins = {};
@@ -132,3 +132,10 @@ test("velocidade expressa encurta a carreira em toques", () => { const f = (r) =
 test("carreiras seguidas repetem menos de um quarto das cartas", () => {
   let r = 0, t = 0; for (let j = 0; j < 12; j++) { let rec = {}, ant = []; for (let k = 0; k < 3; k++) { const v = Object.keys(jogar(j * 16 + k, null, { recentes: Object.assign({}, rec) }).vistos); if (k) v.forEach((x) => { t++; if (ant.includes(x)) r++; }); ant = v; Object.keys(rec).forEach((x) => { rec[x] *= 0.75; }); v.forEach((x) => { rec[x] = (rec[x] || 0) + 1; }); } } assert.ok(r / t < 0.25, r / t);
 });
+test("quem cuida de uma pasta só decide assunto da própria pasta", () => {
+  let n = 0; const vistas = new Set(); for (let i = 0; i < 240; i++) jogar(i, (S) => {
+    if (S.tela.t !== "evento") return; const d = M.def(S, C, S.cargo.id); if (!["nmu", "nes", "nfe", "est"].includes(d.c)) return; const c = C.cartas.find((x) => x.id === S.tela.id);
+    if (c.so) return; const q = (c.se || []).find((s) => s[0] === "pasta"); if (q) { n++; vistas.add(d.pa); assert.ok(q.slice(2).includes(d.pa), c.id + " para " + d.id); } if (d.pa !== "obras") assert.notEqual(c.id, "n-obra-inaugurada");
+  }); assert.ok(n > 60 && vistas.size > 12, n + " e " + vistas.size);
+});
+test("toda pasta tem carta própria", () => { C.postos.filter((p) => ["nmu", "nes", "nfe", "est"].includes(p.c)).forEach((p) => assert.ok(C.cartas.some((c) => !c.so && c.o.includes(p.c) && (c.se || []).some((s) => s[0] === "pasta" && s.slice(2).includes(p.pa))), p.id)); });

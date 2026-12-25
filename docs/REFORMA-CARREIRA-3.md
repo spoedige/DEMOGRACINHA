@@ -98,3 +98,10 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - **Velocidades** (`S.ritmo`): expressa usa uma carta por ciclo com efeito 1,4 vez maior, e debate só para governador e presidente. Medido: 57 toques contra 91 na normal e 108 na lenta.
 - **Repetição entre carreiras:** 14% das cartas vieram de uma das duas carreiras anteriores, contra 28% antes. Carreira abandonada agora conta como vista.
 - Exigências: EST 62, FED 65, SEN 78, GOV 88, PRES 79 (calibrar).
+
+## Oitavo pedido: auditoria de cargo e pasta
+
+- Lidas todas as cartas por cargo. 25 restritas à pasta certa ou ao cargo certo e 8 reescritas. Exemplos: "Três inaugurações" saía para qualquer secretário estadual; vereador fechava acordo da coleta de lixo; deputado parava mina.
+- `se=pasta:` vale só para quem tem pasta. Prefeito, governador e presidente passam sempre.
+- `26-pastas.txt`: 23 cartas para as pastas sem carta própria. Correios e Porto de Santos ganharam pasta própria.
+- Lote 4 do Gemini integrado com um texto encurtado: 6 histórias em três níveis.

@@ -651,3 +651,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 17. Quem perde a disputa pelo Executivo não é convidado pelo governo que o derrotou.
 18. Campanha por fora existe só para quem já tem rastro, com risco à vista. Humor de submundo sem facção real.
 19. Avaliação das ideias externas em `docs/AVALIACAO-IDEIAS.md`. Ramificações são encomendadas por `docs/BRIEFING-RAMIFICACOES.md`.
+20. Quem ocupa secretaria, ministério ou estatal só decide assunto da própria pasta (`se=pasta:`). O compilador recusa carta de pasta sem essa condição.
+21. Tratamento (ela ou ele) muda só o nome do cargo e fica em um botão pequeno ao lado do nome.
+22. Profissão nova: Líder religioso, sem religião definida e sem piada com fé.

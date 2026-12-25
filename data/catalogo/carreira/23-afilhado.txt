@@ -1,8 +1,8 @@
 # Afilhado político: le = lealdade. A condição afi>n usa o degrau dele (1 vereador, 2 prefeito, 3 deputado, 4 governador).
 @d-primeira-foto onde=tod tipo=afi ic=familia
-Quem corta a fita | Na inauguração, puseram a tesoura na mão de {afilhado}. A sua ficou no bolso, com você.
-- Dividir a tesoura :: le+2 pop+3 nome-2 :: Fita é cortada duas vezes e ninguém reclama
-- Pegar a tesoura :: le-2 nome+5 :: {afilhado} segura a almofada e sorri de lado
+Quem sai na foto | Na foto do jornal, {afilhado} está no centro. De você, saiu metade do rosto e um cotovelo.
+- Emoldurar a foto :: le+2 pop+3 nome-2 :: Foto vai para a parede com cotovelo e tudo
+- Pedir outra foto :: le-2 nome+5 :: Na foto nova, {afilhado} segura o casaco de {nome}
 
 @d-erro-bobo onde=tod tipo=afi ic=telefone
 Mensagem no grupo errado | {afilhado} mandou "o chefe não sabe de nada" no grupo do partido. O chefe é você. Você está no grupo.

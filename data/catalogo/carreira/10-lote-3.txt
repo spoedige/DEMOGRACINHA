@@ -231,7 +231,7 @@ Câmera na porta | A TV local pede entrevista ao vivo sobre um atraso na sua sec
 - Dar a entrevista :: com~52 nome+6 pop+4 base-2 :: {nome} encara a TV e resolve a crise no ar // pop-4 base-5 :: {nome} gagueja ao vivo e o prefeito assiste no aeroporto
 - Soltar nota seca :: base+3 pop-3 nome-1 :: Apresentador lê nota de três linhas com ironia
 
-@s-sistema-caiu onde=nmu ic=grafico
+@s-sistema-caiu onde=nmu ic=grafico se=pasta:saude,social,consumo
 Tela azul às oito | O sistema de agendamentos da secretaria caiu na segunda às 8h. A fila dá volta no quarteirão e o fornecedor pede aditivo.
 - Voltar ao papel na hora :: pop+4 obra+1 sau-3 tec-1 :: Prancheta na calçada destrava a fila em duas horas
 - Pagar o aditivo :: cx-6 risco+5 pop+2 :: Sistema volta ao meio-dia e o contrato fica mais caro

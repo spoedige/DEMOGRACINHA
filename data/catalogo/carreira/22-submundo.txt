@@ -35,7 +35,7 @@ Asfalto invisível | Sua emenda asfaltou dezoito quilômetros de uma rua que tem
 - Inaugurar a placa :: cx+13 risco+13 pop+2 hon-2 :: Placa recebe quatro milhões e nenhum carro
 - Asfaltar de verdade :: obra+2 cx-7 risco-3 :: Rua ganha asfalto e quatorze quilômetros de saudade
 
-@s-festa-obra onde=exe se=sujo ic=estrela
+@s-festa-obra onde=emu se=sujo ic=estrela
 Aniversário da cidade | O cantor cobra dois milhões. O empresário dele cobra três. Você assina quatro. A diferença é cultural.
 - Fechar o pacote :: pop+10 cx+10 risco+14 hon-2 :: Cantor faz playback, e a nota fiscal também
 - Chamar a banda local :: pop+3 cx+3 hon+1 :: Banda local toca seis horas e pede desculpa

@@ -33,7 +33,7 @@ Dez segundos de fama | Votação histórica, TV ligada. Cada um tem dez segundos
 - Só dizer o voto :: hon+1 base+4 :: Voto de {nome} dura um segundo e bate recorde
 * Em 17 de abril de 2016, a Câmara autorizou um impeachment por 367 a 137. A votação passou ao vivo na TV.
 
-@r-caminhoes onde=efe,ees,nfe,nes tipo=rara ic=carro
+@r-caminhoes onde=efe,ees,nfe,nes tipo=rara ic=carro se=pasta:obras,articulacao,fazenda,seguranca
 Tanque vazio | Caminhões parados há cinco dias. Acabou a gasolina, a alface e a paciência.
 - Baixar o diesel :: cx-15 pop+8 base+4 :: Diesel cai, frete ganha tabela e a conta chega em junho
 - Mandar liberar a pista :: com~48 com+1 pop+7 base+5 :: Pista abre e a alface volta // pop-14 opo+9 :: Caminhões param do outro lado
@@ -71,15 +71,15 @@ Presente de Estado | Um governo estrangeiro manda diamantes. A caixa veio na moc
 - Mandar buscar por ofício :: 25% cx+16 hon-3 risco+12 :: Caixa some do inventário // risco+22 pop-10 im-2 +investigado :: Alfândega devolve o ofício com um carimbo
 * Em 2021, a Receita reteve em Guarulhos joias de diamante trazidas na mochila de um assessor de ministro.
 
-@r-termo onde=efe,ees,emu tipo=rara ic=telefone
+@r-termo onde=efe,ees tipo=rara ic=telefone
 Termo de posse | Um aliado encrencado precisa de um cargo com foro, hoje. Você está ao telefone. Há um clique na linha.
 - Mandar o termo por portador :: base+9 risco+14 hon-2 pop-9 nome+7 :: Ligação de {nome} toca na TV à noite
 - Desligar e pensar :: hon+1 base-5 :: Aliado espera um termo que não vem
 * Em março de 2016, uma ligação sobre um termo de posse foi divulgada horas depois da conversa.
 
-@r-aposentados onde=nfe,est,lfe,sen tipo=rara ic=caixa
+@r-aposentados onde=nfe,est,lfe,sen tipo=rara ic=caixa se=pasta:trabalho,credito,articulacao
 Desconto miúdo | Milhares de aposentados pagam uma mensalidade que nunca pediram. A associação é de um amigo.
-- Suspender tudo :: hon+2 pop+11 base-8 opo+4 :: Aposentados recebem de volta e {nome} perde o amigo
+- Mandar parar a cobrança :: hon+2 pop+11 base-8 opo+4 :: Aposentados recebem de volta e {nome} perde o amigo
 - Pedir um estudo :: base+5 risco+13 hon-1 :: Estudo de {nome} estuda até o ano seguinte
 * Em 2025, uma operação federal investigou descontos não autorizados em aposentadorias do INSS.
 

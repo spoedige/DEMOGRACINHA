@@ -68,6 +68,7 @@ function compilar() {
       cartas.push(c);
     });
   });
+  const PASTAS = new Set(JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")).postos.map((p) => p[7])); cartas.forEach((c) => (c.se || []).filter((s) => s[0] === "pasta").forEach((s) => s.slice(2).forEach((x) => { if (!PASTAS.has(x)) erros.push("pasta desconhecida " + x + ": " + c.id); })));
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
@@ -76,6 +77,11 @@ function compilar() {
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
   cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (LEX.test(x)) erros.push("carta geral supõe cargo (" + x.match(LEX)[0] + "): " + c.id); });
+  // Portão de pasta: quem ocupa secretaria, ministério ou estatal só decide o que é da própria pasta.
+  const ASSUNTO = /inaugur|ponte|estrada|rodovia|hospital|vacina|dengue|escola|creche|professor|reservatório|adutora|combustível|diesel|presídio|colheita|safra|lavoura|empréstimo|embaixada|fronteira|floresta/i;
+  const LIVRES = ["o-rival-hospital", "r-dentadura"]; // hospital onde o rival está internado e ponte dentária
+  cartas.filter((c) => !LIVRES.includes(c.id) && !c.so && c.o.length < GRUPOS.tod.length && c.o.some((x) => ["nmu", "nes", "nfe", "est"].includes(x)) && !(c.se || []).some((s) => s[0] === "pasta")).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (ASSUNTO.test(x)) erros.push("carta de pasta sem se=pasta (" + x.match(ASSUNTO)[0] + "): " + c.id); });
+  cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so && /inaugura/i.test(c.t + c.d)).forEach((c) => erros.push("carta geral com inauguração: " + c.id));
   const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos, feds = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).federacoes;
   const esp = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "espectro.json"), "utf8")).partidos;
   const fx = (t) => efeitos(t, (m) => erros.push("00-mundo: " + m)).r.e;

@@ -17,7 +17,7 @@ Título | Situação em até 135 letras
 `onde` é obrigatório e aceita: fora bas lmu emu nmu les ees nes lfe sen efe nfe est vic, ou os grupos leg exe nom man tod. `tipo=orig` exige `se=origem:id` e é a carta exclusiva da profissão. `tipo=rara` é o achado: aceita uma última linha `* fato real` (até 130 letras), sem nome de pessoa ou partido e com fonte em `docs/fontes-raras.md`. Outros tipos: `imp` (imprensa), `ext` (política externa, só efe, ees e nfe), `afi` (quem o jogador apadrinhou, efeito `le`, `{afilhado}`) e `her` (carreira anterior, `se=antigo`). Condição `se=sujo` é de quem tem rastro. Histórias em três níveis: `docs/BRIEFING-RAMIFICACOES.md`. O contexto `dit` é só do regime. `so` marca carta que só aparece como consequência. Limites: título 40, texto 135, rótulo 30, manchete 92.
 
 ## Antes de escrever
-1. Quem ocupa esse cargo pode tomar essa decisão? Vereador fiscaliza e vota. Prefeito executa. Presidente de estatal não vota projeto. Se a dúvida existe, a carta está no cargo errado.
+1. Quem ocupa esse cargo pode tomar essa decisão? Em nmu, nes, nfe e est, assunto específico (obra, escola, hospital, estrada) exige `se=pasta:x`; sem isso, a carta cai na pasta errada. Vereador fiscaliza e vota. Prefeito executa. Presidente de estatal não vota projeto. Se a dúvida existe, a carta está no cargo errado.
 2. O problema tem dono, prazo e lugar? "Crise na saúde" não serve. "O tomógrafo está na caixa há oito meses" serve.
 3. As duas saídas custam alguma coisa? Se uma é claramente melhor, reescrever.
 

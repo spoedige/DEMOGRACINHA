@@ -21,7 +21,7 @@ O apelido pegou | {rival} deu um apelido à sua taxa nova e as crianças já can
 - Cancelar a taxa :: pop+6 cx-7 opo-4 com-1 :: Governo cancela taxa e perde a música
 - Manter e explicar :: tec~48 cx+8 tec+1 :: Taxa fica e o buraco some // pop-8 cx+4 opo+4 :: Explicação da taxa tem mais versos que a música
 
-@o-aliado-do-rival onde=exe,nom tipo=opo ic=aperto
+@o-aliado-do-rival onde=ees,efe,nes,nfe tipo=opo ic=aperto se=pasta:defesa,obras,saude,articulacao
 Pedido de socorro | Uma cidade governada pelo grupo de {rival} pede ajuda de emergência. A assinatura é sua.
 - Ajudar na hora :: pop+6 opo-8 ri+2 hon+1 base-3 :: Ajuda chega em território rival e {rival} engole seco
 - Pedir mais documentos :: opo+6 hon-2 base+3 :: Pedido de ajuda volta por falta de carimbo
@@ -109,7 +109,7 @@ Escola fantasma | Uma faculdade do interior vende diploma. Metade dos formados t
 - Denunciar :: hon+2 nome+6 base-8 obra+1 :: Faculdade fecha e nove secretários ficam sem diploma
 - Pedir "ajustes" :: base+5 hon-1 risco+3 :: Faculdade troca de nome e de esquina
 
-@e-audiencia-barragem onde=les,ees ic=agua
+@e-audiencia-barragem onde=ees ic=agua
 Rachadura de 4 cm | Um engenheiro mostra a foto de uma barragem. A mineradora emprega a cidade inteira.
 - Parar a mina :: hon+1 tec+2 pop-4 cx-7 do-1 obra+1 >barragem-segura@2:70 :: Mina para e a cidade protesta contra {nome}
 - Pedir um laudo :: 60% base+3 tec+1 :: Laudo aponta reparo e a mina corrige // pop-14 risco+10 opo+8 +tragedia :: Barragem rompe antes do laudo
@@ -169,7 +169,7 @@ Relatoria da CPI | Querem você na relatoria. São 180 dias, 400 depoimentos e u
 - Aceitar e ir fundo :: tec~50 nome+11 hon+1 obra+2 opo+6 :: Relatório de {nome} derruba dois ministros // nome+5 sau-6 opo+4 :: CPI termina em pizza com cobertura ao vivo
 - Aceitar e ir raso :: base+8 cx+6 hon-1 nome+4 :: Relatório de {nome} recomenda "reflexão"
 
-@m-greve-caminhao onde=nfe ic=onibus
+@m-greve-caminhao onde=nfe ic=onibus se=pasta:obras,justica,agro,trabalho,articulacao,fazenda,defesa
 Estrada fechada | Três dias de bloqueio e falta remédio. O presidente pergunta se é com você.
 - Dizer que é :: tec~50 nome+8 sau-4 obra+2 pop+6 :: Ministro negocia de colete e a estrada abre // pop-6 base-3 :: Ministro assume a crise e a crise assume o ministro
 - Dizer que não é :: base-3 pop-2 com-1 :: Três ministérios trocam ofício por dois dias
@@ -204,7 +204,7 @@ O inimigo de ontem | A chapa vence se você se unir a {rival}. A militância que
 - Fechar a aliança :: part+7 ri+2 opo-9 base-6 com-1 :: Militância recebe a foto de {rival} de volta
 - Ir sem {rival} :: base+7 com+1 part-3 :: Partido vai à eleição com quem tem
 
-@n-obra-inaugurada onde=nes,nfe ic=trator
+@n-obra-inaugurada onde=nes,nfe ic=trator se=pasta:obras
 Três inaugurações | A mesma ponte já foi inaugurada duas vezes. O chefe quer a terceira, com drone.
 - Organizar a terceira :: base+6 nome+3 hon-1 :: Ponte é inaugurada de novo, agora do alto
 - Sugerir outra obra :: tec+1 obra+2 base+1 :: Governo descobre obra pronta sem inaugurar

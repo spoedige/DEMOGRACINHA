@@ -32,7 +32,7 @@ Terminal parado | Motoristas cruzam os braços às cinco da manhã. Os dois lado
 - Sentar para mediar :: base+5 com-1 tec+1 :: Acordo sai às três da manhã com {nome} na mesa
 
 @f-video-antigo onde=fora ic=lupa se=com>1
-Acharam seu vídeo | Circula uma gravação sua de anos atrás, aos gritos, numa sessão da câmara.
+Acharam seu vídeo | Circula uma gravação sua de anos atrás, aos gritos, numa reunião de condomínio.
 - Pedir desculpa :: com-1 pop+3 opo-3 :: Pedido de desculpa surpreende até desafeto
 - Repetir cada palavra :: com+2 nome+6 pop-3 opo+5 :: "Falei e falo de novo", diz {nome}
 

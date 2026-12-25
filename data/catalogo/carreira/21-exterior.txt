@@ -36,24 +36,24 @@ Foto dos vinte | Na cúpula, puseram você na ponta da foto, atrás de uma plant
 - Ir para o meio :: com~50 nome+10 pop+5 :: {nome} separa duas potências e sai em todas as capas // pop-5 nome+4 :: Confundem {nome} com o intérprete
 - Ficar com a planta :: hon+1 base+2 pop-2 :: Planta vira o símbolo da diplomacia discreta
 
-@w-floresta-fundo onde=efe,nfe tipo=ext ic=trator
+@w-floresta-fundo onde=efe,nfe tipo=ext ic=trator se=pasta:exterior,agro,fazenda
 Dinheiro pela floresta | Um grupo de países oferece bilhões pela floresta em pé. Quer fiscal próprio e relatório em inglês.
 - Aceitar com fiscal :: cx+12 opo+6 obra+1 com-1 :: Fiscal estrangeiro perde a bota no primeiro dia
 - Aceitar sem fiscal :: base~46 cx+10 pop+5 :: Fundo topa confiar na palavra e num gráfico // cx-3 pop-4 :: Fundo compra floresta em outro continente
 - Recusar :: com+2 pop+3 cx-4 :: {nome} diz que a floresta não está à venda, só em debate
 
-@w-brasileiros onde=efe,nfe tipo=ext ic=foguete
+@w-brasileiros onde=efe,nfe tipo=ext ic=foguete se=pasta:exterior,defesa,articulacao
 Trezentos no aeroporto | Um país entrou em guerra e trezentos brasileiros dormem no aeroporto. O espaço aéreo fecha em nove horas.
 - Mandar o avião agora :: base~55 pop+11 nome+7 cx-5 :: Avião pousa com trezentos e quatro: nasceu gente // pop-8 opo+7 :: Avião volta vazio por falta de carimbo
 - Pagar passagem por terra :: cx-4 pop+3 tec+1 :: Dezoito ônibus cruzam dois desertos
 
-@w-espiao onde=efe,nfe tipo=ext ic=telefone
+@w-espiao onde=efe,nfe tipo=ext ic=telefone se=pasta:exterior,defesa,justica,articulacao
 Seu celular fala | Uma potência amiga ouviu suas ligações por oito meses. Sabe da crise, do voto e da receita da sua mãe.
 - Cancelar a visita :: com+1 pop+7 cx-4 nome+4 :: Banquete para duzentos vira almoço de escola
 - Aceitar a explicação :: cx+5 pop-6 com-1 :: Aliado explica que era para o nosso bem
 - Trocar por celular velho :: tec+1 pop+3 :: República volta a usar aparelho de abrir
 
-@w-refugiados onde=efe,ees,nfe tipo=ext ic=povo
+@w-refugiados onde=efe,ees,nfe tipo=ext ic=povo se=pasta:exterior,justica,defesa,saude
 Ponte cheia | Quatro mil pessoas cruzaram a ponte da fronteira nesta semana, com criança no colo. A cidade tem um abrigo.
 - Abrir mais abrigos :: hon+1 pop-3 obra+1 cx-6 nome+4 >w-refugiado-medico@2:70 :: Quadra vira abrigo e a cidade aprende outra língua
 - Dividir entre estados :: base~50 base+4 obra+1 :: Onze governadores aceitam, dois com foto // base-5 opo+5 :: Governadores descobrem que estão sem sinal

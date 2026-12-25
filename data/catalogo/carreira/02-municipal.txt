@@ -40,7 +40,7 @@ Mapa colorido | A revisão do plano diretor muda uma quadra de casas para torre 
 - Segurar a votação :: pop+5 do-2 tec+1 cx-3 :: Moradores plantam bananeira na quadra em festa
 - Trocar por moradia :: tec~50 obra+2 pop+4 base+3 tec+1 :: Torre sai com 200 moradias populares // pop-3 do-1 :: Contrapartida some na redação final
 
-@v-lixo-greve onde=lmu,emu ic=povo
+@v-lixo-greve onde=emu ic=povo
 Oito dias de lixo | A coleta parou. O sindicato quer reajuste e a empresa diz que não recebeu.
 - Ir à porta da garagem :: pop+5 com+1 nome+3 :: {nome} passa a madrugada na garagem dos caminhões
 - Fechar acordo no gabinete :: base+4 pop+2 cx-4 com-1 :: Caminhões voltam às ruas no nono dia
@@ -61,7 +61,7 @@ Microfone cortado | {rival} corta sua fala no meio. A galeria grita. O celular d
 - Subir na mesa :: nome+8 com+2 pop+1 opo+5 base-3 :: Vereador discursa em cima da mesa e viraliza
 - Esperar e responder :: pop+3 com-1 tec+1 :: Resposta de dois minutos cala o plenário
 
-@v-hospital-promessa onde=lmu,emu ic=saude
+@v-hospital-promessa onde=emu ic=saude
 O hospital prometido | No palanque da campanha alguém pergunta a data do novo hospital. A verba não existe.
 - Dar uma data :: pop+8 tec-1 +promessa-hospital >hospital-cobrado@2:85 :: {nome} promete hospital para daqui a dois anos
 - Dizer que não há verba :: hon+1 tec+1 pop-3 im+1 :: {nome} diz que não tem dinheiro e a praça esfria
@@ -112,7 +112,7 @@ Carnaval ou remédio | O cachê do cantor paga três meses de remédio no posto.
 - Cancelar :: tec+1 pop-3 obra+1 im+1 :: Prefeitura cancela show e abastece postos
 - Procurar patrocínio :: 55% pop+6 cx+3 tec+1 :: Cervejaria paga o carnaval inteiro // pop-3 cx-4 :: Patrocinador desiste na sexta-feira
 
-@p-dengue onde=emu,nmu ic=saude
+@p-dengue onde=emu,nmu ic=saude se=pasta:saude
 Tenda no estacionamento | Os casos de dengue triplicaram e o pronto-socorro atende no estacionamento.
 - Decretar emergência :: pop+3 cx-5 tec+1 opo+2 obra+1 :: Emergência libera compra de testes e repelente
 - Pedir calma :: pop-7 risco+2 :: Prefeitura pede calma com fila de cinco horas
@@ -162,9 +162,9 @@ Aditivo número sete | A empreiteira pede o sétimo aditivo da mesma avenida e l
 - Romper o contrato :: hon+2 do-3 tec+1 obra-1 nome+4 :: Secretaria rompe com empreiteira no meio da obra
 
 @s-prefeito-viaja onde=nmu ic=predio
-Chefe em viagem | O prefeito viaja e deixa a cidade com você por quinze dias.
-- Governar de verdade :: nome+7 obra+2 base-4 tec+1 :: Secretário resolve em quinze dias o que levava um ano
-- Não mexer em nada :: base+5 com-1 :: Prefeito volta e encontra tudo no lugar
+Chefe em viagem | O prefeito viaja por quinze dias e deixa na sua mesa tudo o que ele adiava na sua pasta.
+- Decidir tudo :: nome+7 obra+2 base-4 tec+1 :: Secretaria resolve em quinze dias o que levava um ano
+- Esperar a volta :: base+5 com-1 :: Prefeito volta e encontra tudo no lugar
 
 @s-planilha onde=nmu ic=grafico
 Dois números | Seu relatório mostra piora. O prefeito pede "um olhar mais positivo" antes da coletiva.

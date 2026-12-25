@@ -34,7 +34,7 @@ A candidata sem voto | Ela declarou à Justiça que nunca soube da própria camp
 @promessa-secretaria onde=tod so ic=aperto
 Cadê a secretaria? | Os três partidos daquela pizza querem o prometido. Existe uma cadeira.
 - Cumprir com um :: base-3 part+3 :: Dois partidos descobrem que a promessa era a mesma
-- Inventar duas pastas :: base+7 pop-5 tec-1 cx-4 :: Nasce a Secretaria de Assuntos Especiais
+- Inventar duas vagas :: base+7 pop-5 tec-1 cx-4 :: Nasce a Assessoria de Assuntos Especiais
 - Quebrar a promessa :: base-9 com+1 hon-1 opo+5 :: Três partidos mudam de calçada
 
 @novato-explode onde=tod so ic=foguete
@@ -92,7 +92,7 @@ Operação com nome de música | A polícia prendeu quem assinou aquele contrato
 
 @creche-rachadura onde=tod so ic=predio
 A parede abriu | A creche barata rachou de ponta a ponta. Era domingo. Não tinha ninguém.
-- Interditar e refazer :: cx-9 pop-3 hon+1 risco-4 obra-1 :: Creche é refeita com cimento de verdade
+- Bancar a reforma :: cx-9 pop-3 hon+1 risco-4 obra-1 :: Creche é refeita com cimento de verdade
 - Mandar rebocar :: risco+10 hon-3 :: Reboco novo cobre rachadura antiga
 
 @vice-rompe onde=exe so ic=faca
@@ -142,7 +142,7 @@ Cano de 1962 | A companhia que você não vendeu precisa de obra e não tem dinh
 
 @hospital-vazio onde=tod so ic=saude
 Fita cortada, porta fechada | Um paciente filmou os corredores vazios do hospital que você inaugurou.
-- Contratar às pressas :: cx-10 pop+2 obra+1 :: Hospital recebe médicos dois anos após a fita
+- Correr atrás de médico :: cx-10 pop+2 obra+1 :: Hospital recebe médicos dois anos após a fita
 - Dizer que é boicote :: pop-8 opo+4 com+1 :: Vídeo do hospital vazio chega a dez milhões
 
 @metro-pronto onde=tod so ic=onibus

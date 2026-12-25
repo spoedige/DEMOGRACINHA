@@ -95,13 +95,20 @@ test("toda pergunta de debate e toda promessa cabem no painel a 360x640", { skip
     }), []);
   } finally { await nav.close(); }
 });
+test("carta com o maior nome possível cabe a 360x640", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 } });
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    assert.deepEqual(await pg.evaluate(() => { const r = [], b = JSON.stringify(__jogo.estado()), nm = "Epaminondas Barbalho Pinto"; for (const c of __jogo.conteudo.cartas.filter((x) => /\{/.test(x.t + x.d))) { const s = JSON.parse(b); for (const k in s.elenco) if (k !== "filho") s.elenco[k] = nm; s.titular = nm; s.antigo = { n: nm, g: "Nome de avenida" }; s.tela = { t: "evento", id: c.id, k: "", ops: c.op.map((_, i) => i) }; __jogo.por(s); const h = document.querySelector(".pn h2"), x = document.querySelector(".pn .tx"); if (h.scrollWidth > h.clientWidth + 1) r.push(c.id + " título"); if (x.scrollHeight > x.clientHeight + 2) r.push(c.id + " texto"); } return r; }), []);
+  } finally { await nav.close(); }
+});
 test("telas novas cabem a 360x640: apadrinhar, chapa, por fora, cláusula, roleta e redes", { skip: !chromium, timeout: 60000 }, async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
   const foto = async (n) => { if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + n + ".png" }); };
   try {
     await pg.goto(URL_); await foto("capa"); await pg.click("[data-a=nova]"); await foto("criar"); assert.ok(await pg.evaluate(() => document.querySelector(".tela").scrollHeight <= 642), "a criação não cabe em uma tela"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
     const n = await pg.evaluate(() => {
-      const r = [], base = JSON.stringify(__jogo.estado()), C = __jogo.conteudo, ver = (id) => { const x = document.querySelector(".pn .tx"); if (x.scrollHeight > x.clientHeight + 2) r.push(id + " texto"); const h = document.querySelector(".pn h2"); if (h.scrollWidth > h.clientWidth + 1) r.push(id + " título"); document.querySelectorAll(".ops .op").forEach((e, i) => { const q = e.getBoundingClientRect(), t = e.querySelector(".ro"), p = e.querySelector(".pil"); if (t.scrollHeight > t.clientHeight + 2 || (p && (p.getBoundingClientRect().bottom > q.bottom + 1 || (e.querySelector(".ds").getBoundingClientRect().bottom > p.getBoundingClientRect().top + 2)))) r.push(id + " opção " + i + " " + e.textContent); }); };
+      const r = [], base = JSON.stringify(__jogo.estado()), C = __jogo.conteudo, ver = (id) => { const x = document.querySelector(".pn .tx"); if (x.scrollHeight > x.clientHeight + 2) r.push(id + " texto"); const h = document.querySelector(".pn h2"); if (h.scrollWidth > h.clientWidth + 1) r.push(id + " título"); document.querySelectorAll(".ops .op").forEach((e, i) => { if (e.scrollHeight > e.clientHeight + 3) r.push(id + " cartão " + i); const q = e.getBoundingClientRect(), t = e.querySelector(".ro"), p = e.querySelector(".pil"); if (t.scrollHeight > t.clientHeight + 2 || (p && (p.getBoundingClientRect().bottom > q.bottom + 1 || (e.querySelector(".ds").getBoundingClientRect().bottom > p.getBoundingClientRect().top + 2)))) r.push(id + " opção " + i + " " + e.textContent); }); };
       const por = (id, tela, f) => { const s = JSON.parse(base); s.camp = { id: "PREF", b: 0, pl: [], q: [], usou: [] }; s.tela = tela; if (f) f(s); __jogo.por(s); ver(id); };
       por("adota", { t: "adota", ops: [{ k: "af", n: "Epaminondas Trindade Lobo", tr: "ambicioso" }, { k: "af", n: "Wanderley Monteverde", tr: "tecnico" }, { k: "so" }] });
       por("chapa", { t: "chapa", id: "VPREF", tit: { n: "Epaminondas Trindade Lobo", p: "SOLIDARIEDADE", f: 0.5 }, ops: [{ k: "rua", b: 7, e: { sau: -6, cx: -4, nome: 6 } }, { k: "pasta", b: -5, e: { base: 9, part: 5, obra: 1 } }, { k: "calado", b: 0, e: { base: 3, pop: -2 } }] });

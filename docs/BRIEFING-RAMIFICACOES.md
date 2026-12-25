@@ -3,7 +3,7 @@
 Complementa `docs/BRIEFING-CARTAS.md`: valem as mesmas regras, os mesmos limites e a mesma conferência. Entrega: um arquivo novo por vez, começando em `data/catalogo/carreira/15-lote-4.txt`. Motor, tela, ferramentas e testes ficam fora.
 
 ## O problema
-Hoje 80 histórias têm dois capítulos e só uma tem três. A escolha volta uma vez e morre. Queremos escolhas que abram caminhos diferentes e cobrem anos depois.
+Hoje 80 histórias têm dois capítulos e só sete têm três. A escolha volta uma vez e morre. Queremos escolhas que abram caminhos diferentes e cobrem anos depois.
 
 ## Formato da ramificação
 `>id@ciclos:chance` planta a carta seguinte. Ciclo são dois anos. Cada opção pode plantar uma carta diferente, e a carta plantada leva `so` no cabeçalho. Exemplo completo, já aceito pelo verificador:
@@ -36,7 +36,8 @@ O empreiteiro falou | O dono da empreiteira entregou uma agenda. O seu nome apar
 3. Abertura e meio usam o `onde` do cargo. O final usa `onde=tod` e texto que sirva para quem já deixou o cargo: nada de "seu gabinete" ou "sua prefeitura".
 4. O final cita um detalhe concreto da abertura (o churrasco, o número da placa, o nome da rua).
 5. Chance entre 60 e 90, prazo de 1 a 3 ciclos. Nunca fechar círculo: o verificador recusa.
-6. Id novo começa com `k-` e não repete id existente.
+6. Em `nmu`, `nes`, `nfe` e `est`, carta de assunto específico leva `se=pasta:x` (valores na oitava coluna de `postos`, em `00-mundo.json`). O verificador recusa sem isso.
+7. Id novo começa com `k-` e não repete id existente.
 
 ## Tipos novos que aceitam carta
 | Tipo | Onde aparece | Particularidade |
@@ -47,7 +48,7 @@ O empreiteiro falou | O dono da empreiteira entregou uma agenda. O seu nome apar
 | `se=sujo` | Todos | Só para quem já tem rastro. Humor de submundo, sem facção real e sem ensinar crime |
 
 ## Lotes, um por pedido
-1. `15-lote-4.txt`: 6 histórias em três níveis para quem está sem cargo e no partido (`fora`, `bas`). É onde o jogo mais repete.
+1. (Entregue.) `15-lote-4.txt`: 6 histórias em três níveis para quem está sem cargo e no partido (`fora`, `bas`). É onde o jogo mais repete.
 2. `16-lote-5.txt`: 12 cartas de imprensa e 6 da oposição (`tipo=opo`).
 3. `17-lote-6.txt`: 6 histórias para presidente e ministérios, metade com `tipo=ext`.
 4. `18-lote-7.txt`: 6 histórias para secretarias (`nmu`, `nes`).

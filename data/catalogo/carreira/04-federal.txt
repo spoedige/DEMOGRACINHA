@@ -137,7 +137,7 @@ A assinatura que falta | O parecer técnico diz não. O bilhete do palácio diz 
 - Seguir o parecer :: tec+2 hon+1 base-6 :: Ministro nega pedido com o bilhete anexado
 - Seguir o bilhete :: base+7 risco+8 hon-1 >bilhete@2:65 :: Pedido negado três vezes é aprovado na quarta
 
-@t-carta-credito onde=est ic=caixa
+@t-carta-credito onde=est ic=caixa se=pasta:credito
 Empréstimo bilionário | Um frigorífico pede crédito que a área técnica classificou como alto risco. O dono janta no palácio.
 - Negar :: tec+2 hon+1 base-7 im+1 :: Banco público nega crédito a gigante da carne
 - Aprovar com garantia :: tec~50 obra+2 cx+3 tec+1 :: Empresa paga em dia e abre fábrica // pop-5 risco+7 :: Garantia do empréstimo era um pasto
@@ -159,27 +159,27 @@ Dois mil terceirizados | A estatal funciona com terceirizados indicados. O concu
 - Abrir concurso :: tec+2 pop+4 base-7 obra+1 :: Concurso tem 700 mil inscritos
 - Renovar os contratos :: base+8 risco+4 hon-1 :: Terceirizados ficam e o concurso faz dez anos
 
-@t-lucro-social onde=est ic=grafico
+@t-lucro-social onde=est ic=grafico se=pasta:credito,correios
 Lucro ou missão | O conselho quer dividendos. O interior quer a agência que dá prejuízo.
 - Manter a agência :: pop+6 obra+2 cx-4 base+2 :: Agência do interior fica aberta
 - Fechar e lucrar :: tec+1 cx+7 pop-6 :: Lucro recorde e 80 cidades sem agência
 
-@t-vazamento onde=est ic=fogo
+@t-vazamento onde=est ic=fogo se=pasta:obras,porto
 Domingo, 5h20 | Um acidente numa unidade sob sua responsabilidade chega ao rio. Ainda não chegou à imprensa.
 - Avisar já :: hon+2 pop-3 nome+5 tec+1 obra+1 :: Alerta de madrugada evita captação contaminada
 - Medir o dano antes :: 40% tec+1 base+2 :: Dano é pequeno e controlado // pop-11 risco+9 opo+6 :: Moradores descobrem o vazamento pelo cheiro
 
-@t-patrocinio onde=est ic=trofeu
+@t-patrocinio onde=est ic=trofeu se=pasta:credito,correios,turismo,porto
 Patrocínio do ano | Há verba para um patrocínio. {doador} tem um time. A orquestra jovem tem 200 alunos.
 - Orquestra jovem :: pop+5 tec+1 do-1 obra+1 :: Orquestra da periferia toca no teatro principal
 - Time de {doador} :: do+2 cx+7 pop+2 risco+4 :: Marca da estatal estreia na camisa e perde de três
 
-@t-porta-giratoria onde=est ic=porta
+@t-porta-giratoria onde=est ic=porta se=pasta:credito,correios,porto
 Convite do outro lado | A maior concorrente privada oferece o triplo. Você conhece todos os segredos dela e os seus.
 - Recusar :: hon+2 tec+1 :: Presidente de estatal recusa triplo do salário
 - Aceitar daqui a um ano :: cx+12 risco+6 hon-1 pop-3 +quarentena :: Mercado espera {nome} de braços abertos
 
-@t-ministro-atropela onde=est ic=faca
+@t-ministro-atropela onde=est ic=faca se=pasta:obras,saude,credito,porto,terra
 Anúncio sem aviso | O ministro anuncia em rede nacional uma obra que a sua estatal não tem como pagar.
 - Desmentir :: hon+1 nome+7 base-8 com+1 :: Estatal desmente ministro em nota de duas linhas
 - Dar um jeito :: base+7 cx-7 obra+1 risco+3 :: Estatal acha verba no fundo do balanço

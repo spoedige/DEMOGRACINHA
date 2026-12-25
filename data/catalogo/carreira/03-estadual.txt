@@ -74,7 +74,7 @@ Quadragésimo dia | Professores acampam na frente do palácio. As aulas não vol
 - Pedir reintegração :: com+2 pop-10 opo+8 nome+4 :: Bomba de gás no acampamento corre o país
 - Pagar bônus por nota :: tec+1 pop-2 obra+1 :: Bônus divide a categoria e a greve
 
-@g-seca onde=ees,nes ic=agua
+@g-seca onde=ees,nes ic=agua se=pasta:obras,agro,defesa
 Reservatório em 9% | O reservatório da capital tem água para sessenta dias.
 - Fazer rodízio já :: tec+2 pop-6 obra+1 >seca-previdente@1:80 :: Capital começa rodízio e reclama
 - Rezar por chuva :: 40% pop+3 :: Chove 200 milímetros em três dias // pop-13 opo+8 :: Torneiras secam sem aviso

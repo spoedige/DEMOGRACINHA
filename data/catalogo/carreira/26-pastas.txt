@@ -1,0 +1,115 @@
+# Uma pasta, um problema: cartas que só aparecem para quem cuida do assunto.
+@y-merenda onde=nmu ic=escola se=pasta:educacao
+Bolacha de novo | O fornecedor da merenda atrasou. Há bolacha para três dias e nove mil alunos para almoçar.
+- Comprar do produtor local :: pop+6 cx-4 obra+1 tec+1 :: Couve do vizinho entra na escola e o aluno desconfia
+- Esperar o fornecedor :: pop-7 cx+2 opo+4 :: Bolacha ganha o quarto dia de cardápio
+
+@y-vaga-creche onde=nmu ic=escola se=pasta:educacao
+Lista da creche | A lista de espera da creche tem seiscentos nomes. Doze passaram na frente. Um deles é neto de vereador.
+- Publicar a lista :: hon+1 pop+7 base-5 :: Lista da creche vai para o mural e o neto volta para o fim
+- Resolver sem barulho :: base+4 risco+4 :: Doze crianças têm vaga e nenhuma tem explicação
+
+@y-ginasio onde=nmu ic=trofeu se=pasta:esporte
+Goteira no garrafão | A final dos jogos escolares é sábado. Chove dentro do ginásio, exatamente em cima da linha de três pontos.
+- Consertar o telhado :: cx-5 obra+1 pop+4 :: Ginásio seca na sexta, às onze da noite
+- Mudar para a praça :: pop+3 com+1 :: Final na praça tem mais gente que o ginásio inteiro
+
+@y-carne onde=nmu ic=caixa se=pasta:fazenda
+Carnê em dobro | O sistema mandou dois carnês do IPTU para quatro mil casas. Mil e duzentas já pagaram os dois.
+- Devolver tudo na semana :: cx-7 pop+7 hon+1 :: Fazenda devolve dinheiro e o contribuinte acha que é golpe
+- Virar crédito do ano que vem :: cx+4 pop-6 opo+4 :: Contribuinte ganha um crédito que não pediu
+
+@y-ultima-linha onde=nmu ic=onibus se=pasta:transporte
+Último ônibus às dez | A empresa cortou a linha das onze da noite. O turno da fábrica sai às dez e quarenta.
+- Obrigar a linha a voltar :: pop+7 com+1 base-3 :: Ônibus das onze volta com o mesmo motorista e o mesmo rangido
+- Pagar um fretado :: cx-6 pop+4 :: Fretado da madrugada chega vazio na primeira noite e lotado na segunda
+
+@y-balanca onde=nmu ic=balanca se=pasta:consumo
+Trinta gramas | A balança do maior supermercado rouba trinta gramas por quilo. O dono patrocina o Natal da cidade.
+- Multar e lacrar :: pop+9 hon+1 do-2 :: Balança é lacrada e o Natal procura patrocínio
+- Dar prazo para o ajuste :: do+2 pop-5 risco+3 :: Balança tem trinta dias para lembrar o peso certo
+
+@y-antessala onde=nes ic=aperto se=pasta:articulacao
+Senha 94 | Trinta e um deputados estão na sua antessala. Cada um tem um pedido, e a votação é às seis.
+- Atender um por um :: base+8 sau-4 cx-4 :: Último deputado é atendido às cinco e cinquenta e nove
+- Receber só os líderes :: base-4 tec+1 opo+3 :: Líderes saem com café e a antessala sai com raiva
+
+@y-sirene onde=nes ic=chuva se=pasta:defesa
+Sirene às duas | O radar mostra chuva forte sobre o morro às duas da manhã. As duas últimas sirenes foram alarme falso.
+- Tocar a sirene :: 60% pop+8 tec+1 hon+1 :: Morro desce antes da lama // pop-4 :: Terceiro alarme falso tira o morro da cama
+- Esperar mais um dado :: 55% tec+1 :: Chuva desvia e ninguém acorda // pop-13 risco+8 opo+7 +tragedia :: Dado chega junto com a lama
+
+@y-sala-312 onde=nes ic=documento se=pasta:empresas
+Trezentas numa sala | Trezentas e doze empresas têm o mesmo endereço: uma sala de nove metros quadrados, sem janela.
+- Mandar fiscalizar :: hon+1 im+1 opo-3 base-4 :: Fiscal encontra uma cadeira e trezentos e doze presidentes
+- Alegar que é digital :: risco+6 base+4 :: Sala de nove metros vira polo de inovação
+
+@y-ministro-fora onde=nfe ic=documento se=pasta:tecnica
+Quem assina hoje | O ministro embarcou e esqueceu uma portaria de quarenta páginas. Vence à meia-noite. Falta a sua assinatura.
+- Ler as quarenta :: tec+1 sau-3 hon+1 :: Página 31 tinha um parágrafo com sobrenome
+- Assinar logo :: base+4 risco+7 :: Portaria sai no prazo com um parágrafo de carona
+
+@y-resgate onde=nfe ic=povo se=pasta:trabalho
+Alojamento sem porta | Fiscais acharam quarenta trabalhadores sem salário numa fazenda. O dono financia o partido.
+- Publicar o nome :: hon+2 pop+7 do-2 part-5 :: Fazenda entra na lista e sai da campanha
+- Pedir mais uma vistoria :: do+2 hon-2 risco+6 :: Segunda vistoria encontra porta nova e ninguém dentro
+
+@y-arena onde=nfe ic=trofeu se=pasta:esporte
+Estádio sem time | O estádio de quarenta mil lugares recebe um jogo por mês. O time da casa joga a quarta divisão, fora.
+- Virar escola de esporte :: obra+1 pop+6 cx-4 :: Camarote vira sala de judô
+- Levar um clássico :: nome+5 cx-6 pop+2 :: Clássico lota o estádio e o time da casa vende pipoca
+
+@y-votacao onde=nfe ic=aperto se=pasta:articulacao
+Faltam onze votos | A votação é hoje e faltam onze votos. Você tem onze cargos vagos. O presidente prefere não saber.
+- Usar os cargos :: base+10 risco+5 pop-3 :: Onze votos aparecem e onze cadeiras somem
+- Ganhar no argumento :: 45% tec+1 nome+6 hon+1 :: {nome} vira onze votos com uma tabela // base-7 opo+4 :: Argumento convence todos, menos os onze
+
+@y-compra-miuda onde=nfe ic=caixa se=pasta:fazenda
+Imposto da comprinha | O varejo quer taxar a compra pequena de site estrangeiro. O país inteiro está com um pacote a caminho.
+- Taxar :: cx+9 pop-9 base+3 :: Pacote chega com imposto e apelido novo para {nome}
+- Deixar como está :: pop+6 cx-4 base-3 :: Varejo fecha a cara e o carteiro segue lotado
+
+@y-museu onde=nfe ic=chuva se=pasta:cultura
+Balde no acervo | Chove dentro do museu nacional. O restaurador trocou os quadros de parede e pediu mais baldes.
+- Reformar o telhado :: cx-7 obra+2 tec+1 :: Telhado do museu fica pronto e ninguém tira foto dele
+- Fazer uma exposição :: nome+5 pop+3 cx+2 risco+3 :: Exposição "Água" recebe elogio da crítica
+
+@y-carteiro onde=est ic=carta se=pasta:correios
+Natal parado | A greve dos carteiros começou dia dez. Há nove milhões de presentes nos galpões.
+- Fechar o acordo :: cx-7 pop+7 base+4 :: Presente chega dia 23, amassado e em paz
+- Contratar temporários :: 50% pop+4 cx-3 :: Temporário acha a casa sem número // pop-8 opo+4 :: Presente do sul conhece o norte
+
+@y-numero-ruim onde=est ic=grafico se=pasta:dados
+O número sai amanhã | O desemprego subiu e a divulgação é às nove. O palácio pergunta se a conta "pode ser revista".
+- Divulgar às nove :: hon+2 tec+1 im+2 base-5 :: Número sai às nove em ponto e o palácio sai às dez
+- Adiar por revisão :: base+5 im-3 hon-2 risco+4 :: Técnicos assinam carta contra a revisão do número
+
+@y-multa-ambiental onde=est ic=lupa se=pasta:ambiente
+Área do tamanho da cidade | O fiscal multou uma fazenda que derrubou mata do tamanho de {cidade}. O dono ligou antes do relatório chegar.
+- Manter a multa :: hon+1 im+1 do-2 com+1 :: Multa fica de pé, ao contrário da mata
+- Mandar reavaliar :: do+2 risco+6 im-2 :: Reavaliação descobre que as árvores caíram sem ajuda
+
+@y-acampamento onde=est ic=povo se=pasta:terra
+Duzentas lonas | Duzentas famílias esperam terra à beira da rodovia há seis anos. A fazenda ao lado está vazia e tem dono em Miami.
+- Vistoriar a fazenda :: pop+4 com+1 opo+5 obra+1 :: Vistoria encontra pasto, cerca e nenhuma vaca
+- Regularizar outra área :: tec+1 obra+1 cx-4 :: Cem famílias recebem título e cem recebem senha
+
+@y-poco onde=est ic=agua se=pasta:saude
+Caixa sem cano | O programa instalou quarenta caixas d'água no povoado. Os canos ficaram para a segunda etapa. Não há segunda etapa.
+- Comprar os canos :: cx-5 obra+1 pop+6 :: Água chega às caixas quatro anos depois das caixas
+- Entregar assim :: nome+3 pop-6 risco+3 :: Caixa d'água vazia ganha placa de inauguração
+
+@y-slogan onde=est ic=foguete se=pasta:turismo
+Slogan em inglês | A agência entregou a campanha mundial. O slogan, traduzido, promete ao turista "praias sem retorno".
+- Refazer a campanha :: cx-5 tec+1 :: Slogan novo passa por três tradutores e uma avó
+- Lançar assim mesmo :: nome+6 pop+3 im-1 :: Turista vem ver de perto a praia sem retorno
+
+@y-lacre onde=est ic=mala se=pasta:porto
+Lacre trocado | Um contêiner de café saiu do seu porto com lacre novo. O cão da polícia sentou ao lado e não sai.
+- Abrir agora :: com+1 hon+1 pop+5 do-1 :: Café tinha acompanhamento
+- Seguir o protocolo :: 50% tec+1 :: Protocolo acha o lacre e quem o trocou // risco+8 im-2 :: Contêiner embarca enquanto o protocolo carimba
+
+@y-cratera onde=est ic=trator se=pasta:obras
+Quilômetro 214 | O buraco do quilômetro 214 já tem nome, aniversário e página na internet. O contrato de reparo venceu em março.
+- Tapar por emergência :: pop+6 obra+1 risco+4 cx-3 :: Buraco do 214 fecha e a página dele lamenta
+- Licitar do jeito certo :: tec+1 hon+1 pop-4 :: Buraco assopra mais uma velinha
