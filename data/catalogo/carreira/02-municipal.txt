@@ -1,0 +1,187 @@
+# Vereador (lmu), prefeito (emu), secretário e autarquia municipal (nmu)
+
+@v-verba-gabinete onde=lmu ic=caixa
+Parte do salário | Um colega explica como funciona: o assessor recebe e devolve metade. "Todo mundo faz."
+- Entrar no esquema :: cx+12 risco+12 hon-3 +rachadinha >rachadinha-assessor@2:80 :: Gabinete de {nome} contrata seis de uma vez
+- Recusar calado :: hon+1 base+1 :: Gabinete mais enxuto da casa é o de {nome}
+- Denunciar :: hon+3 nome+7 base-9 opo+6 +denunciante >denuncia-reconhecida@2:60 :: {nome} leva extratos ao Ministério Público
+
+@v-nome-de-rua onde=lmu ic=predio
+Projeto número 1 | A família de um comerciante pede uma rua com o nome dele. Seu eleitor pede asfalto na mesma rua.
+- Dar o nome :: base+5 obra+1 pop-1 :: Rua ganha nome novo e o mesmo buraco
+- Brigar pelo asfalto :: pop+6 base-2 obra+1 com+1 :: Máquinas chegam à rua sem nome
+
+@v-tarifa-onibus onde=lmu ic=onibus
+Votação da tarifa | A empresa de ônibus pede aumento. A galeria está cheia e o presidente da casa quer votar hoje.
+- Votar contra :: pop+7 cx-3 base-3 com+1 :: Galeria aplaude voto de {nome} de pé
+- Votar a favor :: cx+7 base+4 pop-8 do+1 :: Tarifa sobe e a galeria decora o nome de {nome}
+- Pedir a planilha :: tec~48 tec+2 pop+4 nome+4 :: Planilha da tarifa tinha pneu contado duas vezes // tec+1 base-4 :: Empresa entrega planilha de 900 páginas
+
+@v-presidencia-camara onde=lmu ic=coroa se=base>42
+Eleição da mesa | A presidência da câmara municipal vaga em dezembro. Faltam quatro votos.
+- Buscar os quatro votos :: base~50 !func:Presidente_da_Câmara base+8 nome+6 opo+5 :: {nome} preside a câmara de {cidade} // base-6 opo+4 :: {rival} vence a mesa por um voto
+- Apoiar outro nome :: base+6 com-1 >divida-de-honra@2:60 :: Voto de {nome} decide a presidência
+
+@v-cpi-merenda onde=lmu ic=escola
+Merenda no lixo | Mães mostram fotos de carne vencida na escola. O contrato é de um aliado do prefeito.
+- Abrir a CPI :: base~45 nome+9 hon+1 com+1 obra+1 opo+6 :: CPI da merenda derruba contrato milionário // nome+4 opo+7 base-5 :: CPI é arquivada por falta de quórum
+- Levar ao prefeito :: base+6 com-1 pop+1 :: Fornecedor é trocado sem alarde
+- Guardar as fotos :: risco+4 hon-1 cx+4 :: Mães voltam à câmara e ninguém atende
+
+@v-aumento-proprio onde=lmu ic=caixa
+Aumento de 40% | O projeto que sobe o salário dos vereadores entra na pauta às 23h50.
+- Votar a favor :: cx+6 base+6 pop-10 :: Aumento passa em onze minutos
+- Votar contra e receber :: pop-2 hon-1 cx+4 :: Extrato mostra que {nome} votou contra e recebeu
+- Doar a diferença :: pop+7 hon+1 cx-3 base-5 :: Diferença do salário vira reforma de creche
+
+@v-plano-diretor onde=lmu ic=predio
+Mapa colorido | A revisão do plano diretor muda uma quadra de casas para torre de 30 andares. {doador} é dono da quadra.
+- Aprovar a mudança :: cx+11 do+2 risco+6 pop-5 >torre-na-quadra@3:65 :: Quadra das casas vira canteiro
+- Segurar a votação :: pop+5 do-2 tec+1 cx-3 :: Moradores plantam bananeira na quadra em festa
+- Trocar por moradia :: tec~50 obra+2 pop+4 base+3 tec+1 :: Torre sai com 200 moradias populares // pop-3 do-1 :: Contrapartida some na redação final
+
+@v-lixo-greve onde=lmu,emu ic=povo
+Oito dias de lixo | A coleta parou. O sindicato quer reajuste e a empresa diz que não recebeu.
+- Ir à porta da garagem :: pop+5 com+1 nome+3 :: {nome} passa a madrugada na garagem dos caminhões
+- Fechar acordo no gabinete :: base+4 pop+2 cx-4 com-1 :: Caminhões voltam às ruas no nono dia
+
+@v-puxadinho-voto onde=lmu ic=aperto
+Bloco do prefeito | O líder do governo oferece vinte cargos para fechar maioria.
+- Aceitar os cargos :: base+10 risco+4 hon-1 pop-3 :: {nome} indica vinte e perde a voz no plenário
+- Votar tema a tema :: tec+1 hon+1 base-2 pop+2 :: Governo nunca sabe como {nome} vota
+- Liderar a oposição :: com+2 nome+7 opo+6 part+4 :: {nome} assume a tribuna contra o prefeito
+
+@v-emenda-praca onde=lmu ic=trator
+Uma emenda, dois bairros | Sua emenda paga uma obra só. O bairro que elegeu você quer praça; o vizinho quer drenagem.
+- Praça no seu bairro :: pop+6 obra+1 :: Praça inaugura com banda e o vizinho alaga
+- Drenagem no vizinho :: tec+1 pop-2 obra+1 nome+4 >drenagem-lembrada@2:75 :: Obra que ninguém vê consome a emenda de {nome}
+
+@v-sessao-tumulto onde=lmu ic=megafone
+Microfone cortado | {rival} corta sua fala no meio. A galeria grita. O celular de todo mundo está ligado.
+- Subir na mesa :: nome+8 com+2 pop+1 opo+5 base-3 :: Vereador discursa em cima da mesa e viraliza
+- Esperar e responder :: pop+3 com-1 tec+1 :: Resposta de dois minutos cala o plenário
+
+@v-hospital-promessa onde=lmu,emu ic=saude
+O hospital prometido | No palanque da campanha alguém pergunta a data do novo hospital. A verba não existe.
+- Dar uma data :: pop+8 tec-1 +promessa-hospital >hospital-cobrado@2:85 :: {nome} promete hospital para daqui a dois anos
+- Dizer que não há verba :: hon+1 tec+1 pop-3 im+1 :: {nome} diz que não tem dinheiro e a praça esfria
+
+@p-folha-atrasada onde=emu ic=caixa
+Dia 30 sem dinheiro | A folha não fecha. Dá para atrasar fornecedor, servidor ou mexer no fundo de previdência.
+- Atrasar servidores :: pop-9 cx+6 opo+5 :: Servidores recebem metade e param a prefeitura
+- Atrasar fornecedores :: cx+4 do-2 base-4 :: Fornecedores cortam remédio e papel
+- Usar a previdência :: risco+11 pop+2 >previdencia-rombo@3:80 :: Folha sai em dia e ninguém pergunta como
+
+@p-secretariado onde=emu ic=aperto
+Doze cadeiras | Doze secretarias, cinco partidos e trinta e um nomes "imprescindíveis".
+- Repartir com aliados :: base+12 tec-1 risco+4 pop-2 :: Secretariado tem mais partido que ideia
+- Chamar técnicos :: tec+2 obra+1 base-8 pop+3 :: Metade do secretariado nunca pediu voto
+- Meio a meio :: base+4 tec+1 :: Secretários se conhecem no dia da foto
+
+@p-enchente-cidade onde=emu ic=chuva
+Rio acima da régua | Choveu em seis horas o esperado para o mês. O alerta chegou às 21h.
+- Evacuar já :: pop+6 cx-6 obra+1 tec+1 sau-3 :: Evacuação noturna esvazia o bairro antes da água
+- Esperar a madrugada :: 45% pop+1 :: Chuva para às duas e o risco passa // pop-14 opo+10 risco+3 +tragedia >inquerito-enchente@1:70 :: Água chega antes do aviso em {cidade}
+
+@p-camara-pauta onde=emu ic=congresso
+Orçamento travado | A câmara segura o orçamento até você "conversar". Conversar tem preço.
+- Pagar o preço :: base+8 cx-8 risco+5 hon-1 :: Orçamento passa na véspera do recesso
+- Chamar o povo :: pop~55 pop+6 com+1 base-3 opo-4 obra+1 :: Galeria lotada aprova orçamento no grito // base-9 opo+8 com+1 :: Câmara esvazia a sessão e a praça também
+- Cortar emendas deles :: com+2 base-10 opo+7 cx+5 :: Prefeitura congela emendas de vereadores
+
+@p-contrato-lixo onde=emu ic=mala
+Contrato de vinte anos | A empresa que venceu a licitação do lixo quer agradecer pessoalmente.
+- Receber a visita :: cx+15 risco+15 hon-3 +propina >operacao-policial@2:75 :: Contrato do lixo é assinado em cerimônia fechada
+- Receber com testemunha :: hon+1 tec+1 :: Reunião com empresa dura quatro minutos e tem ata
+- Anular e refazer :: pop+4 hon+2 do-2 opo+3 cx-4 :: Nova licitação do lixo sai 18% mais barata
+
+@p-obra-parada onde=emu ic=trator
+Esqueleto de concreto | A creche começou com o prefeito anterior e está no mato há seis anos.
+- Terminar a obra dele :: obra+2 cx-7 pop+4 hon+1 :: Creche abre com duas placas na parede
+- Começar outra :: obra+1 cx-9 pop+2 com+1 :: Nova creche sobe ao lado da antiga
+- Material mais barato :: obra+2 cx-2 risco+9 >creche-rachadura@2:65 :: Creche fica pronta em tempo recorde
+
+@p-vice-ruido onde=emu ic=faca
+Reunião sem você | Seu vice jantou com {rival} e oito vereadores. Ninguém avisou.
+- Dar uma secretaria ao vice :: base+6 pop-1 com-1 :: Vice assume a pasta de Obras e sorri
+- Tirar o vice da agenda :: com+1 base-5 opo+6 >vice-rompe@1:60 :: Vice descobre a agenda oficial pelo jornal
+
+@p-carnaval onde=emu ic=trofeu
+Carnaval ou remédio | O cachê do cantor paga três meses de remédio no posto. Os hotéis já estão cheios.
+- Manter o show :: pop+4 cx-6 nome+3 tec-1 :: {cidade} tem o maior carnaval da década
+- Cancelar :: tec+1 pop-3 obra+1 im+1 :: Prefeitura cancela show e abastece postos
+- Procurar patrocínio :: 55% pop+6 cx+3 tec+1 :: Cervejaria paga o carnaval inteiro // pop-3 cx-4 :: Patrocinador desiste na sexta-feira
+
+@p-dengue onde=emu,nmu ic=saude
+Tenda no estacionamento | Os casos de dengue triplicaram e o pronto-socorro atende no estacionamento.
+- Decretar emergência :: pop+3 cx-5 tec+1 opo+2 obra+1 :: Emergência libera compra de testes e repelente
+- Pedir calma :: pop-7 risco+2 :: Prefeitura pede calma com fila de cinco horas
+- Mutirão de porta em porta :: pop+6 sau-3 obra+1 base+2 :: Mutirão tira cem caminhões de entulho
+
+@p-radar onde=emu ic=relogio
+Quarenta radares | A empresa instala de graça e fica com parte da multa. O caixa agradeceria.
+- Instalar os quarenta :: cx+12 pop-9 opo+3 :: Radares multam mil por dia em {cidade}
+- Instalar só em escola :: tec+1 pop+3 cx+2 :: Atropelamento em porta de escola cai pela metade
+
+@p-guarda-camelos onde=emu ic=policia
+Calçada ocupada | Lojistas querem a guarda na rua às seis. Trezentos camelôs trabalham ali há dez anos.
+- Mandar a guarda :: base+4 cx+4 pop-6 com+1 opo+4 :: Imagem de mercadoria no chão abre os telejornais
+- Construir um camelódromo :: cx-7 obra+2 pop+5 tec+1 :: Camelódromo abre com fila na porta
+- Deixar como está :: do-1 base-2 :: Lojistas fecham as portas em protesto
+
+@p-reeleicao-maquina onde=emu ic=megafone se=ciclo2
+Ano de máquina | Faltam meses para a eleição. A equipe sugere asfaltar tudo o que não foi asfaltado em três anos.
+- Asfaltar tudo :: pop+9 cx-10 obra+2 risco+3 :: Cheiro de asfalto toma {cidade}
+- Usar carros da prefeitura :: base+6 risco+10 hon-2 >abuso-maquina@1:60 :: Carreata tem mais placa oficial que particular
+- Seguir o cronograma :: hon+1 tec+1 obra+1 pop-1 :: Prefeitura inaugura o que estava previsto, e só
+
+@s-remedio-vencido onde=nmu ic=saude se=pasta:saude
+Galpão trancado | Você abre um galpão da saúde e acha cem mil comprimidos vencidos. São da gestão do seu chefe.
+- Contar ao público :: hon+2 nome+6 base-7 im+1 :: Secretaria revela remédio vencido da própria gestão
+- Contar ao prefeito :: base+5 tec+1 :: Remédio é incinerado numa quarta à noite
+- Trocar os fechos :: risco+7 hon-2 :: Galpão ganha cadeado novo
+
+@s-escola-professor onde=nmu ic=escola se=pasta:educacao
+Falta professor | Trinta turmas sem professor de matemática. O concurso leva um ano.
+- Contratar temporários :: pop+4 cx-4 risco+2 obra+1 :: Turmas têm aula na segunda-feira
+- Fazer o concurso :: tec+2 obra+1 pop-3 :: Concurso atrai oito mil inscritos
+
+@s-cultura-edital onde=nmu ic=mascara se=pasta:cultura
+Quem canta na praça | O edital de cultura tem trinta vagas e trezentas inscrições. Vinte vieram com bilhete de vereador.
+- Seguir a nota :: hon+1 tec+1 base-5 pop+3 :: Grupo de bairro vence medalhões no edital
+- Atender os bilhetes :: base+8 hon-1 pop-3 :: Lista de aprovados coincide com lista de gabinete
+
+@s-social-fila onde=nmu ic=povo se=pasta:social
+Cadastro furado | Há donos de caminhonete recebendo auxílio e mães fora da lista.
+- Recadastrar todos :: tec+2 pop-3 obra+2 sau-2 :: Recadastramento corta 900 e inclui 1.400
+- Incluir sem cortar :: pop+5 cx-6 :: Lista do auxílio só cresce
+
+@s-obra-empreiteira onde=nmu ic=trator se=pasta:obras
+Aditivo número sete | A empreiteira pede o sétimo aditivo da mesma avenida e lembra quem financiou a eleição.
+- Assinar :: do+2 cx+8 risco+9 hon-2 >avenida-auditoria@2:70 :: Avenida custa o preço de duas
+- Romper o contrato :: hon+2 do-3 tec+1 obra-1 nome+4 :: Secretaria rompe com empreiteira no meio da obra
+
+@s-prefeito-viaja onde=nmu ic=predio
+Chefe em viagem | O prefeito viaja e deixa a cidade com você por quinze dias.
+- Governar de verdade :: nome+7 obra+2 base-4 tec+1 :: Secretário resolve em quinze dias o que levava um ano
+- Não mexer em nada :: base+5 com-1 :: Prefeito volta e encontra tudo no lugar
+
+@s-planilha onde=nmu ic=grafico
+Dois números | Seu relatório mostra piora. O prefeito pede "um olhar mais positivo" antes da coletiva.
+- Mudar o gráfico :: base+6 hon-1 tec-1 risco+3 :: Gráfico da prefeitura começa a contar em março
+- Manter o relatório :: tec+2 hon+1 base-5 im+1 :: Secretaria divulga piora e explica o motivo
+
+@s-loteamento-cargos onde=nmu ic=aperto
+Bilhete no paletó | Três vereadores deixam currículos de parentes na sua mesa. Sem eles seu projeto não passa.
+- Nomear os três :: base+8 tec-1 risco+3 :: Projeto passa com três novos assessores na pasta
+- Abrir seleção :: tec+2 hon+1 base-6 :: Parente de vereador fica em 41º na seleção
+
+@s-agua-suja onde=nmu ic=agua se=pasta:agua
+Torneira marrom | A água sai escura em dois bairros. O laudo sai em 72 horas; as mães perguntam hoje.
+- Mandar não beber :: pop+4 hon+1 base-3 tec+1 :: Companhia suspende consumo antes do laudo
+- Esperar o laudo :: 50% base+3 tec+1 :: Laudo confirma água segura // pop-9 opo+5 risco+4 :: Laudo confirma o que a torneira mostrava
+
+@s-greve-servidor onde=nmu,nes ic=megafone
+Assembleia no pátio | Servidores da sua pasta votam greve no pátio, sob sua janela.
+- Descer e negociar :: base+4 pop+3 com-1 cx-3 :: Greve termina antes de começar
+- Descontar os dias :: com+2 pop-3 cx+3 opo+3 :: Ponto cortado leva greve à terceira semana

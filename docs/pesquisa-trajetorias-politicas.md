@@ -77,3 +77,17 @@ Tendências de partida, não classes. O jogador pode mudar de rumo a qualquer mo
 - Fases de carreira (`Progressao.fase`) liberam ações de bastidor por experiência, rede e cargo, não por idade.
 - Acontecimentos autônomos (`eventos-autonomos.json`) trazem oportunidades de assessoria, coordenação, relatoria e articulação que seguem o padrão 8.
 - A biografia da Carreira descreve a identidade só com fatos registrados na partida.
+
+## Trajetórias medidas no TSE (D94)
+
+Base: `consulta_cand`, 11 eleições ordinárias de 2004 a 2024, 1.842.398 pessoas ligadas pelo título eleitoral. Script `tools/dados/trajetorias_tse.py`, agregados em `data/consolidado/trajetorias.json`. A janela começa em 2004, então o histórico anterior dos eleitos é um mínimo.
+
+- Vereadores: 74,4% tentam a reeleição e 56,9% desses vencem. Dos eleitos em 2008, 44,4% nunca mais venceram uma eleição.
+- Vereador que tenta prefeito quatro anos depois vence em 24,3% dos casos; vice-prefeito, em 44,6%.
+- Entre prefeitos eleitos em 2020 e 2024, 48,4% já tinham perdido alguma eleição. Entre senadores eleitos em 2018 e 2022, 61,2%.
+- Trocaram de sigla entre uma candidatura e outra 46,6% dos eleitos e 60,7% dos derrotados, descontadas fusões.
+- Quem perde três vezes seguidas e insiste vence depois em 10,7% dos casos.
+- Mudança de município entre eleições é rara: 0,24% dos eleitos.
+- 67,9% das pessoas disputaram uma única eleição.
+
+Uso no jogo: a derrota não encerra a carreira, o vice é caminho real para a prefeitura, o salto direto de vereador para Brasília é raro e a apuração mostra um desses fatos ao final.

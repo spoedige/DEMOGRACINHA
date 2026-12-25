@@ -1,0 +1,133 @@
+# Sem cargo (fora) e bastidor (bas: assessoria e direção partidária)
+
+@f-radio onde=fora ic=microfone
+Microfone aberto | A rádio de {cidade} oferece um programa semanal. Não paga nada, mas a cidade inteira escuta.
+- Bater em todo mundo :: nome+7 com+1 opo+4 :: Programa de {nome} vira assunto de padaria
+- Resolver problema no ar :: nome+4 pop+4 tec+1 :: Fila da creche anda depois de cobrança na rádio
+
+@f-enchente-bairro onde=fora ic=chuva
+A água subiu | Três ruas alagaram em {cidade} e a prefeitura ainda não apareceu.
+- Abrir a garagem de casa :: pop+7 cx-3 sau-3 +solidario :: Garagem de {nome} abriga onze famílias
+- Filmar e cobrar :: nome+6 com+1 opo+3 :: Vídeo da enchente passa de cem mil visualizações
+- Organizar doações :: base+5 pop+3 :: Mutirão recolhe duas toneladas de alimento
+
+@f-conta-atrasada onde=fora ic=caixa
+Boleto vencido | Política sem cargo não paga aluguel. {doador} oferece um empréstimo sem data para devolver.
+- Aceitar :: cx+12 do+2 risco+4 >doador-cobra@2:80 :: {doador} aparece em todas as fotos ao seu lado
+- Vender o carro :: cx+5 hon+1 pop+2 :: {nome} passa a fazer reunião de ônibus
+
+@f-abaixo-assinado onde=fora ic=documento
+Quatro mil assinaturas | Você juntou assinaturas pela reabertura do posto de saúde. Um vereador quer assinar a autoria.
+- Dividir o crédito :: base+7 com-1 :: Posto reabre com foto de muita gente
+- Entregar sozinho :: nome+6 pop+4 base-4 :: {nome} entrega caixa de assinaturas na porta da prefeitura
+
+@f-debate-faculdade onde=fora ic=megafone
+Auditório lotado | A faculdade convida você e {rival} para um debate. Tem câmera de celular em toda fileira.
+- Ir para o confronto :: com~50 nome+8 opo+4 com+1 ri-1 :: Resposta de {nome} a {rival} circula a semana toda // nome+4 pop-4 opo+3 :: {rival} domina o debate e a plateia percebe
+- Levar números :: tec~50 nome+4 pop+4 tec+1 :: Plateia fotografa os slides de {nome} // nome-1 pop-2 tec+1 :: Metade do auditório sai antes do gráfico final
+
+@f-greve-onibus onde=fora ic=onibus
+Terminal parado | Motoristas cruzam os braços às cinco da manhã. Os dois lados pedem que você fale.
+- Subir no caminhão :: nome+6 com+1 pop+2 base+3 opo+4 :: {nome} discursa para dois mil no terminal
+- Sentar para mediar :: base+5 com-1 tec+1 :: Acordo sai às três da manhã com {nome} na mesa
+
+@f-video-antigo onde=fora ic=lupa se=com>1
+Acharam seu vídeo | Circula uma gravação sua de anos atrás, aos gritos, numa sessão da câmara.
+- Pedir desculpa :: com-1 pop+3 opo-3 :: Pedido de desculpa surpreende até desafeto
+- Repetir cada palavra :: com+2 nome+6 pop-3 opo+5 :: "Falei e falo de novo", diz {nome}
+
+@f-emprego-publico onde=fora ic=predio
+Vaga de confiança | Um cargo na prefeitura vizinha paga bem e exige pouco. Pouco mesmo.
+- Aceitar sem ir :: cx+9 risco+8 hon-2 +fantasma >fantasma-descoberto@3:75 :: Nome de {nome} aparece no diário oficial da cidade vizinha
+- Aceitar e trabalhar :: cx+4 tec+1 base+2 sau-2 :: Servidores estranham chefe que chega às oito
+- Recusar :: hon+1 pop+1 cx-2 :: {nome} recusa cargo e segue sem salário
+
+@f-igreja-festa onde=fora ic=povo
+Barraca do milho | A festa da padroeira reúne a cidade. Dá para servir milho ou circular pelo camarote.
+- Servir milho a noite toda :: pop+6 sau-2 nome+2 :: Queimadura no braço rende a melhor foto do ano
+- Ir ao camarote :: base+6 part+3 pop-1 :: {nome} é visto entre três prefeitos
+
+@f-curso-gestao onde=fora ic=livro
+De volta à sala | Uma escola de governo abre turma de orçamento público. São dois anos de noites ocupadas.
+- Fazer o curso :: tec+3 nome-2 sau-1 :: {nome} aprende a ler um orçamento antes de votar um
+- Mandar um assessor :: tec-1 base+3 al+1 :: {aliado} volta do curso sabendo mais que você
+
+@f-livro onde=fora ic=livro se=idade>42
+Memórias precoces | Uma editora quer suas memórias. Pede "tudo", com nomes.
+- Contar tudo :: nome+8 opo+7 base-7 com+1 >livro-processo@1:50 :: Livro de {nome} esgota em Brasília e azeda jantares
+- Contar o publicável :: nome+3 base+2 :: Livro de {nome} é elogiado por quem não leu
+
+@f-convite-tv onde=fora ic=tv se=nome>30
+Bancada de estúdio | Um canal de notícias procura alguém para brigar com {rival} toda terça à noite.
+- Assinar o contrato :: nome+9 cx+5 com+1 opo+3 +comentarista :: Dupla improvável lidera audiência das terças
+- Só entrevistas avulsas :: nome+3 tec+1 :: {nome} fala pouco e acerta a previsão
+
+@f-oposicao-chama onde=fora ic=aperto se=derrotas>0
+Ligação do outro lado | {rival} venceu e oferece um café. Diz que perder ensina.
+- Tomar o café :: ri+2 opo-8 com-1 part-4 +cafe-rival >rival-lembra@3:70 :: Foto de {nome} com {rival} irrita os dois partidos
+- Deixar tocando :: com+1 opo+3 part+3 :: {nome} avisa que oposição não toma café
+
+@f-depois-da-derrota onde=fora ic=porta se=derrotas>0
+Comitê vazio | O dono do imóvel quer a chave do comitê. Sobraram três voluntários e uma dívida.
+- Pagar e agradecer :: cx-8 base+7 hon+1 :: {nome} quita a campanha e guarda os telefones
+- Empurrar a dívida :: cx+2 base-7 hon-1 risco+3 :: Gráfica cobra {nome} no jornal local
+
+@b-lista-chapa onde=bas ic=documento
+Quem entra na chapa | Faltam duas vagas na lista de candidatos e onze pessoas dizem que já foram prometidas.
+- Pôr quem tem voto :: part+6 base-4 tec+1 :: Partido monta chapa competitiva e enche a sala de mágoa
+- Pôr quem é leal :: base+7 part-3 :: Leais de {nome} ocupam a lista
+- Vender uma vaga :: cx+10 risco+9 hon-2 >vaga-vendida@2:70 :: Empresário desconhecido surge na chapa
+
+@b-fundo-eleitoral onde=bas ic=caixa
+Dinheiro na conta | O fundo de campanha caiu e a divisão passa pela sua mesa.
+- Dividir por igual :: base+6 part-3 hon+1 :: Candidatos pequenos recebem o mesmo que os grandes
+- Concentrar em quem ganha :: part+7 base-5 tec+1 :: Partido aposta tudo em cinco nomes
+- Cumprir cota no papel :: risco+10 part+4 hon-2 >cota-laranja@2:75 :: Candidata com zero voto declara gasto de campanha
+
+@b-intervencao onde=bas ic=porta
+Ordem de cima | A direção nacional quer entregar o diretório de {cidade} a outro grupo.
+- Resistir na assembleia :: base~50 base+8 com+1 part-5 :: Assembleia segura o diretório com {nome} // base-6 part-7 com+1 :: Diretório é dissolvido por ofício
+- Negociar a transição :: part+6 base-3 com-1 :: {nome} sai do diretório e ganha cadeira na estadual
+
+@b-discurso-do-chefe onde=bas ic=documento
+O texto é seu | Seu chefe lê um discurso seu e erra o número mais importante, ao vivo.
+- Assumir a culpa :: base+6 part+4 pop-1 :: Assessoria assume erro e chefe agradece em particular
+- Corrigir em público :: nome+5 base-6 tec+1 hon+1 :: Assessor corrige o próprio chefe e vira notícia
+
+@b-pacto-madrugada onde=bas ic=aperto
+Pizza às duas | Três partidos na mesma sala. Falta alguém ceder a vice.
+- Ceder a vice :: base+7 com-1 pop-1 :: Chapa única nasce sobre caixas de pizza
+- Levantar da mesa :: com+1 part+5 base-5 opo+3 :: Aliança desfeita às três da manhã
+- Oferecer secretarias :: base+9 risco+4 +secretarias-prometidas >promessa-secretaria@2:70 :: Acordo fecha e ninguém divulga os termos
+
+@b-prestacao-contas onde=bas ic=lupa
+Falta uma nota | A prestação de contas do partido não fecha por pouco. O prazo é hoje.
+- Declarar a falha :: hon+2 cx-5 part-3 :: Partido admite erro e paga multa
+- Arranjar uma nota :: risco+8 hon-2 part+3 :: Contas do partido são entregues no último minuto
+
+@b-novato-popular onde=bas ic=foguete
+Fenômeno de internet | Alguém com dois milhões de seguidores quer se filiar. Nunca leu um projeto de lei.
+- Abrir a porta :: part+7 nome+3 tec-1 >novato-explode@2:60 :: Filiação recorde lota o auditório
+- Exigir formação :: tec+1 part-2 hon+1 :: Celebridade desiste da filiação no segundo módulo
+
+@b-chefe-investigado onde=bas ic=algema
+Seis da manhã | A polícia está no gabinete do seu chefe. Pedem a senha do computador.
+- Entregar tudo :: hon+2 risco-6 base-7 nome+3 :: Assessor colabora e gabinete se cala
+- Chamar o advogado :: base+5 risco+5 com+1 :: Equipe jurídica chega antes do café
+- Sumir por uns dias :: risco+3 pop-2 sau-2 :: Assessor é visto num sítio sem sinal
+
+@b-eleitor-no-corredor onde=bas ic=povo
+Senha 48 | Uma senhora espera desde as sete por uma vaga de cirurgia que não depende de você.
+- Ligar para o hospital :: pop+5 base+2 hon-1 :: Cirurgia sai e o corredor dobra de tamanho
+- Explicar o caminho certo :: tec+1 hon+1 pop+1 :: Gabinete imprime o passo a passo da regulação
+
+@b-comissao-etica onde=bas ic=balanca
+Processo interno | A comissão de ética vai julgar um deputado do partido. Ele tem voto e culpa.
+- Expulsar :: hon+2 part-6 nome+4 pop+2 :: Partido expulsa deputado campeão de votos
+- Advertir por escrito :: part+6 hon-1 :: Advertência é arquivada junto com o caso
+
+@b-pesquisa-interna onde=bas ic=grafico
+Número guardado | A pesquisa interna mostra seu candidato afundando. Só três pessoas viram.
+- Contar a verdade :: tec+1 base+3 hon+1 :: Campanha muda de rumo a tempo
+- Vazar para a imprensa :: nome+3 part-5 im+1 risco+3 :: Pesquisa interna aparece na coluna de {jornalista}
+- Guardar para você :: base+1 hon-1 :: Ninguém entende a calma de {nome}

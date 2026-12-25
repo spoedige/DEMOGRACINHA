@@ -1,0 +1,106 @@
+# Presidente (efe) e vices (vic)
+
+@z-ministerio onde=efe ic=aperto
+Trinta e oito cadeiras | Você venceu com 27 partidos e tem 38 ministérios. A Câmara tem 513 deputados.
+- Governar com o centrão :: base+16 tec-1 risco+7 pop-3 :: Ministério nasce com maioria e sem apresentação
+- Ministério de notáveis :: tec+3 pop+6 base-10 obra+1 :: Ministros têm doutorado e nenhum voto
+- Aliados de primeira hora :: part+8 base+3 com+1 opo+4 :: Palácio vira reunião de velhos amigos
+
+@z-combustivel onde=efe ic=fogo
+Gasolina subiu de novo | O barril disparou. Caminhoneiros marcam paralisação para segunda.
+- Segurar o preço :: pop+7 cx-12 tec-1 >rombo-estatal@2:75 :: Preço congela na bomba e o balanço derrete
+- Deixar subir :: pop-9 tec+1 opo+5 cx+4 :: Fila no posto e panela na janela
+- Bolsa para caminhoneiro :: pop+3 cx-8 base+3 :: Estrada libera depois de sete dias
+
+@z-banco-central onde=efe ic=grafico
+Juros altos | O Banco Central não baixa os juros. Seu partido quer que você grite.
+- Gritar :: com+2 part+6 cx-5 pop+2 opo+3 :: Presidente ataca juros e o dólar responde
+- Cortar gasto :: tec+2 pop-6 cx+9 part-4 :: Corte de gasto derruba juros e popularidade
+- Esperar :: tec+1 part-2 :: Palácio aprende a dizer "acompanhamos"
+
+@z-rede-nacional onde=efe ic=tv
+Rede nacional | Cadeia de rádio e TV às 20h30. O país não vai bem e sabe disso.
+- Pedir paciência :: hon~50 pop+6 hon+1 com-1 :: Discurso de seis minutos acalma o país // pop-5 :: Panelas cobrem a fala do presidente
+- Achar um culpado :: com+2 pop+3 opo+8 tec-1 :: Presidente aponta o dedo em rede nacional
+
+@z-floresta onde=efe ic=fogo
+Fumaça sobre a capital | O satélite mostra recorde de fogo. Produtores pedem calma e embaixadas pedem explicação.
+- Mandar as Forças Armadas :: obra+2 pop+4 do-2 cx-6 nome+3 :: Tropa apaga fogo e fecha garimpo
+- Trocar quem mede :: com+2 pop-5 opo+6 hon-2 tec-2 :: Diretor cai e a fumaça fica
+- Pagar para preservar :: tec+2 obra+2 cx-4 base+2 :: Produtor passa a receber por árvore em pé
+
+@z-auxilio onde=efe ic=povo
+Dobrar o auxílio | A equipe tem dois cálculos: um cabe no orçamento, o outro cabe na eleição.
+- Dobrar :: pop+12 cx-14 tec-2 >conta-chega@1:80 :: Auxílio dobra a oito meses da eleição
+- Reajustar pela inflação :: tec+1 pop+3 cx-4 hon+1 :: Auxílio sobe o que o preço subiu
+
+@z-militares onde=efe ic=policia
+Café com generais | Dois comandantes pedem uma conversa sem ata sobre "o clima do país".
+- Trocar os comandantes :: com+1 hon+2 pop+4 opo+4 nome+3 :: Presidente troca comando em nota de uma linha
+- Ouvir e registrar em ata :: tec+1 hon+1 base+2 :: Conversa com generais ganha ata e testemunha
+- Prometer reajuste :: base+5 cx-7 com-1 :: Soldo sobe e o clima melhora
+
+@z-reforma-grande onde=efe ic=congresso
+A reforma do século | Imposto, previdência e máquina. Exige três quintos do Congresso e todo o seu capital.
+- Mandar tudo junto :: base~42 obra+5 tec+2 nome+6 pop-4 +reformador :: Congresso aprova a maior reforma em décadas // base-14 pop-6 opo+9 :: Reforma cai por 22 votos
+- Fatiar :: base~62 obra+2 tec+1 base+2 :: Primeira fatia da reforma passa // base-5 :: Congresso engaveta a primeira fatia
+- Deixar para depois :: base+5 tec-1 :: Reforma volta para a gaveta de origem
+
+@z-supremo-vaga onde=efe ic=balanca
+Vaga no Supremo | Você escolhe alguém que vai julgar por trinta anos. Talvez julgue você.
+- Jurista respeitado :: hon+2 tec+1 base-3 pop+3 im+1 :: Indicação ao Supremo é elogiada pela oposição
+- Seu advogado :: risco-12 pop-6 hon-3 opo+7 :: Advogado do presidente vira ministro do Supremo
+- Nome do Senado :: base+10 com-1 :: Senado aprova indicado em quarenta minutos
+
+@z-sucessor onde=efe ic=estrela se=ciclo2
+Quem vem depois | Seu grupo pergunta quem você prepara. {aliado} já mandou fazer terno.
+- Lançar {aliado} :: al+3 base+5 opo+3 +sucessor >sucessor-destino@2:85 :: {aliado} percorre o país como herdeiro
+- Dizer que é cedo :: base-4 part+2 al-2 :: Palácio informa que não há sucessão em pauta
+
+@z-cupula onde=efe ic=foguete
+Cúpula mundial | Dois países em guerra aceitam conversar, se for no Brasil.
+- Sediar :: 45% nome+8 pop+8 obra+2 :: Trégua é assinada em solo brasileiro // nome+4 pop-3 cx-5 :: Delegações vão embora antes da sobremesa
+- Cuidar da casa :: pop+2 tec+1 obra+1 :: Presidente troca cúpula por inauguração de adutora
+
+@z-indulto onde=efe ic=cadeado
+Fim de ano, caneta na mão | O decreto de indulto está na mesa. Alguém incluiu um parágrafo com endereço certo.
+- Riscar o parágrafo :: hon+2 base-6 pop+2 :: Indulto sai sem o parágrafo de fulano
+- Assinar :: base+9 risco+9 hon-3 pop-8 opo+6 :: Indulto de Natal solta condenado ilustre
+
+@x-carta-renuncia onde=vic ic=carta
+A cadeira ao lado | O titular recebeu proposta para disputar outro cargo. Precisa que você prometa não atrapalhar.
+- Prometer por escrito :: 60% !assume base+6 nome+8 :: Titular renuncia e {nome} assume // base+3 :: Titular desiste e guarda sua carta
+- Prometer nada :: 35% !assume nome+8 com+1 :: Titular renuncia assim mesmo e {nome} assume // base-5 opo+3 :: Titular fica e troca a sua sala
+
+@x-agenda-vazia onde=vic ic=relogio
+Agenda em branco | Você tem carro, gabinete, três seguranças e nenhuma função.
+- Inventar uma missão :: tec+1 obra+1 nome+5 base+1 :: Vice assume programa que ninguém tocava
+- Rodar o interior :: base+7 nome+5 sau-3 :: Vice toma café em sessenta cidades
+- Aproveitar o descanso :: sau+6 nome-3 :: Vice lê onze livros no mandato
+
+@x-conspiracao onde=vic ic=faca se=opo>25
+Jantar para quarenta | A oposição tem votos para derrubar o titular e pergunta se você já escolheu o terno.
+- Escolher o terno :: base~50 !assume com+1 hon-2 base+7 opo+8 +derrubou-titular >golpe-lembrado@2:70 :: Titular cai e {nome} toma posse à meia-noite // base-12 hon-2 part-6 :: Jantar vaza e o titular sobrevive
+- Avisar o titular :: hon+2 base+8 com-1 +leal :: Vice entrega o cardápio da conspiração
+- Não ir ao jantar :: base-1 :: Vice alega enxaqueca
+
+@x-titular-doente onde=vic ic=saude
+Boletim médico | O titular está internado. Os médicos dizem uma coisa e a família diz outra.
+- Assumir interinamente :: nome+9 tec+1 obra+1 base+3 :: {nome} governa por 43 dias e devolve a chave
+- Respeitar o silêncio :: hon+1 base+4 :: Governo segue sem ninguém assinar nada
+
+@x-discordar onde=vic ic=megafone
+Você discorda | O titular anuncia uma medida que você combateu a vida toda. As câmeras vêm até você.
+- Discordar ao vivo :: nome+8 base-7 com+1 hon+1 pop+3 :: Vice discorda do titular a dois metros dele
+- Sorrir :: base+5 hon-1 pop-2 :: Sorriso de {nome} dura quatorze segundos
+
+@x-heranca onde=vic ic=estrela
+Chapa da sucessão | O titular não pode mais concorrer. Você ou {rival}, diz ele, "que evoluiu muito".
+- Cobrar o combinado :: base~55 base+9 part+5 nome+4 +herdeiro :: Titular levanta o braço de {nome} // base-6 opo+6 :: Titular pede "mais tempo para refletir"
+- Montar grupo próprio :: base+4 com+1 opo+4 nome+4 :: Vice abre escritório a duas quadras do palácio
+
+@x-obra-credito onde=vic ic=trator
+Placa sem seu nome | O programa que você criou ganhou placa. Falta um nome nela.
+- Cobrar em particular :: base+2 com-1 :: Placa ganha uma segunda linha
+- Deixar pra lá :: hon+1 obra+1 base+3 :: Servidores sabem de quem foi a ideia
+- Contar a {jornalista} :: nome+6 base-5 im+1 :: Coluna revela quem fez o programa

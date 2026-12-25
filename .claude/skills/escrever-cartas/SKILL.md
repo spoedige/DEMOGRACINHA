@@ -1,0 +1,32 @@
+---
+name: escrever-cartas
+description: Escrever ou revisar cartas de carreira do DEMOGRACINHA em data/catalogo/carreira/*.txt. Use ao criar evento, jogada da oposição, consequência ou posto novo.
+---
+
+# Cartas de carreira
+
+Fonte: `data/catalogo/carreira/*.txt`. Depois de editar, `node tools/carreira.js` confere e embute em `public/index.html`.
+
+## Formato
+```
+@id onde=lmu,les ic=onibus [tipo=opo|jus] [se=condição] [so]
+Título | Situação em até 135 letras
+- Rótulo :: pop+6 cx-4 >semente@2:60 :: Manchete do dia seguinte
+- Aposta :: 45% pop+9 :: Deu certo // opo+6 risco+4 :: Deu errado
+```
+`onde` é obrigatório e aceita: fora bas lmu emu nmu les ees nes lfe sen efe nfe est vic, ou os grupos leg exe nom man tod. `so` marca carta que só aparece como consequência. Limites: título 40, texto 135, rótulo 30, manchete 92.
+
+## Antes de escrever
+1. Quem ocupa esse cargo pode tomar essa decisão? Vereador fiscaliza e vota. Prefeito executa. Presidente de estatal não vota projeto. Se a dúvida existe, a carta está no cargo errado.
+2. O problema tem dono, prazo e lugar? "Crise na saúde" não serve. "O tomógrafo está na caixa há oito meses" serve.
+3. As duas saídas custam alguma coisa? Se uma é claramente melhor, reescrever.
+
+## Ao escrever
+- O rótulo é um verbo com objeto e cabe em três ou quatro palavras.
+- A manchete conta a consequência que ninguém pediu, com uma virada. Sem moral da história.
+- Uma em cada três cartas deve plantar semente. A consequência volta ciclos depois e cita a escolha.
+- Cada baralho precisa de saída honesta, desonesta, conciliadora, brigona, populista e técnica. Nenhuma é a certa.
+- Sem pessoa real, sem sátira de partido, sem piada às custas de grupo, sem travessão, sem número oficial inventado.
+
+## Conferir
+`node tools/carreira.js --verificar` e `node --test tests/carreira/*.test.js` (o teste de tela mede se toda carta cabe a 360x640).

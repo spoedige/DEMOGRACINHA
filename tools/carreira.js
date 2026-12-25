@@ -1,0 +1,97 @@
+"use strict";
+// Compila data/catalogo/carreira/*.txt e 00-mundo.json, verifica as regras das cartas e embute em public/index.html.
+// Uso: node tools/carreira.js (grava) | --verificar (só confere, sai com 1 se houver erro ou diferença).
+const fs = require("node:fs"), path = require("node:path");
+const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo", "carreira"), HTML = path.join(RAIZ, "public", "index.html");
+const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
+GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
+const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri".split(" ");
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim"];
+const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92 };
+
+function efeitos(txt, err) {
+  const o = {}, sem = [], cmd = [], mais = [], menos = []; let p = null, din = null;
+  txt.trim().split(/\s+/).filter(Boolean).forEach((t) => {
+    let m;
+    if ((m = t.match(/^(\d+)%$/))) p = +m[1];
+    else if ((m = t.match(/^(\w+)~(\d+)?$/)) && DIN.includes(m[1])) din = [m[1], +(m[2] || 50)];
+    else if ((m = t.match(/^>([\w-]+)@(\d):(\d+)$/))) sem.push([m[1], +m[2], +m[3]]);
+    else if ((m = t.match(/^!(\w+)(?::(\S+))?$/)) && CMD.includes(m[1])) cmd.push([m[1], (m[2] || "").replace(/_/g, " ")]);
+    else if ((m = t.match(/^([a-z]+)([+-]\d+)$/)) && ALVOS.includes(m[1])) o[m[1]] = +m[2];
+    else if ((m = t.match(/^\+([a-z][\w-]+)$/))) mais.push(m[1]);
+    else if ((m = t.match(/^-([a-z][\w-]+)$/))) menos.push(m[1]);
+    else err("efeito desconhecido: " + t);
+  });
+  const r = { e: o }; if (sem.length) r.s = sem; if (cmd.length) r.c = cmd; if (mais.length) r.m = mais; if (menos.length) r.x = menos;
+  return { r, p, din };
+}
+function condicoes(txt, err) {
+  return (txt || "").split(",").filter(Boolean).reduce((a, t) => {
+    let m;
+    if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
+    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
+    else if (t === "ciclo2") a.push(["ciclo2"]);
+    else if (a.length && a[a.length - 1][0] === "pasta") a[a.length - 1].push(t);
+    else err("condição desconhecida: " + t);
+    return a;
+  }, []);
+}
+function compilar() {
+  const erros = [], cartas = [];
+  fs.readdirSync(DIR).filter((f) => f.endsWith(".txt")).sort().forEach((f) => {
+    fs.readFileSync(path.join(DIR, f), "utf8").split(/\n(?=@)/).slice(1).forEach((bloco) => {
+      const ls = bloco.split("\n").map((x) => x.trim()).filter((x) => x && x[0] !== "#"), cab = ls[0].split(/\s+/), id = cab[0].slice(1);
+      const err = (m) => erros.push(f + " @" + id + ": " + m), at = {};
+      cab.slice(1).forEach((x) => { const [k, v] = x.split(/=(.*)/); at[k] = v === undefined ? true : v; });
+      if (!at.onde) return err("sem onde= (toda carta declara onde pode aparecer)");
+      const onde = [...new Set(at.onde.split(",").flatMap((x) => GRUPOS[x] || [x]))];
+      onde.forEach((x) => { if (!GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
+      const [t, d] = ls[1].split(" | "); if (!d) return err("título | texto");
+      if (t.length > LIM.titulo) err("título longo " + t.length); if (d.length > LIM.texto) err("texto longo " + d.length);
+      const ops = ls.slice(2).map((l) => {
+        if (l.slice(0, 2) !== "- ") { err("linha inválida: " + l); return null; }
+        const [lado1, lado2] = l.slice(2).split(" // "), pt = lado1.split(" :: ");
+        if (pt.length !== 3) { err("opção incompleta: " + l); return null; }
+        if (pt[0].length > LIM.rotulo) err("rótulo longo " + pt[0].length + ": " + pt[0]);
+        const a = efeitos(pt[1], err), o = { r: pt[0], a: Object.assign(a.r, { t: pt[2] }) };
+        if (lado2) { const q = lado2.split(" :: "); if (q.length !== 2) err("lado ruim incompleto: " + l); const b = efeitos(q[0], err); o.b = Object.assign(b.r, { t: q[1] }); if (a.p === null && !a.din) err("aposta sem chance: " + pt[0]); }
+        else if (a.p !== null || a.din) o.b = { e: {}, t: "Não deu em nada. Desta vez." };
+        if (a.p !== null) o.p = a.p; if (a.din) o.d = a.din;
+        [o.a, o.b].forEach((x) => { if (x && (x.t || "").length > LIM.manchete) err("manchete longa " + x.t.length + ": " + x.t); });
+        return o;
+      }).filter(Boolean);
+      if (ops.length < 2 || ops.length > 3) err("precisa de 2 ou 3 opções");
+      const c = { id, o: onde, ic: at.ic || "estrela", t, d, op: ops };
+      if (at.tipo) c.k = at.tipo; if (at.so) c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
+      cartas.push(c);
+    });
+  });
+  const ids = new Set(), sementes = new Set();
+  cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
+  sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
+  cartas.filter((c) => c.so && !sementes.has(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
+  // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
+  const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
+  cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (LEX.test(x)) erros.push("carta geral supõe cargo (" + x.match(LEX)[0] + "): " + c.id); });
+  const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos;
+  const esp = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "espectro.json"), "utf8")).partidos;
+  const fx = (t) => efeitos(t, (m) => erros.push("00-mundo: " + m)).r.e;
+  const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]) })),
+    famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => { let j = null;
+      if (f[5]) { const [r, ef, t1, t2] = f[5], [x, y] = ef.split(" :: "), a = efeitos(x, erros.push.bind(erros)); j = { r, a: Object.assign(a.r, { t: t1 }) }; if (a.din) { j.d = a.din; j.b = Object.assign(efeitos(y, erros.push.bind(erros)).r, { t: t2 }); } }
+      return [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), j }]; })),
+    partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
+  delete conteudo._nota;
+  return { conteudo, erros };
+}
+function embutir(html, conteudo) { return html.replace(/(<script id="conteudo" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(conteudo).replace(/</g, "\\u003c") + b); }
+if (require.main === module) {
+  const { conteudo, erros } = compilar(), n = conteudo.cartas.length;
+  if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
+  const html = fs.readFileSync(HTML, "utf8"), novo = embutir(html, conteudo);
+  if (process.argv.includes("--verificar")) { if (novo !== html) { console.error("public/index.html desatualizado: rode node tools/carreira.js"); process.exit(1); } }
+  else fs.writeFileSync(HTML, novo);
+  console.log(n + " cartas, " + conteudo.cartas.reduce((a, c) => a + c.op.length, 0) + " escolhas, " + conteudo.postos.length + " postos");
+}
+module.exports = { compilar, embutir, GRUPOS };

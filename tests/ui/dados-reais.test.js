@@ -18,7 +18,7 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".json": "application/json"
 function servidor() {
   return new Promise((ok) => {
     const s = http.createServer((req, res) => {
-      const rel = decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html";
+      const rel = decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "classico.html";
       const f = path.join(PUB, rel);
       if (!f.startsWith(PUB) || !fs.existsSync(f)) { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { "Content-Type": TIPOS[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
@@ -36,7 +36,7 @@ const titulo = (pg) => pg.textContent("h1.dossier-title");
 test("criação com dados reais: estado, município com busca e partido do registro", { timeout: 90000 }, async () => {
   const srv = await servidor(), nav = await chromium.launch();
   try {
-    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/index.html?classico=1`);
+    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/classico.html?classico=1`);
     await pg.click("[data-acao=criar-tela]");
     await pg.fill("#nome", "Personagem Real");
     await pg.click("[data-acao=passo-seguinte]"); await pg.click("[data-acao=passo-seguinte]");
@@ -62,7 +62,7 @@ test("convenção de 2026 com modelos reais: cargos gerais da UF e nomes reais n
     Object.assign(c.inicio.personagem, { municipioInicial: "3550308", ufInicial: "SP", partidoId: "PT" });
     c.inicio.base.municipios = { 3550308: { forca: 0.2, custoManutencao: 0 } };
     const e = JSON.parse(JSON.stringify(Motor.Carreira.criar({}, c, null).resultado)); e.tempo = { ano: 2026, janela: "J3" }; mundoQuieto(e);
-    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/index.html?classico=1`);
+    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/classico.html?classico=1`);
     await pg.evaluate((s) => localStorage.setItem("demogracinha.save", s), Motor.Save.serializar(e));
     await pg.reload(); await pg.click("[data-acao=continuar-salvo]");
     await pg.waitForFunction(() => document.querySelector("h1.dossier-title") && document.querySelector("h1.dossier-title").textContent === "Oferta de candidatura");
@@ -77,7 +77,7 @@ test("convenção de 2026 com modelos reais: cargos gerais da UF e nomes reais n
 test("domicílio: busca só oferece destinos aceitos; município fora da lista não trava; 2409100 aceito (Lote 1)", { timeout: 90000 }, async () => {
   const srv = await servidor(), nav = await chromium.launch();
   try {
-    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/index.html?classico=1`);
+    const { pg, erros } = await abrir(nav, `http://127.0.0.1:${srv.address().port}/classico.html?classico=1`);
     await pg.click("[data-acao=criar-tela]"); await pg.fill("#nome", "Domicílio");
     for (let i = 0; i < 3; i++) await pg.click("[data-acao=passo-seguinte]");
     await pg.selectOption("#uf-novo", "RN"); await pg.fill("#municipio-novo", "Natal (RN)"); await pg.click("#criacao button[type=submit]");

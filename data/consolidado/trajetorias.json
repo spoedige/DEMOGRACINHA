@@ -1,0 +1,13 @@
+{
+  "_nota": "Agregados de tools/dados/trajetorias_tse.py (D94). Fonte: TSE, consulta_cand, eleições ordinárias de 2004 a 2024, pessoas ligadas pelo título eleitoral. Percentuais de histórico são mínimos: a janela começa em 2004.",
+  "pessoas": 1842398,
+  "reeleicao": {
+    "VER": { "tenta": 74.4, "vence": 56.9 }, "PREF": { "tenta": 52.2, "vence": 63.0 }, "VPREF": { "tenta": 29.9, "vence": 69.5, "obs": "situação de 2008 incompleta na base" },
+    "EST": { "tenta": 74.0, "vence": 71.2 }, "FED": { "tenta": 75.8, "vence": 68.9 }, "GOV": { "tenta": 48.1, "vence": 71.2 }
+  },
+  "saltoVence": { "VER-EST": 8.6, "VER-FED": 5.9, "VER-PREF": 24.3, "VPREF-PREF": 44.6, "EST-FED": 57.4, "FED-SEN": 39.8, "GOV-SEN": 60.0, "SEN-GOV": 18.8, "EST-PREF": 27.4, "FED-PREF": 22.1 },
+  "derrotaAnteriorDosEleitos2018a2024": { "PREF": 48.4, "SEN": 61.2, "GOV": 47.5 },
+  "coorteVereadores2008": { "reeleitos": 50.65, "prefeitos": 3.53, "estaduais": 0.47, "federais": 0.14, "nuncaMaisEleitos": 44.4 },
+  "trocaDeSigla": { "eleitos": 46.6, "derrotados": 60.7 },
+  "umaSoCandidatura": 67.9, "tresDerrotasEDepoisEleito": 10.7, "derrotaPrefeitoDepoisEleito": 23.5
+}

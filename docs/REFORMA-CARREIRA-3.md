@@ -1,0 +1,54 @@
+# Reforma da carreira, terceira rodada (D94)
+
+A camada de jogo foi reescrita. A versão anterior continua jogável em `public/classico.html`, com os testes dela.
+
+## O que estava errado, medido
+
+| Queixa | Medição na versão anterior (60 carreiras, 32 anos) |
+|---|---|
+| Cartas escritas não aparecem | 54 de 143 momentos nunca apareceram |
+| Repetição | os mesmos 10 momentos em 50 ou mais das 60 carreiras; "agenda em Brasília" em todas as 50 rotinas |
+| Convites iguais | Ministério das Cidades 225 vezes, Turismo 204, Embratur 109, BNDES 101 |
+| Partida quebra | 11 de 60 travaram (8 por capital de entrega negativo, 3 por filiação inválida) |
+| Relatório anterior | dizia 280 de 280 testes; o conjunto tinha 282, com 1 falha |
+
+A causa comum era a arquitetura: cartas sem dono de cargo, sorteio com reposição e três lugares diferentes guardando o cargo atual. Por isso não houve remendo.
+
+## O que saiu
+Rotina anual, cartas de agenda, abas, listas suspensas, avisos de força do partido, números de efeito na tela, bolsos separados, capital de entrega.
+
+## O que entrou
+1. **Ciclo de dois anos.** Até três cartas, uma escolha de destino e, se houver, a urna. Uma vida fica em torno de 65 toques.
+2. **Portão de cargo.** Cada carta declara em que cargos existe. O compilador recusa carta sem cargo e o teste joga 240 carreiras conferindo.
+3. **Baralho sem reposição.** 289 cartas. O que saiu numa carreira perde peso nas seguintes.
+4. **Memória.** Escolhas plantam sementes que voltam anos depois, com a data e o rótulo do que o jogador fez.
+5. **Oposição com nome.** Um rival por carreira, com cargo, partido, placar de confrontos e jogadas próprias. O medidor Oposição define a frequência dos ataques.
+6. **Caráter.** Três eixos (honesto ou desonesto, conciliador ou brigão, populista ou técnico) formam 11 famas. Cada fama abre uma jogada exclusiva nas crises.
+7. **Destino em três cartões.** Reeleição, disputa maior, vice, convite, partido ou volta para casa. A chance mostrada é a usada no sorteio.
+8. **Sonho.** Objetivo de vida escolhido no começo e cobrado no fim.
+9. **Escolha de partido na urna.** Tela exclusiva, só número e sigla. O jogo não diz se é forte ou fraco.
+10. **Tela parada.** Painel de altura fixa; ícones e setas no lugar de texto; linha do tempo e cabeçalho leem o mesmo cargo.
+11. **Legado.** Placa, 30 títulos e estante entre carreiras.
+
+## Calibração (calibrar)
+Medida em simulação, 250 carreiras por perfil, sem jogador humano.
+
+| | Escolhas ao acaso | Sempre a melhor chance de subir |
+|---|---|---|
+| Decisões por carreira | 68 | 67 |
+| Vitórias e derrotas | 5,5 e 5,8 | 9,8 e 4,4 |
+| Prefeitura | 73% | 87% |
+| Câmara dos Deputados | 16% | 48% |
+| Governo estadual | 10% | 12% |
+| Presidência | 4% | 4% |
+| Jogadas da oposição | 5,5 | 6,5 |
+| Memórias que voltaram | 2,6 | 2,5 |
+
+O jogo é mais generoso que a realidade de propósito: na coorte de vereadores eleitos em 2008, 3,5% chegaram a prefeito e 0,14% a deputado federal até 2024 (`data/consolidado/trajetorias.json`).
+
+Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes dependem de cargo raro ou de consequência específica. Quem joga seis carreiras seguidas com o mesmo estilo vê cerca de 120 cartas distintas, e na sexta 67% das cartas já são conhecidas. É o próximo ponto a melhorar, com mais cartas municipais e de bastidor.
+
+## Pendências
+- Duração real: a estimativa de 6 a 9 minutos vem da contagem de toques e tempos de animação (a confirmar com jogador).
+- Parâmetros legais usados só como contorno (idades mínimas, reeleição única no Executivo, inelegibilidade de oito anos) seguem `docs/regras-e-mundo.md`.
+- Presidência: poucas carreiras chegam lá, então suas cartas foram menos exercitadas.

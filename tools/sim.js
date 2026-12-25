@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// Simulação headless do motor (etapa 7a, D73). Carrega o bloco <script id="motor"> de public/index.html, sem DOM.
+// Simulação headless do motor (etapa 7a, D73). Carrega o bloco <script id="motor"> de public/classico.html, sem DOM.
 // Nenhum parâmetro calibrável nasce aqui: valores e formas das distribuições vêm do arquivo de cenário.
 //   node tools/sim.js --cenario tools/cenarios/vereador.json [--semente v1-X]
 //   node tools/sim.js --cenario tools/cenarios/vereador.json --rodadas 200 [--semente-base v1-LOTE]
@@ -11,12 +11,12 @@ const vm = require("node:vm");
 const crypto = require("node:crypto");
 
 function carregarMotor() {
-  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "classico.html"), "utf8");
   const m = html.match(/<script id="motor">([\s\S]*?)<\/script>/);
   if (!m) throw new Error("bloco do motor não encontrado");
   const ctx = vm.createContext({});
   vm.runInContext("Math.random = function () { throw new Error('Math.random proibido no motor'); };", ctx);
-  vm.runInContext(m[1] + "\n;globalThis.Motor = Motor;", ctx, { filename: "index.html#motor" });
+  vm.runInContext(m[1] + "\n;globalThis.Motor = Motor;", ctx, { filename: "classico.html#motor" });
   return ctx.Motor;
 }
 

@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
-const URL_ = "file://" + path.join(RAIZ, "public", "index.html") + "?classico=1";
+const URL_ = "file://" + path.join(RAIZ, "public", "classico.html") + "?classico=1";
 const CAPTURAS = process.env.CAPTURAS_DIR;
 const { Motor } = carregarMotor();
 const ler = (n) => JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", n), "utf8"));

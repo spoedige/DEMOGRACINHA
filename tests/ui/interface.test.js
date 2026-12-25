@@ -10,7 +10,7 @@ const { chromium } = require("playwright");
 const { carregarMotor, mundoQuieto } = require("../motor/carregar");
 
 const RAIZ = path.join(__dirname, "..", "..");
-const HTML = path.join(RAIZ, "public", "index.html") + "?classico=1";
+const HTML = path.join(RAIZ, "public", "classico.html");
 const URL_ = "file://" + HTML + "?classico=1";
 const CAPTURAS = process.env.CAPTURAS_DIR;
 const FONTE = fs.readFileSync(HTML, "utf8");

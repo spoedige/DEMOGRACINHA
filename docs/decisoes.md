@@ -629,3 +629,12 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 4. Apuração proporcional explicada em até 3 frases (posição entre os mais votados, fração do quociente eleitoral e vagas da lista, ou posição na lista do partido). O histórico da eleição guarda um resumo do quociente, só de leitura. Força do partido no município (eleição de vereador de 2024, quociente e sobras com 80% do QE) na criação, na candidatura e na troca.
 5. Cabeçalho e linha do ano: mandato antes da nomeação. Cargo no partido acumula com o mandato sem licença; cargo no Executivo sem licença é encerrado na posse, com aviso.
 6. Votos de deputado: no modelo, o eleitorado regional vinha zerado e a máquina da cidade natal valia para o estado inteiro. Na tela nova, a camada de turnos completa o eleitorado regional e escala a máquina sem base pelo Cacife (cheia com mandato de deputado ou acima). Fórmulas do motor intactas (calibrar).
+
+## D94. Reforma da carreira, terceira rodada, 25/12/2026 (proposta, aguarda aprovação do autor)
+
+1. A camada de jogo foi reescrita em `public/index.html`. A anterior foi preservada em `public/classico.html`, com seus testes e ferramentas apontando para ela.
+2. Ciclo de dois anos, até três cartas por ciclo, três destinos por eleição. Substitui na tela nova a rotina anual, as abas e os bolsos separados da D93.
+3. Toda carta declara os cargos em que existe. Fonte em `data/catalogo/carreira/`, compilada e conferida por `tools/carreira.js`.
+4. A tela de partido não informa força. A aposta nas cartas e nas disputas mostra a chance real; os demais efeitos aparecem por ícone e seta, sem número.
+5. Trajetórias reais calculadas do TSE (2004 a 2024) em `data/consolidado/trajetorias.json`; parâmetros do jogo são (calibrar).
+6. Diagnóstico, retiradas e medições em `docs/REFORMA-CARREIRA-3.md`.

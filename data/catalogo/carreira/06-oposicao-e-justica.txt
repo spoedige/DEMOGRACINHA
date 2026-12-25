@@ -1,0 +1,108 @@
+# Jogadas da oposição (tipo=opo) e da Justiça (tipo=jus). O motor escolhe conforme a sua fraqueza.
+
+@o-dossie onde=man,nom tipo=opo ic=lupa se=risco>25
+Envelope pardo | {rival} entrega a {jornalista} um envelope com o seu nome. Metade é verdade.
+- Admitir a metade :: hon+2 pop-3 risco-9 opo-3 :: {nome} confirma parte e desarma o resto
+- Negar tudo :: 45% opo-4 pop+2 :: Dossiê contra {nome} não para em pé // pop-9 risco+4 opo+6 hon-1 :: Áudio desmente a negativa de {nome}
+- Soltar o seu dossiê :: com+2 opo+4 nome+5 base-3 ri-2 :: Guerra de dossiês toma o noticiário
+
+@o-cpi onde=exe tipo=opo ic=lupa se=risco>18
+Assinaturas para uma CPI | {rival} precisa de um terço da {casa} para investigar seu governo. Falta pouco.
+- Segurar com votos :: base~50 opo-6 base-3 :: CPI morre por falta de três assinaturas // opo+9 pop-6 risco+5 :: CPI é instalada com transmissão ao vivo
+- Abrir as contas :: hon+2 tec+1 risco-6 pop+2 :: Governo entrega documentos antes da CPI pedir
+- Criar outra CPI :: com+2 base-4 opo+3 nome+3 :: Duas CPIs se investigam mutuamente
+
+@o-impeachment onde=exe tipo=opo ic=porta se=pop<34,base<45
+Pedido de impeachment | {rival} tem os votos para abrir o processo. A votação é na quarta.
+- Comprar votos com cargos :: base~62 base+3 risco+8 hon-2 opo-5 :: Governo sobrevive e o Diário Oficial engorda // !perde opo+5 nome+5 :: {nome} é afastado do cargo por dois terços da {casa}
+- Falar ao povo :: pop~55 pop+9 opo-9 com+1 :: Praça lotada muda onze votos // !perde nome+7 com+1 :: Praça vazia e {nome} afastado do cargo
+- Renunciar antes :: !perde hon-1 risco-5 :: Carta de renúncia tem quatro linhas
+
+@o-obstrucao onde=exe tipo=opo ic=relogio
+Pauta parada | {rival} comanda a obstrução e nada seu é votado há dois meses.
+- Chamar {rival} para conversar :: ri+2 opo-9 com-1 obra+1 part-3 :: Conversa de três horas destrava quatro projetos
+- Atropelar no voto :: base~50 obra+2 com+1 opo+3 :: Governo passa o trator e quatro projetos // base-6 opo+5 :: Trator do governo quebra na {casa}
+- Governar por decreto :: com+2 obra+1 opo+8 risco+3 :: Decreto de {nome} vai parar no tribunal
+
+@o-fakenews onde=man,nom,fora,bas tipo=opo ic=telefone
+Montagem no grupo da família | Um áudio falso com a sua voz chegou a {filho} antes de chegar a você.
+- Processar :: tec+1 cx-3 opo-2 :: Justiça manda apagar áudio que todo mundo já ouviu
+- Rir da montagem :: pop+4 nome+4 com-1 :: {nome} dubla o próprio áudio falso
+- Devolver na mesma moeda :: opo-5 hon-3 risco+5 com+1 :: Agora é {rival} quem desmente um áudio
+
+@o-rival-elogia onde=man,nom tipo=opo ic=aperto
+Elogio suspeito | {rival} elogia você na tribuna. Seu partido quer saber o que foi combinado.
+- Agradecer :: ri+2 opo-7 part-5 com-1 :: {nome} e {rival} se cumprimentam por onze segundos
+- Desconfiar em público :: com+1 part+4 opo+3 :: "Quando elogia, eu conto os dedos", diz {nome}
+
+@o-aliado-comprado onde=man tipo=opo ic=faca se=base<55
+Três a menos | {rival} levou três dos seus com promessa de cargo. Eles avisaram por mensagem.
+- Buscar de volta :: cx-6 base+5 com-1 :: Trio volta para casa com gabinete maior
+- Expor os três :: pop+3 com+1 base-5 nome+3 :: {nome} lê as mensagens na tribuna
+- Trazer três de lá :: base~50 base+6 opo-6 com+1 :: Oposição perde três e a conta empata // base-4 opo+3 :: Convite de {nome} vaza e ninguém vem
+
+@o-protesto onde=exe tipo=opo ic=megafone se=pop<50
+Vinte mil na avenida | O ato foi convocado por {rival}, mas tem gente ali que votou em você.
+- Receber uma comissão :: pop+5 opo-4 com-1 :: Cinco manifestantes sobem e saem com uma data
+- Convocar o próprio ato :: com+2 opo+5 base+4 nome+3 :: Domingo tem duas avenidas e dois países
+- Ignorar :: pop-5 opo+3 :: Janela do gabinete fica fechada o dia todo
+
+@o-tribunal-contas onde=exe,nom tipo=opo ic=balanca se=risco>15
+Contas rejeitadas | O tribunal de contas aponta falhas. {rival} já mandou imprimir o cartaz.
+- Corrigir e devolver :: risco-8 cx-6 hon+1 tec+1 :: Governo devolve diferença e corrige contrato
+- Pedir a um amigo do tribunal :: risco+6 hon-2 base+3 :: Parecer muda de cor entre terça e quinta
+- Recorrer :: 50% risco-5 :: Recurso aceito e contas aprovadas com ressalva // risco+6 pop-4 opo+4 :: Recurso negado por unanimidade
+
+@o-rival-bairro onde=leg tipo=opo ic=povo
+No seu quintal | {rival} abriu um escritório a duas quadras do seu, com café melhor.
+- Estar mais presente :: pop+5 base+3 sau-4 :: {nome} atende até o último da fila
+- Melhorar o café :: pop+2 cx-2 com-1 nome+2 :: Eleitor frequenta os dois e elogia o bolo
+- Investigar o aluguel :: 50% opo-7 com+1 :: Aluguel de {rival} era pago por fornecedor // opo+5 com+1 pop-2 :: Aluguel de {rival} está em dia e em ordem
+
+@o-comissao-etica onde=leg tipo=opo ic=balanca se=com>2
+Quebra de decoro | {rival} leva suas falas ao conselho de ética. Pede seu mandato.
+- Pedir desculpa aos colegas :: com-2 base+6 pop-1 opo-4 :: Conselho arquiva após retratação
+- Defender-se gritando :: base~48 nome+9 com+2 opo+2 :: Conselho absolve {nome} em sessão tumultuada // !perde nome+8 opo+4 :: {nome} tem o mandato cassado por falta de decoro
+
+@o-convite-coalizao onde=exe tipo=opo ic=aperto se=opo>45
+Bandeira branca | {rival} propõe trégua: quer uma pasta e o fim da briga. Seu grupo odeia a ideia.
+- Aceitar :: opo-20 base+8 part-7 ri+3 com-2 +tregua >rival-lembra@2:50 :: {rival} entra no governo pela porta da frente
+- Recusar :: part+5 com+1 opo+3 :: Trégua dura o tempo de um cafezinho
+
+@o-governo-persegue onde=fora,bas,leg tipo=opo ic=policia se=gov:oposicao
+Fiscal na porta | O governo que você critica mandou fiscalizar três dos seus apoiadores na mesma semana.
+- Denunciar :: nome+6 com+1 opo+3 pop+3 :: {nome} mostra três multas do mesmo dia
+- Baixar o tom :: com-1 base+3 pop-2 opo-4 :: Fiscais somem junto com as críticas de {nome}
+
+@o-governo-oferece onde=leg tipo=opo ic=mala se=gov:oposicao
+Mudar de lado | O governo oferece obra na sua base se você deixar a oposição. {rival} intermedeia.
+- Mudar de lado :: base+9 obra+2 part-9 hon-1 pop-2 +vira-casaca :: {nome} descobre qualidades no governo
+- Ficar na oposição :: pop+3 com+1 part+5 hon+1 :: {nome} recusa a obra e lê a oferta em voz alta
+
+@j-reportagem onde=tod tipo=jus ic=jornal se=sem:investigado
+{jornalista} quer ouvir você | A reportagem sai amanhã. São onze perguntas e você só tem resposta para sete.
+- Responder às onze :: risco-7 pop-3 hon+1 im+1 +investigado :: {nome} responde a tudo e a reportagem perde força
+- Mandar nota :: pop-5 +investigado :: Nota de {nome} tem três linhas e nenhum número
+- Tentar derrubar a matéria :: 40% risco-3 hon-2 im-2 :: Reportagem é adiada sem explicação // pop-9 risco+5 hon-2 im-3 +investigado :: Tentativa de censura vira a manchete
+
+@j-busca onde=tod tipo=jus ic=policia se=tem:investigado,sem:reu
+Seis da manhã | Batem na sua porta com um mandado. {filho} abre de pijama.
+- Entregar as senhas :: risco-6 hon+1 pop-4 +reu :: Busca na casa de {nome} dura quatro horas
+- Jogar o celular na piscina :: risco+12 hon-3 pop-9 nome+6 +reu :: Mergulhador da polícia encontra o celular
+- Discursar na calçada :: com+2 nome+7 pop-2 opo+4 +reu :: {nome} fala em perseguição de roupão
+
+@j-delacao onde=tod tipo=jus ic=documento se=tem:reu,sem:delator
+Proposta do procurador | Conte o que sabe e responda por menos. {doador} e {padrinho} estão no que você sabe.
+- Contar :: risco-25 base-14 part-9 do-3 pa-3 nome+8 +delator :: Depoimento de {nome} tem 212 páginas
+- Calar :: base+7 risco+3 hon-1 :: {nome} fica em silêncio e recebe flores
+- Contar só de {rival} :: risco-8 opo+9 com+1 hon-1 +delator :: Delação de {nome} poupa os amigos
+
+@j-julgamento onde=tod tipo=jus ic=balanca se=tem:reu
+Dia da sentença | Três desembargadores e uma cadeira dura. O placar está em um a um.
+- Confiar na defesa :: hon~55 risco-22 pop+5 -reu -investigado :: {nome} é absolvido por dois a um // !perde !ineleg:8 pop-8 risco-15 -reu -investigado +condenado :: {nome} é condenado e fica oito anos fora das urnas
+- Fechar um acordo :: cx-14 risco-20 pop-4 -reu -investigado :: Acordo prevê multa e nenhum discurso
+
+@j-prisao onde=tod tipo=jus ic=algema se=tem:reu,risco>70
+Prisão preventiva | O juiz entendeu que você atrapalha a investigação. O carro está na garagem, com sirene.
+- Ir em silêncio :: !perde !ineleg:8 !preso risco-30 pop-10 -reu -investigado +preso :: {nome} passa a noite numa cela de seis metros
+- Chamar a militância :: !perde !ineleg:8 !preso com+2 nome+9 base+5 risco-25 -reu -investigado +preso :: Multidão canta na porta da cadeia

@@ -1,0 +1,239 @@
+# Consequências (só aparecem porque o jogador plantou). so = nunca sorteada.
+
+@doador-cobra onde=tod so ic=caixa
+{doador} quer o troco | O empréstimo sem data ganhou data. Ele prefere receber em contrato.
+- Pagar em contrato :: risco+12 hon-3 do+2 cx+4 :: Empresa de {doador} vence licitação com um concorrente
+- Pagar em dinheiro :: cx-14 hon+1 do-1 :: {nome} vende o que tem e quita {doador}
+- Dizer que não lembra :: do-4 opo+7 com+1 risco+3 :: {doador} troca de candidato e conta por quê
+
+@fantasma-descoberto onde=tod so ic=lupa
+O fantasma tem nome | {jornalista} achou seu nome numa folha de ponto onde você nunca pisou.
+- Devolver tudo :: cx-12 hon+1 pop-4 risco-5 :: {nome} devolve salário de cargo que não exerceu
+- Dizer que era home office :: pop-9 hon-1 nome+4 risco+4 :: "Eu trabalhava em espírito", diz {nome}
+
+@livro-processo onde=tod so ic=balanca
+Capítulo sete | Um personagem do seu livro se reconheceu e entrou na Justiça.
+- Retratar-se :: cx-5 com-1 base+3 :: Segunda edição sai sem o capítulo sete
+- Levar as provas :: hon~50 nome+7 hon+1 opo+2 :: Juiz dá razão ao capítulo sete // cx-11 pop-3 :: {nome} paga indenização e recolhe o livro
+
+@rival-lembra onde=tod so ic=aperto
+{rival} não esqueceu | Aquela conversa rendeu. Num dia ruim para você, {rival} liga antes dos seus.
+- Aceitar a ajuda :: opo-12 ri+2 base+5 part-4 :: Dois adversários dividem um palanque
+- Agradecer e recusar :: hon+1 part+3 ri-1 :: {nome} agradece e segue sozinho no palanque
+
+@vaga-vendida onde=tod so ic=mala
+Recibo da vaga | Quem comprou a vaga perdeu a eleição e quer o dinheiro de volta. Tem recibo.
+- Devolver em silêncio :: cx-13 risco-2 :: Empresário desiste da política e troca de carro
+- Negar :: risco+13 pop-5 opo+4 :: Recibo de vaga circula com firma reconhecida
+
+@cota-laranja onde=tod so ic=balanca
+A candidata sem voto | Ela declarou à Justiça que nunca soube da própria campanha.
+- Assumir a fraude :: hon+1 part-10 pop-4 risco-6 :: Partido perde vagas por fraude na cota
+- Culpar o contador :: risco+9 hon-1 part+2 :: Contador nega e apresenta mensagens de {nome}
+
+@promessa-secretaria onde=tod so ic=aperto
+Cadê a secretaria? | Os três partidos daquela pizza querem o prometido. Existe uma cadeira.
+- Cumprir com um :: base-3 part+3 :: Dois partidos descobrem que a promessa era a mesma
+- Inventar duas pastas :: base+7 pop-5 tec-1 cx-4 :: Nasce a Secretaria de Assuntos Especiais
+- Quebrar a promessa :: base-9 com+1 hon-1 opo+5 :: Três partidos mudam de calçada
+
+@novato-explode onde=tod so ic=foguete
+O fenômeno cresceu | A celebridade que você filiou tem mais voto que o partido inteiro e não atende ninguém.
+- Colar na popularidade :: nome+5 pop+3 part+3 tec-1 :: {nome} aprende a dancinha
+- Pôr limites :: part-4 tec+1 com+1 opo+3 :: Celebridade sai do partido em transmissão ao vivo
+
+@rachadinha-assessor onde=tod so ic=lupa
+O assessor guardou os recibos | Seu antigo assessor foi demitido sem festa. Ele guardou 31 comprovantes.
+- Pagar pelo silêncio :: cx-12 risco+8 hon-2 :: Ex-assessor compra casa na praia
+- Confessar e devolver :: hon+3 pop-9 risco-10 cx-8 nome+3 :: {nome} devolve o que tomou dos assessores
+- Atacar o assessor :: pop-7 risco+8 com+1 opo+5 :: Recibos aparecem um por dia no jornal
+
+@denuncia-reconhecida onde=tod so ic=estrela
+Você tinha razão | O esquema que você denunciou terminou em condenação. Ligam de todo lado.
+- Usar como bandeira :: pop+8 nome+7 com+1 opo+2 :: {nome} imprime a sentença em panfleto
+- Falar pouco :: pop+5 hon+2 base+6 im+1 :: "Fiz o que devia", diz {nome}
+
+@divida-de-honra onde=tod so ic=aperto
+Aquele voto | Quem você elegeu para a mesa retribui: há uma indicação a fazer e pensaram em você.
+- Aceitar :: base+9 nome+3 :: Voto antigo de {nome} rende apoio novo
+- Pedir para {aliado} :: al+3 base+5 hon-1 :: {aliado} ganha cargo com carta de {nome}
+
+@torre-na-quadra onde=tod so ic=predio
+A sombra da torre | O prédio ficou pronto e faz sombra na escola das 9h às 15h. Lembram do seu voto.
+- Pedir desculpa :: pop-3 hon+1 :: {nome} visita a escola de casaco
+- Chamar de progresso :: pop-7 do+1 com+1 cx+3 :: Moradores medem a sombra com fita
+
+@drenagem-lembrada onde=tod so ic=chuva
+A rua que não alagou | Choveu o ano inteiro num dia e aquele bairro ficou seco. Alguém lembrou da sua emenda.
+- Ir ao bairro :: pop+10 nome+3 base+3 :: Bairro que nunca votou em {nome} faz festa
+- Pedir mais obras iguais :: tec+1 pop+5 obra+1 im+1 :: Drenagem de {nome} vira modelo
+
+@hospital-cobrado onde=tod so ic=saude
+Terreno baldio | Uma faixa no terreno: "Aqui, o hospital de {nome}". Embaixo, uma vaca.
+- Pedir desculpa no terreno :: pop-3 hon+2 com-1 :: {nome} pede desculpa ao lado da vaca
+- Prometer de novo :: 40% pop+4 hon-1 :: Promessa renovada com maquete nova // pop-11 hon-2 opo+5 :: Vaca do hospital vira símbolo da oposição
+- Conseguir ao menos um posto :: cx-8 obra+2 pop+4 tec+1 :: Terreno ganha posto 24 horas
+
+@previdencia-rombo onde=tod so ic=caixa
+Aposentadoria sem fundo | Faltou dinheiro para pagar aposentados. A auditoria achou a data e a sua assinatura.
+- Explicar a escolha :: pop-7 hon+1 tec+1 risco-3 :: "Foi isso ou atrasar salário", diz {nome}
+- Culpar quem veio depois :: risco+10 hon-1 opo+4 :: Dois ex-gestores trocam planilhas em público
+
+@inquerito-enchente onde=tod so ic=chuva
+O alerta das 21h | O inquérito da enchente mostra que o aviso chegou antes. Famílias estão na sala.
+- Encarar as famílias :: hon+2 pop-3 sau-4 risco-5 :: {nome} ouve as famílias por seis horas
+- Mandar o advogado :: pop-9 risco+3 opo+4 :: Cadeira de {nome} fica vazia na audiência
+
+@operacao-policial onde=tod so ic=policia
+Operação com nome de música | A polícia prendeu quem assinou aquele contrato. Seu apelido está na planilha.
+- Dizer que é outro :: pop-6 risco+8 hon-1 +investigado :: Planilha tem apelido, valor e aniversário de {nome}
+- Devolver o dinheiro :: cx-18 risco-14 hon+2 pop-6 +investigado :: {nome} devolve o que recebeu e perde amigos
+- Sair do país por uns dias :: pop-11 sau+2 risco+5 +investigado :: {nome} faz tratamento em Miami
+
+@creche-rachadura onde=tod so ic=predio
+A parede abriu | A creche barata rachou de ponta a ponta. Era domingo. Não tinha ninguém.
+- Interditar e refazer :: cx-9 pop-3 hon+1 risco-4 obra-1 :: Creche é refeita com cimento de verdade
+- Mandar rebocar :: risco+10 hon-3 :: Reboco novo cobre rachadura antiga
+
+@vice-rompe onde=exe so ic=faca
+Nota oficial | O vice rompe com você em nota e leva quatro secretários. A nota tem três elogios e uma facada.
+- Tentar a paz :: base+4 com-1 part-2 :: Vice volta e pede a sala maior
+- Trocar os quatro :: com+1 tec+1 base-5 opo+6 :: Quatro cadeiras vagas antes do almoço
+
+@abuso-maquina onde=tod so ic=balanca
+Carro oficial na carreata | A Justiça Eleitoral recebeu foto, placa e horário da carreata.
+- Contestar :: 50% risco-4 :: Tribunal arquiva por falta de prova // !perde !ineleg:8 pop-6 :: {nome} fica inelegível por abuso de poder
+- Fazer acordo e pagar :: cx-10 risco-5 pop-2 :: Multa da carreata custa mais que a campanha
+
+@avenida-auditoria onde=tod so ic=trator
+A avenida mais cara | O auditor dividiu o preço pelos metros. Dava para ladrilhar com moeda.
+- Entregar a empreiteira :: hon+2 do-3 risco-9 cx-3 :: {nome} entrega e-mails da empreiteira
+- Defender os aditivos :: risco+9 pop-5 :: Sétimo aditivo ganha capítulo próprio no relatório
+
+@cpi-relatoria onde=tod so ic=documento
+Relatório final | A CPI que você ajudou a abrir termina. Querem você na redação do relatório.
+- Pedir indiciamentos :: nome+7 hon+1 com+1 obra+1 opo+3 :: CPI pede indiciamento de nove
+- Relatório morno :: base+7 cx+5 hon-1 :: Relatório da CPI recomenda "atenção"
+
+@medalha-preso onde=tod so ic=trofeu
+O medalhista foi preso | {doador} saiu de casa algemado. Na parede da sala, a medalha que você deu.
+- Cassar a medalha :: pop+3 do-3 hon+1 :: Medalha volta pelo correio
+- Visitar na cadeia :: do+3 pop-6 base+3 risco+3 :: {nome} leva bolo a {doador}
+
+@inquerito-presidio onde=tod so ic=policia
+Nomes na parede | Mães dos presos mortos pintaram os nomes no muro do palácio. O tribunal quer ouvir você.
+- Assumir a ordem :: com+1 pop-2 hon+1 risco-3 :: "A ordem foi minha", diz {nome}
+- Culpar o comando :: risco+6 base-6 hon-2 :: Comandante mostra a gravação da ordem
+
+@seca-previdente onde=tod so ic=agua
+Os outros secaram | O rodízio que tirou seu voto salvou a cidade. Os vizinhos compram água de caminhão.
+- Lembrar o eleitor :: pop+8 nome+4 com+1 :: "Lembram do rodízio?", pergunta {nome}
+- Ajudar os vizinhos :: pop+6 base+8 hon+1 nome+3 :: Caminhões de {cidade} levam água a doze municípios
+
+@agua-privada onde=tod so ic=agua
+Conta de água | A companhia vendida dobrou a tarifa e universalizou o esgoto. Os dois fatos têm seu nome.
+- Defender o esgoto :: tec~52 pop+4 tec+1 :: Praia volta a ter banho e {nome} volta ao noticiário // pop-6 :: Ninguém quer falar de esgoto com a conta na mão
+- Criticar a tarifa :: pop+3 hon-1 com+1 :: {nome} critica contrato que assinou
+
+@agua-publica onde=tod so ic=agua
+Cano de 1962 | A companhia que você não vendeu precisa de obra e não tem dinheiro. Estourou a adutora.
+- Buscar financiamento :: tec+1 cx-6 obra+2 pop+3 :: Companhia troca 200 quilômetros de cano
+- Admitir a venda agora :: com-1 pop-5 cx+8 hon-1 :: {nome} muda de ideia sobre a venda da água
+
+@hospital-vazio onde=tod so ic=saude
+Fita cortada, porta fechada | Um paciente filmou os corredores vazios do hospital que você inaugurou.
+- Contratar às pressas :: cx-10 pop+2 obra+1 :: Hospital recebe médicos dois anos após a fita
+- Dizer que é boicote :: pop-8 opo+4 com+1 :: Vídeo do hospital vazio chega a dez milhões
+
+@metro-pronto onde=tod so ic=onibus
+Outro cortou a fita | O metrô que você começou inaugurou hoje. Quem governa não citou seu nome.
+- Andar de metrô sem avisar :: pop+11 nome+7 hon+1 com-1 :: Passageiros reconhecem {nome} no vagão
+- Reclamar o crédito :: nome+6 com+1 pop+3 opo+2 :: {nome} mostra a foto do primeiro buraco
+
+@escola-resultado onde=tod so ic=escola
+Cem escolas, primeiro lugar | As escolas que você montou lideram o país. Um ministério estrangeiro mandou visita.
+- Publicar o método :: tec+2 nome+6 pop+5 obra+1 :: Método de {nome} é copiado em oito estados
+- Fazer campanha com isso :: pop+9 com+1 nome+4 :: Nota das escolas vira jingle
+
+@casa-sorteada onde=tod so ic=casa
+Sorte grande | Um dos sorteados tem três imóveis e uma foto abraçado com você.
+- Anular o sorteio :: hon+1 pop-4 base-6 risco-5 :: Sorteio é refeito com dono de três casas na plateia
+- Defender o amigo :: pop-9 risco+5 base+3 :: "É pobre de espírito", explica {nome}
+
+@fritura onde=nom so ic=fogo
+Em fogo baixo | Seu nome sai da agenda, da foto e da lista do jantar. Falta sair do cargo.
+- Pedir desculpa ao chefe :: base+5 com-1 pop-1 :: {nome} volta à foto, na ponta
+- Sair atirando :: !perde nome+10 com+2 opo+3 pop+4 :: {nome} pede demissão ao vivo
+- Esperar o dia passar :: 50% base+2 :: Crise maior salva {nome} da fritura // !perde base-3 :: {nome} é exonerado em edição extra
+
+@emenda-sumiu onde=tod so ic=lupa
+A emenda que evaporou | O dinheiro chegou, a obra não. O prefeito diz que foi gasto "em ações".
+- Denunciar o prefeito :: hon+2 base-7 nome+4 risco-5 :: {nome} denuncia aliado por sumiço de emenda
+- Combinar a versão :: risco+10 hon-2 base+3 :: Emenda foi para "ações de fomento"
+
+@jabuti onde=tod so ic=lupa
+Artigo 47 | Acharam no seu relatório um artigo que perdoa a dívida de uma única empresa.
+- Dizer que foi erro :: pop-5 tec-1 risco+3 :: Artigo de 400 milhões foi "erro de digitação"
+- Contar quem escreveu :: hon+2 cx-5 do-2 nome+5 risco-6 :: {nome} mostra o e-mail que veio com o artigo
+
+@passagem-vaza onde=tod so ic=mala
+Foto na praia | A foto da família no mar tem data. A passagem oficial também.
+- Devolver o valor :: cx-5 pop-2 hon+1 :: {nome} devolve o valor e guarda o protetor solar
+- Falar em direito :: pop-8 com+1 :: "Família também é base", diz {nome}
+
+@lei-funciona onde=tod so ic=estrela
+A lei que pegou | A lei da creche completou anos. Uma professora manda a foto da turma: "são seus".
+- Ir conhecer a turma :: pop+9 sau+4 hon+1 nome+3 :: {nome} senta na cadeira pequena
+- Ampliar a lei :: obra+2 tec+1 pop+5 :: Lei da creche passa a valer até os seis anos
+
+@lei-discutida onde=tod so ic=balanca
+Dez anos por um celular | Sua lei prendeu um jovem por muito tempo por pouca coisa. O caso corre o país.
+- Rever a lei :: hon+1 com-1 pop-3 tec+1 obra+1 :: {nome} propõe corrigir a própria lei
+- Manter a posição :: com+2 pop+4 opo+5 :: "Lei é para cumprir", diz {nome}
+
+@vazamento-provado onde=tod so ic=escola
+Não era montagem | A perícia confirmou o vazamento da prova e a data do seu desmentido.
+- Assumir o erro :: hon+1 pop-6 risco-6 :: {nome} admite que mentiu sobre a prova
+- Culpar a gráfica :: risco+5 pop-4 hon-1 :: Gráfica mostra três avisos ao ministério
+
+@ponte-nada onde=tod so ic=trator
+A ponte mais fotografada | Turistas viajam para ver a ponte que não leva a lugar nenhum. Tem até camiseta.
+- Fazer a estrada :: cx-10 obra+2 pop+3 :: Ponte ganha estrada e perde os turistas
+- Rir junto :: pop-2 nome+6 com-1 :: {nome} posa com a camiseta da ponte
+
+@aviso-vazado onde=tod so ic=telefone
+Ligação das 23h12 | A perícia recuperou o aviso que você deu na véspera da operação.
+- Negar :: 25% risco-3 :: Perícia não identifica a voz // !perde !ineleg:8 risco+10 pop-10 :: Voz é de {nome}, conclui a perícia
+- Contar quem mandou avisar :: hon+2 base-12 risco-10 nome+8 opo+3 :: {nome} entrega o palácio
+
+@bilhete onde=tod so ic=carta
+O bilhete apareceu | O bilhete do palácio foi parar no processo, com um clipe e o seu despacho.
+- Mostrar que cumpriu ordem :: base-8 risco-7 hon+1 :: Despacho de {nome} cita "ordem superior"
+- Proteger o palácio :: base+9 risco+9 hon-1 :: {nome} assume decisão que não tomou
+
+@emprestimo-calote onde=tod so ic=caixa
+O frigorífico quebrou | O bilhão emprestado virou calote. O dono mora em outro país e manda lembranças.
+- Assumir a decisão :: pop-6 hon+1 risco-3 nome+3 :: {nome} explica empréstimo por sete horas
+- Dizer que foi técnico :: risco+11 pop-4 :: Área técnica mostra o parecer contrário
+
+@rombo-estatal onde=tod so ic=fogo
+A conta da bomba | O preço que você segurou virou prejuízo de bilhões na estatal.
+- Assumir :: pop-6 hon+1 tec+1 :: "Escolhi o motorista", diz {nome}
+- Maquiar o balanço :: risco+14 hon-3 cx+4 :: Balanço da estatal é assinado sem auditor
+
+@conta-chega onde=efe so ic=caixa
+A conta chegou | O auxílio dobrado estourou o orçamento. O mercado cobra juros e o Congresso cobra cargos.
+- Cortar pela metade :: pop-13 cx+8 tec+1 :: Auxílio volta ao que era e a fila também
+- Aumentar imposto de rico :: base~42 cx+9 pop+5 do-2 opo+5 :: Congresso aprova imposto sobre fortuna // base-8 cx-6 :: Imposto sobre fortuna cai na primeira comissão
+- Empurrar com dívida :: cx-6 tec-2 opo+5 >rombo-estatal@2:30 :: Dívida cresce e ninguém olha
+
+@sucessor-destino onde=tod so ic=estrela
+A criatura e o criador | {aliado} venceu a disputa que você preparou. Hoje não atendeu sua ligação.
+- Dar conselho em público :: com+1 nome+5 al-3 opo+3 :: {nome} manda recado pelo rádio
+- Esperar ser chamado :: base+6 hon+1 al+1 com-1 :: {aliado} pede ajuda na primeira crise
+- Voltar para a disputa :: com+1 base+4 nome+7 al-3 :: {nome} volta e o palanque fica pequeno
+
+@golpe-lembrado onde=tod so ic=faca
+O jantar em que você escolheu o terno | Um documentário conta como você derrubou o titular. Tem o cardápio.
+- Defender a escolha :: com+1 nome+6 pop-4 :: {nome} diz que faria tudo de novo
+- Admitir a traição :: hon+2 pop+3 base-4 :: "Eu sabia o que estava fazendo", diz {nome}

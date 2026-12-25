@@ -1,0 +1,144 @@
+# Deputado estadual (les), governador (ees), secretário e autarquia estadual (nes)
+
+@e-emenda-hospital onde=les ic=saude
+Ambulância com seu nome | Sua emenda compra dez ambulâncias. Há dez prefeitos aliados e trinta cidades sem nenhuma.
+- Só para os aliados :: base+9 part+4 hon-1 :: Dez prefeitos posam ao lado de dez ambulâncias
+- Para quem não tem :: tec+1 pop+5 obra+2 base-4 :: Ambulância chega a cidade que nunca votou em {nome}
+
+@e-lei-agrotoxico onde=les ic=trator
+Galeria dividida | Projeto limita veneno perto de escola rural. Produtores de um lado, professores do outro.
+- Votar a favor :: pop+4 cx-6 hon+1 opo+4 obra+1 :: Assembleia cria distância mínima entre lavoura e escola
+- Votar contra :: cx+9 do+1 pop-4 base+3 :: Projeto cai por três votos, um deles de {nome}
+- Escrever o meio termo :: tec~50 tec+1 obra+2 base+5 :: Texto de {nome} é aprovado sem voto contra // base-4 pop-2 :: Os dois lados rejeitam o texto de {nome}
+
+@e-cpi-pedagio onde=les ic=lupa
+Pedágio por minuto | A concessionária duplicou a tarifa e não duplicou a pista. Falta uma assinatura para a CPI.
+- Assinar :: nome+8 com+1 cx-5 opo+4 >cpi-relatoria@1:75 :: Assinatura de {nome} abre a CPI do pedágio
+- Vender caro a assinatura :: cx+10 risco+7 hon-2 :: CPI do pedágio perde força na véspera
+
+@e-presidencia-assembleia onde=les ic=coroa se=base>50
+Setenta gabinetes | O governador quer escolher quem preside a Assembleia. Você tem votos próprios.
+- Disputar contra o palácio :: base~42 !func:Presidente_da_Assembleia base+9 nome+9 opo+7 com+1 :: {nome} derrota o palácio na Assembleia // base-8 opo+6 nome+3 :: Palácio vence e {nome} muda de sala
+- Entrar na chapa oficial :: base+8 com-1 part+3 :: {nome} vira primeiro-secretário da mesa
+
+@e-policia-salario onde=les ic=policia
+Viaturas na porta | Policiais cercam a Assembleia por reajuste. O estado diz que não tem como pagar.
+- Apoiar o reajuste :: pop+4 nome+4 com+1 tec-1 :: {nome} discursa entre viaturas
+- Mostrar a conta :: tec+2 pop-4 im+1 base+2 :: {nome} abre a planilha do estado na tribuna
+
+@e-homenagem onde=les ic=trofeu
+Medalha de mérito | {doador} pede a maior medalha do estado. A festa seria paga pela Assembleia.
+- Dar a medalha :: do+2 cx+6 pop-3 risco+2 >medalha-preso@2:55 :: {doador} recebe medalha com orquestra
+- Dar à merendeira :: pop+6 do-1 nome+3 :: Medalha vai para merendeira com 38 anos de escola
+
+@e-divisao-municipio onde=les ic=documento
+Um distrito quer virar cidade | O distrito cresce e quer se separar. A cidade-mãe perderia metade da receita.
+- Defender a criação :: pop+3 nome+4 base-3 obra+1 com+1 :: Distrito faz carreata com o rosto de {nome}
+- Defender a união :: base+5 tec+1 pop-1 :: Distrito fica, com subprefeitura prometida
+
+@e-base-regional onde=les ic=onibus
+Quarenta prefeituras | Para se reeleger você precisa rodar o interior. Seu filho apresenta um trabalho na sexta.
+- Rodar o interior :: base+8 nome+5 sau-5 fa-2 :: {nome} visita 23 cidades em 19 dias
+- Voltar na sexta :: fa+2 sau+4 base-2 :: Prefeito espera {nome} e recebe uma ligação
+
+@e-projeto-copiado onde=les,lfe ic=documento
+Copiou e colou | Seu projeto é idêntico a uma lei de outro estado. Até o erro de português.
+- Culpar o assessor :: base-3 pop-2 al-1 hon-1 :: Assessor assume projeto copiado
+- Assumir e citar a fonte :: hon+1 pop+1 tec+1 :: "Copiei porque funciona", diz {nome}
+
+@g-presidio onde=ees ic=policia
+Rebelião no presídio | Trezentos presos no telhado e agentes feitos reféns. A tropa pede autorização.
+- Autorizar a entrada :: 45% pop+7 com+2 nome+5 :: Tropa retoma presídio sem mortes // pop-6 com+2 opo+9 risco+6 >inquerito-presidio@2:75 :: Retomada do presídio termina com mortos
+- Negociar :: com-1 pop-2 tec+1 sau-3 :: Rebelião acaba após 31 horas de conversa
+
+@g-divida-estado onde=ees ic=caixa
+Dívida com a União | A parcela da dívida vence e equivale a três meses de saúde.
+- Pagar :: tec+1 cx-10 pop-4 obra-1 :: Estado paga a dívida e fecha a torneira
+- Ir ao Supremo :: 55% cx+8 nome+5 com+1 pop+3 :: Liminar suspende dívida do estado // cx-7 pop-3 opo+3 :: Supremo manda o estado pagar
+
+@g-pedagio-concessao onde=ees ic=onibus
+Leilão da rodovia | O edital está pronto. Ganha quem cobrar menos ou quem pagar mais ao estado.
+- Menor tarifa :: pop+6 obra+2 cx-2 tec+1 :: Leilão termina com pedágio pela metade
+- Maior pagamento :: cx+14 pop-6 opo+3 obra+1 :: Estado arrecada bilhões e o motorista paga
+- Empresa amiga :: cx+16 risco+14 hon-3 do+2 >operacao-policial@2:75 :: Um único consórcio aparece no leilão
+
+@g-prefeitos-fila onde=ees ic=aperto
+Duzentos prefeitos | Eles lotam o palácio atrás de convênio. Metade apoiou {rival}.
+- Atender só aliados :: base+9 opo+7 hon-1 :: Prefeito de oposição sai do palácio sem café
+- Atender por critério :: tec+2 obra+2 base-3 opo-4 :: Convênio sai por índice de pobreza
+- Dar a todos um pouco :: base+4 pop+3 cx-8 :: Todo município ganha meio ginásio
+
+@g-professores-greve onde=ees ic=escola
+Quadragésimo dia | Professores acampam na frente do palácio. As aulas não voltaram.
+- Receber na barraca :: pop+6 com-1 cx-6 sau-2 :: Governo e professores fecham acordo na calçada
+- Pedir reintegração :: com+2 pop-10 opo+8 nome+4 :: Bomba de gás no acampamento corre o país
+- Pagar bônus por nota :: tec+1 pop-2 obra+1 :: Bônus divide a categoria e a greve
+
+@g-seca onde=ees,nes ic=agua
+Reservatório em 9% | O reservatório da capital tem água para sessenta dias.
+- Fazer rodízio já :: tec+2 pop-6 obra+1 >seca-previdente@1:80 :: Capital começa rodízio e reclama
+- Rezar por chuva :: 40% pop+3 :: Chove 200 milímetros em três dias // pop-13 opo+8 :: Torneiras secam sem aviso
+- Obra de emergência :: cx-12 obra+2 risco+4 pop+3 :: Adutora fica pronta sem licitação
+
+@g-secretario-escandalo onde=ees,efe ic=algema
+Foto do cofre | Seu auxiliar mais próximo aparece numa foto com dinheiro na sala de casa.
+- Demitir no mesmo dia :: hon+2 pop+3 base-6 risco-2 :: Auxiliar cai antes do jornal da noite
+- Defender :: base+6 pop-9 opo+7 hon-2 :: "Confio plenamente", diz {nome}
+- Esperar a perícia :: pop-5 opo+4 :: Três dias de silêncio custam caro
+
+@g-privatizar-agua onde=ees ic=agua
+Vender a companhia de água | A venda paga as contas do mandato. O sindicato lota a Assembleia.
+- Vender :: base~52 cx+18 pop-5 tec+1 opo+5 >agua-privada@3:80 :: Companhia de água é vendida em leilão // base-8 pop-5 opo+6 :: Assembleia rejeita a venda por dois votos
+- Manter pública :: pop+4 cx-5 obra+1 >agua-publica@3:60 :: Estado mantém a companhia e a dívida dela
+
+@g-hospital-regional onde=ees ic=saude
+Inaugurar sem médico | O hospital regional está pronto. Não tem equipe. A eleição é em cinco meses.
+- Inaugurar assim mesmo :: pop+6 risco+5 hon-1 nome+3 >hospital-vazio@1:75 :: Fita é cortada em hospital sem paciente
+- Esperar a equipe :: tec+1 hon+1 obra+2 pop-2 :: Hospital abre em silêncio e com médico
+
+@g-trem-bala onde=ees ic=foguete
+A obra da sua vida | O metrô até a periferia custa dois mandatos. Quem vai cortar a fita é outra pessoa.
+- Começar :: obra+3 cx-12 tec+1 pop+2 +metro >metro-pronto@4:75 :: Tatuzão começa a cavar rumo à periferia
+- Fazer 300 obras pequenas :: obra+2 pop+6 cx-6 :: Governo inaugura uma obra por dia útil
+
+@n-facao-prisao onde=nes ic=policia se=pasta:seguranca
+Mapa das facções | A inteligência mostra quem compra a polícia de uma cidade. Um dos nomes é financiador do governador.
+- Prender todos :: hon+3 nome+10 base-10 opo+6 com+1 :: Operação prende onze, um deles de terno
+- Prender os outros dez :: base+6 hon-2 risco+6 nome+4 :: Operação prende dez e um viaja
+- Pedir demissão :: hon+2 nome+5 !perde :: Secretário sai e não explica o motivo
+
+@n-escola-tempo onde=nes ic=escola se=pasta:educacao
+Escola o dia todo | Dá para fazer cem escolas de tempo integral bem feitas ou mudar a placa de mil.
+- Cem de verdade :: tec+2 obra+3 pop-1 >escola-resultado@3:85 :: Cem escolas ganham cozinha e laboratório
+- Trocar mil placas :: pop+6 nome+4 hon-1 tec-1 :: Mil escolas viram integrais no Diário Oficial
+
+@n-hospital-fila onde=nes ic=saude se=pasta:saude
+Fila da cirurgia | Há 60 mil na fila. Hospital particular aceita mutirão, por um preço.
+- Pagar o mutirão :: pop+7 cx-8 obra+2 risco+2 :: Mutirão opera de domingo a domingo
+- Abrir a lista na internet :: tec+2 hon+1 base-5 pop+3 :: Fila pública acaba com pedido de gabinete
+
+@n-estrada-safra onde=nes ic=trator se=pasta:obras,agro
+Caminhão atolado | A safra apodrece na estrada de terra. A verba dá para um trecho só.
+- Trecho do produtor :: cx+6 do+2 obra+2 pop+1 :: Soja passa e o ônibus escolar não
+- Trecho da escola :: pop+5 obra+2 do-2 hon+1 :: Ônibus escolar chega no horário
+
+@n-detran-fila onde=nes ic=onibus se=pasta:detran
+Despachante na porta | O serviço leva quarenta dias, ou dois com um despachante. Ele tem crachá.
+- Digitalizar tudo :: tec+2 pop+6 obra+2 base-5 :: Documento sai em dois dias sem despachante
+- Fingir que não viu :: cx+7 risco+7 hon-2 :: Despachante ganha vaga coberta
+
+@n-casas-sorteio onde=nes ic=casa se=pasta:habitacao
+Quinhentas chaves | São quinhentas casas e doze mil famílias. O sorteio é sábado e a lista já circula.
+- Sorteio ao vivo :: hon+2 pop+6 obra+2 base-5 :: Sorteio das casas passa ao vivo no ginásio
+- Reservar cem :: base+10 risco+8 hon-2 >casa-sorteada@2:65 :: Cabo eleitoral ganha casa no primeiro sorteio
+
+@n-governador-ciume onde=nes ic=faca
+Mais aplauso que o chefe | No palanque, gritam seu nome antes do nome do governador.
+- Puxar o coro dele :: base+7 com-1 pop-1 :: {nome} puxa palmas para o governador
+- Acenar :: nome+8 pop+4 base-7 >fritura@1:65 :: {nome} acena e o palácio anota
+
+@n-orcamento-corte onde=nes ic=caixa
+Corte linear | A Fazenda manda cortar 20% da sua pasta até sexta.
+- Cortar cargos :: tec+1 base-7 pop+2 hon+1 :: Secretaria corta 200 cargos de indicação
+- Cortar serviço :: base+3 pop-7 :: Atendimento passa a fechar às quatro
+- Brigar na imprensa :: nome+6 com+1 base-6 im+1 :: Secretário expõe corte do próprio governo

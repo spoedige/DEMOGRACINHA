@@ -1,0 +1,213 @@
+# Vida pessoal, elenco, origem e conjuntura. Texto não cita ato de cargo que o personagem pode não ter.
+
+@a-aliado-pede onde=tod ic=estrela
+{aliado} quer voar | {aliado} trabalha com você desde o começo e agora quer disputar uma eleição.
+- Bancar a campanha :: al+3 cx-6 base+6 +aliado-eleito >aliado-cobra@2:75 :: {aliado} vence com foto sua no santinho
+- Pedir mais um ano :: al-2 tec+1 >aliado-sai@1:55 :: {aliado} concorda sem sorrir
+
+@aliado-cobra onde=tod so ic=estrela
+{aliado} cresceu | Quem carregava sua pasta agora tem gabinete, votos e opinião própria.
+- Dividir o palanque :: al+2 base+8 nome+2 :: Dupla lota ginásio e divide o microfone
+- Lembrar quem mandava :: com+1 al-4 base-6 opo+4 +aliado-rompido :: {aliado} deixa o grupo e leva onze prefeitos
+
+@aliado-sai onde=tod so ic=porta
+Mesa vazia | {aliado} saiu ontem. Hoje aparece ao lado de {rival}, com a sua agenda de contatos.
+- Desejar sorte :: hon+1 com-1 pop+2 base-4 :: {nome} elogia {aliado} e muda as senhas
+- Contar um segredo :: com+2 al-4 opo+3 hon-1 nome+3 :: Ex-parceiros trocam segredos em rede social
+
+@a-padrinho-ordem onde=tod ic=coroa se=idade<52
+{padrinho} mandou chamar | Quem abriu a primeira porta para você quer que apoie um nome ruim. "Você me deve."
+- Obedecer :: pa+2 base+6 hon-1 pop-3 :: {nome} apoia candidato que não sabe defender
+- Romper :: pa-4 com+1 nome+6 base-7 hon+1 opo+4 +rompeu-padrinho >padrinho-fim@4:70 :: {nome} rompe com {padrinho} depois de anos
+
+@padrinho-fim onde=tod so ic=coroa
+Quarto 412 | {padrinho} está no hospital e pediu para ver você. Vocês não se falam há anos.
+- Ir :: pa+4 sau+2 hon+1 base+6 :: Visita de {nome} dura duas horas e ninguém conta o que ouviu
+- Mandar flores :: base-2 sau-1 :: Coroa de {nome} chega antes da hora
+
+@a-jornalista-perfil onde=tod ic=jornal
+Perfil de domingo | {jornalista} quer passar uma semana ao seu lado para escrever seis páginas.
+- Abrir a porta :: hon~52 pop+6 nome+7 im+2 :: Perfil mostra {nome} lavando louça // pop-6 nome+5 im+1 :: Perfil conta o que {nome} diz quando acha que não escutam
+- Combinar as perguntas :: nome+3 hon-1 im-1 :: Perfil de {nome} parece folheto
+
+@a-filho-problema onde=tod ic=familia
+{filho} foi parar na delegacia | Briga de bar, nada grave. O delegado reconheceu o sobrenome e espera sua ligação.
+- Ligar para o delegado :: fa+1 risco+5 hon-2 >delegado-amigo@2:55 :: Boletim de ocorrência some da delegacia
+- Ir buscar como todo mundo :: fa+2 hon+1 pop+2 sau-1 :: {nome} espera três horas no banco da delegacia
+- Não ir :: fa-4 com+1 base+1 :: {filho} passa a noite e guarda a mágoa
+
+@delegado-amigo onde=tod so ic=policia
+O delegado lembrou | Ele resolveu aquilo de {filho}. Agora quer uma transferência para a capital.
+- Conseguir :: risco+6 hon-1 base+3 :: Delegado muda para sala com ar-condicionado
+- Recusar :: hon+1 pop-4 nome+2 risco-2 :: Boletim antigo de {filho} reaparece
+
+@a-casamento onde=tod ic=familia se=idade>32
+Aniversário esquecido | Você lembrou o aniversário de quarenta e um prefeitos. Esqueceu um, na sua casa.
+- Cancelar a agenda :: fa+3 sau+4 base-3 :: {nome} some por quatro dias e volta melhor
+- Compensar depois :: fa-3 base+3 nome+2 :: {nome} janta com aliados pela nona noite seguida
+
+@a-infarto onde=tod ic=saude se=sau<45
+Dor no braço esquerdo | Era para ser um discurso de vinte minutos. No oitavo, a vista escureceu.
+- Internar já :: sau+22 pop+4 base-4 :: {nome} recebe dois stents e nenhum telefone
+- Terminar o discurso :: 40% nome+9 pop+7 sau+4 com+1 :: {nome} termina o discurso e desaba no camarim // !fim:saude :: {nome} morre no palanque
+
+@a-checkup onde=tod ic=saude se=idade>48,sau<65
+Três exames pela metade | O médico pede repouso, dieta e menos telefone. Ri sozinho do último item.
+- Obedecer :: sau+15 nome-3 base-3 :: {nome} troca churrasco por caminhada
+- Prometer obedecer :: sau-6 base+3 :: {nome} fecha acordo em churrascaria
+
+@a-diploma onde=tod ic=livro se=idade<50
+O diploma que falta | Seu currículo diz "mestrado". Você cursou duas matérias e um congresso.
+- Corrigir :: hon+1 pop-1 tec+1 :: Currículo de {nome} encolhe uma linha
+- Deixar lá :: risco+4 hon-1 >diploma-falso@2:65 :: {nome} é apresentado como mestre em evento
+
+@diploma-falso onde=tod so ic=livro
+Nunca defendeu | A universidade informa que você não é mestre. {jornalista} perguntou por educação.
+- Pedir desculpa :: pop-4 hon+1 risco-3 :: {nome} retira mestrado do currículo
+- "Mestre da vida" :: pop-7 nome+6 hon-1 :: "Mestre da vida" vira camiseta e meme
+
+@a-heranca-imovel onde=tod ic=casa se=cx>35
+Sítio com piscina | Um amigo oferece um sítio "para usar quando quiser". A escritura fica no nome dele.
+- Usar sem perguntar :: sau+5 risco+9 hon-2 do+1 >sitio@2:65 :: Pedalinho do sítio tem nome dos seus netos
+- Comprar e registrar :: cx-12 hon+1 sau+3 :: {nome} registra sítio e paga imposto
+
+@sitio onde=tod so ic=casa
+De quem é o sítio? | O caseiro contou que o dono só apareceu uma vez. Você, 111.
+- Mostrar que não é seu :: hon~42 risco-4 :: Justiça aceita que o sítio é emprestado // risco+10 pop-8 opo+4 +investigado :: Nota fiscal da cozinha está no nome de {nome}
+- Devolver a chave :: pop-3 risco-3 :: {nome} devolve a chave e esquece o chinelo
+
+@a-parente-cargo onde=tod ic=familia se=base>40
+A cunhada precisa | Uma pessoa da família procura emprego. Um aliado pode contratar sem que seu nome apareça.
+- Pedir o favor :: fa+2 risco+5 hon-1 base-1 :: Sobrenome conhecido surge em gabinete alheio
+- Dizer não na ceia :: fa-2 hon+2 :: Ceia da família de {nome} termina antes da sobremesa
+
+@a-discurso-escola onde=tod ic=escola
+Sua antiga escola | A escola onde você estudou pede uma palavra na formatura. O teto da quadra caiu em 2019.
+- Falar do teto :: pop+5 nome+2 com+1 obra+1 :: {nome} fala do teto e o teto é consertado
+- Falar de sonhos :: pop+3 base+1 :: Metade da turma grava, metade chora
+
+@a-pesquisa-rejeicao onde=tod ic=grafico se=nome>45
+"Não votaria de jeito nenhum" | Sua rejeição passou da aprovação. O marqueteiro sugere trocar os óculos e a opinião.
+- Trocar os óculos :: pop+3 cx-3 :: {nome} aparece de óculos novos
+- Trocar a opinião :: pop+7 hon-2 part-4 >fala-antiga@2:60 :: {nome} "amadurece" posição sobre tudo
+- Não trocar nada :: hon+1 com+1 part+3 :: {nome} demite o marqueteiro
+
+@fala-antiga onde=tod so ic=tv
+Você contra você | Um vídeo mostra suas duas opiniões lado a lado. A edição é boa.
+- Explicar a mudança :: tec~50 pop+3 tec+1 :: {nome} explica por que mudou e convence // pop-6 opo+3 :: Explicação de {nome} ganha a própria edição
+- Dizer que é montagem :: pop-7 hon-2 risco+2 :: Emissora publica as duas íntegras
+
+@a-ameaca onde=tod ic=policia se=com>3
+Bilhete no para-brisa | Uma folha dobrada diz a que horas {filho} sai da escola.
+- Tornar público :: nome+6 com+1 pop+4 sau-4 :: {nome} mostra ameaça e anda com escolta
+- Recuar um pouco :: com-2 fa+2 sau-1 pop-2 :: {nome} cancela agenda sem explicar
+
+@a-seguidores onde=tod ic=telefone
+Quinhentos mil seguidores | Uma agência vende meio milhão de seguidores. Nenhum deles vota.
+- Comprar :: nome+7 cx-5 hon-1 risco+3 :: {nome} dobra seguidores, muitos deles sem foto
+- Mostrar o trabalho :: nome+3 tec+1 pop+3 :: Vídeo de {nome} lendo contrato tem público fiel
+- Fazer dancinha :: 45% nome+11 pop+3 tec-1 :: Dancinha de {nome} explode // pop-5 nome+5 tec-1 :: Dancinha de {nome} vira figurinha
+
+@a-dilema-doacao onde=tod ic=mala
+Mala no porta-malas | {doador} deixou "uma ajuda para a campanha" no seu carro. Em espécie. Sem recibo.
+- Guardar :: cx+18 risco+13 hon-3 do+2 +caixa-dois >operacao-policial@2:60 :: Campanha de {nome} nunca atrasa pagamento
+- Devolver :: hon+2 do-2 cx-1 :: {nome} devolve mala que oficialmente nunca existiu
+- Pedir que registre :: cx+5 hon+1 tec+1 do-1 :: {doador} doa um terço e com recibo
+
+@a-inelegivel-familia onde=tod ic=familia se=tem:condenado
+O sobrenome na urna | Você não pode disputar. O sobrenome pode. {filho} tem idade e nenhuma vontade.
+- Lançar {filho} :: fa-2 base+9 nome+4 hon-1 :: {filho} promete "continuar o que começou"
+- Lançar {aliado} :: al+3 base+5 :: {aliado} carrega sua foto e seu telefone
+- Deixar passar :: hon+1 fa+2 sau+4 :: {nome} fica em casa num domingo de eleição
+
+@r-professor onde=tod ic=escola se=origem:professor
+Turma de 2011 | Um ex-aluno seu hoje lidera um movimento por salário de professor. Ele cita você.
+- Marchar com ele :: pop+6 com+1 nome+4 base-2 :: {nome} volta à passeata, agora na frente
+- Abrir uma negociação :: tec+1 base+5 com-1 :: Ex-aluno e {nome} sentam na mesma mesa
+
+@r-medico onde=tod ic=saude se=origem:medico
+Jaleco no armário | Falta médico no plantão de sábado e você ainda tem registro.
+- Dar o plantão :: pop+8 sau-4 hon+1 nome+3 :: {nome} atende 42 pessoas de jaleco
+- Filmar o plantão :: nome+8 pop+2 hon-1 :: Paciente pede para sair do vídeo
+
+@r-agro onde=tod ic=trator se=origem:agricultor
+A safra do seu pai | A cooperativa que formou você está quebrando. Eram 300 famílias.
+- Ajudar a salvar :: base+7 cx-6 pop+5 :: Cooperativa volta a moer café
+- Recomendar a venda :: cx+4 tec+1 pop-4 do+1 :: Multinacional compra a cooperativa
+
+@r-empresario onde=tod ic=predio se=origem:empresario
+Sua empresa no edital | Sua antiga empresa quer disputar um contrato público. O sócio é seu irmão.
+- Pedir que não dispute :: hon+2 fa-2 cx-3 :: Empresa da família fica fora do edital
+- Fingir que não soube :: cx+12 risco+10 hon-2 >operacao-policial@2:50 :: Empresa vence e o nome do sócio passa batido
+
+@r-policial onde=tod ic=policia se=origem:policial
+Farda no guarda-roupa | Um antigo colega de farda matou um rapaz desarmado. O batalhão quer sua defesa pública.
+- Defender o colega :: base+7 com+2 pop-4 opo+4 :: {nome} fala em nome da farda
+- Pedir investigação :: hon+2 base-6 pop+4 nome+4 :: {nome} pede apuração e perde amigos
+
+@r-sindicato onde=tod ic=megafone se=origem:sindicalista
+Porta da fábrica | A fábrica onde você começou vai fechar. Seiscentas pessoas esperam na porta.
+- Dormir na porta :: pop+8 com+1 sau-3 nome+3 :: {nome} passa a noite na porta da fábrica
+- Buscar um comprador :: tec~48 base+7 obra+1 tec+1 :: Fábrica reabre com novo dono // pop-2 base-2 :: Comprador visita, elogia e não volta
+
+@r-herdeiro onde=tod ic=coroa se=origem:herdeiro
+O retrato na parede | Dizem que você só chegou aqui pelo sobrenome. Seu avô concorda, no retrato.
+- Tirar o sobrenome da campanha :: hon+1 base-5 nome+4 pop+4 :: {nome} imprime santinho só com o primeiro nome
+- Usar o sobrenome :: base+8 pa+2 pop-1 :: Jingle de 1978 volta às ruas
+
+@r-comunicador onde=tod ic=microfone se=origem:comunicador
+Seu bordão voltou | A emissora quer reviver seu antigo programa por uma noite. Com o bordão.
+- Fazer :: nome+9 pop+4 tec-1 :: Bordão de {nome} lidera a audiência
+- Fazer e falar sério :: 50% nome+6 tec+1 pop+5 :: {nome} troca o bordão por dez minutos de verdade // nome+2 pop-3 :: Audiência cai no segundo bloco
+
+@r-advogado onde=tod ic=balanca se=origem:advogado
+Um cliente antigo | O pior cliente que você já defendeu virou manchete. A petição tem sua assinatura.
+- Defender o direito de defesa :: hon+1 tec+1 pop-3 :: "Todo mundo tem direito a advogado", diz {nome}
+- Dizer que mal lembra :: hon-1 opo+3 pop-1 :: Cliente manda foto dos dois em Natal
+
+@r-lideranca onde=tod ic=povo se=origem:lideranca
+Dona do portão azul | Quem organizou sua primeira reunião no bairro diz que você sumiu.
+- Voltar toda segunda :: pop+6 base+4 sau-2 :: Reunião de segunda volta ao portão azul
+- Mandar assessoria :: base+1 pop-4 :: Dona do portão azul não abre para assessor
+
+@c-antipolitica onde=tod ic=megafone se=clima:antipolitica
+Fora todos | A rua pede a saída de todos os políticos. Um repórter pergunta se isso inclui você.
+- "Inclui, me cobrem" :: pop+7 hon+1 com-1 :: Resposta de {nome} desarma o protesto
+- "Eu não sou político" :: 50% nome+8 pop+4 hon-1 :: {nome} vira outsider aos olhos da rua // pop-7 nome+4 hon-1 :: Currículo político de {nome} é lido em coro
+
+@c-recessao onde=tod ic=grafico se=clima:recessao
+Placa de aluga-se | Metade das lojas do centro de {cidade} fechou. O açougueiro pergunta o que você fez.
+- Montar feira de emprego :: pop+5 base+3 tec+1 cx-3 :: Feira de emprego atende mil no primeiro dia
+- Culpar o governo :: com+1 nome+3 pop+1 opo+3 :: {nome} diz de quem é a culpa e o açougueiro discorda
+
+@c-polarizacao onde=tod ic=faca se=clima:polarizacao
+Dois lados da mesa | No almoço de domingo já não se fala de política. Nem se fala.
+- Escolher um lado com força :: com+2 nome+6 part+5 opo+6 :: {nome} discursa para metade do país
+- Falar com os dois :: com-2 pop+4 part-4 base+4 :: {nome} leva vaia dos dois lados e segue
+- Ficar em cima do muro :: pop-3 hon-1 :: {nome} "analisa o cenário"
+
+@c-enchente onde=tod ic=chuva se=clima:enchente
+Estado debaixo d'água | Cidades inteiras sumiram no mapa. Todo mundo pergunta como ajudar e onde você está.
+- Ir para o abrigo :: pop+9 sau-5 nome+4 :: {nome} passa onze dias num ginásio
+- Organizar os caminhões :: tec+1 base+7 pop+4 :: Comboio de {nome} chega antes da ajuda oficial
+- Sobrevoar :: nome+4 pop-5 :: Foto na janela do helicóptero sai mal
+
+@c-seguranca onde=tod ic=policia se=clima:seguranca
+Toque de recolher | Ônibus queimados e comércio fechado às seis. O medo virou assunto único.
+- Pedir mão dura :: com+2 pop+5 opo+3 nome+3 :: {nome} pede tropa na rua
+- Propor inteligência :: tec+1 pop+1 obra+1 base+2 :: Plano de {nome} rastreia o dinheiro do crime
+
+@c-escandalo onde=tod ic=mala se=clima:escandalo
+Lista com 200 nomes | Uma planilha nacional de propina vazou. Todo mundo faz a mesma busca: o próprio nome.
+- Publicar seu sigilo bancário :: hon~55 pop+9 hon+1 nome+4 :: {nome} abre as contas e nada aparece // risco+9 pop-6 opo+4 :: Extrato de {nome} tem depósito sem origem
+- Esperar passar :: pop-2 risco+1 :: {nome} fica longe do telefone
+
+@c-bonanca onde=tod ic=estrela se=clima:bonanca
+Sobra dinheiro | A economia cresce, a arrecadação também. Todo mundo tem uma ideia para gastar.
+- Defender poupança :: tec+2 pop-2 hon+1 :: {nome} pede cofre cheio em ano bom
+- Defender obra :: pop+5 obra+1 base+4 :: {nome} quer guindaste em cada esquina
+
+@c-ia onde=tod ic=telefone se=ano>2031
+Eleitor de mentira | Um aplicativo cria mil vídeos seus por dia, cada um prometendo o que a pessoa quer ouvir.
+- Usar :: nome+9 pop+4 hon-2 risco+6 :: {nome} promete mil coisas diferentes na mesma tarde
+- Combater :: hon+1 tec+1 nome+4 opo-2 :: {nome} propõe selo para vídeo falso

@@ -1,0 +1,43 @@
+// Testes de tela da carreira a 360 px, no Chromium. Rodar: node --test tests/carreira/*.test.js
+const test = require("node:test"), assert = require("node:assert"), path = require("path");
+let chromium; try { chromium = require("playwright").chromium; } catch (e) { chromium = null; }
+const URL_ = "file://" + path.join(__dirname, "..", "..", "public", "index.html");
+for (const [w, h] of [[360, 640], [390, 844]]) test("uma carreira inteira a " + w + "x" + h, { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }), erros = [];
+  pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" });
+    const olhar = () => pg.evaluate(() => {
+      const r = [], a = document.getElementById("app").getBoundingClientRect();
+      document.querySelectorAll("button, input").forEach((b) => { const q = b.getBoundingClientRect(); if (q.width && !b.classList.contains("seg") && (q.height < 43.5 || q.width < 43.5)) r.push("toque menor que 44 px: " + b.textContent + " " + q.width + "x" + q.height); if (q.right > a.right + 1 || q.left < a.left - 1) r.push("fora da tela: " + b.textContent); });
+      document.querySelectorAll(".op, .pn .tx, .pn h2, .jor, .fato").forEach((e) => { if (e.scrollHeight > e.clientHeight + 3 && !e.querySelector(".fundo")) r.push("texto cortado: " + e.textContent); });
+      document.querySelectorAll(".op").forEach((e) => { const x = e.querySelector(".ro"), p = e.querySelector(".pil"); if (x && p && (x.getBoundingClientRect().bottom > p.getBoundingClientRect().top + 2 || p.getBoundingClientRect().bottom > e.getBoundingClientRect().bottom + 1)) r.push("cartão apertado: " + e.textContent); });
+      const p = document.getElementById("pn"); return { r, h: p ? p.getBoundingClientRect().height + "@" + p.getBoundingClientRect().top : null, largura: document.documentElement.scrollWidth };
+    });
+    const alturas = new Set(), falhas = new Set(), ver = async () => { const o = await olhar(); if (o.h) alturas.add(o.h); o.r.forEach((x) => falhas.add(x)); assert.ok(o.largura <= w); };
+    await ver(); await pg.click("[data-a=nova]"); await ver(); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await ver();
+    await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    let fim = false;
+    for (let i = 0; i < 400 && !fim; i++) {
+      await ver(); const t = await pg.evaluate(() => { const s = __jogo.estado(); return s.tela.t; });
+      if (t === "fim") { fim = true; break; }
+      await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"); if (b) b.click(); else { const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); } }, i); await pg.waitForTimeout(12);
+    }
+    assert.ok(fim, "não chegou ao legado"); assert.equal(alturas.size, 1, "o painel mudou de lugar: " + [...alturas]); assert.deepEqual([...falhas], []); assert.deepEqual(erros, []);
+    await pg.reload(); assert.ok(await pg.isVisible("[data-a=nova]")); await pg.click("[data-a=estante]"); assert.ok(await pg.isVisible(".hist")); 
+  } finally { await nav.close(); }
+});
+test("todas as cartas cabem no painel a 360x640", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
+  try {
+    await pg.goto(URL_); await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" }); await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    const ruins = await pg.evaluate(() => {
+      const r = [], base = JSON.stringify(__jogo.estado()), C = __jogo.conteudo; let s = JSON.parse(base); __jogo.por(s);
+      C.cartas.forEach((c) => { s = JSON.parse(base); s.tela = { t: "evento", id: c.id, k: "", ops: c.op.map((o, i) => i).slice(0, 3) }; __jogo.por(s);
+        const x = document.querySelector(".pn .tx"), h = document.querySelector(".pn h2"); if (x.scrollHeight > x.clientHeight + 2) r.push(c.id + " texto"); if (h.scrollWidth > h.clientWidth + 1) r.push(c.id + " título");
+        document.querySelectorAll(".ops .op").forEach((e, i) => { const a = e.querySelector(".ro").getBoundingClientRect(), p = e.querySelector(".pil").getBoundingClientRect(), t = e.querySelector(".ro"); if (a.bottom > p.top + 2 || p.bottom > e.getBoundingClientRect().bottom || t.scrollHeight > t.clientHeight + 2) r.push(c.id + " opção " + i); }); });
+      return r;
+    });
+    assert.deepEqual(ruins, []);
+  } finally { await nav.close(); }
+});

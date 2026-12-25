@@ -1,0 +1,185 @@
+# Deputado federal (lfe), senador (sen), ministro (nfe), estatal e autarquia federal (est)
+
+@d-emenda-pix onde=lfe ic=caixa
+Transferência direta | Sua emenda pode cair na conta da prefeitura sem projeto e sem prestação de contas clara.
+- Mandar assim :: base+9 risco+7 cx+3 >emenda-sumiu@2:70 :: Dinheiro chega em {cidade} antes do projeto
+- Exigir projeto :: tec+2 obra+2 base-2 hon+1 :: Emenda de {nome} vira ponte com placa e nota fiscal
+
+@d-reforma-votacao onde=lfe ic=congresso
+Painel aberto | A reforma divide o plenário. O governo liga de dez em dez minutos.
+- Votar com o governo :: base+7 cx+6 pop-7 part+2 :: Voto de {nome} aparece em cartaz de protesto
+- Votar contra :: pop+6 com+1 base-5 nome+4 :: {nome} vota contra e perde a relatoria
+- Sair do plenário :: pop-3 hon-1 base+2 :: Painel registra ausência de {nome} por "dor nas costas"
+
+@d-relatoria onde=lfe ic=documento
+Relatoria na mão | Você relata a lei mais lida do ano. Os lobistas já sabem o nome do seu cachorro.
+- Ouvir todos em público :: tec+2 nome+7 obra+3 sau-3 :: Relatório de {nome} passa com 31 audiências
+- Deixar o setor redigir :: cx+14 risco+8 hon-2 pop-2 >jabuti@2:65 :: Texto chega pronto e com timbre removido
+- Atrasar até render :: base+6 cx+5 hon-1 :: Relatório de {nome} está "em fase final" há um ano
+
+@d-cpi-tv onde=lfe,sen ic=tv
+CPI ao vivo | A CPI bate a novela. Hoje o depoente é seu, com direito a oito minutos.
+- Interrogar com documento :: tec~50 nome+10 tec+1 pop+5 :: Depoente trava na terceira pergunta de {nome} // nome+3 pop-2 tec+1 :: Depoente lê o habeas corpus e sorri
+- Gritar :: nome+9 com+2 pop+1 tec-1 opo+3 :: Trecho de {nome} na CPI vira toque de celular
+- Proteger o depoente :: cx+8 base+4 hon-2 pop-5 :: {nome} usa oito minutos para elogiar a testemunha
+
+@d-lider-bancada onde=lfe ic=coroa se=base>45
+Liderança da bancada | Seu partido escolhe quem fala em nome de todos e quem distribui comissão.
+- Disputar :: base~52 !func:Líder_da_bancada base+8 part+8 nome+5 :: {nome} lidera a bancada // part-4 base-4 :: Bancada escolhe nome mais discreto
+- Trocar por comissão :: tec+1 obra+1 base+4 !func:Presidente_de_comissão :: {nome} preside comissão que ninguém queria
+
+@d-presidencia-camara onde=lfe ic=coroa se=base>62
+A cadeira mais alta da casa | Quem preside a Câmara decide o que o país vota. E está na linha de sucessão.
+- Entrar na disputa :: base~40 !func:Presidente_da_Câmara_dos_Deputados base+12 nome+14 opo+10 :: {nome} preside a Câmara dos Deputados // base-9 opo+6 nome+4 :: {nome} perde a Câmara por 19 votos
+- Negociar a retirada :: base+9 cx+6 com-1 :: {nome} desiste e ganha a pauta
+
+@d-anistia-colegas onde=lfe ic=balanca
+Madrugada de quinta | Entra na pauta um perdão às multas dos partidos. Inclusive o seu.
+- Votar sim :: part+9 cx+7 pop-6 hon-1 :: Partidos perdoam a própria multa às 2h14
+- Votar não e avisar todos :: pop+6 nome+6 part-9 hon+2 im+1 :: {nome} transmite a votação da madrugada
+
+@d-passagem-familia onde=lfe,sen ic=mala
+Cota de passagens | Sobrou cota de passagem. A família queria ver o mar.
+- Usar a cota :: fa+2 risco+6 pop-1 hon-1 >passagem-vaza@1:55 :: Família de {nome} embarca em três cadeiras oficiais
+- Pagar do bolso :: fa+2 cx-4 hon+1 :: {nome} paga excesso de bagagem como todo mundo
+
+@d-brasilia-solidao onde=lfe,sen,nfe ic=casa
+Apartamento funcional | Terça a quinta em Brasília, sexta a segunda na base. {filho} já não pergunta quando você volta.
+- Levar a família :: fa+3 sau+4 base-5 nome-1 :: {nome} troca a base pela mesa de jantar
+- Seguir o ritmo :: base+5 nome+3 sau-6 fa-3 :: {nome} completa 200 voos no ano
+
+@d-obstrucao onde=lfe ic=relogio
+Kit obstrução | A oposição vai falar por onze horas para derrubar uma votação. Você tem inscrição para as 4h.
+- Falar às quatro :: com+1 nome+4 part+5 sau-3 :: {nome} recita o regimento até o sol nascer
+- Costurar um acordo :: base+7 com-1 tec+1 :: Acordo encerra obstrução antes do jantar
+
+@s-sabatina onde=sen ic=balanca
+Sabatina no Senado | O indicado ao Supremo responde a tudo sem responder nada. Seu voto está em aberto.
+- Aprovar e cobrar depois :: base+7 hon-1 risco-4 :: {nome} vota sim e troca um telefone
+- Reprovar em voz alta :: com+1 nome+9 pop+3 base-6 opo+3 :: {nome} anuncia voto contra na cara do indicado
+- Perguntar o que importa :: tec+1 nome+6 pop+3 :: Pergunta de {nome} vira manchete da sabatina
+
+@s-pacto-estados onde=sen ic=aperto
+Guerra do imposto | A divisão do imposto tira dinheiro do seu estado e dá a outros quinze.
+- Travar a pauta :: com+1 pop+7 nome+5 base-5 :: {uf} para o Senado por três semanas
+- Negociar um fundo :: tec~52 obra+3 pop+5 tec+1 base+4 :: Fundo de compensação leva o nome de {nome} // pop-6 base-2 :: Fundo sai do texto na última versão
+
+@s-suplente onde=sen ic=porta
+O suplente liga | Seu suplente pagou metade da campanha e pergunta, com carinho, da sua saúde.
+- Tirar licença de 121 dias :: cx+9 sau+5 hon-1 pop-3 :: Suplente assume e manda fazer cartão de visita
+- Dizer que está ótimo :: sau-1 cx-4 do-1 :: {nome} corre cinco quilômetros e posta
+
+@s-impeachment-juiz onde=sen ic=balanca
+Pedido na gaveta | Há 40 assinaturas para investigar um ministro do Supremo. Faltava a sua.
+- Assinar :: com+2 nome+8 opo+6 pop+2 risco+5 :: {nome} assina e Brasília dorme mal
+- Rasgar o papel :: com-1 base+6 pop-3 risco-3 :: {nome} devolve a caneta
+
+@s-presidencia-senado onde=sen ic=coroa se=base>58
+Mesa do Senado | Oitenta colegas, voto secreto. Todo mundo prometeu a todo mundo.
+- Disputar :: base~45 !func:Presidente_do_Senado base+12 nome+12 opo+8 :: {nome} preside o Congresso Nacional // base-6 nome+3 :: Doze votos prometidos somem na urna
+- Apoiar o favorito :: base+8 com-1 :: {nome} fica com a comissão mais disputada
+
+@s-causa onde=sen ic=estrela
+Uma causa para oito anos | Oito anos dão tempo de mudar uma coisa. Só uma.
+- Primeira infância :: tec+1 pop+5 obra+3 >lei-funciona@3:80 :: Lei da creche de {nome} é sancionada
+- Segurança pública :: com+1 pop+6 obra+2 nome+4 >lei-discutida@3:60 :: Pena mais dura leva assinatura de {nome}
+- O próprio estado :: base+8 obra+2 :: {nome} vira o senador das pontes
+
+@m-cadeira-quente onde=nfe ic=coroa
+Coluna de domingo | {jornalista} escreve que você cai na terça. Ninguém no palácio desmente.
+- Ir ao presidente :: base+6 com-1 :: Presidente posa ao lado de {nome} por quatro segundos
+- Dar uma entrevista :: nome+8 com+1 base-6 >fritura@1:60 :: "Só saio se quiser", diz {nome}
+- Trabalhar :: obra+2 tec+1 base-1 :: Ministério entrega e a coluna muda de alvo
+
+@m-centrao-quer onde=nfe ic=aperto
+Querem seu ministério | Um partido com 48 votos quer a sua cadeira. O presidente precisa dos 48.
+- Oferecer as diretorias :: base+9 tec-2 risco+5 :: {nome} fica com a cadeira e perde a caneta
+- Resistir :: base~48 tec+1 nome+6 hon+1 :: Presidente mantém {nome} e perde uma votação // !perde nome+5 hon+1 :: {nome} cai por 48 votos
+
+@m-vacina onde=nfe ic=saude se=pasta:saude
+Lote na alfândega | A vacina está no porto. Falta uma assinatura e sobra pressão para segurar.
+- Assinar na hora :: pop+10 obra+3 hon+1 base-4 :: Vacinação começa três semanas antes
+- Esperar ordem :: base+5 pop-10 risco+6 opo+5 :: Lote passa dezenove dias no porto
+
+@m-enem onde=nfe ic=escola se=pasta:educacao
+Prova na internet | Quatro questões da prova nacional circulam num grupo, na véspera.
+- Adiar a prova :: hon+1 pop-5 tec+1 cx-3 :: Ministério adia prova de quatro milhões
+- Anular as quatro :: tec+1 pop-2 :: Quatro questões caem e a prova segue
+- Negar o vazamento :: pop-1 risco+8 hon-2 >vazamento-provado@1:70 :: "É montagem", diz ministério
+
+@m-obra-ponte onde=nfe ic=trator se=pasta:obras
+Ponte para o vazio | Uma ponte de 300 milhões liga um rio a uma fazenda. A fazenda tem dono e voto.
+- Cancelar :: hon+2 tec+1 base-9 nome+5 :: Ministério cancela ponte sem estrada
+- Entregar :: base+10 obra+2 risco+8 pop-3 >ponte-nada@2:60 :: Ponte é inaugurada de helicóptero
+
+@m-policia-federal onde=nfe ic=policia se=pasta:justica
+O nome na lista | A Polícia Federal avisa: a operação de amanhã chega a um amigo do presidente.
+- Não avisar ninguém :: hon+3 base-10 nome+8 :: Operação acorda o amigo do presidente
+- Avisar o palácio :: base+9 risco+14 hon-3 >aviso-vazado@1:70 :: Endereço da operação amanhece vazio
+
+@m-safra-seguro onde=nfe ic=trator se=pasta:agro
+Seca na lavoura | O seguro rural acabou em junho. Pequeno e grande produtor estão na mesma sala.
+- Priorizar o pequeno :: pop+6 cx-5 obra+2 do-1 :: Seguro cobre primeiro quem planta até 50 hectares
+- Priorizar a exportação :: cx+8 do+2 obra+1 pop-3 :: Exportação bate recorde e a feira encarece
+
+@m-turismo-show onde=nfe ic=mascara se=pasta:turismo,cultura
+Verba de show | Prefeitos querem cachê de show pelo ministério. A cidade de um deles tem 4 mil habitantes e nenhum palco.
+- Liberar :: base+9 risco+6 pop+1 tec-1 :: Cantor famoso toca para vaca e prefeito
+- Pagar festival local :: pop+4 obra+2 base-4 tec+1 :: Quarenta festas de interior entram no calendário
+
+@m-viagem-oficial onde=nfe,efe ic=mala
+Hotel de luxo | A comitiva oficial tem 47 pessoas. Doze são parentes.
+- Cortar a comitiva :: hon+1 pop+4 base-4 :: Comitiva cai para nove e um intérprete
+- Viajar assim mesmo :: base+5 pop-7 opo+4 fa+1 :: Conta do hotel chega antes da comitiva
+
+@m-general-gabinete onde=nfe ic=documento
+A assinatura que falta | O parecer técnico diz não. O bilhete do palácio diz sim. Falta você.
+- Seguir o parecer :: tec+2 hon+1 base-6 :: Ministro nega pedido com o bilhete anexado
+- Seguir o bilhete :: base+7 risco+8 hon-1 >bilhete@2:65 :: Pedido negado três vezes é aprovado na quarta
+
+@t-carta-credito onde=est ic=caixa
+Empréstimo bilionário | Um frigorífico pede crédito que a área técnica classificou como alto risco. O dono janta no palácio.
+- Negar :: tec+2 hon+1 base-7 im+1 :: Banco público nega crédito a gigante da carne
+- Aprovar com garantia :: tec~50 obra+2 cx+3 tec+1 :: Empresa paga em dia e abre fábrica // pop-5 risco+7 :: Garantia do empréstimo era um pasto
+- Aprovar :: base+9 cx+10 risco+13 hon-2 do+2 >emprestimo-calote@2:75 :: Crédito sai em nove dias
+
+@t-diretoria-politica onde=est ic=aperto
+Cinco diretorias | São cinco diretorias, todas com padrinho. Uma delas cuida do dinheiro.
+- Trocar as cinco :: hon+2 tec+2 base-11 opo+4 :: Estatal troca diretoria inteira numa manhã
+- Trocar a do dinheiro :: tec+1 base-3 risco-4 :: Só o financeiro muda de mãos
+- Não trocar :: base+7 risco+7 :: Diretoria comemora a continuidade
+
+@t-sala-vazia onde=est ic=lupa
+Auditoria chegou | O tribunal de contas pede dez anos de contratos em cinco dias.
+- Abrir todos os arquivos :: hon+2 risco-6 base-5 tec+1 :: Auditoria encontra o que já estava na mesa
+- Pedir mais prazo :: risco+3 base+2 :: Estatal pede prazo pela terceira vez
+
+@t-concurso onde=est ic=povo
+Dois mil terceirizados | A estatal funciona com terceirizados indicados. O concurso está parado há nove anos.
+- Abrir concurso :: tec+2 pop+4 base-7 obra+1 :: Concurso tem 700 mil inscritos
+- Renovar os contratos :: base+8 risco+4 hon-1 :: Terceirizados ficam e o concurso faz dez anos
+
+@t-lucro-social onde=est ic=grafico
+Lucro ou missão | O conselho quer dividendos. O interior quer a agência que dá prejuízo.
+- Manter a agência :: pop+6 obra+2 cx-4 base+2 :: Agência do interior fica aberta
+- Fechar e lucrar :: tec+1 cx+7 pop-6 :: Lucro recorde e 80 cidades sem agência
+
+@t-vazamento onde=est ic=fogo
+Domingo, 5h20 | Um acidente numa unidade sob sua responsabilidade chega ao rio. Ainda não chegou à imprensa.
+- Avisar já :: hon+2 pop-3 nome+5 tec+1 obra+1 :: Alerta de madrugada evita captação contaminada
+- Medir o dano antes :: 40% tec+1 base+2 :: Dano é pequeno e controlado // pop-11 risco+9 opo+6 :: Moradores descobrem o vazamento pelo cheiro
+
+@t-patrocinio onde=est ic=trofeu
+Patrocínio do ano | Há verba para um patrocínio. {doador} tem um time. A orquestra jovem tem 200 alunos.
+- Orquestra jovem :: pop+5 tec+1 do-1 obra+1 :: Orquestra da periferia toca no teatro principal
+- Time de {doador} :: do+2 cx+7 pop+2 risco+4 :: Marca da estatal estreia na camisa e perde de três
+
+@t-porta-giratoria onde=est ic=porta
+Convite do outro lado | A maior concorrente privada oferece o triplo. Você conhece todos os segredos dela e os seus.
+- Recusar :: hon+2 tec+1 :: Presidente de estatal recusa triplo do salário
+- Aceitar daqui a um ano :: cx+12 risco+6 hon-1 pop-3 +quarentena :: Mercado espera {nome} de braços abertos
+
+@t-ministro-atropela onde=est ic=faca
+Anúncio sem aviso | O ministro anuncia em rede nacional uma obra que a sua estatal não tem como pagar.
+- Desmentir :: hon+1 nome+7 base-8 com+1 :: Estatal desmente ministro em nota de duas linhas
+- Dar um jeito :: base+7 cx-7 obra+1 risco+3 :: Estatal acha verba no fundo do balanço

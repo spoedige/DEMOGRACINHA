@@ -92,7 +92,7 @@ function calibrar(Motor, n, munId) {
 module.exports = { calibrar, base, rodar };
 if (require.main === module) {
   const a = process.argv, arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-  const fs = require("fs"), html = fs.readFileSync(__dirname + "/../public/index.html", "utf8"), vm = require("vm");
+  const fs = require("fs"), html = fs.readFileSync(__dirname + "/../public/classico.html", "utf8"), vm = require("vm");
   const ctxv = vm.createContext({}); vm.runInContext(html.match(/<script id="motor">([\s\S]*?)<\/script>/)[1] + ";globalThis.Motor=Motor;", ctxv);
   if (a.includes("--sem-apoio")) Object.keys(ctxv.Motor.Turno.APOIO).forEach((k) => { ctxv.Motor.Turno.APOIO[k] = 0; });
   const r = calibrar(ctxv.Motor, +arg("--n", 200), arg("--mun", "2409100"));

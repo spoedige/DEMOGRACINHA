@@ -1,0 +1,49 @@
+// Testes do motor da carreira (public/index.html). Rodar: node --test tests/carreira/*.test.js
+const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path"), vm = require("vm");
+const html = fs.readFileSync(path.join(__dirname, "..", "..", "public", "index.html"), "utf8");
+const bloco = (id) => html.match(new RegExp('<script id="' + id + '"[^>]*>([\\s\\S]*?)</script>'))[1];
+const M = vm.runInNewContext(bloco("motor") + ";Motor"), C = JSON.parse(bloco("conteudo"));
+const FORCA = Object.fromEntries(C.partidos.map((p, i) => [p.id, [0.04, 0.03, 0.025, 0.025, 0.02][i % 5]]));
+function nova(i, extra) {
+  return M.criar(Object.assign({ semente: "teste-" + i, nome: "Fulana Teste", genero: i % 2 ? "f" : "m", visual: { p: 0, c: 0, t: 0 }, origem: C.origens[i % 10][0], uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: [8000, 30000, 120000, 600000, 9000000][i % 5] }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } }, extra), C);
+}
+const lances = (i) => { let h = i * 7919 + 13; return (n) => { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) % n; }; };
+function jogar(i, ver, extra) {
+  const r = lances(i); let S = M.agir(nova(i, extra), { t: "partido", id: C.partidos[r(29)].id }, C).S, g = 0;
+  while (S.tela.t !== "fim") { assert.ok(g++ < 600, "carreira " + i + " não termina"); if (ver) ver(S); const n = S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1; S = M.agir(S, { i: r(n) }, C).S; }
+  return S;
+}
+test("240 carreiras: toda carta pertence ao cargo ocupado, com três destinos distintos e linha do tempo em dia", () => {
+  for (let i = 0; i < 240; i++) jogar(i, (S) => {
+    const t = S.tela, l = S.linha[S.linha.length - 1];
+    if (t.t === "evento") { const c = C.cartas.find((x) => x.id === t.id); assert.ok(c.o.includes(M.ctx(S, C)), t.id + " apareceu para " + S.cargo.id); assert.ok(t.ops.length >= 2 && t.ops.length <= 3); }
+    if (t.t === "destino") { assert.equal(t.ops.length, 3); assert.equal(new Set(t.ops.map((o) => o.k + (o.id || ""))).size, 3); }
+    if (l && !l.fechada) assert.equal(l.cargo, S.cargo.id);
+    for (const v of [...Object.values(S.st), ...Object.values(S.nm)]) assert.ok(v >= 0 && v <= 100);
+  });
+});
+test("nenhuma carta comum se repete dentro da mesma carreira", () => {
+  for (let i = 0; i < 80; i++) { const vistas = {}; let ant = null; jogar(i, (S) => { const k = S.tela.t === "evento" ? S.tela.id : null; if (k && k !== ant) { assert.ok(!vistas[k], "repetiu " + k); vistas[k] = 1; } ant = k; }); }
+});
+test("a soma dos feitos da linha do tempo fecha com o total", () => {
+  let a = 0, b = 0; for (let i = 0; i < 60; i++) { const S = jogar(i); a += S.obra; b += S.linha.reduce((x, l) => x + l.feitos, 0); } assert.ok(Math.abs(a - b) <= a * 0.03, a + " e " + b);
+});
+test("mesma semente e mesmas escolhas dão a mesma vida; a ação não altera o estado recebido", () => {
+  assert.equal(JSON.stringify(jogar(7)), JSON.stringify(jogar(7)));
+  const S = M.agir(nova(3), { t: "partido", id: C.partidos[0].id }, C).S, antes = JSON.stringify(S); M.agir(S, { i: 0 }, C); assert.equal(JSON.stringify(S), antes);
+});
+test("partida salva e recarregada continua igual", () => {
+  let S = M.agir(nova(5), { t: "partido", id: C.partidos[2].id }, C).S, T = JSON.parse(JSON.stringify(S));
+  for (let k = 0; k < 40 && S.tela.t !== "fim"; k++) { S = M.agir(S, { i: 0 }, C).S; T = M.agir(JSON.parse(JSON.stringify(T)), { i: 0 }, C).S; } assert.equal(JSON.stringify(S), JSON.stringify(T));
+});
+test("todo contexto tem baralho próprio e nenhuma carta geral usa palavra de um cargo só", () => {
+  for (const x of ["fora", "bas", "lmu", "emu", "nmu", "les", "ees", "nes", "lfe", "sen", "efe", "nfe", "est", "vic"]) assert.ok(C.cartas.filter((c) => c.o.includes(x) && c.o.length <= 3).length >= 6, x);
+});
+test("carreiras seguidas trocam de cartas", () => {
+  const a = jogar(11), b = jogar(11, null, { semente: "outra", recentes: Object.fromEntries(Object.keys(a.vistos).map((k) => [k, 2])) });
+  const va = Object.keys(a.vistos), vb = Object.keys(b.vistos); assert.ok(vb.filter((k) => va.includes(k)).length / vb.length < 0.4);
+});
+test("Distrito Federal não oferece prefeitura nem câmara municipal", () => {
+  for (let i = 0; i < 30; i++) jogar(i, (S) => { if (S.tela.t === "destino") S.tela.ops.forEach((o) => assert.ok(!["VER", "PREF", "VPREF"].includes(o.id), o.id)); }, { uf: "DF" });
+});
+test("textos sem travessão", () => { assert.ok(!/[\u2013\u2014]/.test(html)); });

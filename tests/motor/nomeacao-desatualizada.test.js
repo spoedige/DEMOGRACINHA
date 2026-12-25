@@ -8,7 +8,7 @@ const { carregarMotor, plano } = require("./carregar");
 
 const { Carreira, Save } = carregarMotor().Motor;
 const RAIZ = path.join(__dirname, "..", "..");
-const html = fs.readFileSync(path.join(RAIZ, "public", "index.html"), "utf8");
+const html = fs.readFileSync(path.join(RAIZ, "public", "classico.html"), "utf8");
 const B = JSON.parse(html.match(/id="dados-exemplo">([\s\S]*?)<\/script>/)[1]);
 const CEN = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools", "cenarios", "carreira.json"), "utf8"));
 const clone = (x) => JSON.parse(JSON.stringify(x));
