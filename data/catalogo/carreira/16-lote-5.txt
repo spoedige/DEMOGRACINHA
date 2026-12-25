@@ -1,0 +1,140 @@
+# Lote 5: 12 cartas de imprensa (tipo=imp), 6 de oposição (tipo=opo) e 7 consequências (so).
+
+# --- IMPRENSA (tipo=imp: 12 cartas + 6 consequências) ---
+
+@l5-imp-jornal-bairro onde=fora tipo=imp ic=jornal
+Coluna de graça | Um jornal de bairro oferece capa e coluna mensal sem custo, desde que você nunca cite os anunciantes da folha.
+- Aceitar o acordo :: nome+6 im+2 hon-1 >l5-perfil-cobrado@2:75 :: Coluna de {nome} sai ao lado de anúncio de mercado
+- Pagar espaço livre :: cx-5 hon+1 im+1 nome+3 :: Texto de {nome} sai menor, mas sem censura de padaria
+- Recusar a coluna :: hon+1 im-1 nome-1 :: Jornal de bairro dá a capa para {rival} no domingo
+
+@l5-perfil-cobrado onde=tod so ic=jornal
+Cobrança do jornalzinho | Quem bancava aquele jornal de bairro da sua antiga coluna liga pedindo apoio num terreno disputado pela família.
+- Recusar o favor :: hon+2 im-2 base-2 :: Jornalzinho publica editorial chamando {nome} de ingrato
+- Ouvir e intermediar :: base+4 risco+5 im+2 hon-2 :: Jornalzinho volta a elogiar {nome} na primeira página
+
+@l5-imp-podcast-mesa onde=fora tipo=imp ic=microfone
+Três horas de mesa | Um podcast local chama você para três horas ao vivo. {jornalista} avisa que o canal vive de corte quente.
+- Ir e soltar frases fortes :: nome+8 com+1 im-1 opo+4 :: Três cortes de {nome} somam audiência e dois desafetos
+- Manter tom de conversa :: tec+1 im+2 nome+3 :: Apresentador boceja no ar e elogia a educação de {nome}
+- Mandar só pauta escrita :: im-2 tec+1 :: Podcast lê suas respostas com música de elevador
+
+@l5-imp-doc-escola onde=fora tipo=imp ic=tv
+Câmera de mochila | Estudantes gravam um documentário escolar no bairro e pedem para filmar sua semana inteira sem roteiro.
+- Abrir a semana toda :: pop+5 im+2 sau-2 >l5-doc-festival@2:70 :: Estudantes filmam {nome} esperando ônibus sob chuva
+- Escolher só dois dias :: nome+3 im-1 :: Documentário mostra dois dias perfeitos e um aviso no fim
+
+@l5-doc-festival onde=tod so ic=trofeu
+Prêmio estudantil | Aquele documentário escolar feito por estudantes do bairro ganhou festival regional e viralizou com seu trecho sem roteiro.
+- Ir aplaudir na plateia :: pop+6 im+2 nome+4 :: Estudantes dividem o troféu com {nome} no palco
+- Divulgar nas suas redes :: nome+5 pop+2 im-1 :: Direção da escola reclama de uso político do filme
+
+@l5-imp-assessoria-nota onde=bas tipo=imp ic=documento
+Rascunho no ar | A assessoria enviou sem revisão um rascunho de nota com ironia a {jornalista}. O portal já publicou.
+- Pedir desculpa por telefone :: hon+1 im+2 part-3 :: {jornalista} atualiza a nota e guarda o print
+- Segurar a ironia :: com+1 part+4 im-3 >l5-nota-arquivo@2:75 :: Briga com {jornalista} vira assunto da semana no portal
+- Trocar quem assina as notas :: tec+1 base-4 im+1 :: Assessoria ganha chefe novo antes do almoço
+
+@l5-nota-arquivo onde=tod so ic=jornal
+Arquivo de print | {jornalista} leu ao vivo aquela antiga nota irônica da assessoria bem no meio de uma entrevista sobre diálogo.
+- Rir do passado :: im+2 pop+3 com-1 :: {nome} diz que envelheceu melhor do que a própria nota
+- Reclamar de perseguição :: com+1 im-2 pop-3 :: Entrevista termina em bate-boca sobre imprensa antiga
+
+@l5-imp-coluna-social onde=bas tipo=imp ic=povo
+Taças na mesa | Uma coluna social fotografou o jantar de arrecadação com vinhos caros. A redação liga antes de fechar.
+- Divulgar a conta inteira :: hon+1 im+2 part-4 cx-3 :: Coluna mostra que o jantar rendeu menos que o cardápio
+- Pedir para segurar a foto :: im-2 risco+4 part+3 :: Foto sai no dia seguinte com legenda ainda mais ácida
+- Dizer que era aniversário :: 50% im-1 pop+2 :: Coluna engole a desculpa e corta a mesa // im-3 hon-2 pop-5 :: Garçom confirma que não havia bolo na sala
+
+@l5-imp-portal-presenca onde=leg tipo=imp ic=grafico
+Faltas de sexta | Um portal publica ranking de presença e põe você na lanterna por faltas nas sessões de sexta-feira.
+- Mostrar agenda nas bases :: pop+4 im+1 base+3 >l5-ranking-debate@2:70 :: Portal publica fotos das viagens ao lado da planilha
+- Contestar a metodologia :: tec+1 im-2 com+1 :: Portal responde com tabela de cinco anos de painel
+- Passar a ir toda sexta :: sau-3 tec+1 im+2 base-2 :: {nome} inaugura a fila de presença às nove da manhã
+
+@l5-ranking-debate onde=tod so ic=grafico
+Tabela revisitada | O portal republicou aquele velho ranking de faltas às sextas-feiras para comparar com sua agenda de agora.
+- Abrir a agenda da semana :: hon+1 im+2 pop+3 :: Planilha aberta mostra mais compromissos que dias úteis
+- Ignorar a republicação :: im-1 pop-2 :: Comentários repetem o apelido de "sexta livre"
+
+@l5-imp-fotografo-celular onde=leg tipo=imp ic=telefone
+Zoom da galeria | Um fotógrafo na galeria ampliou a tela do seu celular durante a votação e pegou recado duro sobre a mesa.
+- Confirmar o que escreveu :: com+1 nome+6 im+2 base-5 :: Recado de {nome} no celular vira manchete e racha bloco
+- Dizer que era brincadeira :: base+3 im-1 hon-1 :: Mesa diretora finge que acreditou no sorriso de {nome}
+- Pedir regra contra fotos :: base+4 im-3 pop-4 :: Repórteres protestam contra censura na galeria
+
+@l5-imp-radio-entrevista onde=leg tipo=imp ic=microfone
+Projeto na gaveta | Na rádio das sete, {jornalista} pergunta por que seu principal projeto segue parado na comissão há dois anos.
+- Cobrar o relator no ar :: nome+5 com+1 im+2 base-5 :: Relator liga furioso para a rádio no bloco seguinte
+- Admitir falta de votos :: hon+2 tec+1 im+1 pop-2 :: Ouvintes estranham político que admite derrota cedo
+- Mudar de assunto para obra :: pop+2 im-2 tec-1 :: {jornalista} repete a mesma pergunta três vezes
+
+@l5-imp-embargo-dados onde=nom tipo=imp ic=documento
+Embargo furado | Você passou o balanço anual em embargo a {jornalista}. Outro portal furou o acordo duas horas antes.
+- Dar entrevista exclusiva :: im+3 base-2 nome+4 >l5-embargo-troco@2:75 :: {jornalista} ganha entrevista longa e fecha parceria
+- Soltar tudo para todos :: tec+1 im-2 nome+2 :: Redações publicam o mesmo texto sem citar ninguém
+
+@l5-embargo-troco onde=tod so ic=telefone
+Ligação antes da capa | Por causa daquele embargo respeitado, {jornalista} recebeu papel incômodo sobre seu grupo e ligou antes de fechar.
+- Enviar documentos na hora :: hon+1 im+2 risco-5 :: Matéria sai com seu lado no segundo parágrafo
+- Pedir para segurar um dia :: im-2 risco+4 :: {jornalista} publica a matéria e avisa que tentou ouvir
+
+@l5-imp-tv-local-fila onde=nom tipo=imp ic=tv
+Câmera na recepção | Uma equipe de TV local chegou sem avisar à recepção da pasta às oito para filmar a demora no atendimento.
+- Descer e atender ao vivo :: pop+5 im+2 sau-2 base-2 :: Repórter filma {nome} organizando senhas na recepção
+- Barrar a entrada na portaria :: im-3 pop-6 com+1 :: Portaria fechada vira abertura do telejornal do meio-dia
+- Marcar entrevista às três :: tec+1 im-1 pop-2 :: TV mostra a fila vazia às três e a foto das oito
+
+@l5-imp-vice-sombra onde=vic tipo=imp ic=jornal
+À sombra do titular | {jornalista} faz um perfil sobre sua rotina na vice e pergunta o que você faria diferente do titular.
+- Elogiar a gestão inteira :: base+5 im-1 nome-2 :: Perfil sai curto com o título "Harmonia total"
+- Apontar um ajuste técnico :: nome+6 im+2 tec+1 base-6 :: Frase de {nome} vira crise de corredor no dia seguinte
+- Desconversar com humor :: pop+3 im+1 com-1 :: Perfil descreve {nome} como especialista em café
+
+@l5-imp-coletiva-credencial onde=exe tipo=imp ic=megafone
+Lista da coletiva | A equipe sugere cortar a credencial de {jornalista} na coletiva semanal após três matérias duras seguidas.
+- Manter a credencial :: hon+2 im+3 pop+2 base-2 :: {jornalista} faz a primeira pergunta e a mais dura
+- Cortar da lista semanal :: base+3 im-3 opo+5 >l5-coletiva-boicote@2:75 :: {jornalista} faz transmissão da calçada em frente ao portão
+- Trocar coletiva por vídeo :: im-2 nome+3 pop-2 :: Transmissão sem perguntas vira piada nas redações
+
+@l5-coletiva-boicote onde=tod so ic=microfone
+Perguntas em bloco | Desde aquela credencial cortada na coletiva, repórteres de quatro redações combinam perguntas em bloco contra você.
+- Chamar café com as redações :: im+3 com-1 pop+2 :: Café com repórteres dura duas horas e baixa a temperatura
+- Ignorar e falar só em vídeo :: im-2 nome+4 opo+3 :: Quatro jornais publicam o mesmo editorial no domingo
+
+# --- OPOSIÇÃO (tipo=opo: 6 cartas, exatamente 2 saídas cada + 1 consequência) ---
+
+@l5-opo-panfleto-feira onde=fora tipo=opo ic=carta
+Panfleto na barraca | {rival} espalhou panfletos na feira de domingo dizendo que você sumiu do bairro desde a última urna.
+- Ir à feira sem câmera :: pop+5 sau-2 opo-4 :: {nome} toma pastel na barraca e desmonta o panfleto
+- Responder com carro de som :: cx-4 nome+5 com+1 opo+3 :: Domingo vira guerra de alto-falantes entre duas esquinas
+
+@l5-opo-evento-horario onde=fora tipo=opo ic=relogio
+Churrasco na esquina | Você marcou reunião no salão comunitário às 19h. {rival} anunciou churrasco grátis na esquina às 18h30.
+- Manter a pauta no salão :: hon+1 tec+1 pop-2 base+3 :: Reunião tem trinta cadeiras cheias e cheiro de brasa
+- Passar lá e cumprimentar :: com~50 pop+6 nome+5 opo-6 :: {nome} entra no churrasco de {rival} e rouba a conversa // pop-5 opo+5 :: Turma de {rival} vaia {nome} na porta da churrasqueira
+
+@l5-opo-processo-fala onde=fora tipo=opo ic=balanca
+Notificação na porta | {rival} protocolou ação pedindo multa e direito de resposta por uma crítica sua na rádio do bairro.
+- Manter a fala no processo :: com+1 nome+5 cx-4 >l5-acao-sentenca@2:75 :: Processo de {rival} dá segunda vida à entrevista na rádio
+- Soltar nota de esclarecimento :: opo-5 com-1 nome-2 :: Nota seca encerra a briga antes da primeira audiência
+
+@l5-acao-sentenca onde=tod so ic=balanca
+Sentença de sexta | Saiu a decisão daquela ação de {rival} sobre sua fala antiga na rádio do bairro. Caiu na sexta à tarde.
+- Comemorar ou pagar calado :: hon+1 cx-3 opo-4 :: Processo antigo termina em nota de rodapé no sábado
+- Transformar em discurso :: nome+5 com+1 opo+4 :: {nome} lê trechos da sentença em vídeo de três minutos
+
+@l5-opo-doador-susto onde=bas tipo=opo ic=caixa
+Susto no comércio | Aliados de {rival} espalham no comércio que financiar sua legenda atrai fiscalização na segunda-feira.
+- Reunir pequenos apoiadores :: pop+4 base+4 cx-2 :: Vaquinha de cem pessoas substitui dois cheques grandes
+- Garantir sigilo aos maiores :: cx+7 risco+7 hon-2 :: Recibos somem da pasta e o caixa volta a respirar
+
+@l5-opo-filiados-convite onde=bas tipo=opo ic=porta
+Jantar na janela | Na semana da janela, {rival} chamou cinco nomes da sua chapa para jantar com oferta de fundo maior.
+- Cobrir a oferta do fundo :: cx-8 part+6 base+3 :: Cinco nomes ficam e o resto da chapa pede o mesmo
+- Liberar quem quiser sair :: hon+1 part-5 base-3 :: Três mudam de sigla e dois juram fidelidade no café
+
+@l5-opo-vice-enfeite onde=vic tipo=opo ic=mascara
+Cadeira cara | {rival} lançou vídeo contando quantos dias você passou sem assinar nada na vice e pergunta o custo da vaga.
+- Mostrar trabalho de bastidor :: tec+1 pop+4 base-2 opo-4 :: {nome} lista reuniões de rotina e cala parte do vídeo
+- Pedir mais espaço ao titular :: base-4 nome+4 opo-3 :: Pedido de agenda própria vaza e azeda o café no palácio
