@@ -49,7 +49,7 @@ O empreiteiro falou | O dono da empreiteira entregou uma agenda. O seu nome apar
 
 ## Lotes, um por pedido
 1. (Entregue.) `15-lote-4.txt`: 6 histórias em três níveis para quem está sem cargo e no partido (`fora`, `bas`). É onde o jogo mais repete.
-2. `16-lote-5.txt`: 12 cartas de imprensa e 6 da oposição (`tipo=opo`).
+2. (Entregue.) `16-lote-5.txt`: 12 cartas de imprensa e 6 da oposição (`tipo=opo`).
 3. `17-lote-6.txt`: 6 histórias para presidente e ministérios, metade com `tipo=ext`.
 4. `18-lote-7.txt`: 6 histórias para secretarias (`nmu`, `nes`).
 5. `19-lote-8.txt`: 10 cartas `se=sujo` e 8 de quem você apadrinhou.

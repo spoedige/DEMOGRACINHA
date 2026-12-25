@@ -154,3 +154,4 @@ test("aos 65: cacife alto e só Executivo ou vice, já na primeira eleição", (
 test("profissão respeita a idade: estudante até 35, e aos 65 só quem pede experiência", () => {
   const t = (f) => ok(f).map((o) => o.id); assert.ok(t("i35").includes("estudante") && !t("i50").includes("estudante")); ["empresario", "administrador", "policial"].forEach((o) => assert.ok(t("i65").includes(o) && !t("i15").includes(o))); Object.keys(M.FAIXA).forEach((f) => assert.ok(t(f).length >= 5, f));
 });
+test("toda carta usa ícone que existe", () => { const tem = new Set([...html.matchAll(/\bIC\.(\w+) = /g)].map((m) => m[1])), ini = html.indexOf("var IC = {"); [...html.slice(ini, html.indexOf("};", ini)).matchAll(/(\w+): "M/g)].forEach((m) => tem.add(m[1])); assert.deepEqual([...new Set(C.cartas.filter((c) => !tem.has(c.ic)).map((c) => c.id + ":" + c.ic))], []); });

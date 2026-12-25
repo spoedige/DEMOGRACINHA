@@ -1,0 +1,77 @@
+# Folclore eleitoral: cartas raras inspiradas em casos reais, sem nome de pessoa ou partido. Fontes em docs/fontes-raras.md.
+
+@r-emenda onde=leg tipo=rara ic=documento
+A emenda é sua | Sua emenda vai a voto e a bancada adversária acaba de anunciar apoio. Seu grupo olha para você.
+- Votar contra a própria emenda :: base+8 nome+9 pop-7 hon-1 >r-emenda-volta@2:80 :: {nome} derrota {nome} em votação histórica
+- Agradecer o apoio :: hon+1 obra+1 base-7 :: Emenda de {nome} passa com aplauso de quem não devia
+- Pedir vista de si :: tec+1 pop+3 base-2 :: {nome} pede prazo para entender o que {nome} escreveu
+* Em 2025, um vereador de Curitiba se posicionou contra a própria emenda ao ver que a bancada adversária a apoiava.
+
+@r-emenda-volta onde=tod so ic=documento
+De autoria sua | A ideia que você derrubou, e que era sua, voltou com o nome de {rival} na capa. É igual. Até a vírgula errada.
+- Apoiar em silêncio :: hon+1 pop+3 opo-5 :: Projeto de {nome} finalmente passa, por {rival}
+- Mostrar o rascunho :: nome+6 com+1 opo+3 :: {nome} prova a autoria e lembra a cidade do voto contra
+
+@r-ovo onde=lmu,les,lfe,sen,emu,ees tipo=rara ic=ovo
+Ovo com endereço | Você chega para receber um título de cidadão. Da calçada vem um ovo, e vem bem.
+- Discursar com a gema :: pop+9 nome+10 sau-2 :: {nome} agradece o título e a proteína
+- Abaixar :: 50% sau+1 nome+4 :: Ovo passa direto e acerta o cerimonial // nome+9 pop+3 :: {nome} abaixa na direção do ovo
+- Pedir as câmeras :: opo+6 com+1 pop-4 :: Investigação do ovo ouve três testemunhas e uma granja
+* Em 2017, um prefeito levou uma ovada em Salvador ao chegar para receber o título de cidadão da cidade.
+
+@r-torta onde=bas,lfe,sen,nfe,efe tipo=rara ic=torta
+Sobremesa | No meio da palestra, alguém sobe ao palco com uma torta. Não é seu aniversário.
+- Provar a cobertura :: pop+10 nome+8 com-1 :: {nome} aprova o chantilly e critica a massa
+- Encerrar a palestra :: nome+5 pop-4 opo+3 :: Palestra de {nome} termina antes, com sobremesa
+- Terminar sem se limpar :: tec+1 hon+1 nome+7 sau-1 :: Ninguém lembra do tema da palestra, só do recheio
+* Em 2003, um dirigente partidário brasileiro levou uma torta na cara durante uma palestra nos Estados Unidos.
+
+@r-rinoceronte onde=fora,bas,lmu,emu tipo=rara ic=voto
+O bicho lidera | A cidade cansou de político e adotou um rinoceronte do zoológico. Na pesquisa, ele passa você.
+- Pedir o apoio dele :: 45% pop+12 nome+8 :: Rinoceronte cheira a mão de {nome} e transfere votos // sau-6 nome+12 :: Rinoceronte mantém a independência
+- Chamar para o debate :: com+1 nome+7 opo-3 :: Rinoceronte não aparece e vence o debate
+- Ouvir a reclamação :: hon+1 pop+6 base-3 :: {nome} pergunta o que o bicho tem, e a fila responde
+* Em 1959, a rinoceronte Cacareco recebeu cerca de 100 mil votos para vereadora em São Paulo. Foram anulados.
+
+@r-chimpanze onde=emu,ees,les,lfe,sen tipo=rara ic=povo
+Cabo eleitoral do zoológico | O chimpanzé da cidade joga coisas em quem visita a jaula. Seu marqueteiro marcou a visita.
+- Ir de terno claro :: 40% pop+12 nome+9 :: Chimpanzé poupa {nome}, e a cidade desconfia // nome+13 pop+5 sau-2 :: Chimpanzé vota em {nome} com as duas mãos
+- Mandar o marqueteiro :: pop+4 base-3 :: Marqueteiro de {nome} volta com a pesquisa no paletó
+* Em 1988, um chimpanzé do zoológico do Rio teve cerca de 400 mil votos para prefeito, segundo estimativas.
+
+@r-bode onde=lmu,emu,nmu tipo=rara ic=estrela
+Honra ao bode | Querem homenagear o bode que passeia pela praça. A placa já está pronta. O bode comeu o convite.
+- Entregar a placa ao bode :: pop+9 nome+6 tec-1 :: Bode recebe a homenagem e mastiga a fita
+- Propor nome de rua :: base+5 pop+3 cx-1 :: Rua do Bode é a única sem buraco na cidade
+- Defender a austeridade :: hon+1 pop-5 cx+2 :: {nome} vota contra o bode e perde a praça
+* Em 1922, eleitores de Fortaleza votaram no bode Ioiô para vereador, em protesto. Ele não tomou posse.
+
+@r-proibido-morrer onde=emu tipo=rara ic=cadeado
+Lotação esgotada | O cemitério de {cidade} lotou e a licença do novo não sai. O jurídico sugere um projeto ousado.
+- Proibir a morte :: nome+14 opo+4 pop+5 com+1 >r-multa-morte@1:80 :: {nome} proíbe a morte em {cidade}, sem prever recurso
+- Alugar vaga no vizinho :: cx-8 base+3 pop-3 :: {cidade} exporta saudade para o município ao lado
+* Em 2005, o prefeito de Biritiba-Mirim (SP) propôs proibir a morte na cidade, porque o cemitério estava lotado.
+
+@r-multa-morte onde=tod so ic=documento
+Primeira infração | Aquela lei contra a morte fez a primeira vítima. A família recebeu a multa e quer saber do desconto à vista.
+- Perdoar a multa :: pop+8 hon+1 :: {nome} anistia o falecido com efeito retroativo
+- Usar o caso pelo cemitério :: nome+6 base+4 opo+2 :: Licença do cemitério sai em nove dias. A multa, nunca
+
+@r-discoporto onde=lmu,emu,les tipo=rara ic=foguete
+Pista para visitantes | Um projeto reserva cinco hectares para o pouso de discos voadores. O turismo gostou. A Fazenda, não.
+- Aprovar a pista :: nome+11 pop+5 cx-5 obra+1 >r-pouso@2:75 :: {cidade} tem vaga para disco e fila para ônibus
+- Exigir licença de pouso :: tec+2 pop+2 :: Comissão aguarda manifestação da outra parte
+- Trocar por um ponto de ônibus :: hon+1 obra+1 nome-2 :: Ponto fica pronto e também espera algo que não chega
+* Em 1995, uma lei de Barra do Garças (MT) reservou cinco hectares para o pouso de discos voadores.
+
+@r-pouso onde=tod so ic=foguete
+Luz na pista | Luzes sobre a pista dos discos voadores. Trezentas pessoas, dois canais de TV e um vendedor de milho.
+- Dar as boas-vindas :: nome+10 pop+4 hon-1 :: {nome} recebe um drone de casamento com honras de Estado
+- Explicar que é um drone :: tec+1 pop-5 hon+1 :: Vendedor de milho pede que {nome} não volte
+- Vender milho também :: cx+7 pop+3 :: Turismo cresce, e o milho sobe com ele
+
+@r-zero-voto onde=fora,bas tipo=rara ic=voto
+Zero | Alguém da sua chapa teve zero voto. Nem o próprio. E está na lista de suplentes, tomando posse na semana que vem.
+- Ir à posse :: pop+6 nome+5 base+2 :: Posse lota: é a primeira vez que alguém aparece
+- Perguntar em quem votou :: com+1 nome+6 base-3 :: Suplente confessa que preferiu o outro
+* Em 2024, mais de 400 candidatos a vereador que não receberam nenhum voto ficaram na suplência.

@@ -19,5 +19,14 @@ Regra: a carta é fictícia e não cita pessoa nem partido. A linha "Aconteceu" 
 | r-leite | cerca de R$ 15 milhões, quase tudo da Defesa | https://www.aosfatos.org/noticias/bolsonaro-nao-gastou-r-15-milhoes-em-leite-condensado-cifra-equivale-despesa-de-todo-o-governo-federal/ |
 | r-para-brisa | manifestante na frente de caminhão em Pernambuco, 2022 | https://www.correiobraziliense.com.br/brasil/2022/11/5049523-bolsonarista-que-se-pendurou-em-caminhao-vira-meme-nas-redes-sociais.html |
 | g-minuta | Código Penal, art. 359-M, 4 a 12 anos | https://jus.com.br/artigos/113595/oito-de-janeiro-as-penas-acumuladas-pelo-stf |
+| r-emenda | voto contra a própria emenda em Curitiba, 2025 | https://www.congressoemfoco.com.br/noticia/114845/vereador-vota-contra-propria-emenda-apos-saber-que-teria-apoio-do-pt |
+| r-ovo | ovada na chegada à Câmara de Salvador, 07/08/2017 | https://www.em.com.br/app/noticia/politica/2017/08/07/interna_politica,890071/joao-doria-leva-ovada-na-cabeca-durante-evento-em-salvador.shtml |
+| r-torta | torta em palestra em Massachusetts, 2003 (fonte única) | https://oantagonista.com.br/?p=1740 |
+| r-rinoceronte | cerca de 100 mil votos anulados, São Paulo, 1959 | https://www.gazetasp.com.br/estado/conheca-cacareco-o-animal-eleito-para-a-camara-de-sp-em-1959/ |
+| r-chimpanze | estimativa de 400 mil votos nulos, Rio, 1988 | https://www.guinnessworldrecords.com/world-records/73327-most-votes-for-a-chimp-in-a-political-campaign |
+| r-bode | votos de protesto em Fortaleza, 1922 | https://diariodonordeste.verdesmares.com.br/ceara/ha-100-anos-bode-ioio-era-eleito-vereador-de-fortaleza-em-protesto-politico-entenda-a-historia-1.3245047 |
+| r-proibido-morrer | projeto de lei de 2005 em Biritiba-Mirim; as fontes divergem se virou lei, a carta diz só "propôs" | https://www.gazetasp.com.br/estilo-de-vida/a-cidade-de-sp-em-que-o-prefeito-quis-proibir-a-morte/ |
+| r-discoporto | Lei 1.840/1995 de Barra do Garças | https://www.migalhas.com.br/quentes/348084/conheca-5-leis-esquisitas-ja-criadas-no-brasil |
+| r-zero-voto | mais de 400 suplentes sem voto, 2024 | https://www.congressoemfoco.com.br/noticia/6161/brasil-tera-mais-de-400-suplentes-de-vereador-com-zero-voto-entenda-por-que |
 
 r-dentadura, r-papagaio e r-numero-errado são invenção e não trazem a linha "Aconteceu".
