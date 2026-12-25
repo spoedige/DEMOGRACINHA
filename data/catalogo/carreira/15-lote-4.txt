@@ -1,0 +1,153 @@
+# Lote 4: 6 histórias em três níveis para sem cargo (fora) e bastidor/partido (bas).
+
+# --- HISTÓRIA 1 (fora): A cooperativa da feira orgânica ---
+
+@k-coop onde=fora ic=trator
+Galpão da estação | Quarenta produtores da estrada velha querem abrir cooperativa no galpão da estação. O aluguel vence sexta.
+- Assinar como fiador :: base+6 pop+3 risco+4 >k-coop-aluguel@2:80 :: {nome} assina o contrato do galpão e ganha caixa de verduras
+- Montar barracas na praça :: pop+5 com+1 cx-3 >k-coop-praca@2:80 :: Feira de sexta abre na praça sem pedir bênção à prefeitura
+
+@k-coop-aluguel onde=fora so ic=caixa
+Fiador no cartório | Dois produtores da estrada velha quebraram na seca. O dono do galpão da estação protestou o aluguel no seu nome.
+- Cobrir do próprio bolso :: cx-8 base+5 hon+1 >k-coop-leilao@2:75 :: {nome} paga o galpão e segura o nome limpo no cartório
+- Repartir a conta no grupo :: base-6 cx-2 tec+1 :: Reunião da cooperativa termina com três cadeiras viradas
+
+@k-coop-praca onde=fora so ic=policia
+Mandioca apreendida | Fiscais multaram as barracas da praça por falta de alvará e levaram trezentos quilos de mandioca na sexta.
+- Ir buscar na delegacia :: nome+6 com+1 pop+4 opo+3 >k-coop-selo@2:75 :: {nome} sai da delegacia carregando saco de mandioca ao vivo
+- Negociar cadastro na segunda :: tec+1 base+3 pop-3 :: Produtores perdem a colheita da semana esperando protocolo
+
+@k-coop-leilao onde=tod so ic=estrela
+Caixa de laranjas | Os produtores da estrada velha quitaram o galpão da estação e devolveram o seu dinheiro de fiador numa caixa de laranjas.
+- Aceitar o dinheiro de volta :: cx+8 pop+3 hon+1 :: Cooperativa posta recibo quitado ao lado da foto de {nome}
+- Doar para o telhado novo :: cx-2 pop+7 nome+4 :: Galpão da estação ganha telhado novo e placa de agradecimento
+
+@k-coop-selo onde=tod so ic=jornal
+Lei da mandioca | O episódio dos trezentos quilos de mandioca na praça virou lei de feira livre. A cooperativa quer sua foto na parede.
+- Ir descerrar a foto :: pop+6 nome+4 base+2 :: Feirantes aplaudem {nome} debaixo da faixa de inauguração
+- Mandar só um bilhete :: hon+1 tec+1 pop+2 :: Foto na parede fica sem cerimônia, mas todo cliente pergunta
+
+# --- HISTÓRIA 2 (fora): O jornalzinho da rotativa ---
+
+@k-jornal onde=fora ic=jornal
+Rotativa parada | Um gráfico aposentado oferece a rotativa do jornalzinho do bairro por três meses. Falta escolher o foco da edição.
+- Investigar contratos locais :: nome+6 com+1 opo+4 >k-jornal-processo@2:80 :: Edição 4 do jornalzinho esgota nas bancas antes do meio-dia
+- Vender anúncios no comércio :: cx+6 base+4 tec+1 >k-jornal-anunciante@2:75 :: Comerciantes compram contracapa e bancam seis mil exemplares
+
+@k-jornal-processo onde=fora so ic=balanca
+Três processos na quinta | A matéria da edição 4 sobre o terreno da creche rendeu três ações de calúnia. A audiência é na quinta.
+- Levar os papéis ao juiz :: tec~52 hon+2 nome+6 im+1 >k-jornal-acervo@2:75 :: Juiz arquiva ações e elogia apuração da edição 4 // cx-7 opo+4 :: Juiz manda pagar indenização por falta de carimbo
+- Publicar errata na capa :: hon-1 pop-4 opo-3 :: Errata ocupa meia página e o gráfico desliga a rotativa
+
+@k-jornal-anunciante onde=fora so ic=caixa
+A rede de farmácias | A rede de farmácias que paga metade da tinta do jornalzinho exige retirar uma nota sobre falta de remédios.
+- Publicar a nota assim mesmo :: hon+2 im+1 cx-6 pop+4 >k-jornal-acervo@2:70 :: Farmácia corta anúncio e edição sai só em preto e branco
+- Segurar a nota por um mês :: cx+6 hon-2 im-1 :: Leitores perguntam por que a fila do posto sumiu do jornal
+
+@k-jornal-acervo onde=tod so ic=livro
+Coleção na biblioteca | A biblioteca pública pediu os exemplares daquele jornalzinho da rotativa do bairro para o acervo local, com a edição 4.
+- Doar a coleção completa :: hon+1 im+2 nome+4 :: Estudantes passam a citar a edição 4 em trabalho de escola
+- Pedir cerimônia de entrega :: nome+6 pop-2 com+1 :: Entrega do jornalzinho vira discurso de quarenta minutos
+
+# --- HISTÓRIA 3 (fora): O campão de terra ---
+
+@k-campao onde=fora ic=trofeu
+Trator na segunda | Uma construtora cercou o campão de terra onde cem crianças treinam todo sábado. O trator chega segunda às sete.
+- Dormir em frente ao portão :: pop+6 com+1 sau-3 >k-campao-liminar@1:80 :: {nome} arma barraca no portão do campão antes do amanhecer
+- Negociar terreno nos fundos :: base+5 tec+1 do+1 >k-campao-terreno@2:80 :: Construtora aceita conversar sobre terreno nos fundos do bairro
+
+@k-campao-liminar onde=fora so ic=policia
+Oficial de justiça às seis | A construtora conseguiu reintegração de posse contra o acampamento no campão. Cem mães esperam no portão.
+- Entregar a chave e recorrer :: tec+1 hon+1 pop-3 >k-campao-torneio@2:70 :: Retirada pacífica evita confusão e recurso vai ao tribunal
+- Ficar no portão filmando :: nome+8 com+2 risco+5 pop+2 :: Vídeo de {nome} discutindo com oficial passa no jornal da noite
+
+@k-campao-terreno onde=fora so ic=trator
+Placa no muro | A construtora doou o terreno nos fundos, mas pregou uma placa gigante com o seu nome ao lado do logotipo da empresa.
+- Mandar arrancar a placa :: hon+2 do-2 pop+4 >k-campao-praca@2:75 :: Construtora fecha a cara e o bairro aplaude a limpeza do muro
+- Deixar a placa no muro :: do+2 cx+4 pop-5 hon-1 :: Vizinhos picham a placa na primeira madrugada de chuva
+
+@k-campao-torneio onde=tod so ic=trofeu
+Gol dedicado no ar | Um menino daquele campão de terra cercado na segunda-feira estreou no time profissional e dedicou o gol a você.
+- Ir abraçar no vestiário :: pop+7 nome+5 :: Foto de {nome} com a camisa suada roda o estado inteiro
+- Só ligar para a família :: hon+2 pop+3 base+2 :: Mãe do atacante conta na rádio quem dormiu no portão
+
+@k-campao-praca onde=tod so ic=casa
+Torneio da segunda | O terreno nos fundos da construtora virou parque iluminado e o bairro batizou a copa anual com a data daquela segunda.
+- Dar o pontapé inicial :: pop+6 base+3 nome+3 :: {nome} erra a bola no pontapé inicial e a arquibancada ri junto
+- Patrocinar os uniformes :: cx-5 pop+5 base+2 :: Cem camisas novas entram em campo sem nome de político
+
+# --- HISTÓRIA 4 (bas): O caderno azul da tesouraria ---
+
+@k-caderno onde=bas ic=livro
+Caderno azul na gaveta | Você acha um caderno azul trancado na tesouraria com filiados falecidos que ainda votam nas convenções.
+- Auditar e limpar a lista :: hon+2 tec+1 part-6 >k-caderno-racha@2:80 :: Trezentos nomes somem da lista antes da convenção anual
+- Guardar o caderno trancado :: risco+6 hon-2 base+4 >k-caderno-chantagem@2:80 :: Caderno azul troca de gaveta sem ninguém comentar no corredor
+
+@k-caderno-racha onde=bas so ic=faca
+Pedido de destituição | Sem os nomes do caderno azul, três caciques antigos perderam o quórum e protocolaram pedido para tirar você da direção.
+- Levar a lista ao congresso :: base~50 hon+2 part+6 com+1 >k-caderno-estatuto@2:75 :: Congresso do partido aplaude a limpeza e isola os caciques // part-7 base-5 :: Caciques adiam o congresso e congelam sua sala
+- Negociar saída honrosa :: base+4 com-1 part-3 :: {nome} cede a tesouraria em troca de paz até a eleição
+
+@k-caderno-chantagem onde=bas so ic=mascara
+Oferta no corredor | O cacique da ala antiga sabe que o caderno azul está com você e oferece a coordenação estadual pelo silêncio.
+- Aceitar a coordenação :: part+7 base+5 risco+7 hon-2 >k-caderno-vazou@2:75 :: {nome} sobe para a estadual e o caderno some do assunto
+- Queimar o caderno na pia :: hon-1 risco-4 part-2 :: Cheiro de papel queimado dispara o alarme da copa
+
+@k-caderno-estatuto onde=tod so ic=documento
+Modelo de estatuto | A regra de auditoria nascida daquele caderno azul da tesouraria virou modelo em três partidos, com seu nome no rodapé.
+- Assinar artigo sobre o tema :: tec+2 nome+4 im+1 :: Revista de direito eleitoral publica o texto de {nome}
+- Deixar o mérito com a sigla :: part+5 hon+1 base+2 :: Direção nacional usa a reforma do caderno azul na propaganda
+
+@k-caderno-vazou onde=tod so ic=algema
+Fotocópia no protocolo | Uma cópia do caderno azul da tesouraria chegou ao Ministério Público Eleitoral, com suas iniciais na capa.
+- Colaborar com o promotor :: hon+1 risco-5 part-8 :: Depoimento de {nome} derruba três diretórios de uma vez
+- Negar a autoria das iniciais :: com~45 risco-3 :: Perito diz que as iniciais são inconclusivas // risco+11 pop-5 :: Ex-tesoureiro entrega o original com a sua letra
+
+# --- HISTÓRIA 5 (bas): A kombi amarela da campanha ---
+
+@k-kombi onde=bas ic=megafone
+Kombi bloqueada às nove | A campanha comprou uma kombi amarela para o som, mas o documento está bloqueado e a carreata sai às nove.
+- Alugar carro regular na hora :: cx-7 tec+1 hon+1 >k-kombi-corte@2:75 :: Carreata atrasa quarenta minutos, mas sai com nota fiscal
+- Botar a kombi na rua assim :: pop+3 cx+3 risco+7 >k-kombi-blitz@1:85 :: Kombi amarela abre a carreata no volume máximo
+
+@k-kombi-corte onde=bas so ic=caixa
+Faltam dez dias | O aluguel de emergência no lugar da kombi amarela estourou o teto da equipe de rua. Faltam dez dias para a urna.
+- Cortar cabos eleitorais :: cx+6 base-7 pop-3 >k-kombi-revanche@2:70 :: Metade da equipe de rua devolve a bandeira na sexta-feira
+- Fazer vaquinha entre filiados :: base+4 cx+3 sau-2 :: Filiados juntam trocado no chapéu e seguram a última semana
+
+@k-kombi-blitz onde=bas so ic=policia
+Blitz na avenida | A polícia parou a kombi amarela na avenida principal com o jingle ligado e apreendeu dez mil santinhos no porta-malas.
+- Assumir a multa na prestação :: cx-6 hon+1 part-3 >k-kombi-revanche@2:75 :: Multa da kombi amarela vira nota de rodapé na prestação
+- Culpar o dono do pátio :: risco+7 hon-2 base-4 :: Dono do pátio mostra mensagem de áudio pedindo a chave
+
+@k-kombi-revanche onde=tod so ic=onibus
+Velha conhecida na rua | A mesma kombi amarela daquela campanha apareceu adesivada com o rosto de {rival} rodando no seu reduto.
+- Rir e gravar um vídeo :: pop+5 nome+4 opo-3 :: Vídeo de {nome} acenando para a própria ex-kombi viraliza
+- Mandar checar o documento :: com+1 opo+4 risco-2 :: Blitz para a kombi de novo e {rival} chama de perseguição
+
+# --- HISTÓRIA 6 (bas): A fundação de dezembro ---
+
+@k-fundacao onde=bas ic=escola
+Verba até dezembro | Sobrou verba obrigatória na fundação do partido e o prazo fecha em dezembro. Dá para abrir escola ou encomendar estudos.
+- Abrir escola de formação :: tec+2 hon+1 part-2 >k-fundacao-turma@2:80 :: Oitenta jovens lotam a primeira aula de orçamento no sábado
+- Contratar instituto amigo :: cx+6 base+5 risco+7 hon-2 >k-fundacao-tcu@2:80 :: Instituto aliado entrega três estudos encadernados em couro
+
+@k-fundacao-turma onde=bas so ic=povo
+Chapa dos alunos | Os alunos da escola de formação que você abriu montaram chapa própria e disputam metade das vagas dos veteranos.
+- Apoiar a chapa dos alunos :: pop+4 tec+1 part-6 base+3 >k-fundacao-geracao@2:75 :: Veteranos chamam a escola de ninho de cobra na reunião
+- Segurar as vagas dos antigos :: part+6 base-4 tec-1 :: Alunos saem da aula e fundam movimento fora do partido
+
+@k-fundacao-tcu onde=bas so ic=lupa
+Capas trocadas | Auditores descobriram que o instituto amigo entregou três relatórios idênticos, mudando só a cor da capa e o mês.
+- Devolver a verba e rescindir :: cx-8 hon+2 risco-5 >k-fundacao-relatorio@2:75 :: Fundação devolve o valor corrigido antes do julgamento
+- Trocar as capas e recorrer :: risco+10 hon-2 part+3 :: Recurso cita erro de gráfica e vira piada no tribunal
+
+@k-fundacao-geracao onde=tod so ic=estrela
+Aula inaugural | Cinco ex-alunos daquela escola de formação de dezembro se elegeram no estado e chamam você para a aula inaugural.
+- Ir dar a aula de graça :: pop+5 tec+2 base+4 :: Auditório lotado aplaude {nome} de pé antes da primeira frase
+- Pedir apoio ao seu grupo :: base+6 hon-1 part+3 :: Ex-alunos agradecem o convite e assinam manifesto conjunto
+
+@k-fundacao-relatorio onde=tod so ic=jornal
+Três capas no domingo | Um repórter desenterrou os três relatórios de capa trocada da fundação de dezembro e imprimiu lado a lado no jornal.
+- Mostrar recibo de devolução :: hon+1 im+1 risco-4 :: Comprovante da devolução ocupa metade da resposta no jornal
+- Dizer que não lia as capas :: pop-5 im-2 nome+3 :: Frase de {nome} sobre as capas vira charge na terça-feira
