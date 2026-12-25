@@ -11614,6 +11614,1784 @@
      "cacife": 1
     }
    ]
+  },
+  {
+   "id": "emendas-impositivas-camara",
+   "titulo": "Emendas impositivas travam a Câmara",
+   "texto": "O colégio de vereadores condicionou a aprovação do orçamento anual à liberação imediata de emendas para as bases eleitorais.",
+   "formato": "dilema",
+   "familia": "orcamento",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "liberar-emendas-base",
+     "texto": "Negociar liberação em troca de apoio firme",
+     "ganho": "Apoio na bancada e paz na Câmara",
+     "custo": "Caixa cai e imprensa cobra transparência",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.1
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.04
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "travar-no-microfone",
+     "texto": "Denunciar toma lá dá cá na tribuna",
+     "ganho": "Popularidade e alcance nas redes disparam",
+     "custo": "Isolamento imediato na Câmara",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.1
+      }
+     ],
+     "cacife": 4
+    },
+    {
+     "id": "criterio-tecnico",
+     "texto": "Propor divisão técnica por bairro",
+     "ganho": "Credibilidade sobe sem quebrar a base",
+     "custo": "Avanço político mais lento",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    }
+   ]
+  },
+  {
+   "id": "greve-professores-rede-municipal",
+   "titulo": "Greve na rede municipal para a cidade",
+   "texto": "Sindicato dos professores fechou a avenida central cobrando o piso nacional. Pais pressionam pela volta das aulas.",
+   "formato": "dilema",
+   "familia": "servicos",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "dar-reajuste-piso",
+     "texto": "Bancou o reajuste e fechou acordo",
+     "ganho": "Base sindical e popularidade sobem forte",
+     "custo": "Orçamento aperta e caixa sente",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.055
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.05
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "cortar-ponto-duro",
+     "texto": "Defender responsabilidade fiscal e corte de ponto",
+     "ganho": "Ganha respeito do empresariado e do centro",
+     "custo": "Rejeição sobe entre servidores e famílias",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.04
+      }
+     ],
+     "cacife": 4
+    },
+    {
+     "id": "mediar-mesa-paritaria",
+     "texto": "Instalar mesa de negociação parcelada",
+     "ganho": "Reduz desgaste dos dois lados",
+     "custo": "Ninguém comemora o acordo",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": -0.015
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    }
+   ]
+  },
+  {
+   "id": "licitacao-transporte-tarifa-zero",
+   "titulo": "Tarifa zero e pressão das empresas de ônibus",
+   "texto": "O contrato do transporte vence este ano. Movimentos sociais exigem tarifa zero nos domingos; concessionárias ameaçam reduzir frota.",
+   "formato": "prioridade",
+   "familia": "mobilidade",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "bancar-tarifa-zero",
+     "texto": "Bancar tarifa zero aos domingos",
+     "ganho": "Vira vitrine popular na cidade inteira",
+     "custo": "Confronto aberto com concessionárias",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "bolsos.caixaPessoal",
+       "delta": -1000000
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "renovar-frota-ar",
+     "texto": "Exigir ônibus novos com ar em troca de subsídio",
+     "ganho": "Entrega concreta com apoio técnico",
+     "custo": "Críticas de quem pedia passagem grátis",
+     "efeitos": [
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 4
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      }
+     ],
+     "cacife": 4
+    },
+    {
+     "id": "abrir-nova-licitacao",
+     "texto": "Quebrar o monopólio com nova licitação",
+     "ganho": "Discurso forte de renovação",
+     "custo": "Risco de paralisação no curto prazo",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.02
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "obra-mobilidade-ano-eleitoral",
+   "titulo": "Viaduto atrasado e pedido de aditivo",
+   "texto": "A principal obra viária da cidade travou a seis meses da campanha. A empreiteira pede aditivo de 20% para entregar a tempo.",
+   "formato": "aposta",
+   "familia": "gestao",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "assinar-aditivo-correr",
+     "texto": "Assinar aditivo e inaugurar antes da urna",
+     "ganho": "Obra pronta turbina sua campanha",
+     "custo": "Tribunal de Contas pode abrir apuração",
+     "risco": {
+      "chance": 0.55,
+      "bom": "Viaduto entregue com festa virou cartão postal da campanha",
+      "ruim": "Tribunal de Contas apontou sobrepreço e manchou a obra",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.local.popularidade",
+        "delta": 0.06
+       },
+       {
+        "alvo": "bolsos.capitalEntrega",
+        "delta": 5
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.05
+       },
+       {
+        "alvo": "relacoes.credibilidade",
+        "delta": -0.07
+       }
+      ],
+      "cacifeBom": 7,
+      "cacifeRuim": -5
+     },
+     "corrupcao": 1
+    },
+    {
+     "id": "auditar-e-atrasar",
+     "texto": "Auditar contrato e aceitar atraso da entrega",
+     "ganho": "Blindagem jurídica e selo de gestor sério",
+     "custo": "Oposição explora o canteiro parado",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": -0.015
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    },
+    {
+     "id": "rescindir-e-culpar",
+     "texto": "Rescindir contrato e culpar a empreiteira",
+     "ganho": "Ganha manchete firme nas redes",
+     "custo": "Trânsito segue caótico até o ano seguinte",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": 0.02
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "palanque-periferia-contra-prefeito",
+   "titulo": "Lideranças de bairro pedem rompimento",
+   "texto": "Associações da zona periférica acusam a prefeitura de abandono e querem você liderando um movimento de oposição local.",
+   "formato": "dilema",
+   "familia": "base",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "encabecar-movimento",
+     "texto": "Subir no carro de som e liderar a cobrança",
+     "ganho": "Enraíza base forte e vira voz da oposição",
+     "custo": "Fecha portas no Executivo municipal",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.1
+      }
+     ],
+     "tags": [
+      "oposicao:dura"
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "levar-pauta-palacio",
+     "texto": "Levar a pauta direto ao gabinete do prefeito",
+     "ganho": "Mantém trânsito no governo e busca entrega",
+     "custo": "Parte da rua desconfia da proximidade",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.07
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 2
+      }
+     ],
+     "segura": true,
+     "cacife": 3
+    },
+    {
+     "id": "organizar-abaixo-assinado",
+     "texto": "Criar petição digital e audiência pública",
+     "ganho": "Capta contatos e amplia presença nas redes",
+     "custo": "Pressão política moderada",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "cpi-contrato-lixo-camara",
+   "titulo": "Contrato da coleta de lixo sob suspeita",
+   "texto": "Surgiram indícios de cartel na coleta de lixo da cidade. Há assinaturas quase suficientes para abrir CPI na Câmara.",
+   "formato": "aposta",
+   "familia": "etica",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "local"
+   },
+   "opcoes": [
+    {
+     "id": "assinar-cpi-lixo",
+     "texto": "Assinar a CPI e disputar a relatoria",
+     "ganho": "Se emplacar provas, dispara na cidade",
+     "custo": "Inimigos poderosos na base local",
+     "risco": {
+      "chance": 0.55,
+      "bom": "Relatório duro derrubou o contrato e projetou seu nome",
+      "ruim": "Base do prefeito tratorou a CPI e esvaziou seu relatório",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.local.popularidade",
+        "delta": 0.06
+       },
+       {
+        "alvo": "indicadores.estadual.notoriedade",
+        "delta": 0.03
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.bancada",
+        "delta": -0.07
+       },
+       {
+        "alvo": "indicadores.local.rejeicao",
+        "delta": 0.02
+       }
+      ],
+      "cacifeBom": 7,
+      "cacifeRuim": -3
+     }
+    },
+    {
+     "id": "pedir-tcm-sem-cpi",
+     "texto": "Representar no Tribunal de Contas sem CPI",
+     "ganho": "Atuação limpa sem comprar guerra na Câmara",
+     "custo": "Menor visibilidade na imprensa",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    },
+    {
+     "id": "segurar-assinatura",
+     "texto": "Segurar assinatura em troca de espaço na base",
+     "ganho": "Ganha força no diretório e no Executivo",
+     "custo": "Desgaste moral se o escândalo crescer",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.08
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.07
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.05
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "crise-seguranca-operacao-policial",
+   "titulo": "Crise na segurança pública toma o estado",
+   "texto": "Uma megaoperação policial gerou confronto intenso e dividiu a opinião pública estadual entre mão firme e controle de excessos.",
+   "formato": "dilema",
+   "familia": "seguranca",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "apoiar-linha-dura",
+     "texto": "Defender a operação e investir em armamento",
+     "ganho": "Aprovação explode no eleitorado de segurança",
+     "custo": "Rejeição sobe em parte da capital e imprensa",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.055
+      },
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "indicadores.estadual.rejeicao",
+       "delta": 0.03
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "cobrar-inteligencia-cam",
+     "texto": "Cobrar câmeras corporais e inteligência policial",
+     "ganho": "Ganha credibilidade institucional e projeção nacional",
+     "custo": "Tensão com a bancada da segurança",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      },
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.05
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "plano-integrado",
+     "texto": "Propor pacto integrado com prefeitos e MP",
+     "ganho": "Postura de estadista com baixo atrito",
+     "custo": "Menos repercussão imediata nas redes",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "consorcio-governadores-icms",
+   "titulo": "Guerra do ICMS no Consórcio de Governadores",
+   "texto": "A reforma tributária mexe na arrecadação do estado. O consórcio regional pede frente unida contra Brasília.",
+   "formato": "prioridade",
+   "familia": "economia",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "liderar-consorcio-br",
+     "texto": "Virar porta-voz do consórcio em Brasília",
+     "ganho": "Projeção nacional imediata e respeito de prefeitos",
+     "custo": "Atrito direto com o Planalto",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": -0.05
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "negociar-compensacao",
+     "texto": "Negociar fundo de compensação direto com a Fazenda",
+     "ganho": "Garante bilhões em obras e entrega estadual",
+     "custo": "Governadores vizinhos reclamam de acordo isolado",
+     "efeitos": [
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 6
+      },
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.07
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "reduzir-aliquota-local",
+     "texto": "Cortar alíquota estadual para atrair indústrias",
+     "ganho": "Aplauso do setor produtivo e imagem liberal",
+     "custo": "Caixa estadual aperta no curto prazo",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      }
+     ],
+     "cacife": 4
+    }
+   ]
+  },
+  {
+   "id": "disputa-prefeitos-interior-convenios",
+   "titulo": "Prefeitos do interior ameaçam virar a casaca",
+   "texto": "Trinta prefeitos do interior pedem asfalto e hospitais regionais antes da convenção. Sem sinal claro, podem migrar para o rival.",
+   "formato": "dilema",
+   "familia": "interior",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "caravana-convenios",
+     "texto": "Fazer caravana assinando convênios nas regiões",
+     "ganho": "Amarra palanques no interior inteiro",
+     "custo": "Cansaço físico e caixa de mobilização",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.08
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.06
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "priorizar-cidades-polo",
+     "texto": "Concentrar recursos nas dez maiores cidades-polo",
+     "ganho": "Máximo retorno de votos com menor gasto",
+     "custo": "Prefeitos pequenos ficam ressentidos",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 4
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    },
+    {
+     "id": "exigir-fidelidade-chapa",
+     "texto": "Cobrar fidelidade partidária antes de liberar verba",
+     "ganho": "Reforça disciplina interna no partido",
+     "custo": "Parte dos prefeitos rompe na hora",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.08
+      },
+      {
+       "alvo": "indicadores.estadual.rejeicao",
+       "delta": 0.02
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "privatizacao-saneamento-estadual",
+   "titulo": "Concessão do saneamento divide a Assembleia",
+   "texto": "O projeto de concessão da companhia estadual de água e esgoto entrou na pauta sob protesto de sindicatos e aplauso do mercado.",
+   "formato": "dilema",
+   "familia": "infraestrutura",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "aprovar-concessao",
+     "texto": "Aprovar a concessão e destravar bilhões",
+     "ganho": "Entrega estrutural e apoio do mercado",
+     "custo": "Oposição sindical sobe o tom nas ruas",
+     "efeitos": [
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 6
+      },
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.estadual.rejeicao",
+       "delta": 0.025
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "manter-estatal-publica",
+     "texto": "Barrar privatização e defender estatal pública",
+     "ganho": "Base popular e sindicatos fecham com você",
+     "custo": "Menor ritmo de investimento no saneamento",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.045
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.05
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "parceria-mista-metas",
+     "texto": "Negociar PPP com metas rígidas de tarifa social",
+     "ganho": "Equilíbrio entre centro e base popular",
+     "custo": "Tramitação demorada na Assembleia",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.06
+      }
+     ],
+     "segura": true,
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "rebeliao-base-assembleia-secretarias",
+   "titulo": "Rebelião na Assembleia por secretarias",
+   "texto": "Líderes da base travaram a votação de projetos prioritários cobrando duas secretarias de porteira fechada para seus grupos.",
+   "formato": "aposta",
+   "familia": "coalizao",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "acomodar-blocos",
+     "texto": "Acomodar os blocos e destravar a pauta",
+     "ganho": "Maioria folgada garantida na Assembleia",
+     "custo": "Imprensa critica loteamento de cargos",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.1
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.06
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    },
+    {
+     "id": "enfrentar-no-radio",
+     "texto": "Expor a chantagem no rádio e nas redes",
+     "ganho": "Se a opinião pública comprar, dobra a Assembleia",
+     "custo": "Se perder a queda de braço, governo trava",
+     "risco": {
+      "chance": 0.52,
+      "bom": "Pressão popular forçou os deputados a aprovarem a pauta",
+      "ruim": "Assembleia fechou questão contra você e travou projetos",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.estadual.popularidade",
+        "delta": 0.06
+       },
+       {
+        "alvo": "relacoes.credibilidade",
+        "delta": 0.06
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.bancada",
+        "delta": -0.12
+       },
+       {
+        "alvo": "bolsos.capitalEntrega",
+        "delta": -2
+       }
+      ],
+      "cacifeBom": 8,
+      "cacifeRuim": -5
+     }
+    },
+    {
+     "id": "dividir-cargos-tecnicos",
+     "texto": "Oferecer indicações técnicas com metas",
+     "ganho": "Mantém qualidade da gestão e parte da base",
+     "custo": "Centrão estadual segue insatisfeito",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.03
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "crise-fiscal-folha-estadual",
+   "titulo": "Alerta vermelho na folha de pagamento",
+   "texto": "A arrecadação estadual caiu e a folha encostou no limite prudencial da Lei de Responsabilidade Fiscal.",
+   "formato": "dilema",
+   "familia": "orcamento",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "estadual"
+   },
+   "opcoes": [
+    {
+     "id": "ajuste-duro-comissionados",
+     "texto": "Cortar comissionados e segurar reajustes",
+     "ganho": "Selo de rigor fiscal e nota alta no mercado",
+     "custo": "Desgaste forte com aliados que perderam cargos",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.09
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.07
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "renegociar-divida-uniao",
+     "texto": "Ir a Brasília renegociar dívida com a União",
+     "ganho": "Alívio no caixa e holofote nacional",
+     "custo": "Contrapartidas políticas cobradas pelo Planalto",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 3
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    },
+    {
+     "id": "manter-gastos-e-obras",
+     "texto": "Manter obras a todo vapor e empurrar a conta",
+     "ganho": "Popularidade alta no curto prazo",
+     "custo": "Risco de contas reprovadas no próximo ciclo",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.06
+      }
+     ],
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "colegio-lideres-reforma-tributaria",
+   "titulo": "Relatoria da reforma no Colégio de Líderes",
+   "texto": "O presidente da Casa abriu disputa pela relatoria do projeto econômico do ano. Quem relatar vira protagonista nacional.",
+   "formato": "aposta",
+   "familia": "congresso",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "disputar-relatoria",
+     "texto": "Entrar na disputa pela relatoria no plenário",
+     "ganho": "Vitória te coloca no radar de Senado e Planalto",
+     "custo": "Derrota expõe falta de apoio na bancada",
+     "risco": {
+      "chance": 0.55,
+      "bom": "Você conquistou a relatoria e virou capa dos jornais nacionais",
+      "ruim": "Outro líder levou a relatoria nos acréscimos",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.nacional.notoriedade",
+        "delta": 0.07
+       },
+       {
+        "alvo": "indicadores.nacional.popularidade",
+        "delta": 0.04
+       },
+       {
+        "alvo": "relacoes.bancada",
+        "delta": 0.08
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.bancada",
+        "delta": -0.04
+       }
+      ],
+      "cacifeBom": 8,
+      "cacifeRuim": -2
+     }
+    },
+    {
+     "id": "negociar-emendas-setoriais",
+     "texto": "Apoiar o favorito em troca de emendas para seu estado",
+     "ganho": "Fortalece muito sua base estadual",
+     "custo": "Protagonismo nacional fica com o colega",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.06
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    },
+    {
+     "id": "fazer-obstrucao-redes",
+     "texto": "Fazer obstrução dura e cortar vídeos no plenário",
+     "ganho": "Viraliza na base ideológica em todo o país",
+     "custo": "Atrito pesado com a Mesa Diretora",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.035
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.08
+      }
+     ],
+     "cacife": 5
+    }
+   ]
+  },
+  {
+   "id": "centrao-cobra-ministerio-porteira",
+   "titulo": "Centrão fecha questão na Esplanada",
+   "texto": "Um bloco de 120 parlamentares exige mudança no comando de um ministério estratégico para liberar a pauta no Congresso.",
+   "formato": "dilema",
+   "familia": "coalizao",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "articular-ponte-centrao",
+     "texto": "Atuar como ponte entre Planalto e Centrão",
+     "ganho": "Vira peça-chave da governabilidade em Brasília",
+     "custo": "Críticas da ala ideológica nas redes",
+     "efeitos": [
+      {
+       "alvo": "relacoes.executivo",
+       "delta": 0.09
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.09
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": 0.02
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "bater-no-loteamento",
+     "texto": "Rejeitar fisiologismo em discurso nacional",
+     "ganho": "Credibilidade e apoio orgânico sobem",
+     "custo": "Perde espaço nas comissões mais ricas",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.08
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.06
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "ficar-na-discreta",
+     "texto": "Acompanhar a orientação da bancada sem holofote",
+     "ganho": "Mantém trânsito livre com todos os lados",
+     "custo": "Não ganha protagonismo no episódio",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    }
+   ]
+  },
+  {
+   "id": "emendas-pix-fogo-stf-imprensa",
+   "titulo": "Emendas Pix sob fogo do STF e da imprensa",
+   "texto": "Decisão do Supremo suspendeu repasses sem rastreabilidade e acendeu crise aberta entre o Congresso e o Judiciário.",
+   "formato": "dilema",
+   "familia": "orcamento",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "defender-prerrogativa",
+     "texto": "Defender prerrogativa do Congresso e prefeitos",
+     "ganho": "Prefeitos e bancada fecham em bloco com você",
+     "custo": "Imprensa nacional aperta o cerco",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.1
+      },
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.04
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "propor-portal-rastreio",
+     "texto": "Protocolar regra dura de transparência total",
+     "ganho": "Sai como voz reformista respeitada no país",
+     "custo": "Desagrada parte pesada da bancada",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.09
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.035
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.06
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "mediar-acordo-poderes",
+     "texto": "Costurar acordo entre Mesa e ministros do STF",
+     "ganho": "Ganha estatura de articulador nacional",
+     "custo": "Desgaste moderado com radicais",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    }
+   ]
+  },
+  {
+   "id": "fritura-na-esplanada-fogo-amigo",
+   "titulo": "Fritura na Esplanada: fogo amigo nas colunas",
+   "texto": "Notas plantadas em colunas de Brasília atribuem atraso de entregas à sua pasta e especulam troca na reforma ministerial.",
+   "formato": "aposta",
+   "familia": "imprensa",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "ir-direto-ao-planalto",
+     "texto": "Pedir audiência no Planalto e enquadrar vazadores",
+     "ganho": "Se sair respaldado, neutraliza a fritura",
+     "custo": "Se o Planalto esfriar, perda de autoridade",
+     "risco": {
+      "chance": 0.58,
+      "bom": "Planalto divulgou foto de apoio e a fritura morreu no mesmo dia",
+      "ruim": "A foto não veio e o mercado político leu sinal de saída",
+      "efeitosBom": [
+       {
+        "alvo": "relacoes.executivo",
+        "delta": 0.08
+       },
+       {
+        "alvo": "indicadores.nacional.notoriedade",
+        "delta": 0.04
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "relacoes.executivo",
+        "delta": -0.08
+       },
+       {
+        "alvo": "indicadores.nacional.rejeicao",
+        "delta": 0.02
+       }
+      ],
+      "cacifeBom": 6,
+      "cacifeRuim": -4
+     }
+    },
+    {
+     "id": "lancar-pacote-entregas",
+     "texto": "Responder com balanço de entregas na TV",
+     "ganho": "Muda a pauta com números concretos",
+     "custo": "Exige agenda intensa pelo país",
+     "efeitos": [
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 4
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 4
+    },
+    {
+     "id": "mobilizar-bancada-apoio",
+     "texto": "Fazer sua bancada emitir nota de apoio fechado",
+     "ganho": "Mostra força parlamentar para o Planalto",
+     "custo": "Fica devendo gestos à bancada",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.07
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.05
+      }
+     ],
+     "cacife": 4
+    }
+   ]
+  },
+  {
+   "id": "bndes-mercado-versus-industria",
+   "titulo": "Crédito subsidiado: indústria contra Faria Lima",
+   "texto": "O debate sobre taxas de financiamento federal aqueceu. A indústria pede crédito barato; analistas de mercado cobram rigor fiscal.",
+   "formato": "prioridade",
+   "familia": "economia",
+   "peso": 3,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "apoiar-credito-industria",
+     "texto": "Defender crédito produtivo e obras estratégicas",
+     "ganho": "Aplauso de governadores, indústria e base popular",
+     "custo": "Colunas econômicas criticam gasto",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.045
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 5
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": 0.015
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "defender-rigor-fiscal",
+     "texto": "Bancar discurso fiscalista e juros de mercado",
+     "ganho": "Credibilidade dispara no centro e no mercado",
+     "custo": "Base desenvolvimentista critica a guinada",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.09
+      },
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.04
+      }
+     ],
+     "cacife": 5
+    },
+    {
+     "id": "linha-verde-exportacao",
+     "texto": "Focar linha verde e infraestrutura com retorno",
+     "ganho": "Constrói agenda moderna sem polarizar",
+     "custo": "Ganhos graduais nos dois campos",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 3
+      }
+     ],
+     "cacife": 4
+    }
+   ]
+  },
+  {
+   "id": "disputa-mesa-diretora-congresso",
+   "titulo": "Eleição da Mesa Diretora movimenta Brasília",
+   "texto": "Os bastidores da eleição para o comando do Congresso ferveram. Dois blocos disputam voto a voto com promessas de relatorias.",
+   "formato": "dilema",
+   "familia": "congresso",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "federal"
+   },
+   "opcoes": [
+    {
+     "id": "fechar-com-favorito",
+     "texto": "Fechar cedo com o favorito e coordenar votos",
+     "ganho": "Ganha vaga na Mesa ou comissão principal",
+     "custo": "Fica colado à imagem do comando da Casa",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.1
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.09
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "lancar-candidatura-avulsa",
+     "texto": "Lançar chapa alternativa com discurso reformista",
+     "ganho": "Projeção nacional explosiva na mídia",
+     "custo": "Risco de retaliação nas comissões",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.notoriedade",
+       "delta": 0.07
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.07
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "voto-independente",
+     "texto": "Manter voto reservado até o dia da urna",
+     "ganho": "Preserva independência política",
+     "custo": "Fica fora da divisão inicial de espaço",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
+    }
+   ]
+  },
+  {
+   "id": "indicacao-vaga-stf-planalto",
+   "titulo": "Vaga aberta no Supremo Tribunal Federal",
+   "texto": "Você tem a caneta para indicar um novo ministro ao STF. O Senado acompanha de perto e a imprensa especula nomes.",
+   "formato": "prioridade",
+   "familia": "instituicoes",
+   "peso": 5,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "indicar-jurista-tecnico",
+     "texto": "Indicar jurista técnico de consenso nacional",
+     "ganho": "Aprovação fácil no Senado e credibilidade histórica",
+     "custo": "Aliados reclamam de falta de perfil político",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.1
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.04
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "indicar-aliado-confianca",
+     "texto": "Escolher nome de confiança do seu núcleo",
+     "ganho": "Blindagem institucional e festa na base fiel",
+     "custo": "Sabatina tensa e reação dura da oposição",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.09
+      },
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.08
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": 0.035
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "acenar-ao-senado",
+     "texto": "Ouvir líderes do Senado antes de bater o martelo",
+     "ganho": "Destrava toda a pauta econômica no Congresso",
+     "custo": "Divide o protagonismo da escolha",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.12
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 5
+      }
+     ],
+     "cacife": 6
+    }
+   ]
+  },
+  {
+   "id": "pauta-bomba-camara-dolar",
+   "titulo": "Pauta-bomba na Câmara faz o dólar disparar",
+   "texto": "O Congresso pautou projeto com impacto bilionário nas contas públicas. O dólar disparou e a Fazenda pede veto integral.",
+   "formato": "dilema",
+   "familia": "economia",
+   "peso": 5,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "vetar-e-enfrentar",
+     "texto": "Anunciar veto total e defender as contas",
+     "ganho": "Dólar recua e credibilidade econômica dispara",
+     "custo": "Bancadas ameaçam derrubar o veto no plenário",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.1
+      },
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.07
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "negociar-texto-alternativo",
+     "texto": "Chamar líderes ao Planalto e fatiar o projeto",
+     "ganho": "Desarma a bomba sem perder a maioria",
+     "custo": "Cede parte do orçamento em emendas",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.08
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 4
+      }
+     ],
+     "segura": true,
+     "cacife": 5
+    },
+    {
+     "id": "sancionar-pelo-apelo",
+     "texto": "Sancionar o benefício e apostar no consumo",
+     "ganho": "Popularidade sobe rápido no curto prazo",
+     "custo": "Inflação e juros pressionam o próximo ano",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.055
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.08
+      }
+     ],
+     "cacife": 4
+    }
+   ]
+  },
+  {
+   "id": "queda-aprovacao-reforma-ministerial",
+   "titulo": "Pesquisa nacional acende alerta no Planalto",
+   "texto": "A aprovação do governo oscilou para baixo no Sudeste e no Centro-Oeste. Conselheiros divergem sobre a resposta imediata.",
+   "formato": "prioridade",
+   "familia": "governo",
+   "peso": 5,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "reforma-ministerial-centro",
+     "texto": "Fazer reforma ministerial abrindo espaço ao centro",
+     "ganho": "Estabiliza o Congresso e reduz desgaste",
+     "custo": "Ala raiz do partido protesta",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.1
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": -0.03
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": -0.04
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "lancar-pacote-social",
+     "texto": "Lançar grande programa nacional em rede de TV",
+     "ganho": "Recupera popularidade nas faixas de renda média e baixa",
+     "custo": "Mercado cobra fonte de custeio",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.065
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 6
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.03
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "rodar-pais-entregas",
+     "texto": "Fazer maratona de inaugurações pelos estados",
+     "ganho": "Reaquece base regional com obras prontas",
+     "custo": "Desgaste físico elevado na agenda",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.045
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.07
+      }
+     ],
+     "cacife": 5
+    }
+   ]
+  },
+  {
+   "id": "cupula-internacional-embate-diplomatico",
+   "titulo": "Cúpula internacional e embate comercial",
+   "texto": "Em cúpula no exterior, potências cobram metas ambientais duras vinculadas às exportações brasileiras do agronegócio.",
+   "formato": "dilema",
+   "familia": "diplomacia",
+   "peso": 4,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "defender-agro-soberania",
+     "texto": "Rebater cobranças e defender o produtor brasileiro",
+     "ganho": "Aplauso no agronegócio e no interior do país",
+     "custo": "Pressão diplomática na imprensa externa",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.06
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "liderar-pacto-verde",
+     "texto": "Liderar fundo climático em troca de investimentos",
+     "ganho": "Prestígio internacional e capital verde no país",
+     "custo": "Bancada ruralista cobra garantias imediatas",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.09
+      },
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 5
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.04
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "nota-equilibrada-itamaraty",
+     "texto": "Seguir linha diplomática tradicional do Itamaraty",
+     "ganho": "Mantém acordos comerciais sem ruído",
+     "custo": "Menor impacto no debate doméstico",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 3
+    }
+   ]
+  },
+  {
+   "id": "pedido-impeachment-mesa-camara",
+   "titulo": "Oposição protocola pedido de impeachment",
+   "texto": "Parlamentares da oposição protocolaram pedido de impeachment na Mesa da Câmara e convocaram atos para o fim de semana.",
+   "formato": "aposta",
+   "familia": "crise",
+   "peso": 5,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "blindar-piso-camara",
+     "texto": "Consolidar maioria de 200 votos e arquivar na Mesa",
+     "ganho": "Enterra a crise com demonstração de força",
+     "custo": "Liberação pesada de espaço político",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.08
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": -0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 5
+    },
+    {
+     "id": "pronunciamento-cadeia-tv",
+     "texto": "Ir à cadeia nacional convocar a população",
+     "ganho": "Se virar as ruas, o pedido morre na hora",
+     "custo": "Se esvaziar, a oposição ganha fôlego",
+     "risco": {
+      "chance": 0.55,
+      "bom": "Ruas responderam em peso e o pedido foi arquivado sem votos",
+      "ruim": "O pronunciamento polarizou ainda mais e elevou a rejeição",
+      "efeitosBom": [
+       {
+        "alvo": "indicadores.nacional.popularidade",
+        "delta": 0.07
+       },
+       {
+        "alvo": "indicadores.nacional.rejeicao",
+        "delta": -0.03
+       }
+      ],
+      "efeitosRuim": [
+       {
+        "alvo": "indicadores.nacional.rejeicao",
+        "delta": 0.06
+       },
+       {
+        "alvo": "relacoes.bancada",
+        "delta": -0.06
+       }
+      ],
+      "cacifeBom": 9,
+      "cacifeRuim": -6
+     }
+    },
+    {
+     "id": "pacto-governadores-stf",
+     "texto": "Reunir governadores e presidentes dos Poderes",
+     "ganho": "Foto institucional esfria o radicalismo",
+     "custo": "Cede protagonismo aos governadores",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": -0.02
+      }
+     ],
+     "cacife": 5
+    }
+   ]
+  },
+  {
+   "id": "sucessao-presidencial-palanque",
+   "titulo": "A sucessão no Palácio do Planalto",
+   "texto": "O relógio eleitoral gira e partidos aliados já disputam espaço na chapa presidencial. Seu gesto define o futuro do seu grupo.",
+   "formato": "prioridade",
+   "familia": "sucessao",
+   "peso": 5,
+   "unico": true,
+   "condicoes": {
+    "ponto": "turno",
+    "patamar": "planalto"
+   },
+   "opcoes": [
+    {
+     "id": "montar-frente-ampla-centro",
+     "texto": "Compor frente ampla com vice do centro",
+     "ganho": "Reduz rejeição e amplia tempo de TV",
+     "custo": "Divide o poder com aliados tradicionais",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": -0.04
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.09
+      },
+      {
+       "alvo": "bolsos.fundoCampanha",
+       "delta": 10000000
+      }
+     ],
+     "cacife": 7
+    },
+    {
+     "id": "apadrinhar-ministro-tecnico",
+     "texto": "Lançar ministro de entregas como seu sucessor",
+     "ganho": "Projeta legado de gestão e fortalece seu grupo",
+     "custo": "Exige transferir prestígio pessoal",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.12
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      }
+     ],
+     "cacife": 6
+    },
+    {
+     "id": "dobrar-aposta-base-fiel",
+     "texto": "Dobrar a aposta na identidade da base fiel",
+     "ganho": "Mobilização máxima e militância nas ruas",
+     "custo": "Polarização forte eleva rejeição",
+     "efeitos": [
+      {
+       "alvo": "indicadores.nacional.popularidade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "indicadores.nacional.rejeicao",
+       "delta": 0.03
+      }
+     ],
+     "cacife": 6
+    }
+   ]
   }
  ]
 }

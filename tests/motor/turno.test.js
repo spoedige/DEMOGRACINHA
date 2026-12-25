@@ -29,7 +29,7 @@ test("turnos por carreira batem com o ritmo e nenhum turno fica sem decisão", (
   }
 });
 
-test("catálogo de momentos: 42 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
+test("catálogo de momentos: 66 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
   const ms = M.Turno.validarCatalogo(ctx.dados);
   assert.ok(ms.length >= 36);
   assert.deepEqual([...new Set(ms.map((m) => m.formato))].sort(), [...M.Turno.FORMATOS].sort());
