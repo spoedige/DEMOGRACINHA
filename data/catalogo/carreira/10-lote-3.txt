@@ -8,7 +8,7 @@ Feira às cinco da manhã | Moradores da avenida pedem o fim da feira de domingo
 - Manter na avenida :: pop+4 base+3 cx-3 :: Moradores da avenida penduram faixas nas janelas
 - Limitar som e horário :: base+2 tec+1 pop-1 :: Fiscalização das cinco da manhã irrita os dois lados
 
-@feira-novo-ponto onde=tod so ic=estrela
+@feira-novo-ponto onde=emu so ic=estrela
 O galpão lotou | A feira que você tirou da avenida virou ponto turístico de domingo, com estacionamento e banheiro limpo.
 - Ir tomar caldo de cana :: pop+6 nome+4 :: Feirante que xingou {nome} agora pede foto na barraca
 - Cobrar taxa de banca :: cx+6 pop-3 tec+1 :: Prefeitura descobre que sucesso também paga alvará
@@ -25,7 +25,7 @@ Poste sem custo | Um consórcio troca todos os postes por LED sem gasto inicial,
 - Trocar com caixa próprio :: cx-9 obra+1 tec+1 hon+1 :: Metade da cidade ganha LED; a outra espera o próximo ano
 - Recusar o contrato :: pop-3 tec+1 :: Bairro escuro posta foto de vela acesa na avenida
 
-@led-apagao onde=tod so ic=fogo
+@led-apagao onde=emu so ic=fogo
 Lâmpada queimada | Metade dos postes de LED daquela parceria apagou antes do segundo ano. O consórcio culpa a rede elétrica.
 - Multar o consórcio :: hon+1 pop+4 do-2 tec+1 :: Contrato de LED vira briga de peritos no fórum
 - Pagar reparo por fora :: cx-8 risco+5 pop+2 :: Prefeitura paga duas vezes pela mesma lâmpada
@@ -42,7 +42,7 @@ Fila de cirurgia | Uma organização social promete zerar a fila de cirurgias em
 - Chamar concursados :: tec+1 base+3 cx-7 pop-3 :: Concurso demora oito meses e a fila passa de mil
 - Fazer contrato de teste :: tec~50 obra+1 pop+3 base+1 :: Teste de noventa dias reduz a fila pela metade // pop-4 opo+4 :: Contrato curto trava e cirurgias são remarcadas
 
-@os-contrato-tce onde=tod so ic=lupa
+@os-contrato-tce onde=emu so ic=lupa
 Notas da organização | O Tribunal de Contas achou aluguel de ambulância pelo triplo do preço na entidade que você contratou para o hospital.
 - Intervir na hora :: hon+1 pop+3 cx-5 obra-1 :: Prefeitura assume hospital às pressas na sexta-feira
 - Defender o contrato :: risco+7 base-3 opo+5 :: Planilha da organização social vai parar na capa do jornal
@@ -79,7 +79,7 @@ Vinte e cinco sedãs | A câmara vai renovar a frota de carros com motorista par
 - Ficar com o carro :: base+3 sau+2 pop-4 :: Foto dos carros novos no estacionamento circula nos grupos
 - Propor corte na frota :: com+1 pop+4 base-4 tec+1 :: Proposta de cortar metade dos carros morre na comissão
 
-@frota-devolvida onde=tod so ic=estrela
+@frota-devolvida onde=lmu so ic=estrela
 Sem carro na garagem | Três colegas seguiram o seu gesto daquela frota e a câmara economizou o valor de uma escola infantil.
 - Cobrar a creche :: pop+6 obra+1 nome+4 :: Sobra da câmara paga reforma de creche em {cidade}
 - Deixar a mesa anunciar :: base+5 hon+1 :: Presidente da câmara colhe aplauso por economia que não quis
@@ -96,13 +96,13 @@ Viagem fantasma | Motoristas entregam planilhas de ônibus que cobram por linha 
 - Pedir explicação à empresa :: base+4 cx+5 risco+4 hon-1 :: Empresa promete revisar GPS e convida para café
 - Entregar ao Ministério Público :: tec+1 hon+2 nome+2 base-3 :: Promotoria abre inquérito sem holofote na câmara
 
-@cpi-onibus-relatorio onde=tod so ic=documento
+@cpi-onibus-relatorio onde=lmu so ic=documento
 Relatório da garagem | A CPI das viagens fantasmas provou cobrança de 14 mil quilômetros não rodados. O relatório final depende do seu voto.
 - Pedir quebra do contrato :: pop+8 hon+2 nome+6 do-2 base-4 :: Câmara aprova relatório e empresa perde a concessão
 - Aprovar multa leve :: base+6 cx+6 pop-6 hon-2 :: Relatório termina em multa que a empresa parcela em dez anos
 
 @v-homenagem-rival onde=lmu ic=trofeu
-Medalha inconveniente | Um aliado apresenta título de cidadão honorário para um parente de {doador} investigado. Você preside a comissão.
+Medalha inconveniente | Um aliado quer dar título de cidadão a um parente investigado de {doador}. Você preside a comissão.
 - Segurar na gaveta :: tec+1 hon+1 do-2 base-4 :: Medalha fica na gaveta até o fim da legislatura
 - Pautar e lavar as mãos :: base+4 do+1 pop-4 hon-1 :: Câmara aplaude homenageado que tem tornozeleira no tornozelo
 - Dar parecer contrário :: hon+2 com+1 nome+5 do-3 base-5 :: Parecer de {nome} derruba homenagem por um voto
@@ -167,7 +167,7 @@ Estrada de um dono só | Um prefeito aliado pede sua emenda estadual para asfalt
 - Redirecionar para hospital :: hon+1 pop+4 base-7 obra+1 :: Prefeito aliado tira sua placa da entrada da cidade
 - Exigir trecho até a vila :: tec+1 obra+1 base+2 :: Asfalto chega à vila, mas custa o dobro do prazo
 
-@estrada-fazenda onde=tod so ic=lupa
+@estrada-fazenda onde=les so ic=lupa
 Foto de drone | Um drone filmou os seis quilômetros de asfalto da sua emenda terminando na porteira do irmão do prefeito.
 - Culpar a prefeitura :: base-6 nome-4 risco+3 :: Prefeito divulga o ofício com a sua assinatura
 - Pedir devolução da verba :: hon+1 cx-4 base-5 pop+2 :: Estado abre tomada de contas sobre o asfalto solitário
@@ -203,7 +203,7 @@ Mato no posto | Moradores do seu antigo bairro chamam você para puxar um mutir�
 - Levar a imprensa sem enxada :: nome+4 pop-4 hon-1 :: Morador pergunta se {nome} veio trabalhar ou gravar
 - Mandar só a ferramenta :: cx-3 pop+1 sau+2 :: Mutirão acontece sem foto de político
 
-@mutirao-rendeu onde=tod so ic=saude
+@mutirao-rendeu onde=fora,bas,lmu,les so ic=saude
 O terreno limpo | Depois daquele mutirão, a prefeitura ficou sem desculpa e retomou a obra do posto de saúde do bairro.
 - Ir na inauguração :: pop+6 base+3 nome+3 :: Moradores aplaudem {nome} mais alto que o prefeito
 - Só mandar mensagem :: hon+1 pop+2 :: Bairro lembra quem levou a primeira enxada
@@ -221,14 +221,14 @@ Pátio cheio de carro | Metade dos carros da sua secretaria está parada sem pne
 - Abrir nova licitação :: tec+2 hon+1 pop-4 :: Equipe faz vistoria de ônibus por noventa dias
 - Pedir carros emprestados :: base-3 obra+1 :: Outra secretaria empresta três kombis sem ar
 
-@oficina-emergencial onde=tod so ic=lupa
+@oficina-emergencial onde=nmu so ic=lupa
 Preço do pneu | A controladoria achou que o pneu daquela compra emergencial saiu 25% acima da tabela. O prefeito pede explicação.
 - Mostrar a urgência :: tec~52 hon+1 risco-4 :: Controladoria arquiva com recomendação de nova licitação // risco+6 base-4 :: Controladoria abre sindicância na sua pasta
 - Assumir e devolver diferença :: hon+2 cx-4 pop+2 :: Oficina devolve a diferença antes do relatório final
 
 @s-coletiva-sem-chefe onde=nmu ic=tv
 Câmera na porta | A TV local pede entrevista ao vivo sobre um atraso na sua secretaria. O prefeito está sem sinal desde ontem.
-- Dar a entrevista :: com~52 nome+6 pop+4 base-2 :: Secretário encara a TV e resolve a crise no ar // pop-4 base-5 :: Secretário gagueja ao vivo e o prefeito assiste no aeroporto
+- Dar a entrevista :: com~52 nome+6 pop+4 base-2 :: {nome} encara a TV e resolve a crise no ar // pop-4 base-5 :: {nome} gagueja ao vivo e o prefeito assiste no aeroporto
 - Soltar nota seca :: base+3 pop-3 nome-1 :: Apresentador lê nota de três linhas com ironia
 
 @s-sistema-caiu onde=nmu ic=grafico

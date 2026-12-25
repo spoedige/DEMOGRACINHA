@@ -90,3 +90,17 @@ test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () =>
   }
   assert.ok(ok > 10 && ok / n < 0.4, ok + " de " + n);
 });
+test("debate: três blocos com perguntas diferentes, só em disputa majoritária, e o adversário é o da apuração", () => {
+  let n = 0; for (let i = 0; i < 120; i++) { let q = [], adv = null; jogar(i, (S) => {
+    const t = S.tela; if (t.t === "debate") { if (t.n === 1) q = []; q.push(t.id); adv = t.adv.n; assert.ok(["PREF", "GOV", "SEN", "PRES"].includes(S.camp.id)); assert.equal(t.pl.length, t.n - 1); }
+    if (t.t === "apuracao" && q.length) { n++; assert.equal(q.length, 3); assert.equal(new Set(q).size, 3); assert.equal(t.cands[1].n, adv); q = []; }
+  }); } assert.ok(n > 100, n);
+});
+test("vencer os três blocos aumenta a chance e perder os três diminui", () => {
+  let S = M.agir(nova(2), { t: "partido", id: C.partidos[0].id }, C).S, k = 0; S.camp = { id: "PREF", b: 0, pl: [], q: [], usou: [] }; const p0 = M.chance(S, C, "PREF"); S.camp.b = 5.1; const p1 = M.chance(S, C, "PREF"); S.camp.b = -5.1; const p2 = M.chance(S, C, "PREF"); assert.ok(p1 > p0 && p0 > p2);
+});
+test("promessa é cobrada uma vez, no fim do mandato ou na saída, e algumas são cumpridas e outras não", () => {
+  let c = 0, q = 0, feitas = 0; for (let i = 0; i < 160; i++) { let tem = null; const S = jogar(i, (S) => {
+    if (S.prom && !tem) feitas++; tem = S.prom; if (S.tela.t === "destino" && S.prom && S.prom.cargo === S.cargo.id) assert.ok(S.prom.fim > S.ano + 1, "chegou à eleição sem cobrar"); if (S.prom && S.tela.t === "destino") assert.ok(S.cargo.id === S.prom.cargo || S.lic, "promessa ficou para trás");
+  }); c += S.cump || 0; q += S.queb || 0; } assert.ok(c > 40 && q > 40, c + " e " + q); assert.ok(c + q <= feitas);
+});

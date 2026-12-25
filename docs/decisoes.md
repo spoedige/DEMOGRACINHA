@@ -645,3 +645,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 11. Profissão de origem pesa a carreira inteira (dom, voto, convites, jogadas e cartas próprias). Tela de sonho retirada.
 12. Cartas raras podem se inspirar em fato real da política, sem nome de pessoa ou partido, com fonte em `docs/fontes-raras.md`. Complementa a D93.
 13. Golpe de Estado é possível e quase sempre custa a carreira. Nunca rende legado positivo.
+14. Debate na TV em três blocos antes das disputas para prefeito, senador, governador e presidente. Promessa de campanha com meta à vista, cobrada no fim do mandato ou na saída do cargo.

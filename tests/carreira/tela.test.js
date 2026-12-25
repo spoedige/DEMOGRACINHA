@@ -82,3 +82,16 @@ test("na Netlify, o rodapé fica livre para o selo e nenhum botão fica embaixo 
     }
   } finally { await nav.close(); }
 });
+test("toda pergunta de debate e toda promessa cabem no painel a 360x640", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    assert.deepEqual(await pg.evaluate(() => {
+      const r = [], base = JSON.stringify(__jogo.estado()), C = __jogo.conteudo, adv = { n: "Epaminondas Trindade Lobo", p: "PT" };
+      const ver = (id) => { const x = document.querySelector(".pn .tx"); if (x.scrollHeight > x.clientHeight + 2) r.push(id + " texto"); document.querySelectorAll(".ops .op").forEach((e, i) => { const t = e.querySelector(".ro"), p = e.querySelector(".pil").getBoundingClientRect(); if (t.getBoundingClientRect().bottom > p.top + 2 || p.bottom > e.getBoundingClientRect().bottom + 1 || t.scrollHeight > t.clientHeight + 2) r.push(id + " opção " + i); }); };
+      C.debate.forEach((q) => { const s = JSON.parse(base); s.camp = { id: "PREF", adv, pl: [], q: [], usou: [], b: 0 }; s.tela = { t: "debate", id: q.id, n: 2, pl: [1], adv, ops: q.r.map((x) => ({ eixo: x[1], p: 55, rep: 1 })) }; __jogo.por(s); ver(q.id); });
+      C.promessas.forEach((q) => { const s = JSON.parse(base), o = { k: q.k, n: q.n, ic: q.ic, b: 2, meta: 45, mais: 12 }; s.camp = { id: "GOV", pl: [], q: [], usou: [], b: 0 }; s.tela = { t: "promessa", id: "GOV", ops: [o, o, { k: "nada" }] }; __jogo.por(s); ver(q.n); });
+      return r;
+    }), []);
+  } finally { await nav.close(); }
+});

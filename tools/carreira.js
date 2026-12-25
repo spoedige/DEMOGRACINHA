@@ -91,6 +91,15 @@ function compilar() {
     origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], js: o[9].map((j) => jogada(j, o[0])) })),
     partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
   mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
+  const cam = JSON.parse(fs.readFileSync(path.join(DIR, "14-campanha.json"), "utf8")), idsQ = new Set(), lon = (t, m, q) => { if (t.length > m) erros.push("14-campanha " + q + " longo " + t.length + ": " + t); };
+  conteudo.debate = cam.debate.map((q) => {
+    if (idsQ.has(q[0])) erros.push("pergunta repetida: " + q[0]); idsQ.add(q[0]); lon(q[3], LIM.titulo, "tema"); lon(q[4], LIM.texto, "pergunta");
+    if (q[5].length !== 3 || new Set(q[5].map((r) => r[1])).size !== 3) erros.push("pergunta precisa de 3 saídas de eixos diferentes: " + q[0]);
+    q[5].forEach((r) => { if (!["tec", "com", "hon", "pop", "base", "paz"].includes(r[1])) erros.push("eixo desconhecido: " + r[1]); lon(r[0], LIM.rotulo, "rótulo"); lon(r[2], LIM.manchete, "reação"); lon(r[3], LIM.manchete, "reação"); });
+    return { id: q[0], es: q[1], se: condicoes(q[2], (m) => erros.push("14-campanha " + q[0] + ": " + m)), t: q[3], d: q[4], r: q[5] };
+  });
+  conteudo.promessas = cam.promessas.map((r) => { lon(r[2], LIM.rotulo, "promessa"); return { k: r[0], c: r[1].split(","), n: r[2], ic: r[3] }; });
+  if (/[—–]/.test(JSON.stringify(cam))) erros.push("travessão em 14-campanha");
   delete conteudo._nota;
   return { conteudo, erros };
 }

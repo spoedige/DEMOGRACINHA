@@ -77,3 +77,12 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - **Cartas raras** (`tipo=rara`), com a linha "Aconteceu". Fontes em `docs/fontes-raras.md`.
 - **Golpe.** Presidente pode receber uma minuta. Assinar dá certo em menos de 40% das vezes. O regime tem baralho próprio, cai mais fácil a cada ano e o legado é sempre "Placa arrancada".
 - Exigência de voto recalibrada por causa dos dons (calibrar).
+
+## Debate e promessa (quarto pedido do autor)
+
+- Conteúdo em `data/catalogo/carreira/14-campanha.json`: 24 perguntas e 21 promessas. Código na seção `/* == CAMPANHA == */`.
+- Ordem: disputar, promessa, debate, apuração. O adversário do debate é o mesmo da apuração. Vice não passa por debate nem promessa.
+- Debate: sempre para governador e presidente e na primeira disputa de cada cargo; nas seguintes, metade das vezes. Repetir o estilo no mesmo debate tira 15 pontos de chance. Cada bloco vale 1,7 ponto na força eleitoral (calibrar).
+- Promessa: sete tipos de meta (feitos, caixa, oposição, rastro, permanência, partido, povo). A ficha mostra o andamento. Cumprida vale +2,5 na próxima urna; quebrada, -3 (calibrar).
+- Exigências de voto subiram para compensar: PREF 56, SEN 72,5, GOV 81, PRES 70 (calibrar).
+- Lote 3 de cartas (40) integrado, com sete consequências restritas ao cargo de origem.
