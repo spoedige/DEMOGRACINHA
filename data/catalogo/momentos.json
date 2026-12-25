@@ -2197,6 +2197,449 @@
           ]
         }
       ]
+    },
+    {
+      "id": "retorno-da-vaga-cedida",
+      "titulo": "A conta da vaga cedida",
+      "texto": "O aliado para quem você cedeu a vaga no ciclo passado venceu e agora tem máquina na mão. Ele pergunta como prefere cobrar a parceria.",
+      "formato": "dilema",
+      "familia": "aliados",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "teste": [
+          {
+            "alvo": "personagem.tags",
+            "op": "contem",
+            "valor": "acordo:vaga-cedida"
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "cobrar-palanque",
+          "texto": "Cobrar palanque e voto na base",
+          "ganho": "Notoriedade e popularidade sobem forte",
+          "custo": "Encerra a dívida política",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.03
+            }
+          ],
+          "cacife": 4,
+          "segura": true
+        },
+        {
+          "id": "cobrar-diretorio",
+          "texto": "Exigir espaço no diretório e fundo",
+          "ganho": "Mais peso interno e caixa de campanha",
+          "custo": "Aumenta disputa no partido",
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.09
+            },
+            {
+              "alvo": "bolsos.fundoCampanha",
+              "delta": 4000000
+            }
+          ],
+          "cacife": 3
+        }
+      ]
+    },
+    {
+      "id": "cobranca-do-caixa-dois",
+      "titulo": "Vazamento de gastos por fora",
+      "texto": "Um jornal teve acesso a recibos paralelos ligados à sua estrutura de bastidor e deu 24 horas para resposta antes de publicar.",
+      "formato": "aposta",
+      "familia": "etica",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "teste": [
+          {
+            "alvo": "personagem.tags",
+            "op": "contem",
+            "valor": "dossie:usado"
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "blindar-bancada",
+          "texto": "Articular blindagem nos bastidores",
+          "ganho": "Pode abafar a reportagem",
+          "custo": "Risco de abrir CPI se vazar",
+          "risco": {
+            "chance": 0.5,
+            "bom": "A nota esfriou e o assunto morreu na redação",
+            "ruim": "A tentativa de abafar virou manchete principal",
+            "efeitosBom": [
+              {
+                "alvo": "relacoes.bancada",
+                "delta": 0.04
+              }
+            ],
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.04
+              },
+              {
+                "alvo": "relacoes.credibilidade",
+                "delta": -0.06
+              }
+            ],
+            "cacifeBom": 2,
+            "cacifeRuim": -4
+          },
+          "tagsRuim": [
+            "crise:caixa-dois-aberto"
+          ]
+        },
+        {
+          "id": "abrir-contas",
+          "texto": "Abrir as contas e devolver diferença",
+          "ganho": "Estanca o sangramento e protege imagem",
+          "custo": "Caixa cai R$ 25.000",
+          "efeitos": [
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": -2500000
+            },
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.05
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": -0.02
+            }
+          ],
+          "cacife": 1,
+          "segura": true
+        },
+        {
+          "id": "atacar-vazamento",
+          "texto": "Ir à imprensa atacar o vazamento",
+          "ganho": "Fala duro para sua base fiel",
+          "custo": "Rejeição sobe e pode virar CPI",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.03
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.03
+            }
+          ],
+          "tags": [
+            "crise:caixa-dois-aberto"
+          ],
+          "cacife": 0
+        }
+      ]
+    },
+    {
+      "id": "cpi-do-financiamento",
+      "titulo": "CPI do financiamento na mesa",
+      "texto": "A crise das contas escalou e a oposição colheu assinaturas para abrir uma comissão de investigação mirando seu grupo.",
+      "formato": "aposta",
+      "familia": "etica",
+      "peso": 4,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "teste": [
+          {
+            "alvo": "personagem.tags",
+            "op": "contem",
+            "valor": "crise:caixa-dois-aberto"
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "depor-ao-vivo",
+          "texto": "Depor ao vivo e virar o debate",
+          "ganho": "Se convencer, sai maior e ganha projeção",
+          "custo": "Se travar, desgaste severo",
+          "risco": {
+            "chance": 0.45,
+            "bom": "Seu depoimento viralizou e desmontou a acusação",
+            "ruim": "Cortes do depoimento dominaram o noticiário",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.estadual.notoriedade",
+                "delta": 0.04
+              },
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.03
+              }
+            ],
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.05
+              },
+              {
+                "alvo": "relacoes.credibilidade",
+                "delta": -0.08
+              }
+            ],
+            "cacifeBom": 6,
+            "cacifeRuim": -6
+          }
+        },
+        {
+          "id": "negociar-relatoria",
+          "texto": "Negociar relatoria amigável na bancada",
+          "ganho": "Relatório final arquiva seu nome",
+          "custo": "Cede espaço na bancada e caixa",
+          "efeitos": [
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": -2000000
+            },
+            {
+              "alvo": "relacoes.bancada",
+              "delta": -0.04
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.01
+            }
+          ],
+          "cacife": 2,
+          "segura": true
+        }
+      ]
+    },
+    {
+      "id": "convite-da-frente-ampla",
+      "titulo": "Frente de oposição busca cabeça",
+      "texto": "Sua postura firme contra o governo chamou atenção de lideranças estaduais que querem montar um palanque forte na próxima eleição.",
+      "formato": "dilema",
+      "familia": "coalizao",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "teste": [
+          {
+            "alvo": "personagem.tags",
+            "op": "contem",
+            "valor": "oposicao:dura"
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "liderar-frente",
+          "texto": "Assumir a linha de frente do bloco",
+          "ganho": "Salto de projeção estadual e nacional",
+          "custo": "Fecha portas no governo atual",
+          "efeitos": [
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.05
+            },
+            {
+              "alvo": "indicadores.estadual.popularidade",
+              "delta": 0.03
+            },
+            {
+              "alvo": "indicadores.nacional.notoriedade",
+              "delta": 0.03
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": -0.08
+            }
+          ],
+          "cacife": 5
+        },
+        {
+          "id": "negociar-apoio",
+          "texto": "Apoiar sem romper com o centro",
+          "ganho": "Ganha credibilidade e espaço interno",
+          "custo": "Menor visibilidade no palanque",
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.06
+            },
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.04
+            }
+          ],
+          "cacife": 2,
+          "segura": true
+        }
+      ]
+    },
+    {
+      "id": "vitrine-da-grande-entrega",
+      "titulo": "Entrega vira vitrine no estado",
+      "texto": "Um projeto com a sua marca ganhou destaque nos jornais e prefeitos de outras regiões estão pedindo o mesmo modelo.",
+      "formato": "prioridade",
+      "familia": "gestao",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "mandato": "qualquer",
+        "minCacife": 40
+      },
+      "opcoes": [
+        {
+          "id": "nacionalizar-pauta",
+          "texto": "Levar o modelo para Brasília e TV",
+          "ganho": "Abre caminho para Senado e Presidência",
+          "custo": "Saúde -5% pela agenda pesada",
+          "efeitos": [
+            {
+              "alvo": "indicadores.nacional.notoriedade",
+              "delta": 0.06
+            },
+            {
+              "alvo": "indicadores.nacional.popularidade",
+              "delta": 0.035
+            },
+            {
+              "alvo": "personagem.saude",
+              "delta": -0.05
+            }
+          ],
+          "cacife": 5
+        },
+        {
+          "id": "consolidar-estado",
+          "texto": "Rodar o estado apresentando a entrega",
+          "ganho": "Fortalece nome para Governo e Senado",
+          "custo": "Caixa -R$ 15.000",
+          "efeitos": [
+            {
+              "alvo": "indicadores.estadual.notoriedade",
+              "delta": 0.06
+            },
+            {
+              "alvo": "indicadores.estadual.popularidade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "bolsos.caixaPessoal",
+              "delta": -1500000
+            }
+          ],
+          "cacife": 4
+        },
+        {
+          "id": "dividir-bancada",
+          "texto": "Dividir o mérito com a bancada",
+          "ganho": "Blindagem interna e cúpula forte",
+          "custo": "Menor destaque individual",
+          "efeitos": [
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.08
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.06
+            }
+          ],
+          "cacife": 2
+        }
+      ]
+    },
+    {
+      "id": "revanche-do-adversario",
+      "titulo": "Contra-ataque do adversário",
+      "texto": "O rival atingido pelo seu dossiê de bastidor reagiu com uma ofensiva coordenada nas redes e na coluna política local.",
+      "formato": "dilema",
+      "familia": "imprensa",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno",
+        "teste": [
+          {
+            "alvo": "personagem.tags",
+            "op": "contem",
+            "valor": "dossie:usado"
+          }
+        ]
+      },
+      "opcoes": [
+        {
+          "id": "resposta-tecnica",
+          "texto": "Responder com dados e documentos oficiais",
+          "ganho": "Reduz rejeição e ganha respeito",
+          "custo": "Menos engajamento nas redes",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.05
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": -0.02
+            }
+          ],
+          "cacife": 2,
+          "segura": true
+        },
+        {
+          "id": "resposta-viral",
+          "texto": "Gravar vídeo duro rebatendo ponto a ponto",
+          "ganho": "Cresce notoriedade e mobiliza base",
+          "custo": "Polariza e sobe rejeição leve",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.025
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.015
+            }
+          ],
+          "cacife": 3
+        },
+        {
+          "id": "acordo-bastidor",
+          "texto": "Propor trégua reservada no diretório",
+          "ganho": "Esfria a crise sem desgaste público",
+          "custo": "Cede espaço interno ao rival",
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.04
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": -0.01
+            }
+          ],
+          "cacife": 1
+        }
+      ]
     }
   ]
 }

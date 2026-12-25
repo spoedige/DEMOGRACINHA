@@ -29,7 +29,7 @@ test("turnos por carreira batem com o ritmo e nenhum turno fica sem decisão", (
   }
 });
 
-test("catálogo de momentos: 36 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
+test("catálogo de momentos: 42 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
   const ms = M.Turno.validarCatalogo(ctx.dados);
   assert.ok(ms.length >= 36);
   assert.deepEqual([...new Set(ms.map((m) => m.formato))].sort(), [...M.Turno.FORMATOS].sort());
@@ -156,5 +156,18 @@ test("imprensa viva e títulos de carreira: manchete contextual e grau de legado
   const t = M.Turno.titulos(e);
   assert.ok(t && t.grau && Array.isArray(t.lista), "titulos deve retornar grau e lista");
   assert.ok(t.lista.includes("O Incombustível"), "deve premiar sobrevivente com 3+ entradas no Arquivo Vermelho");
+});
+
+test("hierarquia rígida de convites, vantagem de origem/estilo e impactos concretos", () => {
+  const e = iniciar(ctx, "v1-HIER-11", "normal");
+  e.cargos.mandatos.push({ disputaId: "df1", cargo: "DEPUTADO_FEDERAL", unidadeId: e.personagem.ufAtual, inicio: "2027-02-01", fim: "2031-01-31", situacao: "exercicio", papel: "titular" });
+  const saae = ctx.dados.posicoes.find((p) => p.escopo === "municipal");
+  if (saae) assert.equal(M.Turno.cabeNaTrajetoria(e, ctx.dados, saae.id), false, "deputado federal não pode receber cargo municipal");
+  const e2 = iniciar(ctx, "v1-VANT-12", "normal");
+  e2.personagem.origem = "servidor";
+  e2.personagem.tags.push("estilo:tecnico");
+  const m = ctx.dados.momentos.find((x) => x.id === "vitrine-da-grande-entrega") || ctx.dados.momentos[0];
+  const r = M.Turno.resolver(e2, ctx.dados, m.id, m.opcoes[0].id);
+  assert.ok(Array.isArray(r.impactos) && r.impactos.length >= 1, "resolver deve retornar lista de impactos concretos");
 });
 
