@@ -4538,9 +4538,31 @@ var Turno = (function () {
     var els = dados.momentos.filter(function (m) { return vale(e, dados, m, ponto); });
     return els.filter(function (m) { return !usado(e, m.id) || !els.some(function (x) { return x.formato === m.formato && !usado(e, x.id); }); }).sort(Comum.porId);
   }
+  var CLIMA_MOMENTO = {
+    "tragedia-climatica": "tragedia-climatica-historica",
+    "greve-geral": "greve-geral-nacional",
+    "operacao-anticorrupcao": "megaoperacao-lava-contratos",
+    "recessao-fiscal": "recessao-corte-orcamento",
+    "onda-digital": "onda-digital-corte-viral"
+  };
   function sortear(e, dados, ponto) {
     var els = elegiveis(e, dados, ponto);
     if (!els.length) return null;
+    if (ponto === "turno") {
+      // 1. Prioriza o momento de crise histórica ligado ao clima atual (se ainda inédito)
+      var cl = climaAtual(e), idClima = cl && CLIMA_MOMENTO[cl.id];
+      if (idClima) {
+        var mc = els.filter(function (m) { return m.id === idClima && !usado(e, m.id); })[0];
+        if (mc) return mc;
+      }
+      // 2. Prioriza momentos inéditos específicos do patamar atual (local/estadual/federal/planalto) antes dos antigos genéricos
+      var pt = patamar(e);
+      var doPatamar = els.filter(function (m) {
+        var cp = m.condicoes && m.condicoes.patamar;
+        return cp && !usado(e, m.id) && (Array.isArray(cp) ? cp.indexOf(pt) >= 0 : cp === pt);
+      });
+      if (doPatamar.length) els = doPatamar;
+    }
     var rng = RNG.criar(e.semente, "eventos", "momento", ponto, e.tempo.ano, e.tempo.janela);
     if (ponto === "cronica") { var u0 = RNG.decimal(rng); if (u0.valor >= PAR.probCronica) return null; rng = u0.rngStateNext; }
     var tot = els.reduce(function (a, m) { return a + (m.peso || 1); }, 0), alvo = RNG.decimal(rng).valor * tot;
@@ -5192,18 +5214,22 @@ var Turno = (function () {
   }
   // ---------- Jogadas de Cacife (Bastidor ativo, limpo e sujo / trilha do vilão) ----------
   function jogadasBastidor(e, dados) {
-    var ja = !livre(e, "mx-bastidor"), c = cacife(e).total, al = alinhamento(e, dados)[escopo(e)], p = e.personagem;
+    var ja = !livre(e, "mx-bastidor"), c = cacife(e).total, al = alinhamento(e, dados)[escopo(e)], p = e.personagem, pt = patamar(e);
     var out = [];
-    out.push({ id: "pressionar-direcao", titulo: "Pressionar a direção do partido", ganho: "Mais peso interno e reforço de fundo na próxima campanha",
+    var tDir = pt === "planalto" ? "Enquadrar a base aliada no Congresso" : pt === "federal" ? "Articular emendas no Colégio de Líderes" : pt === "estadual" ? "Pressionar a executiva estadual" : "Pressionar o diretório municipal";
+    var tApad = pt === "planalto" ? "Apadrinhar candidato a governador" : pt === "federal" ? "Fazer dobradinha com prefeitos do estado" : pt === "estadual" ? "Alinhar prefeitos e lideranças do interior" : "Apadrinhar aliado local (fazer nome)";
+    var tOpos = pt === "federal" || pt === "planalto" ? "Ofensiva nacional contra o bloco rival" : pt === "estadual" ? "Subir o tom contra o Palácio estadual" : "Ofensiva de oposição contra a prefeitura";
+    var tCoal = pt === "planalto" ? "Abrir espaço na Esplanada para o centro" : pt === "federal" ? "Negociar espaço na Esplanada" : pt === "estadual" ? "Pleitear secretaria na coalizão estadual" : "Pleitear espaço na coalizão municipal";
+    out.push({ id: "pressionar-direcao", titulo: tDir, ganho: "Mais peso interno e reforço de fundo na próxima campanha",
       custo: "Saúde -4%", disponivel: !ja && c >= 15, motivo: ja ? "Já fez uma jogada de bastidor neste ciclo." : "Exige Cacife 15." });
-    out.push({ id: "apadrinhar-aliado", titulo: "Apadrinhar aliado (fazer nome)", ganho: "Fortalece seu grupo político, base local e Cacife",
+    out.push({ id: "apadrinhar-aliado", titulo: tApad, ganho: "Fortalece seu grupo político, base e Cacife",
       custo: "Caixa R$ 10.000 e Saúde -4%", disponivel: !ja && c >= 25 && e.bolsos.caixaPessoal >= 1000000,
       motivo: ja ? "Já usado neste ciclo." : c < 25 ? "Exige Cacife 25." : "Exige R$ 10.000 em caixa." });
     if (al === "oposicao") {
-      out.push({ id: "ataque-oposicao", titulo: "Ofensiva de oposição contra o governo", ganho: "Cresce conhecimento e apoio surfando desgaste do governo",
+      out.push({ id: "ataque-oposicao", titulo: tOpos, ganho: "Cresce conhecimento e apoio surfando desgaste rival",
         custo: "Relação com Executivo cai e rejeição sobe leve", disponivel: !ja && c >= 15, motivo: ja ? "Já usado neste ciclo." : "Exige Cacife 15." });
     } else {
-      out.push({ id: "pleitear-coalizao", titulo: "Pleitear espaço na coalizão", ganho: "Aproxima você de secretarias/cargos e soma entregas",
+      out.push({ id: "pleitear-coalizao", titulo: tCoal, ganho: "Aproxima você de cargos de topo e soma entregas",
         custo: "Saúde -3%", disponivel: !ja && c >= 28, motivo: ja ? "Já usado neste ciclo." : "Exige Cacife 28." });
     }
     out.push({ id: "caixa-dois-bastidor", titulo: "Caixa 2 e esquema de bastidor (arriscado)", ganho: "+R$ 80.000 em caixa rápido e reforço de base local",
@@ -6470,7 +6496,8 @@ function nvTrofeus(e) {
 }
 function nvFrase(e, h) {
   var de = h.ano, ate = h.ano + h.anos, dentro = function (x) { return x.ano >= de && x.ano < ate; }, l = [];
-  e.historico.filter(function (x) { return dentro(x) && x.tipo === "eleicao" && x.votos !== null && x.votos !== undefined; }).forEach(function (x) {
+  var ultEl = e.historico.filter(function (x) { return dentro(x) && x.tipo === "eleicao" && x.votos !== null && x.votos !== undefined && e.tempo.ano - x.ano <= 2; }).slice(-1);
+  ultEl.forEach(function (x) {
     var c = nvCargo(x.cargo).toLowerCase();
     l.push(x.papel === "vice" ? (x.personagemEleito ? "Eleito vice na chapa para " + c : "Chapa derrotada para " + c) : x.personagemEleito ? "Eleito " + c + " com " + inteiro(x.votos) + " votos" : "Não eleito para " + c + " (" + x.posicao + (x.proporcional ? "º mais votado)" : "º lugar)"));
   });
@@ -6892,14 +6919,20 @@ var ACOES = {
   // D93: tela nova
   "nv-escolher": nvEscolher,
   "nv-seguir": function () { var s = nv(); s.resultado = null; carimbo("Governando...", function () { try { nvSeguir(); } catch (x) { app.erro = x.message; } render(true); }, "NOVO TURNO"); },
-  "nv-apuracao-ok": function () { nv().apuracao = null; render(true); },
+  "nv-apuracao-ok": function () {
+    var s = nv(); s.apuracao = null;
+    if (s.pausa && s.pausa.tipo === "fimTurno") {
+      try { nvSeguir(); } catch (x) { app.erro = x.message; }
+    }
+    render(true);
+  },
   "nv-gaveta": function () { var s = nv(); s.gaveta = !s.gaveta; render(false); var b = document.querySelector("[data-acao=nv-gaveta]"); if (b) b.focus(); },
-  "nv-troca": function () { var s = nv(); s.gaveta = false; s.dom = null; s.bast = false; carimbo("Consultando os partidos...", function () { nvAbrirTroca(); render(true); }, "MUDAR DE PARTIDO"); },
+  "nv-troca": function () { var s = nv(); s.gaveta = false; s.dom = null; s.bast = false; s.rel = false; carimbo("Consultando os partidos...", function () { nvAbrirTroca(); render(true); }, "MUDAR DE PARTIDO"); },
   "nv-troca-sel": function (b) { nv().troca.sel = b.dataset.v; render(true); },
   "nv-troca-voltar": function () { nv().troca.sel = null; render(true); },
   "nv-troca-fechar": function () { nv().troca = null; render(true); },
   "nv-troca-ok": function () { var s = nv(); s.dec.trocaPartido = s.troca.sel; s.resultado = "Troca marcada: a filiação ao " + partido(s.troca.sel).sigla + " vale ao seguir."; s.troca = null; render(true); },
-  "nv-dom": function () { var s = nv(); s.gaveta = false; s.troca = null; s.bast = false; s.dom = { sel: null }; render(true); },
+  "nv-dom": function () { var s = nv(); s.gaveta = false; s.troca = null; s.bast = false; s.rel = false; s.dom = { sel: null }; render(true); },
   "nv-dom-sel": function (b) { nv().dom.sel = b.dataset.v; render(true); },
   "nv-dom-voltar": function () { nv().dom.sel = null; render(true); },
   "nv-dom-fechar": function () { nv().dom = null; render(true); },
