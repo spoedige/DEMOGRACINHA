@@ -67,3 +67,16 @@ test("voltar à capa no meio de uma animação não gera erro", { skip: !chromiu
     }
   } finally { await nav.close(); }
 });
+test("na Netlify, o rodapé fica livre para o selo e nenhum botão fica embaixo dele", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), html = require("fs").readFileSync(path.join(__dirname, "..", "..", "public", "index.html"), "utf8");
+  try {
+    for (const [w, h] of [[360, 640], [393, 703]]) {
+      const pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+      await pg.route("**/*", (r) => r.request().url().endsWith(".app/") ? r.fulfill({ contentType: "text/html", body: html }) : r.abort());
+      await pg.goto("https://demogracinha.netlify.app/"); const base = () => pg.evaluate(() => Math.max(...[...document.querySelectorAll("button")].map((b) => b.getBoundingClientRect()).filter((q) => q.width && q.top < innerHeight).map((q) => Math.min(q.bottom, document.getElementById("app").getBoundingClientRect().bottom))));
+      const ver = async () => assert.ok(await base() <= h - 56, "botão sob o selo");
+      await ver(); await pg.click("[data-a=nova]"); await ver(); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(2)"); await ver(); if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + w + "a.png" });
+      await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); await ver(); if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + w + "b.png" }); await pg.close();
+    }
+  } finally { await nav.close(); }
+});

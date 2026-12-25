@@ -128,6 +128,8 @@ input { font: inherit; font-size: 16px; color: var(--tx); background: var(--c2);
 @media (max-height: 640px) { .pn { height: 304px; } .pn .tx { height: 60px; font-size: 14px; } .topo { height: 76px; } }
 @media (min-height: 860px) { .pn { height: 344px; } }
 @media (min-width: 520px) { body { display: grid; place-items: center; } #app { width: 420px; height: min(100dvh, 860px); border-radius: 28px; box-shadow: 0 30px 80px #000; } }
+/* Faixa livre para o selo que a Netlify põe no canto da página (plano gratuito). */
+@media (max-width: 519px) { .selo #app { height: calc(100dvh - 58px); } }
 @media (prefers-reduced-motion: reduce) { .jan { animation: none !important; } *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 @media (min-height: 760px) { .org button { height: 88px; } .org .ic { font-size: 30px; } .tela:not(.capa):not(.urnaT) { gap: 16px; } }
 .ops:not(.tres) .op:not(.dest) .ro { font-size: 17.5px; flex: 1; padding: 0 4px; } .ops.tres .op:not(.dest) .ro { font-size: 14px; flex: 1; min-height: 0; }
@@ -845,6 +847,7 @@ var Motor = (function () {
   app.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b && !b.disabled) AC[b.dataset.a](b.dataset.v, b); });
   app.addEventListener("input", function (e) { if (e.target.id !== "cid") return; var q = semAcento(e.target.value), s = document.getElementById("sug"); if (q.length < 2 || !cidades) { s.innerHTML = ""; return; } var l = cidades.filter(function (m) { return semAcento(m.nome).indexOf(q) === 0; }).sort(function (a, b) { return b.eleitorado - a.eleitorado; }).slice(0, 5); s.innerHTML = l.length ? '<div class="sug">' + l.map(function (m) { return '<button data-a="cid" data-v="' + m.id + '"><span>' + esc(m.nome) + " (" + m.uf + ")</span><small>" + curto(m.eleitorado) + " eleitores</small></button>"; }).join("") + "</div>" : ""; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && gaveta) fecharGaveta(); });
+  if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("selo");
   window.addEventListener("resize", rolar);
   window.__jogo = { estado: function () { return S; }, por: function (s) { S = s; montar(); }, conteudo: C };
   capa();
