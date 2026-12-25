@@ -67,3 +67,13 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - **Criação** pede o estado e depois a cidade, e guarda nome, origem e lugar para a próxima carreira.
 - **Legado** virou um cartão em imagem com cargos, eleições, feitos, manchete, conquistas e sonho. O mesmo cartão é compartilhado.
 - As tabelas de calibração acima são anteriores a esta mudança. Medição nova, 250 carreiras por perfil: ao acaso, prefeitura 78%, estadual 40%, federal 40%, Senado 19%, governo 9%, Presidência 4%; buscando a melhor chance, 93%, 39%, 59%, 29%, 15% e 2%.
+
+## Profissões, rivais, raras e golpe (terceiro teste do autor)
+- **Profissões.** Antes só mudavam os números do primeiro dia, que sumiam em poucos anos. Agora são 16, cada uma com dom que rende todo ciclo, bônus de voto em certos cargos, convites da área, duas jogadas próprias e duas cartas exclusivas garantidas. O id `comunicador` virou Influencer.
+- **Sonho.** Saiu. Valia só 15 pontos no fim. Três dos objetivos viraram conquistas silenciosas.
+- **Rivais.** Um por esfera (cidade, estado, país). Disputa majoritária enfrenta o rival em menos da metade das vezes, e quem perde duas vezes ou envelhece sai de cena.
+- **Jogadas de fama.** Eram uma por fama, oferecida a cada ciclo se não fosse usada. São três por fama, com intervalo de três ciclos e no máximo duas ofertas cada. O eixo técnico anda mais devagar: a fama de Técnico caía em dois terços das carreiras.
+- **Convite de partido.** Cacife baixo ou legenda pequena atrai partido maior e próximo, com carta de anuência, sem perda de base nem de mandato (Constituição, art. 17, § 6º).
+- **Cartas raras** (`tipo=rara`), com a linha "Aconteceu". Fontes em `docs/fontes-raras.md`.
+- **Golpe.** Presidente pode receber uma minuta. Assinar dá certo em menos de 40% das vezes. O regime tem baralho próprio, cai mais fácil a cada ano e o legado é sempre "Placa arrancada".
+- Exigência de voto recalibrada por causa dos dons (calibrar).

@@ -1,0 +1,111 @@
+# Cartas raras (tipo=rara): inspiradas em episódios reais da política nacional, sem citar pessoas.
+# A linha "* " é o fato real, mostrado depois da escolha. Fontes em docs/fontes-raras.md.
+
+@r-malas onde=les,lfe,sen,nfe,est,bas tipo=rara ic=mala
+Apartamento emprestado | Um amigo pede para guardar umas caixas no seu apartamento vazio. São muitas. Pesam como papel.
+- Emprestar a chave :: cx+20 risco+26 hon-3 :: Vizinho de {nome} estranha a mudança sem móveis
+- Dizer que alugou :: hon+1 base-3 :: Caixas acham outro apartamento
+- Abrir uma caixa :: hon+2 nome+9 risco-4 base-9 opo+4 :: {nome} abre a caixa, fecha a caixa e liga para a polícia
+* Em 2017, a Polícia Federal achou cerca de R$ 51 milhões em caixas e malas num apartamento de Salvador.
+
+@r-cueca onde=lfe,sen,les,ees,nes tipo=rara ic=lupa
+Seis da manhã | A campainha toca. É a polícia. Há dinheiro vivo na sua gaveta e pouco tempo para pensar.
+- Deixar na gaveta :: risco+8 hon+1 nome+3 :: Dinheiro de {nome} estava onde dinheiro costuma estar
+- Esconder na roupa :: 12% risco+4 cx+3 :: Polícia não acha nada e {nome} não se senta // pop-20 risco+24 nome+16 opo+10 +investigado :: Revista encontra o que {nome} escondeu, e onde
+* Em 2020, uma operação da Polícia Federal achou dinheiro na cueca de um senador.
+
+@r-cadeira onde=emu,ees,lfe,lmu,fora,bas tipo=rara ic=tv
+Debate ao vivo | {rival} repete a provocação pela terceira vez. Ao seu lado, uma cadeira. Leve.
+- Usar a cadeira :: nome+22 pop-9 com+3 sau-3 base+4 >r-parafuso@1:100 :: {nome} encerra o debate com mobília
+- Respirar fundo :: com-1 pop+5 hon+1 :: {nome} bebe água por onze segundos e vence o bloco
+- Sentar nela :: pop+7 nome+6 opo-4 :: {nome} senta, cruza as pernas e pede a tréplica
+* Em 2024, um candidato a prefeito de São Paulo acertou outro com uma cadeira, ao vivo na TV.
+
+@r-parafuso onde=tod so ic=tv
+Móveis parafusados | A TV convidou você de volta. As cadeiras agora estão presas ao chão. Todas viradas para você.
+- Levar um banquinho :: pop+8 nome+6 :: Banquinho de {nome} rouba a cena
+- Debater em pé :: tec+1 pop+3 :: {nome} fala de saneamento e ninguém filma
+
+@r-voto-familia onde=lfe tipo=rara ic=microfone
+Dez segundos de fama | Votação histórica, TV ligada. Cada um tem dez segundos no microfone antes do voto.
+- Dedicar à família :: pop+6 fa+1 nome+7 :: {nome} vota por {filho}, pela tia e pelo cachorro
+- Falar do assunto :: tec+2 hon+1 nome+2 :: {nome} cita o processo e confunde o plenário
+- Só dizer o voto :: hon+1 base+4 :: Voto de {nome} dura um segundo e bate recorde
+* Em 17 de abril de 2016, a Câmara autorizou um impeachment por 367 a 137. A votação passou ao vivo na TV.
+
+@r-caminhoes onde=efe,ees,nfe,nes tipo=rara ic=carro
+Tanque vazio | Caminhões parados há cinco dias. Acabou a gasolina, a alface e a paciência.
+- Baixar o diesel :: cx-15 pop+8 base+4 :: Diesel cai, frete ganha tabela e a conta chega em junho
+- Mandar liberar a pista :: com~48 com+1 pop+7 base+5 :: Pista abre e a alface volta // pop-14 opo+9 :: Caminhões param do outro lado
+- Esperar cansarem :: pop-10 opo+5 cx+2 :: Fila do posto vira ponto de encontro
+* A greve dos caminhoneiros de maio de 2018 durou cerca de dez dias e deixou postos sem combustível.
+
+@r-ema onde=efe tipo=rara ic=estrela
+A ema do palácio | Uma ema do jardim encara você. Há fotógrafos, um punhado de ração e nenhum assessor.
+- Oferecer a ração :: 50% pop+9 nome+8 :: Ema aceita {nome} no palácio // sau-4 nome+14 pop+3 :: Ema bica {nome} e vence o noticiário
+- Recuar devagar :: pop-2 sau+2 :: Ema mantém o controle do jardim
+* Em julho de 2020, um presidente foi bicado por uma ema no jardim do Palácio da Alvorada.
+
+@r-et onde=les,lfe,sen,ees,fora,bas tipo=rara ic=foguete
+Sinal para o céu | Apoiadores apontam a luz do celular para o alto e pedem ajuda de outro planeta. Cantam seu nome.
+- Acender o celular :: base+10 nome+10 pop-9 hon-1 :: {nome} faz contato, e só com a imprensa
+- Pedir que voltem para casa :: hon+1 pop+6 base-7 :: Apoiadores de {nome} descem do planeta
+- Mandar água e lanche :: base+4 pop+2 cx-3 :: Lanche chega antes da nave
+* Em 2022, um grupo em Porto Alegre pôs celulares acesos na cabeça para pedir ajuda a extraterrestres.
+
+@r-empate onde=lmu,emu,bas,nmu,fora tipo=rara ic=voto
+Empate exato | Na cidade vizinha, dois candidatos empataram voto por voto. Seu aliado é três anos mais novo.
+- Conferir as certidões :: tec+1 hon+1 base-3 :: Certidão de nascimento decide a eleição
+- Pedir recontagem :: opo+4 base+6 risco+3 :: Recontagem empata de novo e todo mundo vai almoçar
+* Em Inhaúma (MG), em 2024, dois candidatos tiveram 2.434 votos cada. A lei deu a prefeitura ao mais velho.
+
+@r-secreto onde=lfe,sen tipo=rara ic=cadeado
+Emenda sem nome | O relator oferece dinheiro para sua base. Só pede que ninguém saiba quem indicou.
+- Aceitar o silêncio :: base+14 obra+2 hon-2 risco+12 :: Trator chega sem remetente à base de {nome}
+- Pedir o nome na emenda :: hon+3 base-7 im+1 nome+4 :: {nome} assina a emenda e assusta a comissão
+* Em dezembro de 2022, o Supremo julgou inconstitucional o chamado orçamento secreto, por 6 votos a 5.
+
+@r-joias onde=efe,nfe,ees,vic tipo=rara ic=estrela
+Presente de Estado | Um governo estrangeiro manda diamantes. A caixa veio na mochila de um assessor.
+- Declarar na alfândega :: hon+2 pop+4 :: Diamantes entram pela porta da frente e saem do quarto
+- Mandar buscar por ofício :: 25% cx+16 hon-3 risco+12 :: Caixa some do inventário // risco+22 pop-10 im-2 +investigado :: Alfândega devolve o ofício com um carimbo
+* Em 2021, a Receita reteve em Guarulhos joias de diamante trazidas na mochila de um assessor de ministro.
+
+@r-termo onde=efe,ees,emu tipo=rara ic=telefone
+Termo de posse | Um aliado encrencado precisa de um cargo com foro, hoje. Você está ao telefone. Há um clique na linha.
+- Mandar o termo por portador :: base+9 risco+14 hon-2 pop-9 nome+7 :: Ligação de {nome} toca na TV à noite
+- Desligar e pensar :: hon+1 base-5 :: Aliado espera um termo que não vem
+* Em março de 2016, uma ligação sobre um termo de posse foi divulgada horas depois da conversa.
+
+@r-aposentados onde=nfe,est,lfe,sen tipo=rara ic=caixa
+Desconto miúdo | Milhares de aposentados pagam uma mensalidade que nunca pediram. A associação é de um amigo.
+- Suspender tudo :: hon+2 pop+11 base-8 opo+4 :: Aposentados recebem de volta e {nome} perde o amigo
+- Pedir um estudo :: base+5 risco+13 hon-1 :: Estudo de {nome} estuda até o ano seguinte
+* Em 2025, uma operação federal investigou descontos não autorizados em aposentadorias do INSS.
+
+@r-leite onde=nfe,efe,est,nes,nmu tipo=rara ic=caixa
+Leite condensado | A lista de compras vazou. O país só leu uma linha: a do leite condensado.
+- Explicar item por item :: tec~50 tec+1 pop+5 opo-4 :: Explicação de {nome} adoça a crise // pop-7 nome+5 :: Explicação de {nome} vira receita de pudim
+- Cancelar a compra :: pop+5 base-4 :: Quartel faz pudim de memória
+* Em 2021, viralizou o gasto federal de cerca de R$ 15 milhões com leite condensado, quase todo da Defesa.
+
+@r-para-brisa onde=lfe,les,ees,fora,bas,lmu tipo=rara ic=carro
+No para-brisa | Seu apoiador se agarrou à frente de um caminhão em movimento. O vídeo já tem fantasia de carnaval.
+- Convidar para o palanque :: nome+9 pop+3 hon-1 base+4 :: Apoiador de {nome} sobe ao palanque pela frente
+- Ligar para saber dele :: hon+1 base+5 pop+2 :: Apoiador passa bem e pede desculpa ao caminhão
+* Em 2022, um manifestante viajou agarrado à frente de um caminhão em Pernambuco e virou meme.
+
+@r-dentadura onde=lmu,emu,fora,bas,nmu tipo=rara ic=saude
+Discurso sem dentes | No auge do comício, sua ponte dentária voa e cai na primeira fila. O microfone segue aberto.
+- Terminar o discurso :: pop+13 nome+9 sau-2 :: {nome} promete asfalto sem as consoantes
+- Descer para buscar :: base+5 pop+4 :: Primeira fila devolve o dente e pede emprego
+
+@r-papagaio onde=tod tipo=rara ic=megafone
+O papagaio da sede | O papagaio do comitê aprendeu a frase que você só diz ao telefone, com a porta fechada.
+- Ensinar outra frase :: 40% risco-6 pop+6 :: Papagaio agora pede voto // risco+8 nome+6 opo+4 :: Papagaio aprende a nova e emenda na antiga
+- Doar a {rival} :: opo-6 risco+9 nome+4 :: {rival} ganha um papagaio muito bem informado
+
+@r-numero-errado onde=tod tipo=rara ic=telefone
+Mensagem no grupo errado | Você mandou "esse povo não larga do meu pé" no grupo do povo.
+- Dizer que era sobre o time :: pop~50 pop+6 :: {nome} culpa a zaga e convence // pop-9 nome+5 :: Povo de {nome} larga do pé
+- Assumir a mensagem :: hon+2 pop+3 nome+5 :: {nome} pede desculpas e um pouco de espaço

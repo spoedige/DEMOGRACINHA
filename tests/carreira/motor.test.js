@@ -5,7 +5,7 @@ const bloco = (id) => html.match(new RegExp('<script id="' + id + '"[^>]*>([\\s\
 const M = vm.runInNewContext(bloco("motor") + ";Motor"), C = JSON.parse(bloco("conteudo"));
 const FORCA = Object.fromEntries(C.partidos.map((p, i) => [p.id, [0.04, 0.03, 0.025, 0.025, 0.02][i % 5]]));
 function nova(i, extra) {
-  return M.criar(Object.assign({ semente: "teste-" + i, nome: "Fulana Teste", genero: i % 2 ? "f" : "m", origem: C.origens[i % 10][0], uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: [8000, 30000, 120000, 600000, 9000000][i % 5] }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } }, extra), C);
+  return M.criar(Object.assign({ semente: "teste-" + i, nome: "Fulana Teste", genero: i % 2 ? "f" : "m", origem: C.origens[i % C.origens.length].id, uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: [8000, 30000, 120000, 600000, 9000000][i % 5] }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } }, extra), C);
 }
 const lances = (i) => { let h = i * 7919 + 13; return (n) => { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) % n; }; };
 function jogar(i, ver, extra) {
@@ -63,4 +63,30 @@ test("ninguém recebe oferta de degrau abaixo: prefeito não volta a vereador", 
 test("prefeito e vereador recebem a Assembleia como próximo degrau em eleição geral", () => {
   let n = 0, com = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => { if (S.tela.t === "destino" && !S.tela.mun && !S.tela.ineleg && ["VER", "PREF"].includes(S.cargo.id) && M.topoEleito(S) === S.cargo.id) { n++; if (S.tela.ops.some((o) => o.id === "EST")) com++; } });
   assert.ok(n > 60 && com / n > 0.8, com + " de " + n);
+});
+test("rivais: cada esfera tem o seu e ninguém atravessa a carreira inteira", () => {
+  let maj = 0, mesmo = 0; for (let i = 0; i < 160; i++) { const n = {}; let k = 0; jogar(i, (S) => { if (S.tela.t === "apuracao" && !S.tela.prop) { const a = S.tela.cands[1].n; n[a] = (n[a] || 0) + 1; k++; } }); if (k >= 4) { maj++; if (Math.max(...Object.values(n)) > k * 0.6) mesmo++; } }
+  assert.ok(maj > 40 && mesmo / maj < 0.15, mesmo + " de " + maj);
+});
+test("jogada de fama ou profissão nunca é oferecida mais de duas vezes na carreira", () => {
+  for (let i = 0; i < 160; i++) { const n = {}; let ant = null; jogar(i, (S) => { const o = S.tela.t === "evento" && S.tela.id !== ant ? S.tela.ops.find((x) => typeof x === "string") : null; ant = S.tela.t === "evento" ? S.tela.id : null; if (o) { n[o] = (n[o] || 0) + 1; assert.ok(n[o] <= 2, o); } }); }
+});
+test("convite de partido não tira mandato nem base", () => {
+  let n = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => { if (S.tela.t !== "convP" || S.tela.ops[0].k !== "partido") return; n++; const D = M.agir(S, { i: 0 }, C).S; assert.equal(D.cargo.id, S.cargo.id); assert.ok(D.st.base >= S.st.base && D.st.pop >= S.st.pop); assert.notEqual(D.partido, S.partido); });
+  assert.ok(n > 60, n);
+});
+test("toda profissão tem duas cartas próprias na carreira e muda o resultado", () => {
+  const cx = {}; for (let i = 0; i < 320; i++) { const S = jogar(i), o = S.origem; if (S.linha.length >= 9 && !S.marcas.golpista) assert.equal(C.cartas.filter((c) => c.k === "orig" && S.vistos[c.id] !== undefined).length, 2, o); (cx[o] = cx[o] || []).push(S.vit); }
+  assert.equal(Object.keys(cx).length, 16);
+});
+test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () => {
+  let ok = 0, n = 0; const fins = {};
+  for (let i = 0; i < 400; i++) {
+    let S = M.agir(nova(i), { t: "partido", id: C.partidos[i % 29].id }, C).S; const r = lances(i);
+    S.cargo = { id: "PRES", ini: 2027, fim: 2030, man: 1 }; S.max = 9; S.linha[0].cargo = "PRES"; S.tela = { t: "evento", id: "g-minuta", k: "golpe", ops: [0, 1, 2] };
+    S = M.agir(S, { i: 2 }, C).S; n++; if (S.cargo.id !== "regime") { assert.ok(S.ineleg > 2050 && S.marcas.reu); continue; } ok++; let g = 0;
+    while (S.tela.t !== "fim") { assert.ok(g++ < 600); S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; if (S.cargo.id === "regime" && S.tela.t === "destino") assert.ok(S.tela.regime); }
+    assert.equal(S.tela.grau, "Placa arrancada"); fins[S.tela.motivo] = 1;
+  }
+  assert.ok(ok > 10 && ok / n < 0.4, ok + " de " + n);
 });

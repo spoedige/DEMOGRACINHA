@@ -9,12 +9,12 @@ Fonte: `data/catalogo/carreira/*.txt`. Depois de editar, `node tools/carreira.js
 
 ## Formato
 ```
-@id onde=lmu,les ic=onibus [tipo=opo|jus] [se=condição] [so]
+@id onde=lmu,les ic=onibus [tipo=opo|jus|orig|rara|golpe] [se=condição] [so]
 Título | Situação em até 135 letras
 - Rótulo :: pop+6 cx-4 >semente@2:60 :: Manchete do dia seguinte
 - Aposta :: 45% pop+9 :: Deu certo // opo+6 risco+4 :: Deu errado
 ```
-`onde` é obrigatório e aceita: fora bas lmu emu nmu les ees nes lfe sen efe nfe est vic, ou os grupos leg exe nom man tod. `so` marca carta que só aparece como consequência. Limites: título 40, texto 135, rótulo 30, manchete 92.
+`onde` é obrigatório e aceita: fora bas lmu emu nmu les ees nes lfe sen efe nfe est vic, ou os grupos leg exe nom man tod. `tipo=orig` exige `se=origem:id` e é a carta exclusiva da profissão. `tipo=rara` é o achado: aceita uma última linha `* fato real` (até 130 letras), sem nome de pessoa ou partido e com fonte em `docs/fontes-raras.md`. O contexto `dit` é só do regime. `so` marca carta que só aparece como consequência. Limites: título 40, texto 135, rótulo 30, manchete 92.
 
 ## Antes de escrever
 1. Quem ocupa esse cargo pode tomar essa decisão? Vereador fiscaliza e vota. Prefeito executa. Presidente de estatal não vota projeto. Se a dúvida existe, a carta está no cargo errado.

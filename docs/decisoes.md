@@ -642,3 +642,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 8. Escada de cargos explícita, sem oferta de descida, e limite de dois mandatos seguidos no Executivo mesmo com renúncia.
 9. Legado em cartão de imagem. Nome, origem e cidade ficam guardados no navegador entre carreiras.
 10. Redação de cartas pode ser encomendada a outra ferramenta conforme `docs/BRIEFING-CARTAS.md`; motor, tela e testes não.
+11. Profissão de origem pesa a carreira inteira (dom, voto, convites, jogadas e cartas próprias). Tela de sonho retirada.
+12. Cartas raras podem se inspirar em fato real da política, sem nome de pessoa ou partido, com fonte em `docs/fontes-raras.md`. Complementa a D93.
+13. Golpe de Estado é possível e quase sempre custa a carreira. Nunca rende legado positivo.

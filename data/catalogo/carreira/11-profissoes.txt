@@ -1,0 +1,163 @@
+# Cartas exclusivas da profissão de origem. Duas por origem, garantidas pelo roteiro (tipo=orig).
+
+@p-prof-aluno onde=tod tipo=orig se=origem:professor ic=escola
+Ex-aluno na porta | O ex-aluno que você reprovou duas vezes hoje fiscaliza contratos. Ele lembra de você.
+- Pedir desculpas pela nota :: base+5 hon+1 risco-5 :: Ex-aluno perdoa, mas pede revisão da prova de 2009
+- Manter a nota :: hon+1 tec+1 nome+4 opo+3 :: {nome} mantém o 4,5 e a coerência
+
+@p-prof-greve onde=tod tipo=orig se=origem:professor ic=megafone
+Greve da sua categoria | Seus antigos colegas pararam. Eles esperam ver você do lado de cá do portão.
+- Ir à assembleia :: pop+7 base+4 cx-4 opo+4 :: {nome} fala por três minutos e é aplaudido por doze
+- Pedir a volta às aulas :: base+6 pop-7 tec+1 :: Colegas de {nome} viram as costas em coro
+
+@p-emp-licita onde=tod tipo=orig se=origem:empresario ic=caixa
+Sua firma ganhou | A empresa da sua família venceu uma compra pública. Dentro da lei, dizem. Por um centavo.
+- Desistir do contrato :: cx-9 hon+2 pop+4 :: Família de {nome} almoça em silêncio
+- Assumir o contrato :: cx+14 risco+12 hon-1 im-1 :: Firma da família entrega no prazo e no noticiário
+
+@p-emp-demissao onde=tod tipo=orig se=origem:empresario ic=mala
+Corte na fábrica | Seu sócio quer demitir quarenta. O sobrenome no portão ainda é o seu.
+- Bancar os salários :: cx-12 pop+9 base+2 :: Quarenta famílias jantam e {nome} vende a caminhonete
+- Deixar o sócio decidir :: cx+7 pop-8 opo+4 :: Portão com o nome de {nome} fecha às seis da manhã
+
+@p-agr-seca onde=tod tipo=orig se=origem:agricultor ic=agua
+Poço no seu sítio | Só o seu poço ainda dá água. A fila de baldes começa às quatro da manhã.
+- Abrir a porteira :: pop+10 base+4 sau-3 :: Poço de {nome} abastece a vizinhança e a conversa
+- Cobrar o custo da bomba :: cx+6 pop-7 opo+3 :: Balde no sítio de {nome} tem preço e recibo
+
+@p-agr-terra onde=tod tipo=orig se=origem:agricultor ic=trator
+Cerca que anda | O vizinho moveu a cerca doze metros durante a noite. Ele também é seu maior cabo eleitoral.
+- Medir com ele, na trena :: 55% base+8 hon+1 :: Trena resolve e sai café // base-7 opo+3 :: Trena arrebenta e a amizade também
+- Deixar os doze metros :: base+5 cx-4 :: {nome} perde doze metros e ganha o distrito
+
+@p-med-plantao onde=tod tipo=orig se=origem:medico ic=saude
+Plantão sem médico | Domingo, onze da noite. O pronto-socorro está sem ninguém e alguém tem o seu telefone.
+- Vestir o jaleco :: pop+11 sau-6 nome+4 :: {nome} atende até as sete e esquece o discurso
+- Achar um substituto :: tec+1 base+4 pop+1 :: Substituto chega em quarenta minutos
+
+@p-med-atestado onde=tod tipo=orig se=origem:medico ic=documento
+Atestado amigo | Um aliado precisa de um atestado de ontem para uma falta de anteontem.
+- Assinar :: base+9 risco+12 hon-2 :: Aliado de {nome} tem virose retroativa
+- Negar :: hon+2 base-5 :: Aliado sara na hora
+
+@p-adv-causa onde=tod tipo=orig se=origem:advogado ic=balanca
+Causa perdida | Uma viúva quer processar a concessionária de luz. Ninguém pegou o caso. Você já leu os autos.
+- Assumir de graça :: tec~52 pop+10 nome+6 hon+1 :: Viúva ganha e emoldura a sentença // pop+2 sau-3 cx-3 :: Causa vai para a terceira instância
+- Indicar um colega :: base+4 cx+3 :: Colega de {nome} manda flores e a fatura
+
+@p-adv-brecha onde=tod tipo=orig se=origem:advogado ic=lupa
+A vírgula | Você achou uma vírgula que derruba a acusação contra um aliado. Ele fez o que dizem que fez.
+- Usar a vírgula :: base+10 part+5 hon-2 risco-4 :: Vírgula absolve aliado de {nome}
+- Fechar o processo :: hon+2 base-6 :: {nome} acha a vírgula e perde o aliado
+
+@p-lid-creche onde=tod tipo=orig se=origem:lideranca ic=familia
+Mutirão de sábado | O muro da creche caiu. O bairro tem cimento, gente e ninguém para organizar.
+- Pegar a colher de pedreiro :: pop+8 base+6 sau-3 obra+1 :: Muro sobe torto e fica de pé
+- Cobrar a obra oficial :: tec+1 opo+3 pop+2 :: Ofício de {nome} chega depois do muro
+
+@p-lid-fofoca onde=tod tipo=orig se=origem:lideranca ic=casa
+A vizinha viu | Dona Creusa sabe quem descarrega caminhão no galpão às três da manhã. Contou só para você.
+- Levar à polícia :: hon+2 pop+4 opo+4 base-2 :: Galpão é lacrado e a vizinhança fecha a janela
+- Guardar a informação :: base+5 risco+6 :: {nome} sabe demais e cumprimenta todo mundo
+
+@p-inf-publi onde=tod tipo=orig se=origem:comunicador ic=telefone
+Publi de aposta | Uma casa de apostas paga três anos do seu aluguel por um vídeo de quinze segundos.
+- Gravar o vídeo :: cx+18 hon-2 pop-5 nome+4 risco+4 :: {nome} ensina a sonhar com responsabilidade alheia
+- Expor a proposta :: pop+8 nome+6 hon+1 :: Print da proposta rende mais que a proposta
+
+@p-inf-cancelado onde=tod tipo=orig se=origem:comunicador ic=megafone
+Vídeo antigo | Acharam um vídeo seu de 2016. Você tinha outra opinião e outro corte de cabelo.
+- Reagir ao próprio vídeo :: com~58 nome+9 pop+6 :: {nome} ri de {nome} e ganha seguidores // pop-8 nome+3 opo+4 :: Reação de {nome} precisa de outra reação
+- Apagar tudo :: risco+3 pop-3 opo+3 :: Apagar o vídeo leva o vídeo ao horário nobre
+
+@p-her-retrato onde=tod tipo=orig se=origem:herdeiro ic=coroa
+O retrato do avô | Um livro novo conta como seu avô ganhou a primeira fazenda. Não foi no baralho.
+- Pedir desculpas públicas :: hon+2 pop+6 part-6 nome+4 :: {nome} pede desculpas e a tia sai do grupo da família
+- Processar o autor :: part+6 opo+5 pop-5 :: Livro sobre o avô de {nome} chega à quinta edição
+
+@p-her-primo onde=tod tipo=orig se=origem:herdeiro ic=familia
+O primo quer a vaga | Seu primo acha que chegou a vez dele. O partido acha graça e escuta.
+- Fazer acordo em família :: part+7 base+5 cx-5 :: Natal da família termina com ata assinada
+- Enfrentar o primo :: 55% part+9 com+1 nome+3 :: Primo vira candidato a síndico // part-9 opo+5 :: Primo leva metade dos sobrenomes
+
+@p-sin-caixa onde=tod tipo=orig se=origem:sindicalista ic=mala
+Conta do sindicato | A nova diretoria achou diárias de hotel no seu tempo de presidente. Hotel com piscina.
+- Mostrar as notas :: hon+1 risco-6 opo-3 cx-3 :: Piscina estava incluída na diária, prova {nome}
+- Chamar de perseguição :: com+1 base+5 risco+7 :: Categoria grita com {nome} e esquece a piscina
+
+@p-sin-acordo onde=tod tipo=orig se=origem:sindicalista ic=aperto
+Mesa de acordo | A fábrica oferece metade do reajuste. A categoria quer o dobro da metade.
+- Fechar pela metade :: com-1 base+5 pop-3 tec+1 :: Metade do reajuste cai na conta inteira
+- Puxar a paralisação :: com~60 pop+9 base+6 com+1 :: Fábrica cede às cinco da manhã // cx-6 base-6 opo+4 :: Paralisação vira feriado prolongado
+
+@p-pol-colega onde=tod tipo=orig se=origem:policial ic=policia
+Colega no vídeo | Um vídeo mostra seu antigo parceiro de viatura passando do limite. Ele ligou primeiro para você.
+- Pedir apuração :: hon+2 base-6 pop+5 :: {nome} pede apuração e perde o churrasco
+- Defender o parceiro :: base+8 com+1 pop-6 opo+4 :: {nome} pede contexto para um vídeo de onze segundos
+
+@p-pol-assalto onde=tod tipo=orig se=origem:policial ic=faca
+Fila da padaria | Dois rapazes anunciam um assalto na padaria. Você está de folga, com o pão na mão.
+- Conversar com eles :: com~45 pop+12 nome+8 hon+1 :: Assalto termina em conversa e pão na chapa // sau-12 nome+6 pop+4 :: {nome} leva onze pontos e aplausos
+- Entregar a carteira :: cx-2 sau+1 :: Assaltante devolve a carteira ao ver a foto
+
+@p-clt-ponto onde=tod tipo=orig se=origem:clt ic=relogio
+Vale-refeição | Seu antigo chefe pagou jantar para pedir um favor. Dividiu a conta no fim.
+- Pagar e negar :: hon+1 pop+4 cx-1 :: {nome} paga 47 reais para dizer não
+- Ajudar o chefe :: cx+8 hon-1 pop-3 risco+3 :: Ex-chefe de {nome} elogia a proatividade
+
+@p-clt-escala onde=tod tipo=orig se=origem:clt ic=documento
+Escala de seis por um | Seu antigo turno quer o fim da escala de seis dias por um. O comércio que doa para você, não.
+- Defender o turno :: pop+10 cx-7 nome+4 :: {nome} defende domingo em plena segunda
+- Propor transição :: tec+1 base+4 pop+2 :: Transição de {nome} dura mais que o contrato de experiência
+- Ouvir o comércio :: cx+9 pop-9 :: Comércio aplaude {nome} no horário de almoço dos outros
+
+@p-app-corrida onde=tod tipo=orig se=origem:motorista ic=carro
+Passageiro conhecido | Bateu a saudade e você ligou o aplicativo. O passageiro é {rival}, falando alto ao telefone.
+- Ouvir até o destino :: opo-12 risco+4 nome+2 :: {rival} dá cinco estrelas sem olhar o motorista
+- Dizer quem você é :: hon+1 pop+6 opo+2 :: {rival} desce dois quarteirões antes
+
+@p-app-taxa onde=tod tipo=orig se=origem:motorista ic=grafico
+Taxa do aplicativo | A plataforma subiu a taxa. Trezentos carros vão desligar o app no horário de pico.
+- Parar com eles :: pop+9 base+5 cx-4 com+1 :: Cidade descobre quantos carros sustentam a pressa
+- Negociar com a empresa :: tec~50 base+7 pop+6 tec+1 :: Empresa recua um ponto e chama de parceria // pop-5 base-3 :: Empresa responde com um cupom
+
+@p-moto-corredor onde=tod tipo=orig se=origem:motoboy ic=moto
+Colega no asfalto | Um colega caiu na avenida. O aplicativo já repassou o pedido para outro entregador.
+- Ficar com ele :: pop+8 hon+1 base+3 :: {nome} segura a mão do colega até a ambulância
+- Fechar a avenida :: com+1 nome+9 pop+4 opo+4 :: Quinhentas motos param e a pizza esfria
+
+@p-moto-entrega onde=tod tipo=orig se=origem:motoboy ic=mala
+Entrega sem remetente | Pediram que você levasse um envelope grosso, como nos velhos tempos. Pagam dez vezes a corrida.
+- Recusar :: hon+2 cx-1 :: Envelope segue com outro capacete
+- Levar sem perguntar :: cx+12 risco+14 hon-2 :: {nome} entrega em nove minutos e lembra o endereço
+
+@p-crime-cobranca onde=tod tipo=orig se=origem:crime ic=faca
+A dívida de sempre | O pessoal de antes mandou lembrança. E uma lista de três favores.
+- Cumprir a lista :: cx+15 base+6 risco+20 hon-3 :: Três nomeações estranhas passam sem pergunta
+- Entregar a lista à polícia :: hon+3 sau-14 risco-8 nome+8 pop+5 :: {nome} passa a dormir em três endereços
+- Pagar para esquecer :: cx-16 risco+6 :: Lembrança de {nome} sai caro e sem recibo
+
+@p-crime-foto onde=tod tipo=orig se=origem:crime ic=lupa
+Foto de 2011 | Uma foto mostra você em um churrasco com sete pessoas. Seis já foram condenadas.
+- Contar a história toda :: 45% hon+2 pop+9 risco-10 nome+6 :: Passado de {nome} comove quem esperava desculpa // pop-12 opo+8 risco+8 +investigado :: História de {nome} tem um capítulo a mais
+- Dizer que era o garçom :: hon-1 risco+8 pop-2 :: Garçom de verdade procura {jornalista}
+
+@p-est-ru onde=tod tipo=orig se=origem:estudante ic=escola
+Prova na segunda | A prova final da faculdade é no mesmo horário do ato que você convocou.
+- Fazer a prova :: tec+2 base-4 sau+2 :: {nome} tira 8,5 e perde a foto
+- Ir ao ato :: nome+7 base+5 com+1 :: {nome} reprova por falta e lota a praça
+
+@p-est-ocupa onde=tod tipo=orig se=origem:estudante ic=megafone
+Reitoria ocupada | Estudantes dormem na reitoria. Eles usam as palavras de ordem que você inventou.
+- Levar comida :: pop+5 nome+5 opo+5 :: {nome} chega com quarenta marmitas e um violão
+- Mediar a saída :: tec~55 base+8 com-1 tec+1 :: Reitoria reabre com ata e desculpas // base-6 opo+3 :: Palavra de ordem nova rima com {nome}
+
+@p-adm-planilha onde=tod tipo=orig se=origem:administrador ic=grafico
+A conta não fecha | Você revisou as despesas do seu grupo político. Há um fornecedor que não existe.
+- Cortar o fornecedor :: tec+1 hon+2 base-6 cx+4 :: Fornecedor inexistente reclama do corte
+- Perguntar em particular :: base+4 risco+7 hon-1 :: {aliado} pede que {nome} não use o e-mail
+
+@p-adm-consultor onde=tod tipo=orig se=origem:administrador ic=documento
+Meta e bônus | Querem que você implante metas para quem atende o público. O cafezinho virou indicador.
+- Implantar as metas :: tec~55 obra+2 tec+1 nome+3 :: Fila cai pela metade e o cafezinho sobrevive // base-8 opo+4 :: Indicador do cafezinho derruba o clima
+- Só organizar a fila :: pop+6 base+2 :: Senha de papel resolve o que a consultoria estudava

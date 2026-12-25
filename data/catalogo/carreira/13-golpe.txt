@@ -1,0 +1,65 @@
+# Arco do golpe. Quem tenta quase sempre perde tudo. Quem consegue governa sem voto e sem sossego.
+
+@g-minuta onde=efe tipo=golpe ic=documento
+A minuta | Um assessor trouxe um decreto que fecha o Congresso. Falta a sua assinatura e sobra gente na sala.
+- Rasgar na frente de todos :: hon+3 base-6 nome+4 +democrata :: {nome} rasga a minuta e pede o nome de quem digitou
+- Guardar na gaveta :: base+3 risco+16 hon-1 >g-gaveta@1:85 :: Decreto dorme na gaveta e a gaveta não tem chave
+- Assinar :: base~20 !golpe hon-4 com+2 opo+15 +golpista :: Tanque passa na avenida e {nome} para de pedir voto // !perde !preso !ineleg:30 hon-4 pop-25 base-20 risco+40 nome+15 +golpista +reu :: Quartel não atende e a polícia toca a campainha
+* Tentar depor o governo por violência ou grave ameaça é crime no Brasil: 4 a 12 anos de prisão (Código Penal, art. 359-M).
+
+@g-gaveta onde=tod so ic=lupa
+A gaveta falou | A polícia achou a minuta que você guardou. O papel tem data, digital e marca de café.
+- Dizer que era rascunho :: 30% risco+5 pop-4 :: Rascunho de {nome} tem firma reconhecida, mas passa // !ineleg:8 risco+20 pop-10 +reu :: Marca de café bate com a caneca de {nome}
+- Entregar quem escreveu :: hon+1 base-14 risco-10 nome+6 +delator :: {nome} entrega o autor e o autor entrega {nome}
+
+@g-convite onde=sen,lfe,nfe tipo=rara ic=porta
+Reunião sem ata | Um general da reserva, dois ministros e um mapa. Querem saber se você "ajuda o país" na terça.
+- Sair e denunciar :: hon+3 nome+12 pop+6 base-8 sau-3 +democrata :: Denúncia de {nome} cancela a terça-feira
+- Dizer que tem dentista :: hon-1 risco+7 :: Dentista de {nome} vira testemunha
+- Ajudar :: 15% base+12 part+8 hon-4 risco+15 +golpista :: Terça não acontece e ninguém pergunta // !perde !preso !ineleg:8 hon-4 risco+30 pop-15 +golpista +reu :: Mapa da reunião tem a letra de {nome}
+
+@g-censura onde=dit ic=jornal
+Página em branco | O jornal de {jornalista} saiu com a capa em branco, em protesto. Esgotou.
+- Fechar o jornal :: opo+9 im-2 hon-1 pop-5 :: Jornal fecha e o boato abre
+- Deixar circular :: opo+4 pop+3 hon+1 :: Capa em branco ganha segunda edição
+
+@g-aliado-some onde=dit ic=aperto
+Cadeira vazia | {aliado} não veio à reunião. O chefe da segurança sorri e pede para você não perguntar.
+- Perguntar :: hon+1 base-9 :: {aliado} reaparece mais magro e sem opinião
+- Não perguntar :: hon-3 base+4 al-3 :: Reunião termina mais cedo e em silêncio
+
+@g-general onde=dit ic=policia
+O general quer mais | Quem pôs você na cadeira cobra o aluguel: três ministérios e a sua agenda.
+- Entregar os ministérios :: base+10 cx-10 opo+3 :: Governo de {nome} ganha três fardas e perde o telefone
+- Demitir o general :: com~35 base+6 com+2 nome+5 :: General vai para a embaixada mais longe do mapa // base-20 sau-6 :: General fica e a agenda também
+
+@g-estatua onde=dit ic=estrela
+Sua estátua | O escultor pergunta a altura. O chefe do protocolo sugere o dobro.
+- Tamanho real :: pop+2 cx-3 :: Estátua de {nome} é confundida com um visitante
+- O dobro :: cx-9 pop-6 opo+4 nome+5 :: Pombos aprovam a estátua por unanimidade
+- Nenhuma :: hon+1 pop+4 base-3 :: Pedestal vazio é a obra mais elogiada do regime
+
+@g-greve onde=dit ic=povo
+A praça encheu | Trezentas mil pessoas em silêncio. Nenhuma faixa. Ninguém sabe como prender um silêncio.
+- Mandar dispersar :: opo+14 hon-3 pop-12 base+3 :: Praça esvazia e o silêncio fica
+- Prometer eleição :: opo-12 pop+8 base-10 :: {nome} promete eleição sem dizer o ano
+
+@g-economia onde=dit ic=grafico
+Preço tabelado | O pão sumiu das prateleiras no dia em que o preço foi congelado por decreto.
+- Prender o padeiro :: pop-7 com+1 opo+5 :: Padeiro sai em três dias com a receita em livro
+- Soltar os preços :: pop-5 tec+1 cx+6 :: Pão volta pelo dobro e com fila
+
+@g-embaixador onde=dit ic=mala
+Nenhum aperto de mão | Cúpula de presidentes. Todos têm um compromisso no canto oposto da sala.
+- Discursar assim mesmo :: nome+6 opo+3 :: Discurso de {nome} é ouvido pela tradutora
+- Voltar mais cedo :: cx+3 base-3 :: Avião presidencial é o único que decola
+
+@g-cancao onde=dit ic=microfone
+A música proibida | O samba proibido fala de um rei que tinha medo de galo. O país inteiro assobia.
+- Proibir o assobio :: opo+7 pop-6 nome+3 :: Assobio vai para a clandestinidade e afina
+- Cantar junto :: pop+7 opo-5 base-4 :: {nome} canta o refrão e erra de propósito
+
+@g-herdeiro onde=dit ic=coroa
+O sucessor | {filho} usa o seu gabinete quando você viaja. Já mandou fazer papel timbrado.
+- Preparar a sucessão :: fa+2 opo+8 base-4 hon-1 :: Papel timbrado de {filho} tem brasão
+- Tirar a chave :: fa-2 hon+1 base+3 :: {filho} devolve a chave e guarda a cópia

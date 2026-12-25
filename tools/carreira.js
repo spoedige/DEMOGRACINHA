@@ -6,8 +6,8 @@ const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo
 const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
 GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
 const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri".split(" ");
-const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim"];
-const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92 };
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe"];
+const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
 
 function efeitos(txt, err) {
   const o = {}, sem = [], cmd = [], mais = [], menos = []; let p = null, din = null;
@@ -45,10 +45,12 @@ function compilar() {
       cab.slice(1).forEach((x) => { const [k, v] = x.split(/=(.*)/); at[k] = v === undefined ? true : v; });
       if (!at.onde) return err("sem onde= (toda carta declara onde pode aparecer)");
       const onde = [...new Set(at.onde.split(",").flatMap((x) => GRUPOS[x] || [x]))];
-      onde.forEach((x) => { if (!GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
+      onde.forEach((x) => { if (x !== "dit" && !GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
       const [t, d] = ls[1].split(" | "); if (!d) return err("título | texto");
       if (t.length > LIM.titulo) err("título longo " + t.length); if (d.length > LIM.texto) err("texto longo " + d.length);
-      const ops = ls.slice(2).map((l) => {
+      const fato = ls.filter((l) => l.slice(0, 2) === "* ").map((l) => l.slice(2))[0]; if (fato && fato.length > LIM.fato) err("fato longo " + fato.length);
+      if (at.tipo && !TIPOS.includes(at.tipo)) err("tipo desconhecido: " + at.tipo);
+      const ops = ls.slice(2).filter((l) => l.slice(0, 2) !== "* ").map((l) => {
         if (l.slice(0, 2) !== "- ") { err("linha inválida: " + l); return null; }
         const [lado1, lado2] = l.slice(2).split(" // "), pt = lado1.split(" :: ");
         if (pt.length !== 3) { err("opção incompleta: " + l); return null; }
@@ -62,7 +64,7 @@ function compilar() {
       }).filter(Boolean);
       if (ops.length < 2 || ops.length > 3) err("precisa de 2 ou 3 opções");
       const c = { id, o: onde, ic: at.ic || "estrela", t, d, op: ops };
-      if (at.tipo) c.k = at.tipo; if (at.so) c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
+      if (at.tipo) c.k = at.tipo; if (fato) c.f = fato; if (at.so) c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
       cartas.push(c);
     });
   });
@@ -77,11 +79,18 @@ function compilar() {
   const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos;
   const esp = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "espectro.json"), "utf8")).partidos;
   const fx = (t) => efeitos(t, (m) => erros.push("00-mundo: " + m)).r.e;
+  // Jogada de fama ou de profissão: [rótulo, efeitos (com ou sem lado ruim), manchete, manchete ruim]
+  const jogada = ([r, ef, t1, t2], de) => {
+    const err = (m) => erros.push("00-mundo " + de + ": " + m), [x, y] = ef.split(" :: "), a = efeitos(x, err), j = { r, a: Object.assign(a.r, { t: t1 }) };
+    if (r.length > LIM.rotulo) err("rótulo longo: " + r); [t1, t2].forEach((t) => { if (t && t.length > LIM.manchete) err("manchete longa: " + t); });
+    if (a.din) { j.d = a.din; j.b = Object.assign(efeitos(y, err).r, { t: t2 }); }
+    return j;
+  };
   const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]) })),
-    famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => { let j = null;
-      if (f[5]) { const [r, ef, t1, t2] = f[5], [x, y] = ef.split(" :: "), a = efeitos(x, erros.push.bind(erros)); j = { r, a: Object.assign(a.r, { t: t1 }) }; if (a.din) { j.d = a.din; j.b = Object.assign(efeitos(y, erros.push.bind(erros)).r, { t: t2 }); } }
-      return [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), j }]; })),
+    famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), js: (f[5] || []).map((j) => jogada(j, k)) }])),
+    origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], js: o[9].map((j) => jogada(j, o[0])) })),
     partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
+  mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
   delete conteudo._nota;
   return { conteudo, erros };
 }
