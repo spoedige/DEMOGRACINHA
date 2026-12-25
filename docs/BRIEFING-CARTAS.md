@@ -14,6 +14,7 @@ Cartas próprias (as que valem para até três cargos), hoje:
 | Contexto | Quem é | Cartas próprias |
 |---|---|---|
 | `fora` | Sem cargo | 14 |
+| `jov` | Militante Jr., 15 a 17 anos. Só escola, grêmio, família e partido; nada de cargo, bebida ou dívida | 12 |
 | `bas` | Partido e gabinete | 13 |
 | `lmu` | Vereador | 16 |
 | `emu` | Prefeito | 28 |
