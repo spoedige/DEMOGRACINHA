@@ -41,3 +41,29 @@ test("todas as cartas cabem no painel a 360x640", { skip: !chromium, timeout: 11
     assert.deepEqual(ruins, []);
   } finally { await nav.close(); }
 });
+test("avanço automático redesenha a tela e o toque atrasado não quebra", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 390, height: 700 } }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.clock.install(); await pg.goto(URL_); await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.clock.runFor(500); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    let autos = 0;
+    for (let i = 0; i < 260; i++) {
+      const t = await pg.evaluate(() => __jogo.estado().tela.t); if (t === "fim") break;
+      if (t === "resultado") { await pg.clock.runFor(4500); autos++; const v = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"); return t === "resultado" || !seg; }); assert.ok(v, "a tela ficou parada depois do avanço automático"); continue; }
+      else await pg.evaluate((k) => { const b = document.querySelector("#btA"); if (b) { b.disabled = false; b.click(); return; } const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); }, i);
+      await pg.clock.runFor(3500);
+      const ok = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"), ap = !!document.querySelector("#btA"), op = document.querySelectorAll(".ops .op").length; return t === "fim" ? !!document.querySelector(".leg") : t === "resultado" ? seg : t === "apuracao" ? ap : op >= 2; });
+      assert.ok(ok, "tela e estado diferentes no passo " + i); assert.deepEqual(erros, []);
+    }
+    assert.ok(autos > 5);
+  } finally { await nav.close(); }
+});
+test("voltar à capa no meio de uma animação não gera erro", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 390, height: 844 } }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.clock.install(); await pg.goto(URL_); await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.clock.runFor(500); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(3)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    for (let i = 0; i < 14; i++) {
+      await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"), o = document.querySelectorAll(".ops .op"); if (b && !b.disabled) b.click(); else if (o.length) o[k % o.length].click(); document.querySelector("#quem").click(); document.querySelector("[data-v=opcoes]").click(); document.querySelector(".gav [data-a=capa]").click(); }, i);
+      await pg.clock.runFor(9000); assert.deepEqual(erros, []); await pg.click("[data-a=continuar]"); await pg.clock.runFor(9000); assert.deepEqual(erros, []);
+    }
+  } finally { await nav.close(); }
+});

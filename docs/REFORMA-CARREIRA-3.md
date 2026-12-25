@@ -52,3 +52,8 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - Duração real: a estimativa de 6 a 9 minutos vem da contagem de toques e tempos de animação (a confirmar com jogador).
 - Parâmetros legais usados só como contorno (idades mínimas, reeleição única no Executivo, inelegibilidade de oito anos) seguem `docs/regras-e-mundo.md`.
 - Presidência: poucas carreiras chegam lá, então suas cartas foram menos exercitadas.
+
+## Ajustes de 25/12/2026, após o primeiro teste do autor
+- Corrigido: o avanço automático mudava a partida sem redesenhar a tela, e o toque seguinte quebrava o jogo. Os testes usavam animação reduzida e não passavam por ali; há teste próprio agora.
+- Corrigido: sair da tela durante a apuração ou uma aposta gerava erro.
+- O jogo não tem mais rostos (decisão do autor). Ícone do cargo no cabeçalho e no legado, ícone do papel na aba Gente. A linha do tempo ganhou a altura.

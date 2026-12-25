@@ -630,7 +630,7 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 5. Cabeçalho e linha do ano: mandato antes da nomeação. Cargo no partido acumula com o mandato sem licença; cargo no Executivo sem licença é encerrado na posse, com aviso.
 6. Votos de deputado: no modelo, o eleitorado regional vinha zerado e a máquina da cidade natal valia para o estado inteiro. Na tela nova, a camada de turnos completa o eleitorado regional e escala a máquina sem base pelo Cacife (cheia com mandato de deputado ou acima). Fórmulas do motor intactas (calibrar).
 
-## D94. Reforma da carreira, terceira rodada, 25/12/2026 (proposta, aguarda aprovação do autor)
+## D94. Reforma da carreira, terceira rodada, 25/12/2026 (aprovada pelo autor)
 
 1. A camada de jogo foi reescrita em `public/index.html`. A anterior foi preservada em `public/classico.html`, com seus testes e ferramentas apontando para ela.
 2. Ciclo de dois anos, até três cartas por ciclo, três destinos por eleição. Substitui na tela nova a rotina anual, as abas e os bolsos separados da D93.
@@ -638,3 +638,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 4. A tela de partido não informa força. A aposta nas cartas e nas disputas mostra a chance real; os demais efeitos aparecem por ícone e seta, sem número.
 5. Trajetórias reais calculadas do TSE (2004 a 2024) em `data/consolidado/trajetorias.json`; parâmetros do jogo são (calibrar).
 6. Diagnóstico, retiradas e medições em `docs/REFORMA-CARREIRA-3.md`.
+7. Jogo sem rostos: ícone do cargo e do papel no lugar de avatar.

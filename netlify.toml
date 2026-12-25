@@ -1,0 +1,3 @@
+# Hospedagem estática, sem etapa de build. Só tem efeito se o repositório for ligado à Netlify.
+[build]
+  publish = "public"

@@ -5,7 +5,7 @@ const bloco = (id) => html.match(new RegExp('<script id="' + id + '"[^>]*>([\\s\
 const M = vm.runInNewContext(bloco("motor") + ";Motor"), C = JSON.parse(bloco("conteudo"));
 const FORCA = Object.fromEntries(C.partidos.map((p, i) => [p.id, [0.04, 0.03, 0.025, 0.025, 0.02][i % 5]]));
 function nova(i, extra) {
-  return M.criar(Object.assign({ semente: "teste-" + i, nome: "Fulana Teste", genero: i % 2 ? "f" : "m", visual: { p: 0, c: 0, t: 0 }, origem: C.origens[i % 10][0], uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: [8000, 30000, 120000, 600000, 9000000][i % 5] }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } }, extra), C);
+  return M.criar(Object.assign({ semente: "teste-" + i, nome: "Fulana Teste", genero: i % 2 ? "f" : "m", origem: C.origens[i % 10][0], uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: [8000, 30000, 120000, 600000, 9000000][i % 5] }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } }, extra), C);
 }
 const lances = (i) => { let h = i * 7919 + 13; return (n) => { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) % n; }; };
 function jogar(i, ver, extra) {
@@ -47,3 +47,6 @@ test("Distrito Federal não oferece prefeitura nem câmara municipal", () => {
   for (let i = 0; i < 30; i++) jogar(i, (S) => { if (S.tela.t === "destino") S.tela.ops.forEach((o) => assert.ok(!["VER", "PREF", "VPREF"].includes(o.id), o.id)); }, { uf: "DF" });
 });
 test("textos sem travessão", () => { assert.ok(!/[\u2013\u2014]/.test(html)); });
+test("ação sem opção válida não altera a partida nem lança erro", () => {
+  jogar(4, (S) => { if (S.tela.ops || S.tela.t === "postura") for (const a of [{}, { i: 9 }, { i: -1 }]) assert.equal(JSON.stringify(M.agir(S, a, C).S), JSON.stringify(S)); });
+});
