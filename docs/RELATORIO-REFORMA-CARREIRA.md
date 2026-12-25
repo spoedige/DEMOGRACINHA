@@ -93,3 +93,24 @@ Após novo teste de carreira até a Presidência da República, foram corrigidos
 6. **Isolamento completo por patamar de cargo (`Turno.patamar`):** criado o patamar de carreira em 4 níveis (`local`, `estadual`, `federal` e `planalto`). Eventos antigos de bairro/prefeitura (`boato-no-bairro`, `ouvir-servidores`, `jairo`, `comitiva`) e cartas municipais são filtrados fora quando o personagem sobe para cargo estadual, Congresso/Esplanada/BNDES ou Palácio do Planalto.
 7. **Fim da "cola" na vantagem de perfil (`nvPainelMomento` e `Turno.vantagemPerfil`):** removida a etiqueta explícita que indicava qual botão clicar; origem e estilo continuam atuando organicamente nos bastidores, avaliando apenas a opção escolhida.
 8. **24 novos dilemas realistas por patamar de cargo (`data/catalogo/momentos.json`, total de 66 momentos):** adicionados 6 dilemas municipais, 6 estaduais, 6 de Congresso/Esplanada/BNDES e 6 do Palácio do Planalto, todos com 3 opções reais, jargão político brasileiro autêntico (Colégio de Líderes, Centrão, Emendas Pix, STF, pauta-bomba, fritura na Esplanada, BNDES vs Faria Lima, ICMS, reforma ministerial, impeachment) e alto impacto no rumo da carreira (**277/277 testes do motor aprovados, 0 falhas**).
+
+## 8. DEMOGRACINHA 2.0: Conjuntura, Elenco Persistente, Memória das Ações e UI Enxuta
+
+Implementação do plano aprovado em `docs/AUDITORIA-GAMEPLAY-DEMOGRACINHA.md` (P0 + P1 + Memória das Ações):
+
+1. **Correções estruturais P0:**
+   - **Posse imediata (EC 111/2021):** `Carreira.abrir` passou a comparar `AAAA-MM`, eliminando o bug em que Governador ou Presidente eleito aparecia "Sem cargo" em janeiro.
+   - **Cacife sem queda em promoções (`Turno.cacife`):** base calculada pelo maior alcance consolidado (`local`, `estadual`, `nacional`) somado ao peso real de Ministérios e BNDES, impedindo quedas de `-7` a `-15` ao ser nomeado.
+   - **Reeleição sem renúncia (`Turno.decidir` / `nvPainelDesinc`):** Chefes do Executivo em 1º mandato que permanecem no cargo mantêm o direito de concorrer à reeleição em `J3`, com texto explicando claramente a diferença entre reeleição e disputa de outro cargo.
+   - **Coerência de cargos e nomes:** `cpi-contrato-lixo-camara` e `emendas-impositivas-camara` agora exigem `mandato: "legislativo"`; autarquia municipal renomeada para **Companhia de Saneamento e Água** (sem sigla estadual fixa); convites partidários explicitam que acumulam com mandato eletivo; bloqueio definitivo de cartas de degrau 1/2 (praça, moradores, R$ 50) em cargos estaduais/federais/Planalto e de eventos "cobrar o governo" para Chefes do Executivo.
+   - **Menos burocracia em Brasília/Planalto:** quando já houve um momento relevante no ciclo, a rotina administrativa corre automaticamente no fundo sem interromper o jogador.
+2. **Motor de Conjuntura e Crises Históricas (`Turno.climaAtual` + 5 momentos de crise, total 71 momentos):**
+   - 7 climas/choques determinísticos por ciclo de 2 anos (*Tragédia Climática*, *Greve Geral*, *Operação Anticorrupção*, *Ciclo de Obras*, *Crise Fiscal*, *Onda Digital* e *Crise de Segurança*), exibidos como selo na faixa de Imprensa e conectados a 5 grandes momentos de virada (`tragedia-climatica-historica`, `greve-geral-nacional`, `megaoperacao-lava-contratos`, `recessao-corte-orcamento`, `onda-digital-corte-viral`).
+3. **Elenco Persistente e Memória Permanente das Ações (`Turno.elenco`, `Turno.memorias` e painel `Relações`):**
+   - 8 figuras fictícias recorrentes distribuídas pelos 4 patamares cujos cargos evoluem ao longo das décadas e cuja relação (`Aliado fiel` a `Inimigo declarado`) agora é visível na nova aba **Relações** no cartão principal.
+   - **Memória das Ações:** decisões marcantes gravam marcas duradouras (`heroi:tragedia`, `relator:reforma`, `lider:greve`, `traicao:base`, `acordo:vaga-cedida`, etc.) exibidas no painel `Relações`, que alteram permanentemente o Cacife e destravam títulos exclusivos no Legado (*Herói da Reconstrução*, *Rei do Regimento*).
+4. **Interface Mobile-First enxuta:**
+   - **Linha do Tempo de 1 linha:** `Ano · Cargo · Partido · Cacife`, sem parágrafos ocupando tela (detalhe disponível ao passar o mouse/tocar).
+   - **Agenda do ciclo compacta:** título + linha curta de custo/risco com descrição completa no tooltip/toque longo.
+   - **Força subjetiva do partido na criação:** substituído o rótulo explícito por *legenda grande / média / menor* explicando o equilíbrio entre máquina forte e autonomia interna.
+   - **Validação:** `node tools/catalogo.js --verificar` aprovado, zero travessões e **278/278 testes do motor aprovados (0 falhas)**.

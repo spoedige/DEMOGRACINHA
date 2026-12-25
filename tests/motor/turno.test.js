@@ -29,7 +29,7 @@ test("turnos por carreira batem com o ritmo e nenhum turno fica sem decisão", (
   }
 });
 
-test("catálogo de momentos: 66 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
+test("catálogo de momentos: 71 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
   const ms = M.Turno.validarCatalogo(ctx.dados);
   assert.ok(ms.length >= 36);
   assert.deepEqual([...new Set(ms.map((m) => m.formato))].sort(), [...M.Turno.FORMATOS].sort());
@@ -169,5 +169,23 @@ test("hierarquia rígida de convites, vantagem de origem/estilo e impactos concr
   const m = ctx.dados.momentos.find((x) => x.id === "vitrine-da-grande-entrega") || ctx.dados.momentos[0];
   const r = M.Turno.resolver(e2, ctx.dados, m.id, m.opcoes[0].id);
   assert.ok(Array.isArray(r.impactos) && r.impactos.length >= 1, "resolver deve retornar lista de impactos concretos");
+});
+
+test("DEMOGRACINHA 2.0: clima histórico, elenco persistente, memória das ações e Cacife no BNDES", () => {
+  const e = iniciar(ctx, "v1-20-13", "normal");
+  const cl = M.Turno.climaAtual(e);
+  assert.ok(cl && cl.id && cl.nome && cl.resumo, "climaAtual deve retornar clima histórico válido");
+  const el = M.Turno.elenco(e);
+  assert.equal(el.length, 8, "elenco persistente deve ter 8 figuras");
+  e.indicadores.local = { notoriedade: 0.85, popularidade: 0.55, rejeicao: 0.05 };
+  e.indicadores.nacional = { notoriedade: 0.1, popularidade: 0.05, rejeicao: 0.01 };
+  const cacAntes = M.Turno.cacife(e).total;
+  e.cargos.nomeacoes.push({ id: "bndes:2031C1", posicaoId: "presidente-do-bndes", tipo: "governamental", escopo: "federal", inicio: { ano: 2031, janela: "C1" }, fim: null, situacao: "exercicio", motivoSaida: null, licencaMandato: null });
+  const cacDepois = M.Turno.cacife(e).total;
+  assert.ok(cacDepois >= cacAntes, "assumir BNDES não pode derrubar o Cacife (" + cacAntes + " -> " + cacDepois + ")");
+  e.personagem.tags.push("heroi:tragedia");
+  const mem = M.Turno.memorias(e);
+  assert.ok(mem.some((m) => m.tag === "heroi:tragedia" && m.positiva), "memória permanente deve registrar heroi:tragedia");
+  assert.ok(M.Turno.cacife(e).total >= cacDepois, "marca positiva de memória reforça Cacife");
 });
 

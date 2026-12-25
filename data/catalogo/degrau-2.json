@@ -76,7 +76,7 @@
     { "id": "secretario-municipal-educacao", "degrau": 2, "titulo": "Secretário municipal de Educação", "orgao": "Prefeitura Municipal", "tipo": "governamental", "escopo": "municipal",
       "condicao": [{ "alvo": "relacoes.executivo", "op": ">=", "valor": 0.3 }, { "alvo": "relacoes.credibilidade", "op": ">=", "valor": 0.45 }], "exigeGovernoAliado": true, "capitalEntregaPorJanela": 3, "experienciaPorJanela": 0.6, "notoriedadePorJanela": 0.006,
       "risco": "Pasta grande; greve ou falta de vaga em creche vira desgaste local." },
-    { "id": "presidente-autarquia-agua", "degrau": 2, "titulo": "Presidente da autarquia municipal de água e esgoto", "orgao": "Serviço Autônomo de Água e Esgoto (SAAE)", "tipo": "governamental", "escopo": "municipal",
+    { "id": "presidente-autarquia-agua", "degrau": 2, "titulo": "Presidente da autarquia municipal de água e esgoto", "orgao": "Companhia de Saneamento e Água", "tipo": "governamental", "escopo": "municipal",
       "condicao": [{ "alvo": "relacoes.executivo", "op": ">=", "valor": 0.35 }], "exigeGovernoAliado": true, "capitalEntregaPorJanela": 3, "experienciaPorJanela": 0.6, "notoriedadePorJanela": 0.004,
       "risco": "Falta d'água vira crise política imediata." }
   ]

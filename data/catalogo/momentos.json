@@ -2651,7 +2651,8 @@
       "unico": true,
       "condicoes": {
         "ponto": "turno",
-        "patamar": "local"
+        "patamar": "local",
+        "mandato": "legislativo"
       },
       "opcoes": [
         {
@@ -3013,7 +3014,8 @@
       "unico": true,
       "condicoes": {
         "ponto": "turno",
-        "patamar": "local"
+        "patamar": "local",
+        "mandato": "legislativo"
       },
       "opcoes": [
         {
@@ -3567,7 +3569,10 @@
             ],
             "cacifeBom": 8,
             "cacifeRuim": -2
-          }
+          },
+          "tagsBom": [
+            "relator:reforma"
+          ]
         },
         {
           "id": "negociar-emendas-setoriais",
@@ -4416,6 +4421,432 @@
             }
           ],
           "cacife": 6
+        }
+      ]
+    },
+    {
+      "id": "tragedia-climatica-historica",
+      "titulo": "Tragédia climática testa sua liderança",
+      "texto": "Chuvas extremas alagaram cidades inteiras e deixaram milhares desabrigados. Lúcia Prado abre o jornal cobrando respostas imediatas.",
+      "formato": "aposta",
+      "familia": "crise",
+      "peso": 4,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno"
+      },
+      "opcoes": [
+        {
+          "id": "coordenar-resgate-pessoal",
+          "texto": "Ir para a linha de frente coordenar socorro",
+          "ganho": "Pode consagrar você como Herói da Reconstrução",
+          "custo": "Risco de desgaste se faltar estrutura",
+          "risco": {
+            "chance": 0.62,
+            "bom": "Sua presença virou símbolo nacional de liderança na reconstrução",
+            "ruim": "Atraso nos suprimentos rendeu cobrança dura nas redes",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.07
+              },
+              {
+                "alvo": "indicadores.estadual.notoriedade",
+                "delta": 0.06
+              },
+              {
+                "alvo": "indicadores.nacional.notoriedade",
+                "delta": 0.04
+              }
+            ],
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.04
+              },
+              {
+                "alvo": "personagem.saude",
+                "delta": -0.06
+              }
+            ],
+            "cacifeBom": 9,
+            "cacifeRuim": -3
+          },
+          "tagsBom": [
+            "heroi:tragedia"
+          ],
+          "relacoes": [
+            {
+              "pessoa": "jornalista",
+              "delta": 1
+            },
+            {
+              "pessoa": "lideranca",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "articular-verba-emergencial",
+          "texto": "Articular decreto de calamidade e verba federal",
+          "ganho": "Garante recursos reais de reconstrução",
+          "custo": "Menor presença nas fotos de rua",
+          "efeitos": [
+            {
+              "alvo": "bolsos.capitalEntrega",
+              "delta": 6
+            },
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.06
+            }
+          ],
+          "segura": true,
+          "cacife": 5,
+          "relacoes": [
+            {
+              "pessoa": "governador",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "culpar-gestao-rival",
+          "texto": "Acusar adversários de negligência na drenagem",
+          "ganho": "Ganha palanque duro na oposição",
+          "custo": "Imprensa critica uso eleitoral da tragédia",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.notoriedade",
+              "delta": 0.05
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.045
+            }
+          ],
+          "cacife": 3,
+          "relacoes": [
+            {
+              "pessoa": "rival",
+              "delta": -2
+            },
+            {
+              "pessoa": "jornalista",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greve-geral-nacional",
+      "titulo": "Greve geral paralisa transporte e serviços",
+      "texto": "Centrais sindicais e caminhoneiros cruzaram os braços contra a alta de custos. Cida Ramos cobra posição clara sua hoje.",
+      "formato": "dilema",
+      "familia": "servicos",
+      "peso": 4,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno"
+      },
+      "opcoes": [
+        {
+          "id": "mediar-mesa-historica",
+          "texto": "Puxar mesa de mediação entre governo e centrais",
+          "ganho": "Marca duradoura de negociador respeitado",
+          "custo": "Desgaste físico e pressão dos dois lados",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.08
+            },
+            {
+              "alvo": "indicadores.estadual.popularidade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "personagem.saude",
+              "delta": -0.05
+            }
+          ],
+          "tags": [
+            "lider:greve"
+          ],
+          "segura": true,
+          "cacife": 6,
+          "relacoes": [
+            {
+              "pessoa": "lideranca",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "subir-no-palanque-greve",
+          "texto": "Declarar apoio total aos grevistas nas redes",
+          "ganho": "Explode aprovação na base sindical e popular",
+          "custo": "Rompe com setor empresarial e centro",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.06
+            },
+            {
+              "alvo": "relacoes.executivo",
+              "delta": -0.08
+            }
+          ],
+          "cacife": 5,
+          "relacoes": [
+            {
+              "pessoa": "lideranca",
+              "delta": 2
+            },
+            {
+              "pessoa": "padrinho",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "condenar-bloqueios",
+          "texto": "Condenar bloqueios e defender livre circulação",
+          "ganho": "Fala forte para o centro e setor produtivo",
+          "custo": "Base popular acusa você de trair trabalhadores",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.06
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.035
+            }
+          ],
+          "tags": [
+            "traicao:base"
+          ],
+          "cacife": 4,
+          "relacoes": [
+            {
+              "pessoa": "lideranca",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "megaoperacao-lava-contratos",
+      "titulo": "Megaoperação atinge contratos de aliados",
+      "texto": "A Polícia Federal deflagrou operação contra desvios em licitações. Renato Faria e caciques do diretório aparecem em mensagens vazadas.",
+      "formato": "dilema",
+      "familia": "etica",
+      "peso": 4,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno"
+      },
+      "opcoes": [
+        {
+          "id": "pedir-afastamento-limpo",
+          "texto": "Exigir afastamento imediato dos investigados",
+          "ganho": "Sai limpo e ganha aura de renovação",
+          "custo": "Cúpula do diretório fecha a cara para você",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.1
+            },
+            {
+              "alvo": "indicadores.estadual.popularidade",
+              "delta": 0.045
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": -0.09
+            }
+          ],
+          "cacife": 6,
+          "relacoes": [
+            {
+              "pessoa": "padrinho",
+              "delta": -2
+            },
+            {
+              "pessoa": "jornalista",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "defender-ampla-defesa",
+          "texto": "Defender ampla defesa e segurar a crise na cúpula",
+          "ganho": "Ganha lealdade blindada da máquina partidária",
+          "custo": "Oposição cola a investigação na sua imagem",
+          "efeitos": [
+            {
+              "alvo": "relacoes.cupula",
+              "delta": 0.1
+            },
+            {
+              "alvo": "relacoes.bancada",
+              "delta": 0.08
+            },
+            {
+              "alvo": "indicadores.local.rejeicao",
+              "delta": 0.04
+            }
+          ],
+          "segura": true,
+          "cacife": 3,
+          "relacoes": [
+            {
+              "pessoa": "padrinho",
+              "delta": 2
+            },
+            {
+              "pessoa": "articulador",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recessao-corte-orcamento",
+      "titulo": "Recessão derruba arrecadação e exige corte",
+      "texto": "O orçamento encolheu com a queda do consumo. O mercado exige corte de gastos; a base cobra socorro emergencial às famílias.",
+      "formato": "prioridade",
+      "familia": "economia",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno"
+      },
+      "opcoes": [
+        {
+          "id": "cortar-privilegios-maquina",
+          "texto": "Cortar cargos comissionados e aluguéis da máquina",
+          "ganho": "Aplauso generalizado na imprensa e no centro",
+          "custo": "Aliados perdem indicações e cobram no diretório",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.09
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.04
+            },
+            {
+              "alvo": "relacoes.cupula",
+              "delta": -0.07
+            }
+          ],
+          "cacife": 6
+        },
+        {
+          "id": "proteger-programa-social",
+          "texto": "Proteger verba social e segurar obras maiores",
+          "ganho": "Segura aprovação popular mesmo na crise",
+          "custo": "Menor entrega de infraestrutura no ciclo",
+          "efeitos": [
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.05
+            },
+            {
+              "alvo": "bolsos.capitalEntrega",
+              "delta": -1
+            }
+          ],
+          "cacife": 5
+        },
+        {
+          "id": "negociar-socorro-credito",
+          "texto": "Buscar linha de crédito emergencial em Brasília",
+          "ganho": "Ganha fôlego sem cortar na carne agora",
+          "custo": "Fica devendo apoio político no Congresso",
+          "efeitos": [
+            {
+              "alvo": "relacoes.executivo",
+              "delta": 0.06
+            },
+            {
+              "alvo": "bolsos.capitalEntrega",
+              "delta": 3
+            }
+          ],
+          "cacife": 4
+        }
+      ]
+    },
+    {
+      "id": "onda-digital-corte-viral",
+      "titulo": "Corte viral transforma embate em fenômeno",
+      "texto": "Um debate acalorado com Renato Faria explodiu nos celulares e virou o assunto mais comentado da semana nas redes.",
+      "formato": "aposta",
+      "familia": "imprensa",
+      "peso": 3,
+      "unico": true,
+      "condicoes": {
+        "ponto": "turno"
+      },
+      "opcoes": [
+        {
+          "id": "dobrar-aposta-redes",
+          "texto": "Dobrar a aposta com resposta afiada em vídeo",
+          "ganho": "Pode furar a bolha estadual e nacional",
+          "custo": "Risco de virar meme negativo",
+          "risco": {
+            "chance": 0.58,
+            "bom": "Seu corte bateu milhões de acessos e multiplicou sua base",
+            "ruim": "Adversários editaram sua fala e a onda virou contra você",
+            "efeitosBom": [
+              {
+                "alvo": "indicadores.estadual.notoriedade",
+                "delta": 0.06
+              },
+              {
+                "alvo": "indicadores.local.popularidade",
+                "delta": 0.05
+              }
+            ],
+            "efeitosRuim": [
+              {
+                "alvo": "indicadores.local.rejeicao",
+                "delta": 0.045
+              }
+            ],
+            "cacifeBom": 7,
+            "cacifeRuim": -4
+          },
+          "relacoes": [
+            {
+              "pessoa": "rival",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "baixar-tom-propostas",
+          "texto": "Baixar o tom e responder com propostas concretas",
+          "ganho": "Ganha eleitor moderado e credibilidade",
+          "custo": "Onda digital esfria rápido",
+          "efeitos": [
+            {
+              "alvo": "relacoes.credibilidade",
+              "delta": 0.06
+            },
+            {
+              "alvo": "indicadores.local.popularidade",
+              "delta": 0.02
+            }
+          ],
+          "segura": true,
+          "cacife": 3
         }
       ]
     }
