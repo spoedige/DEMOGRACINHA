@@ -9318,6 +9318,20 @@
        "delta": 0.002
       }
      ]
+    },
+    {
+     "id": "gravar-video-parabens",
+     "texto": "Mandar vídeo curto e focar na agenda",
+     "ganho": "Mantém simpatia sem gastar",
+     "custo": "Menos presença física",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.01
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ],
    "unico": true
@@ -9443,6 +9457,24 @@
        "delta": 0.03
       }
      ]
+    },
+    {
+     "id": "propor-emenda-conciliadora",
+     "texto": "Apresentar substitutivo de consenso na comissão",
+     "ganho": "Credibilidade técnica sobe",
+     "custo": "Menos manchete polarizada",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -9511,6 +9543,20 @@
        "delta": 0.01
       }
      ]
+    },
+    {
+     "id": "propor-dobradinha-base",
+     "texto": "Propor dobradinha dividindo territórios",
+     "ganho": "Evita desgaste interno",
+     "custo": "Divide espaço eleitoral",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ],
    "unico": true
@@ -9558,6 +9604,24 @@
       "custo": "Sem mudança"
      },
      "efeitos": []
+    },
+    {
+     "id": "fazer-modulo-online",
+     "texto": "Fazer módulo rápido online sem pausar agenda",
+     "ganho": "Ganho técnico leve mantendo presença",
+     "custo": "Cansaço moderado",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -9702,6 +9766,24 @@
        "delta": -0.02
       }
      ]
+    },
+    {
+     "id": "unir-bairro-com-pauta-geral",
+     "texto": "Usar o bairro como exemplo para a cidade",
+     "ganho": "Equilibra base local e alcance geral",
+     "custo": "Exige mais articulação",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.02
+      },
+      {
+       "alvo": "indicadores.local.notoriedade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -9789,7 +9871,8 @@
       "op": "<=",
       "valor": 3
      }
-    ]
+    ],
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -9829,6 +9912,20 @@
        "delta": 0.025
       }
      ]
+    },
+    {
+     "id": "propor-audiencia-planilha",
+     "texto": "Exigir abertura da planilha em audiência",
+     "ganho": "Selo técnico e pressão sem radicalizar",
+     "custo": "Demora para dar resultado",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -9840,7 +9937,7 @@
    "titulo": "Obra parada no hospital",
    "texto": "A reforma do pronto-socorro travou por falta de repasse e virou assunto em toda a região. Você pode assumir a cobrança.",
    "condicoes": {
-    "mandato": "qualquer"
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -9880,6 +9977,24 @@
        "delta": 0.01
       }
      ]
+    },
+    {
+     "id": "chamar-mutirao-tecnico",
+     "texto": "Montar força-tarefa técnica com metas mensais",
+     "ganho": "Entrega gradual com transparência",
+     "custo": "Menos impacto imediato",
+     "efeitos": [
+      {
+       "alvo": "bolsos.capitalEntrega",
+       "delta": 2
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -9939,6 +10054,20 @@
        "delta": 0.015
       }
      ]
+    },
+    {
+     "id": "virar-pauta-entregas",
+     "texto": "Mudar a pauta citando números de entregas",
+     "ganho": "Passa segurança sem brigar com o repórter",
+     "custo": "Menor corte viral",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -9998,6 +10127,24 @@
        "delta": 0.008
       }
      ]
+    },
+    {
+     "id": "chamar-feirantes-debate",
+     "texto": "Convidar feirantes para roda de propostas",
+     "ganho": "Transforma meme em agenda concreta",
+     "custo": "Alcance menor que vídeo polêmico",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.025
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10057,6 +10204,20 @@
        "delta": 0.03
       }
      ]
+    },
+    {
+     "id": "responder-nota-curta",
+     "texto": "Enviar nota objetiva e seguir trabalhando",
+     "ganho": "Esfria a nota sem dar palco",
+     "custo": "Não contra-ataca o vazador",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -10124,6 +10285,20 @@
        "delta": 0.03
       }
      ]
+    },
+    {
+     "id": "encaminhar-ao-controle",
+     "texto": "Comunicar a abordagem ao controle interno",
+     "ganho": "Credibilidade dispara",
+     "custo": "Cria inimigo poderoso",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.07
+      }
+     ],
+     "segura": true,
+     "cacife": 3
     }
    ]
   },
@@ -10135,7 +10310,7 @@
    "titulo": "Emenda para entidade amiga",
    "texto": "Um operador político sugere direcionar sua emenda para uma associação ligada a aliados, com retorno garantido em estrutura eleitoral.",
    "condicoes": {
-    "mandato": "legislativo"
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -10193,6 +10368,24 @@
        "delta": 0.01
       }
      ]
+    },
+    {
+     "id": "destinar-saude-publica",
+     "texto": "Carimbar verba direto para postos de saúde",
+     "ganho": "Entrega limpa e popularidade local",
+     "custo": "Sem retorno imediato em bastidor",
+     "efeitos": [
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.025
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10253,6 +10446,24 @@
        "delta": 0.025
       }
      ]
+    },
+    {
+     "id": "auditar-folha-gabinete",
+     "texto": "Fazer auditoria externa na folha do gabinete",
+     "ganho": "Blindagem moral completa",
+     "custo": "Custo financeiro leve",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "bolsos.caixaPessoal",
+       "delta": -500000
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10270,7 +10481,8 @@
       "op": ">=",
       "valor": 1
      }
-    ]
+    ],
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -10314,6 +10526,24 @@
        "delta": -0.03
       }
      ]
+    },
+    {
+     "id": "pedir-voto-em-aberto",
+     "texto": "Defender investigação técnica com voto aberto",
+     "ganho": "Imagem limpa na imprensa",
+     "custo": "Atrito moderado na bancada",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": -0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10325,7 +10555,7 @@
    "titulo": "Disputa pela liderança da bancada",
    "texto": "A liderança da bancada ficou vaga e seu nome apareceu nas rodas de conversa. Quem lidera negocia direto com o Executivo.",
    "condicoes": {
-    "mandato": "legislativo",
+    "mandato": "qualquer",
     "minCacife": 30
    },
    "opcoes": [
@@ -10374,6 +10604,20 @@
        "delta": 0.04
       }
      ]
+    },
+    {
+     "id": "propor-rodizio-lideranca",
+     "texto": "Articular rodízio semestral na liderança",
+     "ganho": "Acomoda grupos sem racha",
+     "custo": "Menor protagonismo individual",
+     "efeitos": [
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.05
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10435,6 +10679,24 @@
        "delta": 0.006
       }
      ]
+    },
+    {
+     "id": "criar-pauta-tecnica-frente",
+     "texto": "Assinar manifesto técnico sem palanque",
+     "ganho": "Respeito institucional dos prefeitos",
+     "custo": "Menor projeção eleitoral",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10452,7 +10714,8 @@
       "op": ">=",
       "valor": 4
      }
-    ]
+    ],
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -10492,6 +10755,24 @@
        "delta": 0.025
       }
      ]
+    },
+    {
+     "id": "focar-bancada-estadual",
+     "texto": "Coordenar emendas da bancada do seu estado",
+     "ganho": "Força regional e entregas garantidas",
+     "custo": "Menor destaque nacional",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.popularidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 3
     }
    ]
   },
@@ -10564,6 +10845,20 @@
        "delta": 0.03
       }
      ]
+    },
+    {
+     "id": "compor-chapa-unidade",
+     "texto": "Negociar chapa de unidade com vice-presidência",
+     "ganho": "Ganha assento sem guerra interna",
+     "custo": "Divide comando do diretório",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.05
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10629,6 +10924,20 @@
        "delta": 0.005
       }
      ]
+    },
+    {
+     "id": "pedir-intervalo-breve",
+     "texto": "Pedir pausa breve e retomar com anotações",
+     "ganho": "Controla o dano com serenidade",
+     "custo": "Saúde sente leve desgaste",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": -0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 0
     }
    ]
   },
@@ -10686,6 +10995,24 @@
        "delta": -0.02
       }
      ]
+    },
+    {
+     "id": "delegar-relatoria-aliado",
+     "texto": "Passar a palavra a um aliado e ir ao médico",
+     "ganho": "Protege saúde e mantém o voto da base",
+     "custo": "Menos holofote no plenário",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": 0.06
+      },
+      {
+       "alvo": "relacoes.bancada",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -10745,6 +11072,20 @@
        "delta": -0.02
       }
      ]
+    },
+    {
+     "id": "enxugar-agenda-mes",
+     "texto": "Reorganizar agenda com equipe e reduzir viagens",
+     "ganho": "Recupera fôlego sem perder compromissos chave",
+     "custo": "Menor presença em eventos menores",
+     "efeitos": [
+      {
+       "alvo": "personagem.saude",
+       "delta": 0.05
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -10797,6 +11138,24 @@
       "custo": "Grupo não se renova"
      },
      "efeitos": []
+    },
+    {
+     "id": "abrir-previas-grupo",
+     "texto": "Fazer prévia interna entre dois nomes do grupo",
+     "ganho": "Legitima o sucessor sem racha",
+     "custo": "Demora mais para definir palanque",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.04
+      },
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -10866,6 +11225,24 @@
        "delta": 0.02
       }
      ]
+    },
+    {
+     "id": "encaminhar-defensoria",
+     "texto": "Acionar Defensoria e acompanhar de perto",
+     "ganho": "Ajuda concreta com respaldo legal",
+     "custo": "Menos visibilidade de rua",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.015
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -10929,6 +11306,20 @@
        "delta": 0.025
       }
      ]
+    },
+    {
+     "id": "ouvir-sem-assinar",
+     "texto": "Ouvir a proposta e condicionar a programa claro",
+     "ganho": "Mantém portas abertas sem perder identidade",
+     "custo": "Aliança avança devagar",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.03
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -10992,6 +11383,20 @@
        "delta": 0.02
       }
      ]
+    },
+    {
+     "id": "dividir-comando-transicao",
+     "texto": "Propor transição gradual com conselho político",
+     "ganho": "Herda a base sem choque com veteranos",
+     "custo": "Autonomia cresce aos poucos",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.05
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -11046,6 +11451,20 @@
        "delta": 0.04
       }
      ]
+    },
+    {
+     "id": "negociar-garantia-legenda",
+     "texto": "Pedir prazo e exigir espaço no diretório",
+     "ganho": "Valoriza seu passe no mercado partidário",
+     "custo": "Sem mudança imediata",
+     "efeitos": [
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -11116,6 +11535,20 @@
        "delta": 0.02
       }
      ]
+    },
+    {
+     "id": "publicar-esclarecimento",
+     "texto": "Divulgar documentos completos antes da matéria",
+     "ganho": "Antecipa a narrativa com transparência",
+     "custo": "Assunto ainda rende um dia de nota",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.04
+      }
+     ],
+     "segura": true,
+     "cacife": 1
     }
    ]
   },
@@ -11127,7 +11560,7 @@
    "titulo": "Cobertor curto no orçamento",
    "texto": "A arrecadação caiu e não há verba para tudo este ano. Você precisa escolher onde colocar o foco político da gestão.",
    "condicoes": {
-    "mandato": "qualquer"
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -11169,6 +11602,24 @@
        "delta": 0.008
       }
      ]
+    },
+    {
+     "id": "remanejar-obras-prioritarias",
+     "texto": "Cortar eventos e priorizar saúde e escola",
+     "ganho": "Gestão responsável e apoio popular",
+     "custo": "Menos verba para emendas de aliados",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 2
     }
    ]
   },
@@ -11224,6 +11675,20 @@
        "delta": 4000000
       }
      ],
+     "cacife": 3
+    },
+    {
+     "id": "guardar-apoio-para-majoritaria",
+     "texto": "Guardar o crédito político para eleição majoritária",
+     "ganho": "Amplia Cacife e influência de grupo",
+     "custo": "Sem ganho imediato de caixa",
+     "efeitos": [
+      {
+       "alvo": "grupo.influencia",
+       "delta": 0.06
+      }
+     ],
+     "segura": true,
      "cacife": 3
     }
    ]
@@ -11339,7 +11804,8 @@
       "op": "contem",
       "valor": "crise:caixa-dois-aberto"
      }
-    ]
+    ],
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -11396,6 +11862,24 @@
      ],
      "cacife": 2,
      "segura": true
+    },
+    {
+     "id": "entregar-sigilo-voluntario",
+     "texto": "Abrir sigilo bancário voluntariamente na CPI",
+     "ganho": "Surpreende rivais e reduz desgaste",
+     "custo": "Risco se houver outros rastros",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.06
+      },
+      {
+       "alvo": "indicadores.local.rejeicao",
+       "delta": -0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 3
     }
    ]
   },
@@ -11460,6 +11944,24 @@
      ],
      "cacife": 2,
      "segura": true
+    },
+    {
+     "id": "construir-pauta-programatica",
+     "texto": "Exigir programa comum antes de fechar bloco",
+     "ganho": "Ganha estatura de liderança programática",
+     "custo": "Negociação mais lenta",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 3
     }
    ]
   },
@@ -11697,7 +12199,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "local"
+    "patamar": "local",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -11764,7 +12267,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "local"
+    "patamar": "local",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -11834,7 +12338,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "local"
+    "patamar": "local",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -12147,7 +12652,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "estadual"
+    "patamar": "estadual",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -12288,7 +12794,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "estadual"
+    "patamar": "estadual",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -12355,7 +12862,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "estadual"
+    "patamar": "estadual",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -12442,7 +12950,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "estadual"
+    "patamar": "estadual",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -12670,7 +13179,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "federal"
+    "patamar": "federal",
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -12969,7 +13479,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "planalto"
+    "patamar": "planalto",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13043,7 +13554,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "planalto"
+    "patamar": "planalto",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13114,7 +13626,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "planalto"
+    "patamar": "planalto",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13255,7 +13768,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "planalto"
+    "patamar": "planalto",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13338,7 +13852,8 @@
    "unico": true,
    "condicoes": {
     "ponto": "turno",
-    "patamar": "planalto"
+    "patamar": "planalto",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13407,7 +13922,8 @@
    "peso": 4,
    "unico": true,
    "condicoes": {
-    "ponto": "turno"
+    "ponto": "turno",
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -13522,7 +14038,8 @@
    "peso": 4,
    "unico": true,
    "condicoes": {
-    "ponto": "turno"
+    "ponto": "turno",
+    "mandato": "qualquer"
    },
    "opcoes": [
     {
@@ -13685,6 +14202,24 @@
        "delta": 1
       }
      ]
+    },
+    {
+     "id": "propor-comissao-etica-partido",
+     "texto": "Criar comissão de ética interna para apurar",
+     "ganho": "Equilibra firmeza moral e coesão do partido",
+     "custo": "Pressão moderada dos dois lados",
+     "efeitos": [
+      {
+       "alvo": "relacoes.credibilidade",
+       "delta": 0.05
+      },
+      {
+       "alvo": "relacoes.cupula",
+       "delta": 0.02
+      }
+     ],
+     "segura": true,
+     "cacife": 4
     }
    ]
   },
@@ -13697,7 +14232,8 @@
    "peso": 3,
    "unico": true,
    "condicoes": {
-    "ponto": "turno"
+    "ponto": "turno",
+    "mandato": "executivo"
    },
    "opcoes": [
     {
@@ -13821,6 +14357,23 @@
      ],
      "segura": true,
      "cacife": 3
+    },
+    {
+     "id": "chamar-debate-ao-vivo",
+     "texto": "Desafiar o rival para debate aberto ao vivo",
+     "ganho": "Retoma controle da pauta com coragem",
+     "custo": "Exige preparo e energia",
+     "efeitos": [
+      {
+       "alvo": "indicadores.estadual.notoriedade",
+       "delta": 0.04
+      },
+      {
+       "alvo": "indicadores.local.popularidade",
+       "delta": 0.03
+      }
+     ],
+     "cacife": 4
     }
    ]
   }

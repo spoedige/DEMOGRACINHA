@@ -189,3 +189,33 @@ test("DEMOGRACINHA 2.0: clima histórico, elenco persistente, memória das açõ
   assert.ok(M.Turno.cacife(e).total >= cacDepois, "marca positiva de memória reforça Cacife");
 });
 
+test("regressão 8 bugs: semCargo bloqueia executivos, 3 opções em todos os momentos, senador 8 anos, ex-presidente sem convite e sem repetição", () => {
+  const sem = iniciar(ctx, "v1-REG-14", "normal");
+  assert.equal(M.Turno.patamar(sem), "semCargo");
+  const elsSem = M.Turno.elegiveis(sem, ctx.dados, "turno").map((m) => m.id);
+  for (const proibido of ["recessao-corte-orcamento", "greve-professores-rede-municipal", "licitacao-transporte-tarifa-zero", "cpi-contrato-lixo-camara"]) {
+    assert.ok(!elsSem.includes(proibido), "semCargo não pode receber " + proibido);
+  }
+  const menosDe3 = ctx.dados.momentos.filter((m) => !m.gerado && m.formato !== "oferta" && m.opcoes.length < 3);
+  assert.equal(menosDe3.length, 0, "todos os momentos de decisão devem ter 3 opções");
+  // Não repetição absoluta pelo histórico
+  const r = M.Turno.resolver(sem, ctx.dados, "tragedia-climatica-historica", "articular-verba-emergencial").estado;
+  r.eventosRecentes = {}; // mesmo se eventosRecentes fosse limpo, histórico bloqueia repetição
+  r.cargos.mandatos.push({ disputaId: "m1", cargo: "PREFEITO", unidadeId: r.personagem.municipioLocal, inicio: "2029-01-01", fim: "2032-12-31", situacao: "exercicio", papel: "titular" });
+  assert.ok(!M.Turno.elegiveis(r, ctx.dados, "turno").some((m) => m.id === "tragedia-climatica-historica"), "momento único nunca repete na carreira");
+  // Senador no 4º ano do mandato de 8 anos não disputa Senado
+  const sen = iniciar(ctx, "v1-SEN-15", "normal");
+  sen.tempo = { ano: 2078, janela: "J3" };
+  sen.cargos.mandatos.push({ disputaId: "s1", cargo: "SENADOR", unidadeId: sen.personagem.ufAtual, inicio: "2075-02-01", fim: "2083-01-31", situacao: "exercicio", papel: "titular" });
+  const ofsSen = M.Turno.filtrarCandidaturas(sen, [
+    { id: "sen", cargo: "SENADOR", tipo: "cabecaDeChapa" },
+    { id: "gov", cargo: "GOVERNADOR", tipo: "cabecaDeChapa" },
+    { id: "pres", cargo: "PRESIDENTE", tipo: "cabecaDeChapa" },
+  ]);
+  assert.deepEqual(ofsSen.map((o) => o.cargo), ["GOVERNADOR", "PRESIDENTE"]);
+  // Ex-Presidente nunca recebe convite para ser Ministro
+  const exP = iniciar(ctx, "v1-EXP-16", "normal");
+  exP.cargos.mandatos.push({ disputaId: "p1", cargo: "PRESIDENTE", unidadeId: "BR", inicio: "2095-01-05", fim: "2098-12-31", situacao: "encerrado", papel: "titular" });
+  assert.equal(M.Turno.cabeNaTrajetoria(exP, ctx.dados, "ministro-das-cidades"), false, "ex-Presidente não pode receber convite para Ministro");
+});
+
