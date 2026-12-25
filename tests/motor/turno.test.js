@@ -29,9 +29,9 @@ test("turnos por carreira batem com o ritmo e nenhum turno fica sem decisão", (
   }
 });
 
-test("catálogo de momentos: 71 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
+test("catálogo de momentos: 143 momentos, 8 formatos, opções curtas, chance numérica só em aposta e tentação", () => {
   const ms = M.Turno.validarCatalogo(ctx.dados);
-  assert.ok(ms.length >= 36);
+  assert.equal(ms.length, 143);
   assert.deepEqual([...new Set(ms.map((m) => m.formato))].sort(), [...M.Turno.FORMATOS].sort());
   assert.ok(ms.filter((m) => m.formato === "aposta").length >= 2 && ms.filter((m) => m.formato === "oferta").length >= 2);
   assert.ok(ms.filter((m) => !m.gerado).every((m) => m.opcoes.some((o) => o.segura) || m.formato === "prioridade"));
@@ -218,4 +218,35 @@ test("regressão 8 bugs: semCargo bloqueia executivos, 3 opções em todos os mo
   exP.cargos.mandatos.push({ disputaId: "p1", cargo: "PRESIDENTE", unidadeId: "BR", inicio: "2095-01-05", fim: "2098-12-31", situacao: "encerrado", papel: "titular" });
   assert.equal(M.Turno.cabeNaTrajetoria(exP, ctx.dados, "ministro-das-cidades"), false, "ex-Presidente não pode receber convite para Ministro");
 });
+
+test("auditoria de hierarquia: 143 momentos, 15 easter eggs, patamar explícito e bloqueio cruzado por cargo", () => {
+  const ms = ctx.dados.momentos;
+  assert.equal(ms.length, 143);
+  const totalOpcoes = ms.reduce((s, m) => s + (m.opcoes ? m.opcoes.length : 0), 0);
+  assert.ok(totalOpcoes >= 420, "esperado >= 420 ações jogáveis, obtido " + totalOpcoes);
+  const ees = ms.filter((m) => m.id.startsWith("ee-"));
+  assert.equal(ees.length, 15, "devem existir exatamente 15 easter eggs");
+  assert.ok(ees.every((m) => m.opcoes.length === 3), "todo easter egg deve ter 3 opções");
+  // Todo momento não-especial tem patamar explícito
+  const especiais = new Set(["janela-candidaturas", "secretaria-com-licenca", "estatal-com-renuncia"]);
+  const semPatamar = ms.filter((m) => !especiais.has(m.id) && !(m.condicoes && m.condicoes.patamar));
+  assert.deepEqual(semPatamar.map((m) => m.id), [], "nenhum momento comum pode ficar sem patamar");
+
+  // Chefe do Executivo (Presidente) não recebe momentos legislativos nem municipais
+  const pres = iniciar(ctx, "v1-AUD-17", "normal");
+  pres.cargos.mandatos.push({ disputaId: "pr1", cargo: "PRESIDENTE", unidadeId: "BR", inicio: "2051-01-05", fim: "2054-12-31", situacao: "exercicio", papel: "titular" });
+  const elsPres = M.Turno.elegiveis(pres, ctx.dados, "turno").map((m) => m.id);
+  for (const proibido of ["tarifa-de-onibus", "cida-pede-socorro-bairro", "sindico-carro-de-som", "lideranca-de-bancada", "emendas-pix-fogo-stf-imprensa", "disputa-mesa-diretora-congresso", "colegio-lideres-reforma-tributaria"]) {
+    assert.ok(!elsPres.includes(proibido), "Presidente não pode receber " + proibido);
+  }
+
+  // Ministro sem mandato eletivo é federal/executivo, nunca semCargo (mandato: 'sem')
+  const min = iniciar(ctx, "v1-AUD-18", "normal");
+  min.cargos.nomeacoes.push({ id: "min:2040C1", posicaoId: "ministro-das-cidades", tipo: "governamental", escopo: "federal", inicio: { ano: 2040, janela: "C1" }, fim: null, situacao: "exercicio", motivoSaida: null, licencaMandato: null });
+  assert.equal(M.Turno.patamar(min), "federal");
+  const elsMin = M.Turno.elegiveis(min, ctx.dados, "turno").map((m) => m.id);
+  assert.ok(!elsMin.some((id) => id.startsWith("sc-")), "Ministro sem mandato eletivo nunca recebe momentos de semCargo");
+  assert.ok(!elsMin.includes("colegio-lideres-reforma-tributaria"), "Ministro não recebe momento legislativo do Colégio de Líderes");
+});
+
 
