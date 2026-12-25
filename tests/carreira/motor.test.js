@@ -104,3 +104,31 @@ test("promessa é cobrada uma vez, no fim do mandato ou na saída, e algumas sã
     if (S.prom && !tem) feitas++; tem = S.prom; if (S.tela.t === "destino" && S.prom && S.prom.cargo === S.cargo.id) assert.ok(S.prom.fim > S.ano + 1, "chegou à eleição sem cobrar"); if (S.prom && S.tela.t === "destino") assert.ok(S.cargo.id === S.prom.cargo || S.lic, "promessa ficou para trás");
   }); c += S.cump || 0; q += S.queb || 0; } assert.ok(c > 40 && q > 40, c + " e " + q); assert.ok(c + q <= feitas);
 });
+test("mandato no Senado só acaba antes da hora por escolha, queda ou saúde", () => {
+  let n = 0; for (let i = 0; i < 200; i++) { let saiu = false; const S = jogar(i, (x) => { if (x.tela.t === "destino") saiu = x.tela.ops.some((o) => o.k === "aposentar"); }, { faixa: ["jovem", "adulto", "veterano"][i % 3] }); let k = 0; S.linha.forEach((l, j) => { if (l.cargo === "SEN") { k++; n++; } else k = 0; if (j === S.linha.length - 1 && k % 4 && S.tela.motivo === "aposentadoria") { assert.ok(saiu || S.cargo.fim <= S.ano + 1, "mandato cortado na carreira " + i + " aos " + (S.ano - S.nasc)); } }); }
+  assert.ok(n > 60, n);
+});
+test("quem perde a prefeitura ou o governo não é chamado pelo vencedor", () => {
+  let n = 0; for (let i = 0; i < 200; i++) { let perdeu = null; jogar(i, (S) => { const t = S.tela; if (t.t === "apuracao" && !t.ok && ["PREF", "GOV"].includes(t.cargo)) perdeu = { es: t.cargo === "PREF" ? "nmu" : "nes", c: S.ciclo }; if (t.t === "recomeco" && perdeu && S.ciclo - perdeu.c <= 1) { n++; t.ops.forEach((o) => assert.notEqual(M.def(S, C, o.id).c, perdeu.es)); } }); } assert.ok(n > 30, n);
+});
+test("idade de entrada troca fama por saúde", () => {
+  const f = (x) => nova(4, { faixa: x }), j = f("jovem"), a = f("adulto"), v = f("veterano"); assert.equal(M.idade(j), 21); assert.equal(M.idade(v), 50); assert.ok(j.st.sau > v.st.sau + 20 && v.nm.m > a.nm.m && a.nm.m > j.nm.m);
+});
+test("estudante se forma", () => { const S = nova(14, { origem: "estudante", faixa: "jovem" }); assert.equal(M.nomeCargo(S, C, "profissao"), "Estudante"); assert.match(M.nomeCargo(S, C, "profissao", 27), /Recém-formad/); assert.match(M.nomeCargo(S, C, "profissao", 40), /Bachare/); });
+test("redes: uma postagem por ciclo, e a ação não muda a tela", () => {
+  let S = M.agir(nova(6), { t: "partido", id: C.partidos[0].id }, C).S; const t = JSON.stringify(S.tela), r = M.agir(S, { t: "postar", k: M.onda(S, C) }, C); assert.ok(r.res.t); assert.equal(JSON.stringify(r.S.tela), t); assert.equal(M.agir(r.S, { t: "postar", k: "meme" }, C).res, null);
+});
+test("cláusula: partido pequeno fica sem TV, e a federação soma", () => {
+  const S = nova(1, { forca: { m: {}, e: {}, n: { PSOL: 0.02, REDE: 0.01, PCO: 0.01, PL: 0.96 } } }); assert.ok(M.semTV(S, C, "PCO")); assert.ok(!M.semTV(S, C, "PSOL")); assert.ok(!M.semTV(S, C, "REDE")); S.ano = 2031; assert.ok(!M.semTV(S, C, "PSOL"));
+});
+test("apadrinhar: há quem ajude, há quem rompa e vire rival", () => {
+  let ok = 0, rompeu = 0; for (let i = 0; i < 240; i++) { const S = jogar(i); if (!S.afi) continue; if (S.afi.fim) { rompeu++; assert.ok(S.nomesR.includes(S.afi.n)); } else ok++; } assert.ok(ok > 20 && rompeu > 10, ok + " e " + rompeu);
+});
+test("roleta da saúde: casas somam oito e o resultado segue a casa", () => {
+  let n = 0; for (let i = 0; i < 200; i++) jogar(i, (S) => { if (S.tela.t !== "roleta") return; S.tela.ops.forEach((o) => { if (o.f) assert.equal(o.f.length, 8); }); n++; const r = M.agir(S, { i: 0 }, C); assert.equal(r.res.ok, S.tela.ops[0].f[r.res.casa] !== "fim"); assert.equal(!!r.S.fim, !r.res.ok); }); assert.ok(n > 30, n);
+});
+test("campanha por fora só aparece para quem já tem o pé na lama", () => { let n = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => { if (S.tela.t === "porfora") { n++; assert.ok(M.sujo(S)); } }); assert.ok(n > 15, n); });
+test("velocidade expressa encurta a carreira em toques", () => { const f = (r) => { let n = 0; for (let i = 0; i < 40; i++) jogar(i, (S) => { if (S.tela.t === "evento") n++; }, { ritmo: r }); return n; }; const [l, m, e] = [f(0), f(1), f(2)]; assert.ok(l > m && m > e * 1.5, [l, m, e].join()); });
+test("carreiras seguidas repetem menos de um quarto das cartas", () => {
+  let r = 0, t = 0; for (let j = 0; j < 12; j++) { let rec = {}, ant = []; for (let k = 0; k < 3; k++) { const v = Object.keys(jogar(j * 16 + k, null, { recentes: Object.assign({}, rec) }).vistos); if (k) v.forEach((x) => { t++; if (ant.includes(x)) r++; }); ant = v; Object.keys(rec).forEach((x) => { rec[x] *= 0.75; }); v.forEach((x) => { rec[x] = (rec[x] || 0) + 1; }); } } assert.ok(r / t < 0.25, r / t);
+});

@@ -1,0 +1,42 @@
+# Afilhado político: le = lealdade. A condição afi>n usa o degrau dele (1 vereador, 2 prefeito, 3 deputado, 4 governador).
+@d-primeira-foto onde=tod tipo=afi ic=familia
+Quem corta a fita | Na inauguração, puseram a tesoura na mão de {afilhado}. A sua ficou no bolso, com você.
+- Dividir a tesoura :: le+2 pop+3 nome-2 :: Fita é cortada duas vezes e ninguém reclama
+- Pegar a tesoura :: le-2 nome+5 :: {afilhado} segura a almofada e sorri de lado
+
+@d-erro-bobo onde=tod tipo=afi ic=telefone
+Mensagem no grupo errado | {afilhado} mandou "o chefe não sabe de nada" no grupo do partido. O chefe é você. Você está no grupo.
+- Rir no grupo :: le+2 com-1 base+3 :: {nome} responde com figurinha e encerra a crise
+- Chamar para conversar :: le+1 part+3 :: Conversa dura quarenta minutos e uma jarra de água
+- Tirar do grupo :: le-3 com+1 part+2 :: {afilhado} cria outro grupo, sem você
+
+@d-emprestimo-voto onde=tod tipo=afi ic=voto se=afi>0
+Seus votos, por favor | {afilhado} quer usar a sua base na próxima campanha. A sua base já recebeu o santinho.
+- Emprestar a base :: base-7 le+3 part+4 :: Base de {nome} aprende um número novo
+- Emprestar só a foto :: le-1 nome+3 :: {afilhado} usa a foto e corta metade dela
+
+@d-nome-na-placa onde=tod tipo=afi ic=predio se=afi>0
+Sem citar a fonte | {afilhado} lançou como ideia própria um projeto que você rabiscou num guardanapo. Você tem o guardanapo.
+- Deixar o crédito :: le+2 hon+1 nome-2 :: Guardanapo vira lei com outra assinatura
+- Mostrar o guardanapo :: le-3 nome+6 com+1 :: Guardanapo de {nome} é autenticado em cartório
+
+@d-convite-rival onde=tod tipo=afi ic=faca se=afi>0
+Jantar com o outro lado | Viram {afilhado} jantando com {rival}. Dividiram a sobremesa.
+- Perguntar o que houve :: 60% le+2 opo-6 :: {afilhado} conta tudo, inclusive a sobremesa // le-3 opo+4 :: {afilhado} diz que era sósia
+- Cortar as verbas :: cx+6 le-3 base+2 :: {afilhado} descobre quanto custa a própria gasolina
+
+@d-escandalo-dele onde=tod tipo=afi ic=lupa se=afi>1
+O rolo não é seu, quase | Acharam {afilhado} numa nota fiscal de 400 marmitas para uma equipe de três. O recibo cita o seu nome.
+- Bancar a defesa :: le+4 cx-7 risco+7 opo+4 :: {nome} jura que a equipe come bem
+- Soltar a mão :: le-4 hon+1 pop+3 :: {afilhado} almoça em mesa de um pela primeira vez
+
+@d-conselho onde=tod tipo=afi ic=aperto se=afi>1
+Ligação às onze da noite | {afilhado} vai votar amanhã a coisa mais difícil da vida e quer saber o que você faria.
+- Dizer o que faria :: le+2 tec+1 part+2 :: Voto de {afilhado} tem a letra de {nome}
+- Mandar votar com você :: base+6 le-2 :: {afilhado} vota certo e anota
+- Deixar decidir :: le+3 hon+1 opo+3 :: {afilhado} erra por conta própria e agradece
+
+@d-maior-que-voce onde=tod tipo=afi ic=grafico se=afi>2
+Pesquisa na mesa | Saiu a pesquisa do ano que vem. {afilhado} está na sua frente. A pesquisa foi paga por você.
+- Lançar {afilhado} :: le+4 base+5 nome-3 +sucessor :: {nome} ergue o braço de {afilhado} e sente o ombro
+- Guardar na gaveta :: le-3 risco+2 :: Pesquisa vaza com a marca da gaveta

@@ -57,6 +57,8 @@
 ["min-pesca","Ministro da Pesca|Ministra da Pesca","nfe",5,"f",46,"agua","agro","base+3 nome+3"],
 ["casa-civil","Ministro da Casa Civil|Ministra da Casa Civil","nfe",7,"f",68,"aperto","articulacao","base+10 nome+6"],
 ["min-fazenda","Ministro da Fazenda|Ministra da Fazenda","nfe",7,"f",68,"caixa","fazenda","nome+9 tec+1"],
+["min-exterior","Ministro das Relações Exteriores|Ministra das Relações Exteriores","nfe",7,"f",60,"mundo","exterior","nome+7 tec+1"],
+["min-defesa","Ministro da Defesa|Ministra da Defesa","nfe",6,"f",56,"policia","defesa","nome+6 com+1"],
 ["sec-executivo","Secretário-executivo de ministério|Secretária-executiva de ministério","nfe",5,"f",44,"documento","tecnica","tec+1 base+4 obra+1"],
 ["bndes","Presidente do BNDES","est",6,"f",56,"caixa","credito","cx+4 nome+4 obra+2"],
 ["embratur","Presidente da Embratur","est",5,"f",44,"foguete","turismo","nome+4 cx+3"],
@@ -90,7 +92,7 @@
 ["motorista","Motorista de app","carro",{"base":5,"pop":4,"nome":3,"cx":-6},"Já ouviu a cidade inteira no banco de trás.","Sabe das coisas antes. A oposição rende menos.","opo-3 pop+1",{"VER":5,"PREF":3},"transporte",[["Contar o que ouviu","opo-11 im+1","{nome} ouviu tudo na corrida das 23h"],["Rodar a cidade","pop+7 base+3 sau-2","{nome} faz 31 corridas e nenhum discurso"]]],
 ["motoboy","Motoboy|Motogirl","moto",{"pop":6,"nome":4,"base":3,"cx":-8},"Conhece todo atalho e nenhum elevador.","Chega antes: feitos saem mais rápido.","obra+1 sau-1",{"VER":6,"EST":3},"transporte",[["Cortar caminho","obra+2 risco+3","{nome} entrega em dias o que levava meses"],["Buzinar em grupo","nome+8 opo-5","Buzinaço de {nome} dispensa carro de som"]]],
 ["crime","Ex-crime organizado","mascara",{"cx":24,"base":10,"hon":-3,"risco":22,"pop":-4},"Saiu da vida. A vida ainda liga.","Caixa cheio e base com medo. O rastro nunca some.","cx+5 base+2 risco+5",{"VER":4,"PREF":3},"",[["Mandar um recado","opo-14 risco+10 hon-1","Oposição de {nome} descobre outros interesses"],["Cobrar uma lealdade","base+11 cx+5 risco+8","Ninguém recusa o convite de {nome}"]]],
-["estudante","Estudante","livro",{"nome":6,"sau":6,"cx":-12,"com":1},"Começa aos 21. Ainda deve o trabalho final.","Sete anos de vantagem sobre todo mundo.","sau+1 tec+1",{"VER":3,"EST":3},"educacao",[["Virar a noite estudando","tec+2 opo-5 sau-3","{nome} chega com olheiras e com razão"],["Convocar pelo grupo","nome+7 pop+3","Grupo de {nome} lota a galeria em vinte minutos"]]],
+["estudante","Estudante","livro",{"nome":6,"sau":6,"cx":-12,"com":1},"Entra aos 21. Ainda deve o trabalho final.","Começa antes de todos e aprende rápido.","sau+1 tec+1",{"VER":3,"EST":3},"educacao",[["Virar a noite estudando","tec+2 opo-5 sau-3","{nome} chega com olheiras e com razão"],["Convocar pelo grupo","nome+7 pop+3","Grupo de {nome} lota a galeria em vinte minutos"]]],
 ["administrador","Administrador|Administradora","grafico",{"tec":2,"cx":8,"base":-3},"Tem planilha até do churrasco.","Rende feitos no Executivo e gasta pouco.","cx+3 obra+1",{"PREF":5,"GOV":4},"fazenda",[["Refazer as contas","cx+10 tec+1","{nome} acha dinheiro embaixo do orçamento"],["Cortar uma reunião","obra+1 base-2 opo-4","{nome} cancela a reunião e a obra anda"]]]
 ],
 "sonhos":[

@@ -1,0 +1,47 @@
+# Imprensa: a relação com jornalistas (im) aumenta ou abafa crises e pesa na urna.
+@i-microfone-aberto onde=tod tipo=imp ic=microfone
+Microfone aberto | A entrevista acabou, o microfone não. Você chamou o repórter de uma coisa que rima com caneta.
+- Ligar e pedir desculpas :: hon+1 im+2 pop-2 :: Repórter aceita a desculpa e publica o áudio mesmo assim
+- Dizer que era montagem :: com~48 nome+5 pop+2 im-1 :: Perito de internet confirma a montagem // pop-7 im-2 hon-1 :: Perito de verdade desmonta a montagem
+
+@i-furo onde=tod tipo=imp ic=jornal
+O furo é seu | {jornalista} quer publicar hoje algo que você sabe e que derruba {rival}. Falta a fonte. Falta você.
+- Falar com nome e foto :: im+2 nome+7 opo+5 com+1 >i-fonte@2:70 :: {nome} fala, e a cidade lê duas vezes
+- Falar em off :: im+1 opo-8 risco+3 >i-fonte@2:60 :: Fonte que pediu para não ser {nome} conta tudo
+- Não falar :: im-1 opo-3 hon+1 :: {rival} manda flores sem cartão
+
+@i-fonte onde=tod so ic=jornal
+A fonte era você | {rival} descobriu quem falou com {jornalista} naquela reportagem. Quer resposta, em público.
+- Assumir ao vivo :: nome+6 com+1 opo+6 im+1 :: {nome} assina embaixo do que disse
+- Negar até o fim :: hon-1 im-2 opo-3 :: {jornalista} risca um número da agenda
+
+@i-verba onde=exe tipo=imp ic=caixa
+Verba de propaganda | O maior jornal local vive do anúncio da sua gestão. O contrato vence na semana de uma reportagem ruim.
+- Renovar sem condição :: hon+1 im+2 cx-6 pop-3 :: Jornal renova, agradece e publica a reportagem
+- Atrasar a assinatura :: im-3 opo-6 risco+6 hon-1 :: Reportagem vira receita de bolo de fubá
+- Cortar e abrir edital :: tec+1 cx+6 im-2 :: Nove blogs descobrem que são imprensa
+
+@i-pergunta-dificil onde=man,nom tipo=imp ic=tv
+Quarenta segundos | Ao vivo, {jornalista} mostra a obra que você inaugurou em março. Falta a obra.
+- Responder com a planilha :: tec~52 pop+5 im+2 :: Planilha de {nome} aparece na tela inteira // pop-6 nome+2 :: Planilha de {nome} abre na aba errada
+- Sair andando :: nome+5 pop-6 im-2 com+1 :: Cadeira vazia de {nome} dá entrevista por dois minutos
+
+@i-dono-radio onde=lmu,emu,bas,fora,les tipo=imp ic=microfone
+O dono da rádio | A rádio mais ouvida da região oferece um quadro diário seu. O dono quer só que você ouça uns pedidos.
+- Aceitar o quadro :: nome+9 im+1 risco+5 >i-pedido@1:75 :: "Bom dia com {nome}" bate a missa em audiência
+- Ir como convidado :: nome+4 hon+1 :: {nome} fala dez minutos e não deve nada
+
+@i-pedido onde=tod so ic=microfone
+O primeiro pedido | O dono da rádio, aquele do seu quadro, precisa de um alvará para ontem. O programa vai ao ar às sete.
+- Resolver o alvará :: risco+8 im+1 nome+4 hon-1 :: Alvará sai antes do café
+- Largar o quadro :: hon+1 nome-4 im-1 :: Rádio troca {nome} por um horóscopo
+
+@i-checagem onde=tod tipo=imp ic=lupa
+Falso, mas nem tanto | Uma agência de checagem deu selo de "exagerado" ao seu melhor discurso. O selo tem a sua foto.
+- Corrigir o número :: hon+1 tec+1 im+2 com-1 :: {nome} corrige o número e perde o aplauso
+- Emoldurar o selo :: nome+6 pop+2 im-1 tec-1 :: {nome} vende caneca com o selo
+
+@i-documentario onde=man,nom tipo=imp ic=tv se=nome>45
+Câmera no corredor | Uma equipe quer filmar seu gabinete por seis meses. Promete imparcialidade. Já escolheu a trilha triste.
+- Abrir as portas :: hon~50 nome+10 im+2 pop+4 :: Documentário mostra {nome} almoçando em pé // nome+6 pop-7 :: Documentário mostra {nome} dormindo na comissão
+- Fechar as portas :: im-1 base+3 :: Documentário sobre a porta de {nome} ganha festival

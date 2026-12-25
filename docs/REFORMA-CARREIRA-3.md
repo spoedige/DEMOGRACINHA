@@ -86,3 +86,15 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - Promessa: sete tipos de meta (feitos, caixa, oposição, rastro, permanência, partido, povo). A ficha mostra o andamento. Cumprida vale +2,5 na próxima urna; quebrada, -3 (calibrar).
 - Exigências de voto subiram para compensar: PREF 56, SEN 72,5, GOV 81, PRES 70 (calibrar).
 - Lote 3 de cartas (40) integrado, com sete consequências restritas ao cargo de origem.
+
+## Sétimo pedido: apadrinhar, idade, cláusula, redes e velocidades
+
+- **Apadrinhar** (`S.afi`): dois nomes com traço, a partir do terceiro ciclo. Sobe de degrau, rende bônus, ajuda na urna e na sucessão. Com lealdade em -2 ou menos, pode romper e virar rival.
+- **Cláusula de desempenho:** 2,5% até a eleição de 2030 e 3% depois, somada por federação (a confirmar em `docs/regras-e-mundo.md`). Abaixo dela: -4 de caixa por ciclo, -3 na força majoritária e saída livre do partido. A força nacional varia após cada eleição geral (calibrar).
+- **Redes** (`S.rede`): uma postagem por ciclo, em carta ou na hora da eleição. O estilo em alta muda por semente. Vale até 4,5 pontos na urna (calibrar).
+- **Imprensa:** relação `im` muda em 8% por ponto o tamanho das crises de oposição, e soma meio ponto na urna (calibrar).
+- **Vice:** cabeça de chapa com nome, partido e força. Três acordos antes da apuração.
+- **Roleta:** saúde abaixo de 12 ou sorteio por idade, com intervalo de dois ciclos. Operar custa 18 de caixa.
+- **Velocidades** (`S.ritmo`): expressa usa uma carta por ciclo com efeito 1,4 vez maior, e debate só para governador e presidente. Medido: 57 toques contra 91 na normal e 108 na lenta.
+- **Repetição entre carreiras:** 14% das cartas vieram de uma das duas carreiras anteriores, contra 28% antes. Carreira abandonada agora conta como vista.
+- Exigências: EST 62, FED 65, SEN 78, GOV 88, PRES 79 (calibrar).

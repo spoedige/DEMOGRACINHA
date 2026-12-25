@@ -1,0 +1,51 @@
+# Só para quem tem o pé na lama (sujo): ex-crime, desonesto ou com muito rastro.
+@s-cunhado-laranja onde=tod se=sujo ic=mala
+O cunhado milionário | Seu cunhado, que vende açaí, comprou três fazendas. A Receita achou a safra de açaí admirável.
+- Trocar de laranja :: risco+6 cx+7 hon-1 >s-laranja-fala@2:60 :: Fazendas passam para o nome de um papagaio
+- Vender tudo :: cx+9 risco-6 fa-1 :: Cunhado volta ao açaí e não atende o telefone
+
+@s-laranja-fala onde=tod so ic=telefone
+A laranja espremeu | O novo dono das suas fazendas pediu aumento. Disse que estava lendo sobre delação premiada.
+- Dar o aumento :: cx-12 risco+3 :: Laranja compra uma lancha chamada Sigilo
+- Pagar para ver :: 45% cx+2 com+1 :: Laranja some com medo da própria sombra // risco+22 opo+8 :: Laranja depõe por nove horas e pede suco
+
+@s-cofre-geladeira onde=tod se=sujo ic=caixa
+Dinheiro gelado | O banco faz perguntas, então o dinheiro mora no freezer. Hoje faltou luz o dia inteiro.
+- Lavar e secar :: cx+8 risco+7 hon-1 :: Varal de {nome} é o mais valioso da rua
+- Mudar para a igreja :: cx+4 risco+3 base-3 :: Dízimo recorde intriga o tesoureiro da paróquia
+
+@s-delegado-amigo onde=tod se=sujo ic=policia
+Café com o delegado | O delegado que cuida do seu caso gosta de pescar. Você, por acaso, tem um barco. E um açude.
+- Emprestar o barco :: 58% risco-16 hon-1 :: Inquérito de {nome} vira história de pescador // risco+18 opo+6 :: Barco estava com escuta e sem colete
+- Oferecer só o café :: risco-3 hon+1 :: Delegado agradece o café e vira a página 40
+
+@s-velhos-amigos onde=tod se=sujo ic=mascara
+Turma antiga | Dois amigos de outros tempos querem financiar a sua agenda social. Pagam em espécie e não gostam de recibo.
+- Aceitar a gentileza :: cx+16 risco+12 base+4 hon-2 >s-cobranca@2:80 :: Agenda social de {nome} ganha som, palco e três seguranças
+- Dizer que mudou :: hon+2 cx-3 base-5 sau-3 :: {nome} diz não e troca as fechaduras
+
+@s-cobranca onde=tod so ic=mascara
+A turma quer troco | Quem pagou a sua agenda social apareceu sem marcar. Quer nomear o chefe da fiscalização.
+- Nomear o indicado :: risco+16 base+6 hon-2 cx+5 :: Fiscalização nunca foi tão compreensiva
+- Devolver com juros :: cx-18 risco-4 sau-4 :: {nome} quita a dívida e dorme de luz acesa
+- Contar à polícia :: hon+3 pop+6 sau-9 base-6 :: {nome} depõe e ganha escolta e insônia
+
+@s-emenda-fantasma onde=leg se=sujo ic=trator
+Asfalto invisível | Sua emenda asfaltou dezoito quilômetros de uma rua que tem quatro. O mapa foi atualizado para caber.
+- Inaugurar a placa :: cx+13 risco+13 pop+2 hon-2 :: Placa recebe quatro milhões e nenhum carro
+- Asfaltar de verdade :: obra+2 cx-7 risco-3 :: Rua ganha asfalto e quatorze quilômetros de saudade
+
+@s-festa-obra onde=exe se=sujo ic=estrela
+Aniversário da cidade | O cantor cobra dois milhões. O empresário dele cobra três. Você assina quatro. A diferença é cultural.
+- Fechar o pacote :: pop+10 cx+10 risco+14 hon-2 :: Cantor faz playback, e a nota fiscal também
+- Chamar a banda local :: pop+3 cx+3 hon+1 :: Banda local toca seis horas e pede desculpa
+
+@s-rachadinha onde=leg se=sujo ic=povo
+Contribuição voluntária | Seus onze assessores devolvem parte do salário todo dia cinco. O mais novo perguntou se pode ser no cartão.
+- Aceitar no cartão :: cx+11 risco+15 hon-2 >s-extrato@2:70 :: Maquininha do gabinete registra "bolo de pote"
+- Acabar com o costume :: hon+2 cx-6 base-3 :: Assessores recebem o salário inteiro e desconfiam
+
+@s-extrato onde=tod so ic=lupa
+Bolo de pote | A maquininha do seu gabinete vendeu noventa mil em bolo de pote. O fiscal pediu a receita.
+- Mostrar a receita :: 40% risco-8 nome+5 :: Bolo de {nome} convence e vira franquia // risco+20 pop-6 :: Fiscal prova o bolo e pede a quebra de sigilo
+- Culpar a confeiteira :: hon-2 risco+4 base-5 :: Confeiteira aparece com os comprovantes

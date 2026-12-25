@@ -1,0 +1,41 @@
+# Vices, com titular que tem nome, e a lembrança da carreira anterior do jogador.
+@x-cadeira-menor onde=vic ic=porta
+A cadeira menor | Na mesa do anúncio, a sua cadeira é dez centímetros mais baixa. {titular} jura que é o piso.
+- Trazer uma almofada :: pop+4 nome+4 com-1 :: Almofada de {nome} rouba a cena do anúncio
+- Ficar de pé :: com+1 nome+5 base-3 :: {nome} fica de pé e {titular} levanta também
+
+@x-viagem-titular onde=vic ic=foguete
+Nove dias no comando | {titular} viajou por nove dias. A caneta ficou na gaveta, e a chave da gaveta ficou com você.
+- Assinar o que travou :: obra+2 nome+6 base-5 >x-volta@1:75 :: Em nove dias, {nome} assina o que dormia havia dois anos
+- Só guardar o lugar :: base+5 hon+1 :: Nada acontece por nove dias e todos elogiam
+
+@x-volta onde=vic so ic=porta
+A volta de {titular} | {titular} voltou e leu o que você assinou nos nove dias. Leu duas vezes. Fechou a porta.
+- Defender as assinaturas :: com+1 nome+5 base-4 pop+3 :: Gritos atravessam a porta e chegam à coluna política
+- Dividir o mérito :: base+6 com-1 :: {titular} jura que a ideia já existia
+
+@x-missao-impossivel onde=vic ic=saude
+Tarefa de vice | {titular} entregou a você o problema que derrubou três secretários. Disse que é prova de confiança.
+- Aceitar a tarefa :: tec~46 obra+3 nome+7 pop+5 :: {nome} resolve e {titular} dá entrevista // pop-6 nome+2 base-3 :: Quatro quedas, uma delas de vice
+- Devolver com bilhete :: com+1 base-2 sau+3 :: Bilhete de {nome} cita os três anteriores
+
+@x-foto-oficial onde=vic ic=estrela
+Cortaram você | A foto oficial saiu sem você. Ficou o seu cotovelo.
+- Publicar o cotovelo :: nome+8 pop+4 base-4 :: Cotovelo de {nome} ganha perfil próprio
+- Pedir outra foto :: base+3 hon+1 :: Foto nova tem você e um extintor
+
+@h-estatua onde=tod tipo=her se=antigo ic=estrela
+Um nome na cidade | Na praça há uma homenagem a {antigo}, legado: {placa}. Dizem que você tem o mesmo jeito de falar.
+- Reivindicar a herança :: nome+7 base+5 opo+4 :: {nome} posa ao lado da placa de {antigo}
+- Dizer que é outro tempo :: tec+1 hon+1 pop+2 :: {nome} vira a página e a placa continua lá
+
+@h-caderno onde=tod tipo=her se=antigo ic=livro
+O caderno de {antigo} | Um velho assessor de {antigo} aparece com um caderno: contatos, promessas e três nomes riscados.
+- Ler os contatos :: base+8 part+4 :: Metade dos contatos atende, a outra metade tem busto
+- Ler os riscados :: opo-9 risco+3 com+1 :: Três famílias pedem o caderno de volta
+- Doar ao arquivo :: hon+1 im+2 nome+3 :: Caderno de {antigo} vai para uma vitrine
+
+@h-eleitor-antigo onde=tod tipo=her se=antigo ic=povo
+Eu votei em {antigo} | Uma senhora segura a sua mão e conta o que {antigo} prometeu à rua dela. A rua segue igual.
+- Assumir a promessa :: pop+7 obra+1 cx-5 :: Rua de terra ganha asfalto com uma vida de atraso
+- Explicar que não é parente :: hon+1 pop-3 :: Senhora diz que todos dizem isso

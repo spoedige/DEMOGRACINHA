@@ -45,8 +45,25 @@
 ["limpa","VER,EST,FED,SEN","Gabinete de portas abertas","porta"],
 ["ficar","PREF,GOV","Não largar o cargo no meio","relogio"],
 ["ficar","VER,EST,FED,SEN","Cumprir o mandato inteiro","relogio"],
-["fiel","PREF,GOV,VER,EST,FED,SEN","Não trocar de partido","documento"],
 ["pop","PREF,GOV,PRES","Ouvir a rua toda semana","povo"],
 ["pop","VER,EST,FED,SEN","Voltar ao bairro todo mês","povo"]
-]
+],
+"porfora":[
+["Churrasco na véspera",3,22,"povo","Churrasco de {nome} serve mil e pede silêncio até domingo","Fiscal eleitoral repete a picanha e lavra a multa"],
+["Dentadura em duas parcelas",4,34,"saude","Parte de cima antes, parte de baixo depois da apuração","Eleitor mostra a parte de cima ao promotor"],
+["Aniversário com trio elétrico",3,24,"megafone","Festa de {nome} faz parabéns para nove mil convidados","Juiz calcula que é o quarto aniversário do ano"],
+["Nota dentro do santinho",5,42,"caixa","Santinho de {nome} é o primeiro que ninguém joga no chão","Santinho premiado de {nome} vai parar no telejornal"],
+["Frete grátis para eleitor",3,26,"onibus","Doze vans passam por acaso na porta de quem vota","Doze motoristas dão o mesmo depoimento, com vírgula e tudo"],
+["Pesquisa feita na cozinha",2,18,"grafico","Pesquisa ouve onze parentes e dá {nome} na frente","Instituto da pesquisa funciona dentro de uma padaria"],
+["Exército de robôs",3,20,"telefone","Quarenta mil perfis sem foto amam {nome}","Robô de {nome} responde em outro idioma ao vivo"],
+["Caixa dois em caixa de sapato",5,38,"mala","Campanha de {nome} calça 42 e paga tudo à vista","Polícia abre a caixa e acha o par completo"],
+["Sorteio de botijão",3,25,"fogo","Todo mundo ganha o botijão de {nome}, por coincidência","Ganhadora do botijão votava em outra cidade"],
+["Emprego para depois",4,28,"documento","{nome} promete a mesma vaga a trezentas pessoas","Trezentas pessoas chegam juntas para a mesma vaga"]
+],
+"posts":{
+"meme":["Fazer um meme","mascara","pop",["Meme de {nome} chega ao grupo da família","Figurinha de {nome} é usada até pela oposição","{nome} vira meme de propósito e funciona"],["Meme de {nome} precisa de legenda explicativa","{nome} usa gíria de 2009 e a internet percebe","Meme de {nome} faz rir, mas de outra coisa"]],
+"contas":["Prestar contas","grafico","tec",["Tabela de {nome} é compartilhada por gente que odeia tabela","Fio de {nome} explica o orçamento em nove telas","{nome} mostra a nota fiscal e a internet confere"],["Vídeo de {nome} sobre o orçamento cura a insônia de 40 pessoas","Seguidor acha o erro na linha 12","{nome} posta o gráfico de cabeça para baixo"]],
+"briga":["Comprar uma briga","faca","com",["Resposta de {nome} ganha trilha sonora e dublagem","{nome} vence a discussão às duas da manhã","{rival} apaga o perfil por três dias"],["{nome} briga com perfil falso e perde","Print de {nome} chega antes do pedido de desculpas","Internet cancela {nome} antes do almoço"]],
+"intimo":["Mostrar a vida real","familia","hon",["{nome} lava louça ao vivo e emociona o país","Cachorro de {nome} tem mais seguidores que {rival}","{nome} chora de verdade e a internet acredita"],["Vida real de {nome} tem iluminação de cinema","{filho} aparece ao fundo pedindo a mesada","Internet repara no preço da panela de {nome}"]]
+}
 }

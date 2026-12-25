@@ -5,8 +5,8 @@ const fs = require("node:fs"), path = require("node:path");
 const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo", "carreira"), HTML = path.join(RAIZ, "public", "index.html");
 const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
 GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
-const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri".split(" ");
-const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe"];
+const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le".split(" ");
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her"];
 const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
 
 function efeitos(txt, err) {
@@ -30,7 +30,7 @@ function condicoes(txt, err) {
     let m;
     if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
     else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
-    else if (t === "ciclo2") a.push(["ciclo2"]);
+    else if (["ciclo2", "sujo", "antigo"].includes(t)) a.push([t]);
     else if (a.length && a[a.length - 1][0] === "pasta") a[a.length - 1].push(t);
     else err("condição desconhecida: " + t);
     return a;
@@ -39,7 +39,7 @@ function condicoes(txt, err) {
 function compilar() {
   const erros = [], cartas = [];
   fs.readdirSync(DIR).filter((f) => f.endsWith(".txt")).sort().forEach((f) => {
-    fs.readFileSync(path.join(DIR, f), "utf8").split(/\n(?=@)/).slice(1).forEach((bloco) => {
+    fs.readFileSync(path.join(DIR, f), "utf8").split(/^(?=@)/m).filter((b) => b[0] === "@").forEach((bloco) => {
       const ls = bloco.split("\n").map((x) => x.trim()).filter((x) => x && x[0] !== "#"), cab = ls[0].split(/\s+/), id = cab[0].slice(1);
       const err = (m) => erros.push(f + " @" + id + ": " + m), at = {};
       cab.slice(1).forEach((x) => { const [k, v] = x.split(/=(.*)/); at[k] = v === undefined ? true : v; });
@@ -76,7 +76,7 @@ function compilar() {
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
   cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (LEX.test(x)) erros.push("carta geral supõe cargo (" + x.match(LEX)[0] + "): " + c.id); });
-  const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos;
+  const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos, feds = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).federacoes;
   const esp = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "espectro.json"), "utf8")).partidos;
   const fx = (t) => efeitos(t, (m) => erros.push("00-mundo: " + m)).r.e;
   // Jogada de fama ou de profissão: [rótulo, efeitos (com ou sem lado ruim), manchete, manchete ruim]
@@ -89,7 +89,7 @@ function compilar() {
   const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]) })),
     famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), js: (f[5] || []).map((j) => jogada(j, k)) }])),
     origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], js: o[9].map((j) => jogada(j, o[0])) })),
-    partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
+    partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, fed: (feds.find((f) => f.partidos.includes(p.id)) || {}).id, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
   mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
   const cam = JSON.parse(fs.readFileSync(path.join(DIR, "14-campanha.json"), "utf8")), idsQ = new Set(), lon = (t, m, q) => { if (t.length > m) erros.push("14-campanha " + q + " longo " + t.length + ": " + t); };
   conteudo.debate = cam.debate.map((q) => {
@@ -99,17 +99,22 @@ function compilar() {
     return { id: q[0], es: q[1], se: condicoes(q[2], (m) => erros.push("14-campanha " + q[0] + ": " + m)), t: q[3], d: q[4], r: q[5] };
   });
   conteudo.promessas = cam.promessas.map((r) => { lon(r[2], LIM.rotulo, "promessa"); return { k: r[0], c: r[1].split(","), n: r[2], ic: r[3] }; });
+  conteudo.porfora = cam.porfora.map((r) => { lon(r[0], LIM.rotulo, "por fora"); [r[4], r[5]].forEach((x) => lon(x, LIM.manchete, "manchete")); return { r: r[0], b: r[1], p: r[2], ic: r[3], ok: r[4], no: r[5] }; });
+  conteudo.posts = Object.entries(cam.posts).map(([k, r]) => { lon(r[0], LIM.rotulo, "post"); r[3].concat(r[4]).forEach((x) => lon(x, LIM.manchete, "manchete")); return { k, r: r[0], ic: r[1], ax: r[2], ok: r[3], no: r[4] }; });
+  // Ramificação: maior corrente de cartas ligadas por semente. Corrente circular é erro.
+  const por = new Map(cartas.map((c) => [c.id, c])), fundo = (id, pilha) => { if (pilha.includes(id)) { erros.push("ramificação circular: " + pilha.concat(id).join(" > ")); return 0; } const c = por.get(id); return c ? 1 + Math.max(0, ...c.op.flatMap((o) => [o.a, o.b]).flatMap((x) => (x && x.s) || []).map((s) => fundo(s[0], pilha.concat(id)))) : 0; };
+  const fundura = cartas.filter((c) => !c.so).map((c) => fundo(c.id, []));
   if (/[—–]/.test(JSON.stringify(cam))) erros.push("travessão em 14-campanha");
   delete conteudo._nota;
-  return { conteudo, erros };
+  return { conteudo, erros, ramos: [2, 3, 4].map((n) => fundura.filter((x) => (n === 4 ? x >= 4 : x === n)).length) };
 }
 function embutir(html, conteudo) { return html.replace(/(<script id="conteudo" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(conteudo).replace(/</g, "\\u003c") + b); }
 if (require.main === module) {
-  const { conteudo, erros } = compilar(), n = conteudo.cartas.length;
+  const { conteudo, erros, ramos } = compilar(), n = conteudo.cartas.length;
   if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
   const html = fs.readFileSync(HTML, "utf8"), novo = embutir(html, conteudo);
   if (process.argv.includes("--verificar")) { if (novo !== html) { console.error("public/index.html desatualizado: rode node tools/carreira.js"); process.exit(1); } }
   else fs.writeFileSync(HTML, novo);
-  console.log(n + " cartas, " + conteudo.cartas.reduce((a, c) => a + c.op.length, 0) + " escolhas, " + conteudo.postos.length + " postos");
+  console.log(n + " cartas, " + conteudo.cartas.reduce((a, c) => a + c.op.length, 0) + " escolhas, " + conteudo.postos.length + " postos. Histórias com 2, 3 e 4+ capítulos: " + ramos.join(", "));
 }
 module.exports = { compilar, embutir, GRUPOS };

@@ -646,3 +646,8 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 12. Cartas raras podem se inspirar em fato real da política, sem nome de pessoa ou partido, com fonte em `docs/fontes-raras.md`. Complementa a D93.
 13. Golpe de Estado é possível e quase sempre custa a carreira. Nunca rende legado positivo.
 14. Debate na TV em três blocos antes das disputas para prefeito, senador, governador e presidente. Promessa de campanha com meta à vista, cobrada no fim do mandato ou na saída do cargo.
+15. Fim por idade só sem mandato em curso, a partir dos 70. Saúde no limite abre a roleta, no lugar da morte seca.
+16. Idade de entrada: 21, 33 ou 50 anos. Três velocidades: lenta, normal e expressa.
+17. Quem perde a disputa pelo Executivo não é convidado pelo governo que o derrotou.
+18. Campanha por fora existe só para quem já tem rastro, com risco à vista. Humor de submundo sem facção real.
+19. Avaliação das ideias externas em `docs/AVALIACAO-IDEIAS.md`. Ramificações são encomendadas por `docs/BRIEFING-RAMIFICACOES.md`.

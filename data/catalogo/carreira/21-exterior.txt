@@ -1,0 +1,96 @@
+# Política externa. Países sem nome de propósito: nenhuma piada recai sobre um povo.
+@w-tarifa onde=efe tipo=ext ic=mundo
+Tarifa de madrugada | Uma potência taxou o seu aço às três da manhã, por rede social. Os exportadores acordaram antes de você.
+- Taxar de volta :: com+1 pop+7 cx-7 do-1 >w-tarifa-volta@1:80 :: Brasil taxa de volta e o uísque vira artigo de luxo
+- Mandar negociar :: tec~50 cx+5 do+2 com-1 :: Comitiva volta com tarifa menor e boné de brinde // pop-6 opo+5 :: Comitiva espera seis horas no saguão
+- Vender para outro :: cx-3 base+3 tec+1 :: Navio de aço muda de rumo no meio do mar
+
+@w-tarifa-volta onde=efe so ic=mundo
+O telefonema | O presidente que levou a sua tarifa ligou. Fala alto, elogia você e quer uma foto. Oferece trégua.
+- Fazer a foto :: cx+8 pop-3 com-1 +diplomata :: Aperto de mão dura onze segundos e um país comenta
+- Deixar tocando :: pop+5 cx-6 com+1 :: Telefone vermelho cai na caixa postal
+
+@w-fronteira onde=efe tipo=ext ic=mundo
+Tropa na divisa | Um vizinho concentrou blindados a dez quilômetros da fronteira. Ele diz que é desfile.
+- Mandar tropa também :: com+2 pop+6 cx-9 opo-4 >w-fronteira-tiro@1:60 :: Dois desfiles se encaram por três semanas
+- Chamar os dois lados :: base~50 nome+8 pop+4 com-2 +diplomata :: Mapa volta para a gaveta e {nome} vira mediador // pop-6 opo+6 :: Reunião de paz termina antes do cafezinho
+
+@w-fronteira-tiro onde=efe so ic=policia
+Um tiro na madrugada | Um soldado disparou na fronteira que você reforçou. Acertou uma vaca. A vaca era do outro lado.
+- Pagar a vaca :: cx-2 com-2 pop+3 +diplomata :: Vaca mais cara da história evita uma guerra
+- Dizer que ela invadiu :: com+2 pop+4 opo+6 nome+5 :: Chancelaria estuda a nacionalidade da vaca
+
+@w-asilo onde=efe tipo=ext ic=porta
+Hóspede na embaixada | Um ex-presidente vizinho pulou o muro da sua embaixada com duas malas. O governo dele quer as malas.
+- Dar asilo :: hon+1 com+1 opo+7 nome+5 :: Ex-presidente pede travesseiro mais baixo
+- Entregar as malas :: cx+3 risco+4 pop-2 :: Malas voltam mais leves e ninguém pergunta
+- Demorar para decidir :: tec+1 opo+3 pop-3 >w-asilo-anos@2:75 :: Hóspede já sabe a senha do wi-fi
+
+@w-asilo-anos onde=efe,nfe so ic=porta
+Quatro anos no sofá | O hóspede da embaixada, aquele que ninguém decidiu, engordou nove quilos e lançou um livro.
+- Tirar pela garagem :: risco+6 opo-3 com+1 :: Porta-malas diplomático tem imunidade
+- Negociar salvo-conduto :: base+3 com-1 nome+4 +diplomata :: Hóspede parte e leva o travesseiro
+
+@w-cupula onde=efe tipo=ext ic=mundo
+Foto dos vinte | Na cúpula, puseram você na ponta da foto, atrás de uma planta. No centro, dois presidentes que não se falam.
+- Ir para o meio :: com~50 nome+10 pop+5 :: {nome} separa duas potências e sai em todas as capas // pop-5 nome+4 :: Confundem {nome} com o intérprete
+- Ficar com a planta :: hon+1 base+2 pop-2 :: Planta vira o símbolo da diplomacia discreta
+
+@w-floresta-fundo onde=efe,nfe tipo=ext ic=trator
+Dinheiro pela floresta | Um grupo de países oferece bilhões pela floresta em pé. Quer fiscal próprio e relatório em inglês.
+- Aceitar com fiscal :: cx+12 opo+6 obra+1 com-1 :: Fiscal estrangeiro perde a bota no primeiro dia
+- Aceitar sem fiscal :: base~46 cx+10 pop+5 :: Fundo topa confiar na palavra e num gráfico // cx-3 pop-4 :: Fundo compra floresta em outro continente
+- Recusar :: com+2 pop+3 cx-4 :: {nome} diz que a floresta não está à venda, só em debate
+
+@w-brasileiros onde=efe,nfe tipo=ext ic=foguete
+Trezentos no aeroporto | Um país entrou em guerra e trezentos brasileiros dormem no aeroporto. O espaço aéreo fecha em nove horas.
+- Mandar o avião agora :: base~55 pop+11 nome+7 cx-5 :: Avião pousa com trezentos e quatro: nasceu gente // pop-8 opo+7 :: Avião volta vazio por falta de carimbo
+- Pagar passagem por terra :: cx-4 pop+3 tec+1 :: Dezoito ônibus cruzam dois desertos
+
+@w-espiao onde=efe,nfe tipo=ext ic=telefone
+Seu celular fala | Uma potência amiga ouviu suas ligações por oito meses. Sabe da crise, do voto e da receita da sua mãe.
+- Cancelar a visita :: com+1 pop+7 cx-4 nome+4 :: Banquete para duzentos vira almoço de escola
+- Aceitar a explicação :: cx+5 pop-6 com-1 :: Aliado explica que era para o nosso bem
+- Trocar por celular velho :: tec+1 pop+3 :: República volta a usar aparelho de abrir
+
+@w-refugiados onde=efe,ees,nfe tipo=ext ic=povo
+Ponte cheia | Quatro mil pessoas cruzaram a ponte da fronteira nesta semana, com criança no colo. A cidade tem um abrigo.
+- Abrir mais abrigos :: hon+1 pop-3 obra+1 cx-6 nome+4 >w-refugiado-medico@2:70 :: Quadra vira abrigo e a cidade aprende outra língua
+- Dividir entre estados :: base~50 base+4 obra+1 :: Onze governadores aceitam, dois com foto // base-5 opo+5 :: Governadores descobrem que estão sem sinal
+- Fechar a ponte :: com+2 pop+4 hon-1 opo+3 :: Ponte fecha e o rio enche de canoa
+
+@w-refugiado-medico onde=tod so ic=saude
+O médico da ponte | Lembra do abrigo na fronteira? Uma das crianças do colo hoje tem pai médico no posto da cidade.
+- Ir conhecer :: pop+7 hon+1 nome+3 :: Médico da ponte atende {nome} e não cobra a consulta
+- Mandar um abraço :: pop+2 :: Abraço de {nome} chega por ofício
+
+@w-vacina-doacao onde=nfe tipo=ext ic=saude se=pasta:saude
+Dois milhões de doses | Um laboratório estrangeiro oferece doses que vencem em quarenta dias. O estoque fica do outro lado do mundo.
+- Buscar tudo :: base~50 obra+3 pop+9 nome+5 :: Dose chega gelada e a fila dá a volta no quarteirão // cx-8 pop-6 risco+4 :: Doses vencem no pátio da alfândega
+- Doar a um vizinho :: nome+5 hon+1 com-1 +diplomata :: Vizinho aplica as doses e batiza uma praça
+
+@w-soja-porto onde=nfe tipo=ext ic=trator se=pasta:agro
+Soja barrada | Um comprador achou uma semente errada num navio de sessenta mil toneladas. Quer devolver o navio.
+- Mandar técnicos :: tec~54 cx+6 do+2 nome+4 :: Semente era do lanche do estivador // cx-6 do-2 :: Semente era nossa mesmo
+- Vender com desconto :: cx+3 pop-2 do+1 :: Navio troca de dono e de sotaque
+
+@w-credencial onde=nfe tipo=ext ic=mundo se=pasta:exterior
+Oito embaixadas vazias | Oito embaixadas estão sem chefe. Há doze padrinhos na sua sala e um diplomata de carreira no corredor.
+- Chamar o diplomata :: tec+1 hon+1 base-6 nome+4 :: Diplomata assume oito fusos e não dorme mais
+- Atender os padrinhos :: base+10 risco+4 tec-1 :: Novo embaixador pergunta onde fica o país
+
+@w-sancao onde=nfe tipo=ext ic=documento se=pasta:exterior
+Voto no conselho | O Brasil vota hoje uma sanção internacional. O presidente disse "vota do jeito que você achar". E desligou.
+- Votar a favor :: com+1 nome+6 opo+4 :: Voto do Brasil muda o placar e o preço do trigo
+- Abster-se :: com-1 tec+1 pop-2 base+3 :: Brasil se abstém com firmeza
+
+@w-exercicio onde=nfe tipo=ext ic=policia se=pasta:defesa
+Exercício conjunto | Uma marinha amiga quer treinar na sua costa com um navio maior que o nosso porto.
+- Autorizar :: nome+5 cx+4 opo+6 :: Navio amigo encalha com elegância
+- Pedir para olhar de longe :: com-1 pop+3 base+2 :: Exercício conjunto acontece por videoconferência
+
+@w-caca onde=nfe tipo=ext ic=foguete se=pasta:defesa
+Trinta e seis caças | Três países querem vender o mesmo avião. Um traz tecnologia, um traz desconto, um traz a comitiva inteira.
+- Ficar com a tecnologia :: tec+1 obra+2 cx-8 nome+4 :: Primeiro caça montado aqui decola com dois parafusos a mais
+- Ficar com o desconto :: cx+5 pop+2 obra+1 :: Caça barato vem sem manual
+- Aceitar a comitiva :: do+2 cx+7 risco+10 hon-2 :: Comitiva volta feliz e a licitação também
