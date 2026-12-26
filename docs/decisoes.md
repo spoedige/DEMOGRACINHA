@@ -694,3 +694,7 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 60. **Amigos do autor (pedido dele, exceção à regra de nomes fictícios):** onze nomes entram no sorteio de personagens com o mesmo peso dos demais, uma vez por carreira. Quem usa o mesmo primeiro nome não os encontra. O banqueiro do caso Miragem continua sempre inventado.
 61. **Fuga depois da derrota (pedido do autor):** quem tem rastro e fica sem mandato pode tentar a Flórida (custa caixa, escapa mais) ou o Paraguai, na roleta, ou ficar e responder. Uma vez por carreira (calibrar).
 62. **Roletas separadas:** a legenda mostra só as casas que existem naquela roleta. Saúde, Miragem e fuga não se misturam.
+63. **Alianças pelo espectro (pedido do autor):** `podeAliar` vale para vice, coligação e governo após troca de partido. Na cidade, até três casas de distância; no estado e no país, até duas; PCB, PSTU e UP, só vizinho imediato. O PCO nunca se coliga: vai sozinho, sem apoio no segundo turno, e vice só em chapa do próprio partido.
+64. **Cargo perdido fica na linha do tempo (pedido do autor):** a linha fecha no ano da queda, marcada "caiu", e abre outra. Vale também para vice que assume.
+65. **Cassação mais rara (pedido do autor):** votação do mandato só com 1 de 10 no plenário, e chance maior de ficar (calibrar).
+66. **Cabeçalho da carta:** a crise do momento só aparece em carta sobre ela. Nas demais, sai o lugar: na cidade, no estado, em Brasília.

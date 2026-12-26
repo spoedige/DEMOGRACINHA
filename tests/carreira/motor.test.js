@@ -163,7 +163,7 @@ test("frentes da oposição: plano e cabo de guerra se alternam e só pedem mand
   let pl = 0, cb = 0, cs = 0, fim = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => {
     if (S.tela.t !== "frente") return; const t = S.tela, leg = ["lmu", "les", "lfe", "sen", "emu", "ees", "efe"].includes(M.ctx(S, C)); assert.equal(t.ops.length, 3);
     if (t.k === "plano") { pl++; assert.ok(t.p >= 1 && t.p <= 2); if (t.pl === "cpi") assert.ok(leg); const r = M.agir(S, { i: 2 }, C).S; if (t.p === 2) { fim++; assert.equal(r.fr, null); assert.ok(r.aperto.ate > S.ciclo); } }
-    else { assert.ok(leg); if (t.k === "cabo") { cb++; assert.ok(t.n > 2); } else { cs++; assert.ok(t.n <= 2); const r = M.agir(S, { i: 2 }, C).S; assert.notEqual(r.cargo.id, S.cargo.id); assert.equal(r.ineleg, S.ineleg); } }
+    else { assert.ok(leg); if (t.k === "cabo") { cb++; assert.ok(t.n > 1); } else { cs++; assert.ok(t.n <= 1); const r = M.agir(S, { i: 2 }, C).S; assert.notEqual(r.cargo.id, S.cargo.id); assert.equal(r.ineleg, S.ineleg); } }
   }); assert.ok(pl > 150 && cb > 60 && cs > 3 && fim > 20, [pl, cb, cs, fim].join());
 });
 test("cabo de guerra: com três ou menos, o feito da carta trava", () => {
@@ -286,4 +286,15 @@ test("amigos do autor: mesma proporção dos outros nomes, sem repetir, e nunca 
 });
 test("fuga: só para quem tem rastro e perdeu a eleição, uma vez, com roleta de oito casas e quatro desfechos", () => {
   const d = {}; let n = 0; for (let i = 0; i < 300; i++) { let v = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "fuga") return; v++; n++; assert.equal(S.cargo.id, "profissao"); assert.ok(S.der > 0 && !M.EL[S.cargo.id]); t.ops.forEach((o, j) => { if (!o.f) { const r = M.agir(S, { i: j }, C).S; assert.ok(!r.fim); assert.equal(M.agir(r, {}, C).S.tela.t, "recomeco"); return; } assert.equal(o.f.length, 8); const r = M.agir(S, { i: j }, C), c = o.f[r.res.casa]; d[c] = 1; if (c === "fora") { assert.equal(r.S.fim, o.k); assert.equal(M.agir(r.S, {}, C).S.tela.t, "fim"); } else { assert.ok(!r.S.fim); assert.equal(M.agir(r.S, {}, C).S.tela.t, "recomeco"); } if (c === "preso") assert.ok(r.S.ineleg > S.ano); }); }); assert.ok(v <= 1); } assert.ok(n > 25, n); assert.deepEqual(Object.keys(d).sort(), ["fora", "limpo", "preso", "volta"]);
+});
+/* == Décimo oitavo pedido == */
+test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espectro", () => {
+  assert.ok(!M.podeAliar(C, "PCB", "PL", "e")); assert.ok(!M.podeAliar(C, "PCB", "MDB", "e")); assert.ok(M.podeAliar(C, "PT", "MDB", "e")); assert.ok(M.podeAliar(C, "PCB", "PP", "m")); assert.ok(!M.podeAliar(C, "PCO", "PT", "m")); assert.ok(!M.podeAliar(C, "PL", "PCO", "m"));
+  const F = Object.fromEntries(C.partidos.map((p) => [p.id, 0.034])); let vices = 0, col = 0; for (const pt of ["PCO", "PCB", "PL", "PT"]) for (let i = 0; i < 50; i++) { const r = lances(i + 40); let S = M.agir(nova(i, { faixa: "i24", forca: { m: F, e: F, n: F } }), { t: "partido", id: pt }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 900) { const t = S.tela;
+    if (t.t === "chapa") { vices++; assert.ok(M.podeAliar(C, S.partido, t.tit.p, M.EL[t.id].es), S.partido + " com " + t.tit.p + " " + t.id); if (S.partido === "PCO") assert.equal(t.tit.p, "PCO"); }
+    if (t.t === "cen" && t.k === "colig") { col++; assert.notEqual(S.partido, "PCO"); t.ops.forEach((o) => assert.notEqual(o.id, "PCO")); } if (t.t === "cen" && t.k === "apoio") { assert.notEqual(S.partido, "PCO"); S.camp.t1.forEach((x) => assert.notEqual(x.p, "PCO")); }
+    S = M.agir(S, { i: r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1) }, C).S; } } assert.ok(vices > 20 && col > 60, vices + " " + col);
+});
+test("quem perde o mandato mantém a linha do cargo até o ano da queda, e isso é raro", () => {
+  let n = 0, cai = 0; const T = 260; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && S.cargo.id !== "regime") { foi = 1; n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
 });

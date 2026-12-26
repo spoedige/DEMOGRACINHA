@@ -166,3 +166,7 @@ Valores em (calibrar).
 - Frequência simulada do apelido: 8% das carreiras ao acaso, 20% a 26% com estilo definido (estimativa).
 - `GOV` 86 para 84 e `SEN` 77,5 para 76 em `chance`, porque as perguntas antigas davam pontos (calibrar).
 - Publicação em pacote até 12/01 (créditos da Netlify): testes locais, envio para a `main` só com ok do autor.
+
+## Décimo oitavo pedido
+
+- Auditoria sem publicação: envio para a `main` só com ok do autor. Perda de mandato antes: 16% das carreiras ao acaso e 22% jogando com cuidado, 70% delas pela votação do cabo de guerra (simulação).
