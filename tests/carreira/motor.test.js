@@ -251,3 +251,7 @@ test("herança maldita só no Executivo, com partido adversário antes, e no má
   let n = 0; for (let i = 0; i < 120; i++) { let ant = null; jogar(i, (S) => { const id = S.tela.t === "evento" && /^h-(mun|est|fed)/.test(S.tela.id) ? S.tela.id : null; if (id && id !== ant) { n++; assert.ok(["emu", "ees", "efe"].includes(M.ctx(S, C))); assert.notEqual(S.heranca.p, S.partido); } ant = id; }); } assert.ok(n > 40, n);
 });
 test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 120; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.equal(Object.keys(v).length, 3); });
+test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", () => {
+  const U = Object.keys(M.PIADA_UF); assert.equal(U.length, 27); let n = 0;
+  for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.equal(S.tela.res.t, M.PIADA_UF[uf]); if (uf === "TO") assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
+});

@@ -683,4 +683,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 49. **Coligação só em eleição majoritária** (EC 97/2017). A distância no espectro pesa pouco na prefeitura, mais no estado e muito no país (calibrar).
 50. **Convites de partido:** legenda pequena recebe de dois a quatro na carreira; legenda grande, ao menos um. Substitui o teto de dois.
 51. **A fita da inauguração** é só para prefeito, governador e presidente.
-52. **Piadas por estado:** só entram depois de aprovadas pelo autor.
+52. **Piadas por estado:** as 27 foram aprovadas pelo autor e aparecem uma vez por carreira, quando a pessoa assume o governo. A do Tocantins só vale para quem nasceu antes de 1988. Texto novo ou trocado precisa de nova aprovação.
