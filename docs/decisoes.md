@@ -676,3 +676,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 42. Convite de partido: no máximo dois por carreira, com doze anos entre eles. A cláusula de barreira pergunta uma vez só.
 43. A Defesa pode articular o Exército (marca `quartel`), e isso muda a minuta do golpe. O presidente escolhe o ministro.
 44. A página avisa quando sai versão nova, comparando o próprio carimbo com `public/versao.txt`, no mesmo domínio. Nada é enviado.
+45. Publicação só na Netlify. A ligação com a Cloudflare é desfeita pelo autor no painel. `wrangler.jsonc` continua no repositório, sem uso.

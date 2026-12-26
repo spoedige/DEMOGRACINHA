@@ -9,7 +9,7 @@
 | 2 | MVP em `public/index.html` | Testes de coerência passando, jogável no celular |
 | 3 | Fase 2 | Por item |
 
-Cada etapa termina com commit na `main`, que dispara deploy no Cloudflare.
+Cada etapa termina com commit na `main`, que a Netlify publica (Cloudflare fora de uso, decisão 45).
 
 ### 1.1 Ordem de implementação do motor (etapa 2; especificação em `especificacao-motor.md`)
 

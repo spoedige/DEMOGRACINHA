@@ -3,7 +3,7 @@
 Complementa `docs/BRIEFING-CARTAS.md`: valem as mesmas regras, os mesmos limites e a mesma conferência. Entrega: um arquivo novo por vez, começando em `data/catalogo/carreira/15-lote-4.txt`. Motor, tela, ferramentas e testes ficam fora.
 
 ## O problema
-Hoje 80 histórias têm dois capítulos e só sete têm três. A escolha volta uma vez e morre. Queremos escolhas que abram caminhos diferentes e cobrem anos depois.
+Hoje 101 histórias têm dois capítulos e só oito têm três. A escolha volta uma vez e morre. Queremos escolhas que abram caminhos diferentes e cobrem anos depois.
 
 ## Formato da ramificação
 `>id@ciclos:chance` planta a carta seguinte. Ciclo são dois anos. Cada opção pode plantar uma carta diferente, e a carta plantada leva `so` no cabeçalho. Exemplo completo, já aceito pelo verificador:
