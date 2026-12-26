@@ -155,3 +155,17 @@ test("profissão respeita a idade: estudante até 35, e aos 65 só quem pede exp
   const t = (f) => ok(f).map((o) => o.id); assert.ok(t("i35").includes("estudante") && !t("i50").includes("estudante")); ["empresario", "administrador", "policial"].forEach((o) => assert.ok(t("i65").includes(o) && !t("i15").includes(o))); Object.keys(M.FAIXA).forEach((f) => assert.ok(t(f).length >= 5, f));
 });
 test("toda carta usa ícone que existe", () => { const tem = new Set([...html.matchAll(/\bIC\.(\w+) = /g)].map((m) => m[1])), ini = html.indexOf("var IC = {"); [...html.slice(ini, html.indexOf("};", ini)).matchAll(/(\w+): "M/g)].forEach((m) => tem.add(m[1])); assert.deepEqual([...new Set(C.cartas.filter((c) => !tem.has(c.ic)).map((c) => c.id + ":" + c.ic))], []); });
+test("momento absurdo: exatamente um por carreira, e os cinco aparecem", () => {
+  const q = {}; for (let i = 0; i < 120; i++) { let ks = new Set(), blocos = 0, dentro = 0; const S = jogar(i, (S) => { const a = S.tela.t === "abs"; if (a) { ks.add(S.tela.k); if (!dentro) blocos++; } dentro = a; }); assert.equal(blocos, 1, "carreira " + i); assert.equal(ks.size, 1); q[S.abs.k] = 1; } assert.equal(Object.keys(q).length, 5);
+});
+test("momento absurdo não repete o da carreira anterior", () => { for (let i = 0; i < 40; i++) { const a = jogar(i).abs.k, b = jogar(i + 500, null, { recentes: { ["a:" + a]: 1 } }).abs.k; assert.notEqual(a, b); } });
+test("frentes da oposição: plano e cabo de guerra se alternam e só pedem mandato quando há mandato", () => {
+  let pl = 0, cb = 0, cs = 0, fim = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => {
+    if (S.tela.t !== "frente") return; const t = S.tela, leg = ["lmu", "les", "lfe", "sen", "emu", "ees", "efe"].includes(M.ctx(S, C)); assert.equal(t.ops.length, 3);
+    if (t.k === "plano") { pl++; assert.ok(t.p >= 1 && t.p <= 2); if (t.pl === "cpi") assert.ok(leg); const r = M.agir(S, { i: 2 }, C).S; if (t.p === 2) { fim++; assert.equal(r.fr, null); assert.ok(r.aperto.ate > S.ciclo); } }
+    else { assert.ok(leg); if (t.k === "cabo") { cb++; assert.ok(t.n > 2); } else { cs++; assert.ok(t.n <= 2); const r = M.agir(S, { i: 2 }, C).S; assert.notEqual(r.cargo.id, S.cargo.id); assert.equal(r.ineleg, S.ineleg); } }
+  }); assert.ok(pl > 150 && cb > 60 && cs > 3 && fim > 20, [pl, cb, cs, fim].join());
+});
+test("cabo de guerra: com três ou menos, o feito da carta trava", () => {
+  let n = 0; for (let i = 0; i < 60; i++) jogar(i, (S) => { if (S.tela.t !== "evento" || !["lmu", "les", "lfe", "sen", "emu", "ees", "efe"].includes(M.ctx(S, C))) return; const T = JSON.parse(JSON.stringify(S)); T.fr = { k: "cabo", n: 3, v: 1, u: T.ciclo }; for (let k = 0; k < T.tela.ops.length; k++) { const r = M.agir(T, { i: k }, C); assert.ok(!(r.res.e.obra > 0)); if (/travou/.test(r.res.selo || "")) n++; } }); assert.ok(n > 5, n);
+});

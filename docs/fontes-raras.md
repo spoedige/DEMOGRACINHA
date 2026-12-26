@@ -27,6 +27,7 @@ Regra: a carta é fictícia e não cita pessoa nem partido. A linha "Aconteceu" 
 | r-bode | votos de protesto em Fortaleza, 1922 | https://diariodonordeste.verdesmares.com.br/ceara/ha-100-anos-bode-ioio-era-eleito-vereador-de-fortaleza-em-protesto-politico-entenda-a-historia-1.3245047 |
 | r-proibido-morrer | projeto de lei de 2005 em Biritiba-Mirim; as fontes divergem se virou lei, a carta diz só "propôs" | https://www.gazetasp.com.br/estilo-de-vida/a-cidade-de-sp-em-que-o-prefeito-quis-proibir-a-morte/ |
 | r-discoporto | Lei 1.840/1995 de Barra do Garças | https://www.migalhas.com.br/quentes/348084/conheca-5-leis-esquisitas-ja-criadas-no-brasil |
+| r-bolinha | candidato atingido em Campo Grande (Rio), out/2010; tomografia sem lesão grave; o objeto é controverso, e a carta diz isso | https://www.jb.com.br/eleicoes-2010/noticias/2010/10/20/amp/medico-que-atendeu-serra-diz-que-objeto-causou-um-inchaco.html |
 | r-zero-voto | mais de 400 suplentes sem voto, 2024 | https://www.congressoemfoco.com.br/noticia/6161/brasil-tera-mais-de-400-suplentes-de-vereador-com-zero-voto-entenda-por-que |
 
 r-dentadura, r-papagaio e r-numero-errado são invenção e não trazem a linha "Aconteceu".

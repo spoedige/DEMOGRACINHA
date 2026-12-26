@@ -660,3 +660,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 26. Aos 65 só há Executivo ou vice, com cacife alto desde o início. É a última chance, com poucas eleições.
 27. Cada profissão tem faixa de idade em `00-mundo.json` (último campo). Estudante até 35; aos 65, só profissões que pedem experiência.
 28. Tratamento virou dois bonecos lado a lado (substitui o item 21). Profissão nova: Desempregado. São 18, em 6 linhas de 3.
+29. Oposição tem duas frentes que se alternam na carreira: o plano do rival e o cabo de guerra no plenário. O duelo foi descartado.
+30. Toda carreira tem um momento absurdo garantido, entre cinco, sem repetir o da carreira anterior.
+31. Folclore eleitoral entra como carta rara, com fonte e sem nome de pessoa ou partido. Fato controverso é descrito como controverso.

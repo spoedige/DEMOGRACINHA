@@ -75,3 +75,15 @@ Zero | Alguém da sua chapa teve zero voto. Nem o próprio. E está na lista de 
 - Ir à posse :: pop+6 nome+5 base+2 :: Posse lota: é a primeira vez que alguém aparece
 - Perguntar em quem votou :: com+1 nome+6 base-3 :: Suplente confessa que preferiu o outro
 * Em 2024, mais de 400 candidatos a vereador que não receberam nenhum voto ficaram na suplência.
+
+@r-bolinha onde=fora,bas,lmu,les,lfe,sen,emu,ees,efe tipo=rara ic=documento
+Objeto voador | Na caminhada, arremessaram uma bolinha de papel em você. Acertou a cabeça. As câmeras viram. Pesa dois gramas.
+- Simular que foi pedrada :: 40% nome+13 pop+8 hon-2 >r-laudo-bolinha@1:85 :: {nome} pede tomografia, e o hospital pede autógrafo // nome+13 pop-9 hon-2 opo+5 >r-laudo-bolinha@1:85 :: Vídeo em câmera lenta mostra a bolinha pedindo desculpa
+- Seguir adiante :: hon+1 pop+4 base+2 :: {nome} segue a caminhada, e a bolinha dá entrevista
+- Abrir e ler o papel :: pop+6 nome+5 :: Bolinha era um pedido de lombada. {nome} protocola
+* Em 2010, um candidato à Presidência foi atingido no Rio e fez tomografia. Até hoje discutem se foi só papel.
+
+@r-laudo-bolinha onde=tod so ic=lupa
+Laudo da bolinha | Saiu a perícia daquela bolinha de papel: 34 páginas, três peritos e um simulador de vento.
+- Contestar o laudo :: nome+7 pop-4 opo+3 :: {nome} exige perícia na perícia
+- Emoldurar a bolinha :: pop+7 hon+1 :: Bolinha vai para o museu da cidade, com segurança

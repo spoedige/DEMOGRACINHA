@@ -112,3 +112,14 @@ Cobertura: em 250 carreiras apareceram 267 a 269 das 289 cartas. As restantes de
 - `27-jovem.txt`: 12 cartas para menores (`onde=jov`) e duas que voltam na vida adulta.
 - Calibração (melhor chance, 160 carreiras por idade, tudo a calibrar): chegam a governador 55, 54, 48, 43, 8 e 44% (15, 18, 24, 35, 50, 65); a presidente 14, 11, 6, 3, 1 e 2%.
 - Depois de 28 anos de vida pública, disputas de Senado para cima ficam mais difíceis; sem isso, quem começava aos 15 virava presidente em metade das carreiras.
+
+## Décimo primeiro pedido: oposição e absurdo
+
+Valores em (calibrar).
+
+- **Frentes da oposição** (`== OPOSIÇÃO ==`, estado em `S.fr`). Ocupam a vaga de uma carta, então a carreira não fica mais longa. Entre uma frente e outra há pausa de dois ciclos com mandato e quatro sem.
+  - Plano do rival: CPI (só com mandato), caça à base ou invasão do reduto. Três passos. Bloquear recua ou avança, negociar segura e custa caixa, ignorar avança. Dois acordos encerram. Completo: perda forte e desconto na urna por até dois ciclos; a CPI tira o mandato em 40% dos casos.
+  - Cabo de guerra: só com mandato, dez pessoas no plenário. Toda carta com efeito grande em base ou oposição puxa uma. Com três ou menos, feito de carta trava. Com dois ou menos, votação do mandato: perder cassa e deixa inelegível por oito anos; renunciar antes do pedido preserva os direitos. Com nove, o jogador ganha o plenário.
+- **Peso na urna:** a oposição desconta a partir de 15 (era 30), com fator 0,16 (era 0,11). A exigência de Senado, governo e Presidência caiu 1, 3 e 3 pontos para compensar.
+- **Momento absurdo** (`== ABSURDO ==`, estado em `S.abs`): um por carreira, sorteado entre pastel, teleprompter, jingle, jegue e tesoura. O perfil guarda `a:<nome>` para não repetir o da carreira anterior. A frase do teleprompter e a rima do jingle vão para o cartão final; o jingle volta dois e cinco ciclos depois.
+- **Medição** (simulação, 160 carreiras, início aos 18): chega a governador 44% antes, 44% agora respondendo bem à oposição, 33% respondendo ao acaso. Custo médio da oposição: 3,4 pontos de chance (era 0,4).

@@ -1,6 +1,6 @@
 # Propostas para aprovação: oposição e momento absurdo
 
-Nada aqui está implementado. Medição: 200 carreiras com escolhas ao acaso, idades de 18 a 50.
+Aprovado e implementado: oposição 1 e 2 (alternadas) e os cinco absurdos. O duelo ficou de fora. Como funciona: `docs/REFORMA-CARREIRA-3.md`, décimo primeiro pedido. Medição de antes: 200 carreiras com escolhas ao acaso, idades de 18 a 50.
 
 | Medida | Hoje |
 |---|---|
