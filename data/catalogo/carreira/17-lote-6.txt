@@ -1,0 +1,144 @@
+# Lote 6: 6 histórias em três níveis para Presidência (efe: 3, sendo 2 tipo=ext) e Ministérios (nfe: 3 pastas diferentes, sendo 1 tipo=ext).
+
+# --- HISTÓRIA 1 (efe, tipo=ext): O vaso de três metros (cobra caro a escolha honesta) ---
+
+@l6-vaso onde=efe tipo=ext ic=mundo
+O vaso de três metros | A delegação do país vizinho trouxe um vaso de três metros para o saguão do palácio. O laudo diz que é gesso pintado.
+- Pôr no saguão e sorrir :: base+4 im+1 hon-1 >l6-vaso-racha@2:80 :: Guia turístico já apresenta o gesso como relíquia do século XVIII
+- Devolver com o laudo :: hon+2 tec+1 opo+4 >l6-vaso-nota@2:85 :: Embaixador vizinho cancela o almoço de sexta sem avisar
+- Esconder no porão :: com-1 base-2 :: Faxineira encontra o vaso de três metros ao lado das vassouras
+
+@l6-vaso-racha onde=tod so ic=lupa
+Rachadura no saguão | Um visitante esbarrou naquele vaso de três metros, abriu um furo na lateral e revelou gesso puro sob a tinta dourada.
+- Chamar de arte moderna :: nome+5 rede+5 hon-1 >l6-vaso-leilao@2:75 :: Curadores discutem se o gesso rachado era crítica social
+- Mandar colar na madrugada :: cx-4 risco+3 :: Fita crepe dourada aparece em todas as fotos do domingo
+
+@l6-vaso-nota onde=tod so ic=documento
+O preço da sinceridade | Por causa do laudo que devolveu aquele vaso de três metros, o país vizinho travou a compra de frutas por seis meses.
+- Sustentar o laudo até o fim :: hon+2 pop-7 cx-7 base-5 >l6-vaso-museu@2:75 :: Produtores de manga despejam caixas na rodovia em protesto
+- Pedir desculpa em jantar :: hon-2 cx-5 pop-3 :: Jantar de desculpas serve salada de fruta em silêncio
+
+@l6-vaso-leilao onde=tod so ic=trofeu
+Caco na vitrine | O pedaço de gesso daquele vaso de três metros entrou numa mostra de humor político e pedem sua assinatura na vitrine.
+- Assinar a vitrine rindo :: rede+6 nome+5 pop+3 :: Fila da exposição dobra e alguém tenta comprar o pó de gesso
+- Mandar retirar seu nome :: im-2 nome+3 :: Retirada do nome vira o único cartaz fotografado na mostra
+
+@l6-vaso-museu onde=tod so ic=jornal
+A sala do laudo | Um museu de artes decorativas pediu cópia do laudo daquele vaso de três metros para mostrar como uma réplica travou o comércio.
+- Enviar a pasta inteira :: hon+1 tec+1 pop-2 :: Visitantes saem da sala perguntando se a manga venceu
+- Recusar e virar a página :: im-1 pop+2 :: Museu expõe o laudo sem assinatura e metade adivinha o autor
+
+# --- HISTÓRIA 2 (efe, tipo=ext): Metade de um satélite ---
+
+@l6-sat onde=efe tipo=ext ic=foguete
+Metade de um satélite | O país vizinho propõe dividir um satélite de clima em outubro. Eles pagam o foguete; você banca a base e a cerimônia.
+- Assinar o tratado em outubro :: cx-8 nome+5 base+4 >l6-sat-chuva@2:80 :: Dois países cortam a mesma fita diante de uma maquete
+- Exigir controle dos dados :: tec+2 cx-4 opo+2 >l6-sat-atraso@2:80 :: Delegação vizinha pede pausa de quatro horas para ler a vírgula
+- Comprar serviço pronto :: cx-6 tec+1 nome-2 :: Meteorologia funciona sem discurso e ninguém repara
+
+@l6-sat-chuva onde=tod so ic=tv
+Sol sob granizo | O satélite dividido em outubro entrou em órbita, mas o primeiro boletim anunciou sol num dia de granizo na capital.
+- Culpar o sensor vizinho :: com+1 nome+4 opo+3 >l6-sat-orbita@2:75 :: País vizinho responde com foto de guarda-chuva no jornal
+- Abrir o código aos institutos :: tec+2 im+1 pop-2 :: Estudantes acham erro de fuso horário em vinte minutos
+
+@l6-sat-atraso onde=tod so ic=relogio
+Lastro de ferro | A briga pelos dados atrasou o satélite de outubro. O foguete subiu sem a peça nacional, carregando só um bloco de ferro.
+- Cobrar multa pelo lançamento :: cx+5 com+1 opo+3 >l6-sat-orbita@2:75 :: Bloco de ferro em órbita vira apelido de obra lenta
+- Dizer que era teste de peso :: hon-1 rede-4 pop-3 :: Bloco de ferro ganha perfil próprio e mais seguidores que {nome}
+
+@l6-sat-orbita onde=tod so ic=estrela
+Previsão certeira | Aquele satélite do acordo de outubro acertou a frente fria da colheita e a delegação vizinha quer dividir os louros.
+- Dividir a foto na base :: im+1 pop+4 base+3 :: Jornal elogia o satélite e esquece quem brigou no começo
+- Lembrar quem pagou a base :: com+1 nome+4 opo+2 :: Disputa sobre o mérito da chuva dura mais que a frente fria
+
+# --- HISTÓRIA 3 (efe): Uma hora no relógio (recompensa a escolha cínica) ---
+
+@l6-hora onde=efe ic=relogio
+Uma hora no relógio | Bares e hotéis pedem a volta do horário de verão em novembro. Técnicos provam que não economiza luz, mas a rua gosta.
+- Adiantar o relógio assim mesmo :: pop+5 cx+4 tec-1 hon-1 >l6-hora-bar@2:80 :: Relógios pulam uma hora e ninguém lê a nota dos engenheiros
+- Seguir o laudo e recusar :: tec+2 hon+1 pop-4 >l6-hora-conta@2:80 :: Bares imprimem o laudo técnico no descanso de copo
+- Abrir consulta na internet :: rede+4 tec-1 :: Enquete empata em cinquenta por cento e trava o servidor
+
+@l6-hora-bar onde=tod so ic=estrela
+O pôr do sol rendeu | O horário de verão de novembro não poupou um watt, mas lotou calçadões e puxou o melhor índice de humor do ano.
+- Assumir o pôr do sol :: pop+8 nome+6 rede+6 hon-1 >l6-hora-relogio@2:80 :: Pesquisa mostra que sol às sete pesa mais que conta de luz
+- Mostrar a planilha de energia :: tec+2 pop-4 hon+1 :: Planilha correta esvazia o aplauso em três minutos
+
+@l6-hora-conta onde=tod so ic=caixa
+Relógio parado | Sem aquele horário de verão de novembro, associações de bares ergueram um relógio gigante parado na avenida central.
+- Conversar com os donos :: base+4 pop+2 cx-3 >l6-hora-relogio@2:75 :: Donos de bar aceitam café e deixam o relógio como ponto turístico
+- Ignorar o monumento :: com+1 pop-4 :: Turistas fazem fila para tirar foto sob o relógio parado
+
+@l6-hora-relogio onde=tod so ic=jornal
+Memória de novembro | Todo novembro alguém republica a foto do relógio daquela polêmica do horário de verão e cobra de que lado você ficou.
+- Rir e pedir chope às sete :: pop+6 rede+5 hon-1 :: Bares rebatizam a promoção das sete com o sobrenome de {nome}
+- Repetir o argumento técnico :: tec+2 pop-3 im+1 :: Entrevista sobre quilowatt perde audiência para a previsão do mar
+
+# --- HISTÓRIA 4 (nfe, tipo=ext, pasta:exterior): Fila sem caderneta ---
+
+@l6-pass onde=nfe tipo=ext se=pasta:exterior ic=documento
+Fila sem caderneta | Acabou o papel de passaporte no consulado mais cheio em junho. Três mil viajantes dormem na calçada esperando solução.
+- Emitir papel provisório :: pop+3 tec+1 risco+3 >l6-pass-carimbo@2:80 :: Viajantes exibem folha de ofício dobrada como troféu na calçada
+- Comprar lote urgente caro :: cx-8 pop+4 risco+6 >l6-pass-preco@2:80 :: Cadernetas chegam de jatinho e custam mais que a passagem
+- Pedir calma e adiar viagens :: pop-6 im-2 cx+2 :: Noivos cancelam lua de mel e mandam convite ao consulado
+
+@l6-pass-carimbo onde=tod so ic=porta
+Sala de espera | Dois aeroportos estrangeiros barraram aquele passaporte provisório de junho e uma delegação de turistas dormiu no saguão.
+- Negociar carimbo por telefone :: tec+1 im+1 pop+2 >l6-pass-malas@2:75 :: Carimbo sai às quatro da manhã e turistas aplaudem o guichê
+- Culpar a rigidez do guichê :: com+1 im-2 pop-4 :: Nota oficial vira piada em três idiomas na sala de embarque
+
+@l6-pass-preco onde=tod so ic=lupa
+Papel de ouro | Auditores apontaram sobrepreço no papel de passaporte comprado às pressas em junho. A gráfica sumiu depois da entrega.
+- Processar a gráfica :: hon+1 risco-4 cx-4 >l6-pass-malas@2:75 :: Oficial de justiça encontra só um galpão vazio e duas caixas
+- Justificar pela calçada cheia :: risco+6 im-2 base+2 :: Tribunal anexa foto da fila junto com a nota superfaturada
+
+@l6-pass-malas onde=tod so ic=mala
+Livro da calçada | Um viajante daquela fila de junho no consulado escreveu um livro sobre a noite no aeroporto e mandou o primeiro exemplar.
+- Ler e mandar dedicatória :: hon+1 im+2 pop+3 :: Autor fotografa o bilhete de {nome} para a segunda edição
+- Deixar o livro na estante :: im-1 pop-1 :: Lançamento do livro tem fila maior que a do antigo consulado
+
+# --- HISTÓRIA 5 (nfe, pasta:educacao): Cinquenta mil telas ---
+
+@l6-tab onde=nfe se=pasta:educacao ic=escola
+Cinquenta mil telas | Cinquenta mil tablets comprados para escolas do interior estão parados num depósito em julho porque faltam tomadas nas salas.
+- Entregar os tablets já :: obra+1 pop+4 tec-1 >l6-tab-tomada@2:80 :: Diretora usa caixa de tablet como apoio de ventilador na sala
+- Segurar até reformar a rede :: tec+2 pop-4 cx-5 >l6-tab-bateria@2:80 :: Depósito alugado passa a custar o preço de uma escola por mês
+- Trocar o contrato por livros :: hon+1 base-4 cx-3 :: Editora entrega livros em dia e ninguém faz foto com tela
+
+@l6-tab-tomada onde=tod so ic=tv
+Fila na padaria | Diretores filmaram alunos carregando aqueles tablets de julho na padaria da esquina porque as salas seguem sem tomada.
+- Bancar extensões e reformas :: cx-6 obra+1 pop+3 >l6-tab-caixa@2:75 :: Padeiro reclama que perdeu o movimento das tardes
+- Culpar a rede elétrica local :: pop-5 im-2 com+1 :: Concessionária responde mostrando fiação de 1978 na escola
+
+@l6-tab-bateria onde=tod so ic=caixa
+Garantia vencida | Os cinquenta mil tablets guardados desde julho venceram a garantia na caixa lacrada e metade não liga mais.
+- Leiloar como sucata :: cx+3 pop-5 hon+1 >l6-tab-caixa@2:75 :: Lote de telas lacradas sai pelo preço de ferro-velho
+- Processar o fabricante :: cx-4 tec+1 opo+3 :: Fabricante prova que bateria não gosta de quatro anos no escuro
+
+@l6-tab-caixa onde=tod so ic=livro
+Feira de ciências | Um ex-aluno daquela escola de julho virou programador e levou um dos tablets, ainda sem carregador, para uma feira regional.
+- Visitar a bancada na feira :: pop+6 nome+4 im+1 :: Ex-aluno mostra tela funcionando com pilha de controle remoto
+- Mandar só nota de parabéns :: pop-1 tec+1 :: Reportagem da feira lembra do depósito fechado até hoje
+
+# --- HISTÓRIA 6 (nfe, pasta:trabalho): Robô do emprego ---
+
+@l6-vaga onde=nfe se=pasta:trabalho ic=telefone
+Robô do emprego | Uma empresa oferece um robô para acabar com as filas dos postos de emprego em agosto. Servidores ameaçam parar na segunda.
+- Ligar o robô na segunda :: tec+1 cx-5 base-4 >l6-vaga-erro@2:80 :: Primeiro candidato aprovado pelo robô é um número de protocolo
+- Manter guichês e treinar :: base+5 pop+2 cx-6 >l6-vaga-fila@2:80 :: Servidores comemoram o acordo e pedem cadeiras novas no saguão
+- Testar em duas capitais :: tec+1 base-2 :: Piloto anda bem, mas vinte estados perguntam quando chega lá
+
+@l6-vaga-erro onde=tod so ic=grafico
+Pedreiro no piano | O robô dos postos de emprego de agosto mandou quatrocentos pedreiros para entrevista de piano clássico por erro de código.
+- Desligar e reabrir guichês :: hon+1 pop+4 cx-5 >l6-vaga-piano@2:75 :: Três pedreiros tocam parabéns no piano antes de voltar à fila
+- Chamar o erro de ajuste fino :: pop-6 rede-5 im-2 :: Termo "ajuste fino" vira apelido de toda vaga esquisita
+
+@l6-vaga-fila onde=tod so ic=relogio
+Volta no quarteirão | Sem o robô de agosto, a fila de madrugada nos postos de emprego dobrou a esquina e abriu o telejornal das sete.
+- Abrir guichês aos sábados :: pop+5 cx-6 sau-2 >l6-vaga-piano@2:75 :: Fila diminui no sábado e servidores cobram hora extra na segunda
+- Culpar a falta de vagas :: pop-5 im-2 :: Repórter mostra quadro de vagas vazias atrás da fila
+
+@l6-vaga-piano onde=tod so ic=jornal
+Oficina de cordas | Um dos pedreiros daquela fila de agosto montou uma oficina de conserto de pianos e convidou você para a abertura.
+- Ir testar a primeira tecla :: pop+6 nome+5 rede+4 :: Foto de {nome} ao lado de um piano reformado fecha o jornal
+- Enviar uma carta de apoio :: hon+1 pop+2 :: Carta de {nome} fica pregada ao lado do velho protocolo de agosto
