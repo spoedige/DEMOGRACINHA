@@ -16,7 +16,7 @@ Guia para quem trabalha neste repositório. Leia antes de qualquer alteração.
 ## Fluxo
 
 - Etapas: 1A docs, 1B dados, 2 MVP, 3 Fase 2. Não implementar o motor sem 1A e 1B aprovadas.
-- Cada etapa termina com commit na `main` (a Netlify publica sozinha; `wrangler.jsonc` fica como está, sem uso) e relatório de até 10 linhas separando verificado, estimado e a confirmar.
+- Cada etapa termina com commit na `main` (a Cloudflare publica sozinha, com `wrangler.jsonc`; a Netlify está pausada por falta de créditos, decisão 70) e relatório de até 10 linhas separando verificado, estimado e a confirmar.
 - Coleta de dados: testar IBGE e TSE com `curl -sI`. Em 403, parar, registrar e pedir arquivos ao autor.
 
 ## Onde está cada coisa

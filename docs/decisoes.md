@@ -701,3 +701,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 67. **Pena e cargo (auditoria):** condenado ou preso fica dois ciclos sem nomeação nem posto de partido; Justiça, Segurança, Defesa e PGR, só com a pena vencida (calibrar). Prisão derruba também o mandato de quem estava licenciado.
 68. **Posto de direção é do partido (auditoria):** quem troca de partido larga presidência, tesouraria, diretório, fundação ou secretaria-geral. No convite de partido, mantém posto equivalente (convite é sem perdas).
 69. **Cartas sem data fixa (auditoria):** título e texto não citam ano; o ano real fica só na linha de fato. Condições novas: `npartido` e `inelegivel`.
+70. **Publicação pela Cloudflare por enquanto (pedido do autor):** a Netlify pausou publicações por falta de créditos; o site de lá segue no ar em versão antiga. Substitui a decisão 45 até nova ordem. `wrangler.jsonc` não muda.

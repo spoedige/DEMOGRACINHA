@@ -165,7 +165,7 @@ Valores em (calibrar).
 - A trilha "Que tipo de figura é você?" e o placar saíram. `observar` compara cada escolha com as alternativas da mesma carta (`TOM`), e `papelPronto` decide se há padrão.
 - Frequência simulada do apelido: 8% das carreiras ao acaso, 20% a 26% com estilo definido (estimativa).
 - `GOV` 86 para 84 e `SEN` 77,5 para 76 em `chance`, porque as perguntas antigas davam pontos (calibrar).
-- Publicação em pacote até 12/01 (créditos da Netlify): testes locais, envio para a `main` só com ok do autor.
+- Publicação pela Cloudflare enquanto a Netlify estiver sem créditos (decisão 70). Envio para a `main` só com ok do autor.
 
 ## Décimo oitavo pedido
 
