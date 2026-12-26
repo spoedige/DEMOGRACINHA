@@ -89,6 +89,7 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.01em; }
 /* apuração */
 .ap { flex: 1; display: flex; flex-direction: column; gap: 7px; justify-content: center; position: relative; }
 .cd { position: relative; height: 38px; border-radius: 10px; background: var(--c2); overflow: hidden; display: flex; align-items: center; padding: 0 10px; justify-content: space-between; font-size: 13.5px; font-weight: 650; isolation: isolate; } .cd .bar { position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--cor) 60%, #10151D); transform-origin: left; transform: scaleX(0); } .cd.eu { box-shadow: inset 0 0 0 1.5px #fff; } .cd small { font-weight: 600; color: #E4E9F1; margin-left: 5px; font-size: 11.5px; } .cd b { font-variant-numeric: tabular-nums; } .cd span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ops .op.rl:not(.dest) .ro.longa { font-size: 12px; letter-spacing: -.02em; padding: 0; } .ap.t1 .cd { height: 30px; } .ap.t1 .barras { gap: 4px; } .ap.t1 .carimbo { top: -34px; bottom: auto; left: auto; right: -58px; font-size: 17px; margin: 0; }
 .corte { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--am); z-index: 3; } .barras { position: relative; display: flex; flex-direction: column; gap: 6px; }
 .urnas { font-size: 12.5px; color: var(--t2); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .carimbo { position: absolute; left: 50%; top: 74%; margin-left: 26px; transform: translate(-50%, -50%) rotate(-7deg); font-size: 27px; font-weight: 850; border: 4px solid; border-radius: 10px; padding: 3px 14px; background: #0A0D12EE; white-space: nowrap; animation: bate .45s var(--mola); z-index: 5; } .carimbo.g { color: var(--vd); } .carimbo.p { color: var(--vm); }
@@ -379,7 +380,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (S.ritmo === 2) { var fixo = r.filter(function (y) { return y.k === "orig" || y.k === "mem" || y.k === "golpe" || y.k === "adota"; })[0]; r = [fixo || um(S, "cartas", r)]; } else r = r.slice(0, po ? q : q + 1);
     if (fr) { if (S.ritmo !== 2) r = r.slice(0, Math.max(1, r.length - 1)).concat({ k: "frente" }); else if (!fixo && sorte(0.6)) r = [{ k: "frente" }]; } // a frente ocupa a vaga de uma carta
     var ex = extra(S, C, sorte), fx = fixas(S, C, sorte);
-    if (!ab.f && S.ciclo >= ab.q && x !== "dit" && !(ex && fx.length)) r.push({ k: "abs" });
+    if (!ab.f && !NA_CAMPANHA[ab.k] && S.ciclo >= ab.q && x !== "dit" && !(ex && fx.length)) r.push({ k: "abs" });
     if (ex && !(fx.length && ex.k !== "caso" && ex.k !== "tri")) r = [ex].concat(S.ritmo === 2 ? r.filter(function (y) { return y.k === "abs" || y.k === "mem" || y.k === "golpe"; }) : enxuga(r, r.length > 2 ? 2 : 1)); if (fx.length) r = fx.concat(S.ritmo === 2 ? r.filter(function (y) { return y.k === "abs" || y.k === "mem"; }) : enxuga(r, fx.length));
     S.roteiro = (po ? [po] : []).concat(r, [{ k: "destino" }]);
   }
@@ -438,7 +439,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       if (p.k === "fita") { if (S.fita || EXE.indexOf(ctx(S, C)) < 0) continue; S.fita = 1; S.absG = S.abs; S.abs = { k: "tesoura" }; S.tela = telaAbs(S, C); return; }
       if (p.k === "tri") { if (S.arq || (S.tri && S.tri.fim)) continue; S.tela = telaTri(S, C); return; }
       if (p.k === "op6") { if (S.op6 || !sujo(S)) continue; S.tela = telaOp6(S, C); return; }
-      if (p.k === "caso") { S.tela = telaCaso(S, C); return; }
+      if (p.k === "caso") { if (!S.caso && ["FED", "GOV", "PRES"].indexOf(S.cargo.id) < 0) continue; S.tela = telaCaso(S, C); return; }
       if (p.k === "jogo") { if (p.id === "cinco" && !comMandato(S, C)) continue; S.tela = telaJogo(S, C, p.id); return; }
       if (p.k === "adota") { S.tela = adota(S, C); return; }
       if (p.k === "postura") { S.gov[esfera(S, C)].novo = 0; S.tela = { t: "postura", es: esfera(S, C), p: S.gov[esfera(S, C)].p }; return; }
@@ -569,11 +570,16 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (semVoto && (id === "VER" || id === "VPREF")) return false;
     return true;
   }
+  // Quem não pode ser seu adversário: seu partido, a federação dele, a coligação e as federações dela.
+  function familia(S, C) {
+    var u = {}, poe = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) u[q.id] = 1; }); }; poe(S.partido); if (S.camp && S.camp.colig) S.camp.colig.ok.forEach(poe); return u;
+  }
+  function temSegundo(S, id) { return id === "GOV" || id === "PRES" || (id === "PREF" && eleitorado(S, id) > 200000); }
   function apurar(S, C, id, p) {
-    var d = EL[id], u = rnd(S, "urna"), ok = u < p, ele = eleitorado(S, id), val = Math.round(ele * 0.7), r = { t: "apuracao", cargo: id, ok: ok, ch: Math.round(p * 100), ano: S.ano + 1, clima: S.clima };
+    var T1 = S.camp && S.camp.t1, d = EL[id], u = S.camp && S.camp.u !== undefined ? S.camp.u : rnd(S, "urna"), ok = u < p, ele = eleitorado(S, id), val = Math.round(ele * 0.7), r = { t: "apuracao", cargo: id, ok: ok, ch: Math.round(p * 100), ano: S.ano + 1, clima: S.clima };
     if (!d.prop && !d.vice) rivalDe(S, C, d.es);
-    var rn = S.elenco.rival, rp = S.rival.partido, usados = {}; usados[S.partido] = usados[rp] = 1; if (S.camp && S.camp.adv) usados[S.camp.adv.p] = 1;
-    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); usados[x.id] = 1; return { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: x.id }; };
+    var rn = S.elenco.rival, rp = S.rival.partido, usados = familia(S, C), tira = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) usados[q.id] = 1; }); }; tira(rp); if (S.camp && S.camp.adv) tira(S.camp.adv.p);
+    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); tira(x.id); return { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: x.id }; };
     if (d.prop) {
       var vagas = id === "VER" ? S.cid.vagas || Math.round(lim(9 + Math.max(0, Math.log2(ele / 12000)) * 3, 9, 55)) : id === "FED" ? CAD[S.uf] || 8 : (function (f) { return f <= 12 ? f * 3 : 24 + f; })(CAD[S.uf] || 8);
       var corte = Math.max(40, Math.round(val / vagas * 0.3 * (0.85 + rnd(S, "urna") * 0.3)));
@@ -584,11 +590,12 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     } else {
       var seg = id === "PRES" || id === "GOV" || d.vice && id !== "VPREF" || ((id === "PREF" || id === "VPREF") && ele > 200000), m = Math.min(0.24, Math.abs(p - u) * 0.36 + 0.004), adv = S.camp && S.camp.adv ? S.camp.adv : d.vice || (S.rival.cargo !== id && rnd(S, "urna") > 0.45) ? outro() : { n: rn, p: rp, rival: 1 }, ter = outro();
       var minha, dele, resto;
-      if (seg && m < 0.075) { var a = 0.33 + rnd(S, "urna") * 0.1, b = 0.33 + rnd(S, "urna") * 0.1; r.turno2 = { eu: ok ? 0.5 + m : 0.5 - m }; minha = a; dele = b; }
+      if (T1) { r.so2 = 1; m = Math.min(0.07, m); r.turno2 = { eu: ok ? 0.5 + m : 0.5 - m }; minha = r.turno2.eu; dele = 1 - minha; }
+      else if (seg && m < 0.075) { var a = 0.33 + rnd(S, "urna") * 0.1, b = 0.33 + rnd(S, "urna") * 0.1; r.turno2 = { eu: ok ? 0.5 + m : 0.5 - m }; minha = a; dele = b; }
       else if (seg) { minha = ok ? 0.5 + m * 0.7 : 0.5 - m - 0.06; dele = ok ? 0.42 - m : 0.5 + m * 0.55; }
       else { minha = ok ? 0.44 + m : 0.42 - m; dele = ok ? 0.42 - m * 0.7 : 0.44 + m; }
-      resto = Math.max(0.03, 1 - minha - dele); var soma = minha + dele + resto; minha /= soma; dele /= soma; resto /= soma;
-      r.cands = [{ eu: 1, n: S.nome, p: S.partido, v: Math.round(val * minha) }, { n: adv.n, p: adv.p, v: Math.round(val * dele), rival: adv.rival }, { n: ter.n, p: ter.p, v: Math.round(val * resto) }];
+      resto = T1 ? 0 : Math.max(0.03, 1 - minha - dele); var soma = minha + dele + resto; minha /= soma; dele /= soma; resto /= soma;
+      r.cands = [{ eu: 1, n: S.nome, p: S.partido, v: Math.round(val * minha) }, { n: adv.n, p: adv.p, v: Math.round(val * dele), rival: adv.rival }, { n: ter.n, p: ter.p, v: Math.round(val * resto) }]; if (T1) r.cands.pop();
       r.votos = Math.round(val * (r.turno2 ? r.turno2.eu : minha)); r.margem = Math.abs(r.votos - Math.round(val * (r.turno2 ? 1 - r.turno2.eu : dele)));
       if (r.turno2) r.turno2.v = [r.votos, val - r.votos];
       if (adv.rival) { if (ok) { S.rival.cargo = null; S.rival.perdeu = (S.rival.perdeu || 0) + 1; } else { S.rival.cargo = id; S.rival.ganhou++; } }
@@ -833,6 +840,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function direita(S) { return ["PL", "REPUBLICANOS", "PP"].indexOf(S.partido) >= 0; }
   var RITMOS = ["Forró", "Funk", "Sertanejo"], RIMAS = [["Não faltou à aula", "{nome} é diferente, nunca faltou, só esteve ausente"], ["Ideia e portão", "Vote em {nome} de coração, tem ideia e tem portão"], ["Pastel e caldo", "{nome} é gente da gente, come pastel e escova o dente"]], FINAIS = ["Solo de buzina", "Coral dos primos", "Berrante"];
   var JEGUE = [["Relâmpago", "Arranca bem e cansa", [72, 45, 18]], ["Boleto", "Nunca atrasa", [42, 62, 45]], ["Promessa", "Só aparece no fim", [15, 35, 76]]], HORA = [["Na largada", "Antes do hino"], ["Na curva", "Perto da barraca"], ["Na reta final", "Com a cidade olhando"]];
+  var NA_CAMPANHA = { tele: 1, jingle: 1 }; // palanque e jingle só existem com eleição marcada
   var ABS = ["pastel", "tele", "jingle", "jegue"]; // a tesoura só para quem inaugura obra: prefeito, governador e presidente
   function absurdo(S, C) { // marca qual e quando, uma vez
     if (S.abs) { if (S.abs.k === "tesoura" && !S.abs.f && !S.fita && EXE.indexOf(ctx(S, C)) < 0) S.abs.k = "pastel"; return S.abs; } var v = ABS.filter(function (k) { return (S.recentes["a:" + k] || 0) < 0.7; });
@@ -1026,8 +1034,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   /* == CAMPANHA VIVA == Coligação, adversário inusitado, pesquisa e imprevistos do debate. Só eleição majoritária faz coligação (EC 97/2017). Valores (calibrar). */
   function chanceColig(S, C, id, p) { var es = EL[id].es, dist = Math.abs(part(C, p).es - part(C, S.partido).es); return Math.round(lim({ m: 86, e: 80, n: 76 }[es] - dist * { m: 9, e: 17, n: 23 }[es] + (S.st.base - 40) * 0.25 + (cacife(S, C) - 45) * 0.2, 4, 95)); }
   function telaColig(S, C) {
-    var c = S.camp, g = c.colig = c.colig || { v: [], ok: [], m: "" }, eu = part(C, S.partido), es = EL[c.id].es;
-    var l = C.partidos.filter(function (p) { return p.id !== S.partido && !(eu.fed && p.fed === eu.fed) && !(c.adv && c.adv.p === p.id) && g.v.indexOf(p.id) < 0; }), ops = [];
+    var c = S.camp, g = c.colig = c.colig || { v: [], ok: [], m: "" }, eu = part(C, S.partido), es = EL[c.id].es, fam = familia(S, C);
+    var l = C.partidos.filter(function (p) { return !fam[p.id] && !(c.adv && (c.adv.p === p.id || (p.fed && p.fed === part(C, c.adv.p).fed))) && g.v.indexOf(p.id) < 0; }), ops = [];
     while (ops.length < 2 && l.length) { var p = pesado(S, "cartas", l, function (q) { var d = Math.abs(q.es - eu.es); return (0.006 + forcaPart(S, q.id, es)) * (ops.length ? 1 : [3, 2, 1, 0.4, 0.2][d]); }); l.splice(l.indexOf(p), 1); g.v.push(p.id); var b = Math.round((1 + Math.min(3.5, forcaPart(S, p.id, es) * 24)) * 10) / 10, p0 = chance(S, C, c.id); c.b += b; var mais = Math.max(1, Math.round((chance(S, C, c.id) - p0) * 100)); c.b -= b; var ch = chanceColig(S, C, c.id, p.id); ops.push({ k: "par", id: p.id, b: b, p: ch, r: p.id, d: ch + "% de topar. +" + mais + " na urna" }); }
     ops.push({ k: "fecha", r: g.ok.length ? "Fechar a chapa" : "Ir sem ninguém", d: g.ok.length ? "Com " + g.ok.length + (g.ok.length > 1 ? " partidos" : " partido") : "Povo gosta. Pouca TV" });
     return cen(S, C, "colig", "aperto", "Coligação para " + nomeCargo(S, C, c.id).toLowerCase(), g.m ? "Mais alguém?" : "Quem sobe no palanque?", g.m || { m: "Em cidade, quase todo mundo conversa com quase todo mundo. Até a oposição.", e: "No estado, vizinho de espectro topa fácil. Longe dele, cobra caro.", n: "Para o Planalto, partido distante só vem por milagre. Procure os vizinhos." }[es], ops, { vis: { k: "escala", eu: S.partido, l: ops.slice(0, -1).map(function (o) { return o.id; }) } });
@@ -1138,7 +1146,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function jogarCen(S, C, i) {
     var k = S.tela.k; if (S.tela.ops[i].off) return null;
-    if (k === "tri" || k === "nasce") return jogarTri(S, C, i); if (k === "caso" || k === "casofim") return jogarCaso(S, C, i); if (k === "colig") return jogarColig(S, C, i); if (k === "inu") return jogarInu(S, C, i); if (k === "pesq") return jogarPesq(S, C, i); if (k === "debx") return jogarDebx(S, C, i); if (k === "op6") return jogarOp6(S, C, i); if (k === "duas" || k === "duas2") return jogarDuas(S, C, i); return jogarJogo(S, C, i);
+    if (k === "tri" || k === "nasce") return jogarTri(S, C, i); if (k === "caso" || k === "casofim") return jogarCaso(S, C, i); if (k === "colig") return jogarColig(S, C, i); if (k === "inu") return jogarInu(S, C, i); if (k === "pesq") return jogarPesq(S, C, i); if (k === "debx") return jogarDebx(S, C, i); if (k === "apoio") return jogarApoio(S, C, i); if (k === "op6") return jogarOp6(S, C, i); if (k === "duas" || k === "duas2") return jogarDuas(S, C, i); return jogarJogo(S, C, i);
   }
 
   /* == ROLETA == (saúde no limite) Oito casas. Operar custa caixa e tira casas ruins. */
@@ -1287,9 +1295,9 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var id = o.id, d = EL[id], c = S.camp = { o: o, id: id, b: 0, n: 0, pl: [], q: [], usou: [] };
     if (d.vice) { if (!(S.tits || {})[id]) titular(S, C, id); S.tela = { t: "chapa", id: id, tit: S.tits[id], ops: PACTO.map(function (p) { return { k: p.k, b: p.b, e: p.e }; }) }; return; }
     if (!d.prop) {
-      rivalDe(S, C, d.es);
+      rivalDe(S, C, d.es); if (familia(S, C)[S.rival.partido]) S.rival.partido = rivalPartido(S, C);
       if (S.rival.cargo === id || rnd(S, "urna") <= 0.45) c.adv = { n: S.elenco.rival, p: S.rival.partido, rival: 1 };
-      else c.adv = { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: pesado(S, "urna", C.partidos.filter(function (q) { return q.id !== S.partido && q.id !== S.rival.partido; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
+      else c.adv = { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: pesado(S, "urna", C.partidos.filter(function (q) { return !familia(S, C)[q.id] && q.id !== S.rival.partido; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
       if (!c.adv.rival && rnd(S, "urna") < 0.3) { var ja = S.inus || [], li = INU.map(function (_, i) { return i; }).filter(function (i) { return ja.indexOf(i) < 0; }), pn = NANICOS.filter(function (q) { return q !== S.partido; }); if (li.length) { c.inu = um(S, "urna", li); S.inus = ja.concat(c.inu); c.adv = { n: INU[c.inu].n, p: um(S, "urna", pn), inu: 1 }; } }
       S.debs = S.debs || {}; c.deb = id === "GOV" || id === "PRES" || (S.ritmo !== 2 && (!S.debs[id] || rnd(S, "cartas") < 0.5)) ? 1 : 0;
     }
@@ -1316,6 +1324,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function pactuar(S, C, i) { var o = S.tela.ops[i], c = S.camp; c.b = o.b; c.pacto = o; aplicarNumeros(S, C, o.k === "pasta" ? {} : o.e); finalizarCampanha(S, C); if (o.k === "pasta" && S.ult.ok) aplicarNumeros(S, C, o.e); }
   function seguirCampanha(S, C) { if (!S.camp.pf) { S.camp.pf = 1; if (sujo(S) && porFora(S, C)) return; }
     var c = S.camp, d = EL[c.id];
+    if (S.abs && !S.abs.f && NA_CAMPANHA[S.abs.k] && S.ciclo >= S.abs.q) { c.meio = 1; S.tela = telaAbs(S, C); return; }
     if (!d.prop && !d.vice && !c.co) { c.co = 1; if (rnd(S, "cartas") < (d.exe ? 0.7 : 0.35)) { S.tela = telaColig(S, C); return; } }
     if (c.inu !== undefined && !c.inuF) { c.inuF = 1; S.tela = telaInu(S, C); return; }
     if (c.adv && !c.pq) { c.pq = 1; if (!S.duas && S.ciclo >= 2 && c.inu === undefined && rnd(S, "cartas") < 0.35) { S.tela = telaDuas(S, C); return; } if (S.ritmo !== 2 && c.inu === undefined && rnd(S, "cartas") < 0.3) { S.tela = telaPesq(S, C); return; } }
@@ -1346,8 +1355,28 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var o = S.tela.ops[i], c = S.camp; if (o.k !== "nada") { c.prom = o; c.b += o.b; S.feitas = (S.feitas || []).concat(o.n); } else S.ax.hon = lim(S.ax.hon + 0.5, -10, 10);
     seguirCampanha(S, C);
   }
+  // Segundo turno: a apuração para no primeiro, quem ficou de fora negocia, e só então a urna decide. (calibrar)
+  function primeiroTurno(S, C) {
+    var c = S.camp, es = EL[c.id].es, val = Math.round(eleitorado(S, c.id) * 0.7), usados = familia(S, C), tira = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) usados[q.id] = 1; }); }; tira(c.adv.p); tira(S.rival.partido);
+    var outro = function (v) { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, es); }); tira(x.id); return { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: x.id, f: v }; };
+    var l = [outro(0.11 + rnd(S, "urna") * 0.07), outro(0.04 + rnd(S, "urna") * 0.05)], sobra = 1 - l[0].f - l[1].f, eu = sobra * lim(0.5 + (chance(S, C, c.id) - c.u) * 0.35 + (rnd(S, "urna") - 0.5) * 0.06, 0.41, 0.59);
+    c.t1 = l; return { t: "apuracao", parcial: 1, cargo: c.id, ok: true, ano: S.ano + 1, votos: Math.round(val * eu), cands: [{ eu: 1, n: S.nome, p: S.partido, f: eu }, { n: c.adv.n, p: c.adv.p, f: sobra - eu }].concat(l).map(function (x) { return { eu: x.eu, n: x.n, p: x.p, v: Math.round(val * x.f) }; }) };
+  }
+  var PRECO = [["uma pasta", { base: -5, part: -4 }], ["dinheiro", { cx: -10 }], ["que você recue", { hon: -0.8, pop: -2 }], ["a sua agenda", { sau: -5, nome: 2 }]];
+  function telaApoio(S, C) {
+    var c = S.camp, eu = part(C, S.partido).es, ad = part(C, c.adv.p).es, pr = embaralha(S, [0, 1, 2, 3]), pc = function (f) { return Math.round(f * 100); };
+    var ops = c.t1.map(function (x, k) { var e = part(C, x.p).es, p = Math.round(lim(56 + (Math.abs(ad - e) - Math.abs(eu - e)) * 15 + (cacife(S, C) - 50) * 0.25, 8, 92)); return { k: "ap", v: k, p: p, b: 1 + x.f * 12, pr: pr[k], r: x.p, d: pc(x.f) + "% dos votos. " + p + "% de topar. Quer " + PRECO[pr[k]][0] }; });
+    return cen(S, C, "apoio", "aperto", "Entre os dois turnos", "Quem perdeu decide", "Os derrotados valem voto, e {adv} já ligou para os dois. Dá tempo de uma visita.", ops.concat({ k: "so", r: "Falar só com o eleitor", d: "Sem acordo. Povo gosta" }));
+  }
+  function jogarApoio(S, C, i) {
+    var o = S.tela.ops[i], c = S.camp, x = c.t1[o.v], ok = o.k === "so" || rnd(S, "cartas") * 100 < o.p; c.fim = 1;
+    if (o.k === "so") { c.b += 0.8; return fimCen(S, C, "Segundo turno", "voto", o.r, true, "{nome} dispensa padrinho e aperta 3 mil mãos em um dia", { pop: 4, sau: -3 }, "Sem acordo"); }
+    c.b += ok ? o.b : -0.8; if (ok) c.apoio = x.p;
+    return fimCen(S, C, "Segundo turno", "aperto", "Apoio de " + x.n, ok, ok ? x.n + " esquece o que disse de {nome} no debate e pede voto" : x.n + " recebe {nome}, serve bolo e declara neutralidade", ok ? copia(PRECO[o.pr][1]) : { base: -2 }, ok ? "Apoio fechado" : "Ficou no bolo");
+  }
   function finalizarCampanha(S, C) {
-    var c = S.camp; escolherDestino(S, C, null, c.o); if (c.inu !== undefined && S.ult) S.marcas[S.ult.ok ? "venceu-inu" : "perdeu-inu"] = { ano: S.ano + 1, r: c.adv.n, t: "Eleição" }; S.palavra = 0; S.camp = null;
+    var c = S.camp; if (!c.t1 && !EL[c.id].prop && !EL[c.id].vice && c.adv && temSegundo(S, c.id)) { c.u = rnd(S, "urna"); if (Math.abs(chance(S, C, c.id) - c.u) < 0.197) { S.tela = primeiroTurno(S, C); return; } }
+    escolherDestino(S, C, null, c.o); if (c.inu !== undefined && S.ult) S.marcas[S.ult.ok ? "venceu-inu" : "perdeu-inu"] = { ano: S.ano + 1, r: c.adv.n, t: "Eleição" }; S.palavra = 0; S.camp = null;
     if (c.prom && S.ult && S.ult.ok) S.prom = { k: c.prom.k, n: c.prom.n, meta: c.prom.meta, ic: c.prom.ic, cargo: c.id, ano: S.ano + 1, fim: S.ano + 1 + EL[c.id].anos, obra: S.obra, partido: S.partido };
   }
   function escolherDestino(S, C, i, oc) {
@@ -1567,11 +1596,12 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       aplicarNumeros(S, C, op === 1 ? { base: 7, part: 2, com: -1, opo: 2 } : op === 0 ? { tec: 1, pop: 2, base: -1 } : { nome: 6, com: 1, opo: 5, base: -2 });
       S.historia.push({ ano: S.ano, t: "Novo governo: " + S.tela.p, r: ["Apoiar", "Independência", "Oposição"][a.i], m: "", ic: "aperto" }); proxima(S, C);
     } else if (t === "destino") { S.trocou = 0; escolherDestino(S, C, a.i); }
+    else if (t === "apuracao" && S.tela.parcial) S.tela = telaApoio(S, C);
     else if (t === "apuracao") virar(S, C);
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { PIADA_UF: PIADA_UF, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { PIADA_UF: PIADA_UF, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -1846,12 +1876,14 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function pintarApuracao(pular) {
     var r = S.tela, p = document.getElementById("pn"), cor = function (id) { return (C.partidos.filter(function (x) { return x.id === id; })[0] || {}).cor || "#667"; }, tot = r.prop ? 0 : r.cands.reduce(function (a, c) { return a + c.v; }, 0);
     var mx = r.prop ? Math.max(r.corte * 1.9, r.votos * 1.05) : Math.max.apply(null, r.cands.map(function (c) { return c.v; })) * 1.08;
-    p.className = "pn"; p.innerHTML = cena("congresso", 1) + '<div class="fx">' + ic("voto") + (r.vice ? "Você é vice na chapa" : "Apuração de " + r.ano) + "</div><h2>" + esc(M.nomeCargo(S, C, r.cargo)) + '</h2><div class="ap"><div class="urnas"><span id="fase">' + (r.prop ? r.vagas + " vagas, corte em amarelo" : r.turno2 ? "1º turno" : "Voto a voto") + '</span><span id="pct">0% das urnas</span></div><div class="barras" id="bar">' + r.cands.map(function (c, i) { return '<div class="cd ' + (c.eu ? "eu" : "") + '" style="--cor:' + cor(c.p) + '"><i class="bar"></i><span>' + esc(c.eu && !r.vice ? S.nome : c.n) + "<small>" + esc(sig(c.p)) + "</small></span><b>0</b></div>"; }).join("") + (r.prop ? '<i class="corte" style="left:' + (r.corte / mx * 100).toFixed(1) + '%"></i>' : "") + '</div></div><p class="fato">' + (r.fato ? ic("lupa") + "<span>" + esc(r.fato) + "</span>" : "") + '</p><button class="bt" data-a="segue" id="btA" disabled>Contando...</button>';
+    p.className = "pn"; p.innerHTML = cena("congresso", 1) + '<div class="fx">' + ic("voto") + (r.vice ? "Você é vice na chapa" : "Apuração de " + r.ano) + "</div><h2>" + esc(M.nomeCargo(S, C, r.cargo)) + '</h2><div class="ap' + (r.parcial ? " t1" : "") + '"><div class="urnas"><span id="fase">' + (r.prop ? r.vagas + " vagas, corte em amarelo" : r.so2 ? "2º turno" : r.turno2 || r.parcial ? "1º turno" : "Voto a voto") + '</span><span id="pct">0% das urnas</span></div><div class="barras" id="bar">' + r.cands.map(function (c, i) { return '<div class="cd ' + (c.eu ? "eu" : "") + '" style="--cor:' + cor(c.p) + '"><i class="bar"></i><span>' + esc(c.eu && !r.vice ? S.nome : c.n) + "<small>" + esc(sig(c.p)) + "</small></span><b>0</b></div>"; }).join("") + (r.prop ? '<i class="corte" style="left:' + (r.corte / mx * 100).toFixed(1) + '%"></i>' : "") + '</div></div><p class="fato"' + (r.parcial ? " hidden" : "") + '>' + (r.fato ? ic("lupa") + "<span>" + esc(r.fato) + "</span>" : "") + '</p><button class="bt" data-a="segue" id="btA" disabled>Contando...</button>';
     var barras = document.getElementById("bar"), bs = [].slice.call(p.querySelectorAll(".cd")), vs = r.cands.map(function (c) { return c.v; });
     function por(k, v, m, t) { bs.forEach(function (b, i) { if (v[i] === undefined) return; var j = Math.min(1, k * (1 + (k < 0.92 ? Math.sin(k * 9 + i * 2.1) * 0.13 * (1 - k) : 0))), x = v[i] * j; b.firstChild.style.transform = "scaleX(" + Math.min(1, x / m) + ")"; b.lastChild.textContent = r.prop ? num(x) : (t ? (100 * x / (t * k || 1)).toFixed(1).replace(".", ",") + "%" : num(x)); }); document.getElementById("pct").textContent = Math.round(k * 100) + "% das urnas"; }
     function rodar(v, m, t, dur, cb) { if (calmo || pular) { por(1, v, m, t); cb(); return; } var t0 = performance.now(), ult = 0; (function q(n) { if (!barras.isConnected) return; var k = Math.min(1, Math.max(0.01, (n - t0) / dur)); por(k, v, m, t); if (n - ult > 130 && k < 1) { ult = n; bip(900 + k * 500, 0.02, "sine", 0, 0.015); } if (k < 1) requestAnimationFrame(q); else cb(); })(t0); }
-    function fim() { var c = document.createElement("div"); c.className = "carimbo " + (r.ok ? "g" : "p"); c.textContent = r.ok ? (S.genero === "f" ? "ELEITA" : "ELEITO") : r.margem !== undefined && r.margem < 3000 ? "POR " + num(r.margem) + " VOTOS" : "NÃO DEU"; p.querySelector(".ap").appendChild(c); var b = document.getElementById("btA"); b.disabled = false; b.textContent = r.ok ? "Tomar posse" : "Seguir em frente"; if (r.ok) { SOM.urna(); confete(cor(S.partido)); } else { SOM.ruim(); if (!calmo) p.classList.add("tremer"); } tempoLinha(); }
-    rodar(vs, mx, tot, 2600 * vel(), function () { if (!r.turno2) return fim(); var seg = function () { if (!barras.isConnected) return; document.getElementById("fase").textContent = "2º turno"; bs[2].style.opacity = 0.25; rodar(r.turno2.v, Math.max.apply(null, r.turno2.v) * 1.08, r.turno2.v[0] + r.turno2.v[1], 2000 * vel(), fim); }; if (calmo || pular) seg(); else setTimeout(seg, 700); });
+    function fim() {
+      if (r.parcial) { var z = document.createElement("div"), y = document.getElementById("btA"); z.className = "carimbo g"; z.textContent = "2º TURNO"; p.querySelector(".ap").appendChild(z); y.disabled = false; y.textContent = "Buscar apoio"; return SOM.bom(); }
+      var c = document.createElement("div"); c.className = "carimbo " + (r.ok ? "g" : "p"); c.textContent = r.ok ? (S.genero === "f" ? "ELEITA" : "ELEITO") : r.margem !== undefined && r.margem < 3000 ? "POR " + num(r.margem) + " VOTOS" : "NÃO DEU"; p.querySelector(".ap").appendChild(c); var b = document.getElementById("btA"); b.disabled = false; b.textContent = r.ok ? "Tomar posse" : "Seguir em frente"; if (r.ok) { SOM.urna(); confete(cor(S.partido)); } else { SOM.ruim(); if (!calmo) p.classList.add("tremer"); } tempoLinha(); }
+    rodar(vs, mx, tot, 2600 * vel(), function () { if (!r.turno2 || r.so2) return fim(); var seg = function () { if (!barras.isConnected) return; document.getElementById("fase").textContent = "2º turno"; bs[2].style.opacity = 0.25; rodar(r.turno2.v, Math.max.apply(null, r.turno2.v) * 1.08, r.turno2.v[0] + r.turno2.v[1], 2000 * vel(), fim); }; if (calmo || pular) seg(); else setTimeout(seg, 700); });
   }
   function confete(cor) { if (calmo) return; var c = document.createElement("canvas"); c.className = "conf"; app.appendChild(c); c.width = app.clientWidth; c.height = app.clientHeight; var x = c.getContext("2d"), l = [], i; for (i = 0; i < 90; i++) l.push([c.width / 2, c.height * 0.72, (acaso() - 0.5) * 11, -6 - acaso() * 11, [cor, "#FFC93C", "#35D68B", "#F3F5F8"][i % 4], acaso() * 6]); var t = 0; (function q() { x.clearRect(0, 0, c.width, c.height); l.forEach(function (p) { p[0] += p[2]; p[1] += p[3]; p[3] += 0.34; p[2] *= 0.99; x.fillStyle = p[4]; x.save(); x.translate(p[0], p[1]); x.rotate(p[5] + t / 9); x.fillRect(-4, -2.500, 8, 5); x.restore(); }); if (t++ < 110) requestAnimationFrame(q); else c.remove(); })(); }
   function pintar() {
@@ -1862,7 +1894,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     cabeca(); tempoLinha(); rodape(); ({ evento: carta, destino: pintarDestino, recomeco: pintarDestino, postura: pintarPostura, convP: pintarConvP, adota: pintarAdota, roleta: pintarRoleta, frente: pintarFrente, abs: pintarAbs, cen: pintarCen, tes: pintarTesouro, toga: pintarToga, chapa: pintarChapa, porfora: pintarPorFora, promessa: pintarPromessa, debate: pintarDebate, resultado: pintarResultado, apuracao: pintarApuracao })[t]();
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "e742942fc846", viu = 0;
+  var VERSAO = "ded9b36aa970", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -1897,7 +1929,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
 
   /* == FRENTES E ABSURDO == O motor manda rótulo e subtexto; aqui só o desenho. */
-  function opSimples(l) { return opcoes(l.map(function (o, i) { return '<button class="op rl" data-a="i" data-v="' + i + '"><span class="ro">' + esc(o.r) + "</span>" + (o.d ? "<small>" + esc(o.d) + "</small>" : "") + "</button>"; })); }
+  function opSimples(l) { return opcoes(l.map(function (o, i) { return '<button class="op rl" data-a="i" data-v="' + i + '"><span class="ro' + (/\S{12}/.test(o.r) ? " longa" : "") + '">' + esc(o.r) + "</span>" + (o.d ? "<small>" + esc(o.d) + "</small>" : "") + "</button>"; })); }
   function palito(x, c, lado) { return '<g class="pal" style="transform:translateX(' + x + 'px)" stroke="' + c + '"><circle cx="0" cy="11" r="4.500" fill="' + c + '"/><path d="M0 16V32M0 32l-5 13M0 32l5 13M0 21l' + 9 * lado + ' 3"/></g>'; }
   function corda(n) { var h = "", i; for (i = 0; i < 10; i++) h += palito(i < n ? 14 + i * 15 : 306 - (9 - i) * 15, i < n ? "#35D68B" : "#FF6472", i < n ? 1 : -1); return '<div class="vis"><svg viewBox="0 0 320 62" role="img" aria-label="' + n + ' de 10 com você"><path d="M6 25H314" stroke="#C9A36B" stroke-width="3"/><path class="no" style="transform:translateX(' + (160 + (n - 5) * 13) + 'px)" d="M0 19v14" stroke="#FFC93C" stroke-width="7"/>' + h + '<text x="4" y="60">Você ' + n + '</text><text x="316" y="60" text-anchor="end">' + (10 - n) + " oposição</text></svg></div>"; }
   function pintarFrente() {
@@ -1927,7 +1959,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       var a = t.ops[0], q = function (k) { return a.f.filter(function (x) { return x === k; }).length; };
       painel(cls, ic(t.ic) + esc(t.fx), t.tit, "", '<div class="rol"><div class="disco" id="disco" style="background:' + disco(a.f) + '"></div><b class="seta"></b><p>' + ["preso", "pizza", "florida"].map(function (k) { return '<span><i style="background:' + CASA[k][0] + '"></i>' + q(k) + " " + CASA[k][1] + "</span>"; }).join("") + "</p></div>" + opSimples(t.ops), "torres"); return SOM.sirene();
     }
-    painel(cls, t.k === "debx" ? '<span class="vivo">AO VIVO</span>Bloco ' + t.n + " de 3" + placar(t.pl) : ic(t.ic) + esc(t.fx), t.tit, t.tx, visCen(t.vis) + opCen(t.ops.map(function (o) { return o.k === "par" ? Object.assign({}, o, { r: sig(o.id) }) : o; })), { op6: "torres", debx: "torres", caso: "torres", casofim: "torres", colig: "congresso", cinco: "camara", truco: "torres" }[t.k] || null); SOM.papel();
+    painel(cls, t.k === "debx" ? '<span class="vivo">AO VIVO</span>Bloco ' + t.n + " de 3" + placar(t.pl) : ic(t.ic) + esc(t.fx), t.tit, t.tx, visCen(t.vis) + opCen(t.ops.map(function (o) { return o.k === "par" || o.k === "ap" ? Object.assign({}, o, { r: sig(o.id || o.r).replace(/^(.)(.{9,})$/, function (_, a, b) { return a + b.toLowerCase(); }) }) : o; })), { apoio: "congresso", op6: "torres", debx: "torres", caso: "torres", casofim: "torres", colig: "congresso", cinco: "camara", truco: "torres" }[t.k] || null); SOM.papel();
   }
   var ABT = { pastel: ["Feira livre", "Maratona do pastel", "torta"], tele: ["Palanque", "O teleprompter quebrou", "tv"], jingle: ["Estúdio do primo", "Seu jingle", "som"], jegue: ["Festa da cidade", "Corrida de jegue", "trofeu"], tesoura: ["Inauguração", "A tesoura está cega", "mascara"] };
   function pista() { var b = function (y, c, id) { return '<g id="' + id + '" class="jeg" stroke="' + c + '"><path d="M8 ' + (y + 15) + "v9M13 " + (y + 15) + "v9M25 " + (y + 15) + "v9M30 " + (y + 15) + "v9M6 " + (y + 9) + "h25v6H7zM30 " + (y + 10) + "l6-7 6 3-5 3M36 " + (y + 3) + "l-1-5M39 " + (y + 4) + 'l1-5M6 ' + (y + 10) + 'l-4 5" fill="none"/></g>'; }; return '<div class="vis"><svg viewBox="0 0 320 62" aria-hidden="true"><path d="M0 31H320" stroke="#4A5568" stroke-dasharray="7 7"/><path d="M300 2V60" stroke="#F3F5F8" stroke-width="5" stroke-dasharray="6 6"/>' + b(4, "#FFC93C", "jg0") + b(35, "#FF6472", "jg1") + "</svg></div>"; }

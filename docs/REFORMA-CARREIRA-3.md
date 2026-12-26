@@ -155,3 +155,8 @@ Valores em (calibrar).
 
 - Motor: seções `/* == OPERAÇÃO ÀS SEIS == */` e `/* == DUAS PESQUISAS == */`, no mesmo esquema das encenações.
 - Lote 6 incorporado: 25 cartas, seis histórias de três capítulos para presidente e ministérios. Três textos ajustados na revisão.
+
+## Décimo sexto pedido
+
+- `NA_CAMPANHA` prende teleprompter e jingle à campanha. `familia` filtra adversários, coligação e derrotados. `primeiroTurno`, `telaApoio` e `jogarApoio` ficam na seção de campanha.
+- Arquétipos (outsider, salvador, fé e pátria, vilão): recalibragem pendente, aguardando a definição do autor.

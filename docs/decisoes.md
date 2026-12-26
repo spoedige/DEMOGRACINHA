@@ -686,3 +686,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 52. **Piadas por estado:** as 27 foram aprovadas pelo autor e aparecem uma vez por carreira, quando a pessoa assume o governo. A do Tocantins só vale para quem nasceu antes de 1988. Texto novo ou trocado precisa de nova aprovação.
 53. **Operação às seis (aprovada pelo autor):** uma vez por carreira, só para quem tem rastro (`sujo`). Três decisões mexem em seis caixas de prova: até uma, a investigação cai; duas ou três, inquérito; quatro ou mais, processo (calibrar). Sem cronômetro, por acessibilidade.
 54. **Duas pesquisas (aprovada pelo autor):** uma vez por carreira, em campanha majoritária. Só uma está certa; a de amostra melhor acerta 80% das vezes (calibrar). Pagar uma terceira revela a certa.
+55. **Adversário nunca é da casa:** seu partido, a federação dele e a sua coligação (com as federações dela) não disputam contra você, nem no segundo turno (`familia`).
+56. **Segundo turno em duas telas (pedido do autor):** a apuração para no primeiro turno, um derrotado pode ser procurado, com chance e preço à vista, e só então sai o resultado (calibrar). Vale para governador, presidente e prefeito de cidade com mais de 200 mil eleitores.
+57. **Teleprompter e jingle só em campanha.**
