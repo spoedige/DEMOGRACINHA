@@ -54,7 +54,7 @@ Previsão certeira | Aquele satélite do acordo de outubro acertou a frente fria
 # --- HISTÓRIA 3 (efe): Uma hora no relógio (recompensa a escolha cínica) ---
 
 @l6-hora onde=efe ic=relogio
-Uma hora no relógio | Bares e hotéis pedem a volta do horário de verão em novembro. Técnicos provam que não economiza luz, mas a rua gosta.
+Uma hora no relógio | Bares e hotéis pedem a volta do horário de verão em novembro. O laudo diz que quase não economiza luz, mas a rua gosta.
 - Adiantar o relógio assim mesmo :: pop+5 cx+4 tec-1 hon-1 >l6-hora-bar@2:80 :: Relógios pulam uma hora e ninguém lê a nota dos engenheiros
 - Seguir o laudo e recusar :: tec+2 hon+1 pop-4 >l6-hora-conta@2:80 :: Bares imprimem o laudo técnico no descanso de copo
 - Abrir consulta na internet :: rede+4 tec-1 :: Enquete empata em cinquenta por cento e trava o servidor
@@ -116,14 +116,14 @@ Garantia vencida | Os cinquenta mil tablets guardados desde julho venceram a gar
 - Processar o fabricante :: cx-4 tec+1 opo+3 :: Fabricante prova que bateria não gosta de quatro anos no escuro
 
 @l6-tab-caixa onde=tod so ic=livro
-Feira de ciências | Um ex-aluno daquela escola de julho virou programador e levou um dos tablets, ainda sem carregador, para uma feira regional.
+Feira de ciências | Um ex-aluno da época dos tablets de julho virou programador e levou um deles, ainda sem carregador, para uma feira regional.
 - Visitar a bancada na feira :: pop+6 nome+4 im+1 :: Ex-aluno mostra tela funcionando com pilha de controle remoto
 - Mandar só nota de parabéns :: pop-1 tec+1 :: Reportagem da feira lembra do depósito fechado até hoje
 
 # --- HISTÓRIA 6 (nfe, pasta:trabalho): Robô do emprego ---
 
 @l6-vaga onde=nfe se=pasta:trabalho ic=telefone
-Robô do emprego | Uma empresa oferece um robô para acabar com as filas dos postos de emprego em agosto. Servidores ameaçam parar na segunda.
+Robô do emprego | Uma empresa oferece um robô para acabar com a fila dos postos de emprego em agosto. Servidores ameaçam parar.
 - Ligar o robô na segunda :: tec+1 cx-5 base-4 >l6-vaga-erro@2:80 :: Primeiro candidato aprovado pelo robô é um número de protocolo
 - Manter guichês e treinar :: base+5 pop+2 cx-6 >l6-vaga-fila@2:80 :: Servidores comemoram o acordo e pedem cadeiras novas no saguão
 - Testar em duas capitais :: tec+1 base-2 :: Piloto anda bem, mas vinte estados perguntam quando chega lá

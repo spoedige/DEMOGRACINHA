@@ -150,3 +150,8 @@ Valores em (calibrar).
 - Cartas em `32-arquetipos.txt`: herança do governo anterior, estelionato, forças ocultas, quem você formou e oito cartas de arquétipo. As de `tipo=fixa` entram por `fixas()`.
 - Comandos novos em carta: `!urna:N` (soma N na chance até o próximo ciclo), `!trai`, `!posto:id`, `!rompe`. Efeito novo: `rede` (seguidores). Condição nova: `se=arq:out,sal,fe,vil`.
 - Calibração (estimada, 160 carreiras por início, escolhendo a melhor chance): governador em 38% (início aos 18; antes 33%) e 39% (aos 24; antes 28%). Exigência de governador subiu de 85 para 86, de senador de 77 para 77,5 e de presidente de 76 para 77. A carreira ficou cerca de 10% mais longa (120 para 132 toques aos 18).
+
+## Décimo quinto pedido
+
+- Motor: seções `/* == OPERAÇÃO ÀS SEIS == */` e `/* == DUAS PESQUISAS == */`, no mesmo esquema das encenações.
+- Lote 6 incorporado: 25 cartas, seis histórias de três capítulos para presidente e ministérios. Três textos ajustados na revisão.

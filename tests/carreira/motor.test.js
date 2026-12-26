@@ -255,3 +255,11 @@ test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", 
   const U = Object.keys(M.PIADA_UF); assert.equal(U.length, 27); let n = 0;
   for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.equal(S.tela.res.t, M.PIADA_UF[uf]); if (uf === "TO") assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
 });
+/* == Décimo quinto pedido == */
+test("operação às seis: uma vez, só com rastro, três decisões, e as caixas decidem o desfecho", () => {
+  const fim = {}; let n = 0; for (let i = 0; i < 300; i++) { let passos = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "op6") return; if (!t.x.f) { n++; assert.ok(M.sujo(S)); } assert.equal(t.x.f, passos++); assert.ok(t.x.n >= 0 && t.x.n <= 6); if (t.x.f === 2) { const r = M.agir(S, { i: 0 }, C), q = parseInt(r.res.selo, 10); fim[q <= 1 ? "limpo" : q <= 3 ? "inquerito" : "reu"] = 1; if (q <= 1) assert.ok(!r.S.marcas.investigado); if (q > 3) assert.ok(r.S.marcas.reu); } }); assert.ok(passos === 0 || passos === 3, passos); } assert.ok(n > 40, n); assert.equal(Object.keys(fim).length, 3);
+});
+test("duas pesquisas: uma vez, a amostra boa acerta mais, a terceira revela, e gastar certo ajuda na urna", () => {
+  let n = 0, boa = 0; const re = /2 mil|40 bairros|Acertou/; for (let i = 0; i < 300; i++) { let v = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "duas") return; v++; n++; assert.ok(!M.EL[S.camp.id].prop); if (re.test(t.x.l[t.x.v].a)) boa++; assert.equal(t.x.l.filter((l) => re.test(l.a)).length, 1);
+    const g = (a, b) => { const r = M.agir(M.agir(S, { i: a }, C).S, { i: b }, C); return r.S.camp.b; }; assert.ok(g(t.x.v, t.x.v) > g(t.x.v, 2) && g(t.x.v, 2) > g(t.x.v, 1 - t.x.v)); if (t.ops[2]) { const r = M.agir(S, { i: 2 }, C).S; assert.equal(r.tela.vis.l.findIndex((l) => l.ok), t.x.v); assert.ok(r.st.cx < S.st.cx); } }); assert.ok(v <= 1); } assert.ok(n > 100, n); assert.ok(boa / n > 0.68 && boa / n < 0.92, boa / n);
+});

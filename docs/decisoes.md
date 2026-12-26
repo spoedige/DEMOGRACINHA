@@ -684,3 +684,5 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 50. **Convites de partido:** legenda pequena recebe de dois a quatro na carreira; legenda grande, ao menos um. Substitui o teto de dois.
 51. **A fita da inauguração** é só para prefeito, governador e presidente.
 52. **Piadas por estado:** as 27 foram aprovadas pelo autor e aparecem uma vez por carreira, quando a pessoa assume o governo. A do Tocantins só vale para quem nasceu antes de 1988. Texto novo ou trocado precisa de nova aprovação.
+53. **Operação às seis (aprovada pelo autor):** uma vez por carreira, só para quem tem rastro (`sujo`). Três decisões mexem em seis caixas de prova: até uma, a investigação cai; duas ou três, inquérito; quatro ou mais, processo (calibrar). Sem cronômetro, por acessibilidade.
+54. **Duas pesquisas (aprovada pelo autor):** uma vez por carreira, em campanha majoritária. Só uma está certa; a de amostra melhor acerta 80% das vezes (calibrar). Pagar uma terceira revela a certa.
