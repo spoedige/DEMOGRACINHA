@@ -316,3 +316,14 @@ test("trocar de partido larga o posto de direção do antigo; partida antiga sem
   const S = M.agir(nova(3), { t: "partido", id: "PT" }, C).S; M.assumir(S, C, "diretorio-mun"); M.filiar(S, C, "PSB"); assert.equal(S.cargo.id, "profissao"); M.assumir(S, C, "assessor"); M.filiar(S, C, "PT"); assert.equal(S.cargo.id, "assessor"); M.assumir(S, C, "tesoureiro"); M.filiar(S, C, "PSB", 1); assert.equal(S.cargo.id, "tesoureiro");
   const V = M.agir(nova(4), { t: "partido", id: "PT" }, C).S; delete V.jogs; assert.ok(M.agir(V, { i: 0 }, C).S.jogs);
 });
+test("majoritária: nenhum partido ou federação tem dois candidatos, nem na chapa do vice, e quem vence fica com o governo", () => {
+  let n = 0, vi = 0, dv = 0; const F = Object.fromEntries(C.partidos.map((p) => [p.id, p.id === "PT" || p.id === "PL" ? 0.13 : 0.025]));
+  for (let i = 0; i < 240; i++) { const r = lances(i); let S = M.agir(nova(i, { faixa: ["i24", "i35", "i50"][i % 3], forca: { m: F, e: F, n: F } }), { t: "partido", id: ["PT", "PL", "PSB", "PCDOB"][i % 4] }, C).S, g = 0, pend = null; while (S.tela.t !== "fim" && g++ < 700) { const t = S.tela, c = S.camp;
+    if (pend && S.ciclo > pend.q) { if (S.cargo.id !== "stf" && S.cargo.id !== "regime") { dv++; assert.equal(S.gov[pend.es].p, pend.p); } pend = null; }
+    if (t.t === "apuracao" && !t.prop) { n++; if (t.vice) vi++; t.cands.forEach((a, x) => t.cands.forEach((b, y) => assert.ok(x >= y || !M.parentes(C, a.p, b.p), t.cargo + ": " + a.p + " e " + b.p))); if (t.vice && !t.ok) pend = { q: S.ciclo, p: t.cands[1].p, es: { VPREF: "m", VGOV: "e", VPRES: "f" }[t.cargo] }; }
+    if (c && !M.EL[c.id].prop) { assert.ok(!M.parentes(C, S.partido, S.rival.partido)); if (c.adv) { assert.ok(!M.parentes(C, S.partido, c.adv.p)); assert.ok(c.adv.rival || !M.parentes(C, c.adv.p, S.rival.partido)); } }
+    S = M.agir(S, { i: r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1) }, C).S; } } assert.ok(n > 400 && vi > 30 && dv > 5, [n, vi, dv].join());
+});
+test("convite de partido não tira ninguém do mandato, e quem tem mandato não vira assessor", () => {
+  let n = 0; for (let i = 0; i < 200; i++) jogar(i, (S) => { const t = S.tela, d = M.EL[S.cargo.id]; if (t.t !== "destino" || !d) return; t.ops.forEach((o) => { if (o.k !== "posto") return; const p = C.postos.find((x) => x.id === o.id); if (p.c === "bas") { n++; assert.ok(S.cargo.fim <= S.ano + 1, S.cargo.id + " largaria o mandato por " + o.id); assert.ok(p.v >= d.v, S.cargo.id + " desceria para " + o.id); } }); }, { faixa: "i24" });
+});

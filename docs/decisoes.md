@@ -702,3 +702,5 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 68. **Posto de direção é do partido (auditoria):** quem troca de partido larga presidência, tesouraria, diretório, fundação ou secretaria-geral. No convite de partido, mantém posto equivalente (convite é sem perdas).
 69. **Cartas sem data fixa (auditoria):** título e texto não citam ano; o ano real fica só na linha de fato. Condições novas: `npartido` e `inelegivel`.
 70. **Publicação pela Cloudflare por enquanto (pedido do autor):** a Netlify pausou publicações por falta de créditos; o site de lá segue no ar em versão antiga. Substitui a decisão 45 até nova ordem. `wrangler.jsonc` não muda.
+71. **Uma candidatura por partido (relato de jogador):** nas disputas majoritárias, partido e federação têm um candidato só. Na chapa de vice, vale o partido do titular; o rival muda de sigla se você entrar na dele; quem vence a chapa do vice fica com o governo.
+72. **Convite de partido e mandato:** posto de partido ou gabinete só chega a quem está no fim do mandato, e nunca abaixo do cargo ocupado.
