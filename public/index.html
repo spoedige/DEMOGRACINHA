@@ -253,6 +253,14 @@ var Motor = (function () {
   function menor(S) { return S.cargo.id === "profissao" && idade(S) < 18; }
   function primeiraUrna(S) { var a = S.ano + 1; while (!(a % 4 === 0 && S.uf !== "DF" && a - S.nasc >= 18) && !(a % 4 === 2 && a + 1 - S.nasc >= 21)) a++; return a; }
   function destinoJovem(S) { var l = Object.keys(JOV).sort(function () { return rnd(S, "cartas") - 0.5; }).slice(0, 3); return { t: "destino", jov: 1, ano: S.ano + 1, mun: municipal(S.ano + 1), urna: primeiraUrna(S), ops: l.map(function (k) { return { k: "jov", id: k }; }) }; }
+  // Amigos do autor (pedido dele): cada um pesa o mesmo que um nome comum, aparece uma vez por carreira e some se o jogador usa o mesmo primeiro nome.
+  var AMIGOS = ["Yan Vieira", "Daniel Carvalho", "Antônio Soares", "Amoedinho Junior", "Larissa Eme", "Gustavo Rocha", "Gustavo Ernandes", "Stevens José", "José Augusto", "Neto", "Marechal Gabriel Higa"];
+  function limpo(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().split(/\s+/).map(function (p) { return p === "amoedinho" ? "amoedo" : p; }); }
+  function amigos(S, l) { var eu = limpo(S.nome)[0]; return AMIGOS.filter(function (a) { return limpo(a).indexOf(eu) < 0 && (S.amg || []).indexOf(a) < 0 && (l !== HOMENS || a !== "Larissa Eme"); }); }
+  function pessoa(S, fluxo, l) {
+    var am = amigos(S, l), i = Math.floor(rnd(S, fluxo) * (l.length + am.length)); if (i < l.length) return l[i] + " " + um(S, fluxo, SOBRE);
+    S.amg = (S.amg || []).concat(am[i - l.length]); return am[i - l.length];
+  }
   function criar(cfg, C) {
     var h = semear(cfg.semente), S = { v: 1, semente: cfg.semente, rng: { mundo: h, urna: semear(cfg.semente + "u"), cartas: semear(cfg.semente + "c") },
       nome: cfg.nome, genero: cfg.genero, origem: cfg.origem, uf: cfg.uf, cid: cfg.cid, eleUF: cfg.eleUF, forca: cfg.forca || { m: {}, e: {}, n: {} },
@@ -262,7 +270,7 @@ var Motor = (function () {
     if (FAIXA[cfg.faixa]) { S.faixa = cfg.faixa; aplicarNumeros(S, C, FAIXA[cfg.faixa].e); if (FAIXA[cfg.faixa].bag) { S.bag = FAIXA[cfg.faixa].bag; ["m", "e", "n"].forEach(function (k, i) { S.nm[k] = FAIXA[cfg.faixa].nm[i]; }); } }
     aplicarNumeros(S, C, prof(S, C).e); S.ritmo = cfg.ritmo === undefined ? 1 : cfg.ritmo; S.desafio = cfg.desafio || null;
     S.rede = (cfg.origem === "comunicador" ? 34 : 6) + (S.nasc > 2002 ? 8 : 0); S.antigo = cfg.antigo || null; S.notas = [];
-    var usados = {}, novo = function (l) { var n; do { n = um(S, "mundo", l) + " " + um(S, "mundo", SOBRE); } while (usados[n]); usados[n] = 1; return n; };
+    var usados = {}, novo = function (l) { var n; do { n = pessoa(S, "mundo", l); } while (usados[n]); usados[n] = 1; return n; };
     S.elenco = { rival: novo(NOMES), aliado: novo(NOMES), padrinho: novo(HOMENS), doador: novo(HOMENS), jornalista: novo(NOMES), filho: um(S, "mundo", FILHOS) };
     S.tela = { t: "partidos", motivo: "inicio" };
     return S;
@@ -274,7 +282,7 @@ var Motor = (function () {
   }
   // Cada esfera tem o seu rival. O da cidade não disputa o Senado, e quem perde demais sai de cena.
   function novoRival(S, C, es) {
-    var fora = S.nomesR = (S.nomesR || []).concat(S.elenco.rival), n; do { n = um(S, "mundo", NOMES) + " " + um(S, "mundo", SOBRE); } while (fora.indexOf(n) >= 0 || Object.keys(S.elenco).some(function (k) { return S.elenco[k] === n; }));
+    var fora = S.nomesR = (S.nomesR || []).concat(S.elenco.rival), n; do { n = pessoa(S, "mundo", NOMES); } while (fora.indexOf(n) >= 0 || Object.keys(S.elenco).some(function (k) { return S.elenco[k] === n; }));
     return { n: n, es: es, partido: rivalPartido(S, C), cargo: null, ganhou: 0, desde: S.ciclo };
   }
   function rivalDe(S, C, es) {
@@ -380,6 +388,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (S.ritmo === 2) { var fixo = r.filter(function (y) { return y.k === "orig" || y.k === "mem" || y.k === "golpe" || y.k === "adota"; })[0]; r = [fixo || um(S, "cartas", r)]; } else r = r.slice(0, po ? q : q + 1);
     if (fr) { if (S.ritmo !== 2) r = r.slice(0, Math.max(1, r.length - 1)).concat({ k: "frente" }); else if (!fixo && sorte(0.6)) r = [{ k: "frente" }]; } // a frente ocupa a vaga de uma carta
     var ex = extra(S, C, sorte), fx = fixas(S, C, sorte);
+    if (!ab.f && NA_CAMPANHA[ab.k] && S.ciclo >= ab.q + 4) ab.k = (S.recentes["a:pastel"] || 0) > (S.recentes["a:jegue"] || 0) ? "jegue" : (S.recentes["a:jegue"] || 0) > 0 ? "pastel" : um(S, "mundo", ["pastel", "jegue"]); // sem campanha à vista, troca por outro
     if (!ab.f && !NA_CAMPANHA[ab.k] && S.ciclo >= ab.q && x !== "dit" && !(ex && fx.length)) r.push({ k: "abs" });
     if (ex && !(fx.length && ex.k !== "caso" && ex.k !== "tri")) r = [ex].concat(S.ritmo === 2 ? r.filter(function (y) { return y.k === "abs" || y.k === "mem" || y.k === "golpe"; }) : enxuga(r, r.length > 2 ? 2 : 1)); if (fx.length) r = fx.concat(S.ritmo === 2 ? r.filter(function (y) { return y.k === "abs" || y.k === "mem"; }) : enxuga(r, fx.length));
     S.roteiro = (po ? [po] : []).concat(r, [{ k: "destino" }]);
@@ -437,7 +446,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       if (p.k === "tes") { if (S.tes) continue; S.tela = telaTesouro(S, C); return; }
       if (p.k === "abs") { if (S.abs.f) continue; S.tela = telaAbs(S, C); return; }
       if (p.k === "fita") { if (S.fita || EXE.indexOf(ctx(S, C)) < 0) continue; S.fita = 1; S.absG = S.abs; S.abs = { k: "tesoura" }; S.tela = telaAbs(S, C); return; }
-      if (p.k === "tri") { if (S.arq || (S.tri && S.tri.fim)) continue; S.tela = telaTri(S, C); return; }
+      if (p.k === "tri") { if (!papelPronto(S, C)) continue; S.tela = telaTri(S, C); return; }
       if (p.k === "op6") { if (S.op6 || !sujo(S)) continue; S.tela = telaOp6(S, C); return; }
       if (p.k === "caso") { if (!S.caso && ["FED", "GOV", "PRES"].indexOf(S.cargo.id) < 0) continue; S.tela = telaCaso(S, C); return; }
       if (p.k === "jogo") { if (p.id === "cinco" && !comMandato(S, C)) continue; S.tela = telaJogo(S, C, p.id); return; }
@@ -479,7 +488,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var ch = op.d ? chanceDin(S, op.d) : op.p, ok = ch === undefined || rnd(S, "cartas") * 100 < ch, x = ok ? op.a : op.b;
     var famaAntes = fama(S), cargoAntes = S.cargo.id, res = { ok: ok, ch: ch, aposta: ch !== undefined, din: op.d ? op.d[0] : null, t: texto(S, C, x.t), e: ampliar(S, x.e, tl.k), mem: !!(x.s && x.s.length), cmd: x.c || [] }; if (c.f) res.f = c.f;
     puxarCorda(S, C, res);
-    aplicarNumeros(S, C, res.e);
+    aplicarNumeros(S, C, res.e); if (observar(S, C, c, op) === 1 && !res.selo) res.selo = "Sua torcida estranhou";
     (x.m || []).forEach(function (m) { S.marcas[m] = { ano: S.ano, r: op.r, t: c.t }; });
     (x.x || []).forEach(function (m) { delete S.marcas[m]; });
     (x.s || []).forEach(function (s) { if (rnd(S, "cartas") * 100 < s[2]) S.fila.push({ id: s[0], q: S.ciclo + s[1], ano: S.ano, r: texto(S, C, op.r), t: texto(S, C, c.t) }); });
@@ -538,7 +547,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     f += (prof(S, C).ch[id] || 0) + (S.palavra || 0) + (S.camp && S.camp.id === id ? S.camp.b : 0);
     f -= Math.max(0, x.opo - 15) * 0.16 + (S.aperto && S.ciclo <= S.aperto.ate ? S.aperto.f : 0); if (S.marcas.investigado) f -= 5; if (S.marcas.condenado) f -= 4;
     var tam = Math.log10(Math.max(3000, S.cid.eleitorado) / 5000);
-    var req = { VER: 41 + 5 * tam, PREF: 56 + 5.5 * tam, EST: 62, FED: 65, SEN: 77.5, GOV: 86, PRES: 77 }[id];
+    var req = { VER: 41 + 5 * tam, PREF: 56 + 5.5 * tam, EST: 62, FED: 65, SEN: 76, GOV: 84, PRES: 77 }[id];
     return lim(1 / (1 + Math.exp(-(f - req) / 6.2)), 0.02, 0.9);
   }
   // Escada de cargos eletivos: posição de cada um e o que cada topo já alcançado permite disputar.
@@ -579,7 +588,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var T1 = S.camp && S.camp.t1, d = EL[id], u = S.camp && S.camp.u !== undefined ? S.camp.u : rnd(S, "urna"), ok = u < p, ele = eleitorado(S, id), val = Math.round(ele * 0.7), r = { t: "apuracao", cargo: id, ok: ok, ch: Math.round(p * 100), ano: S.ano + 1, clima: S.clima };
     if (!d.prop && !d.vice) rivalDe(S, C, d.es);
     var rn = S.elenco.rival, rp = S.rival.partido, usados = familia(S, C), tira = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) usados[q.id] = 1; }); }; tira(rp); if (S.camp && S.camp.adv) tira(S.camp.adv.p);
-    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); tira(x.id); return { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: x.id }; };
+    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); tira(x.id); return { n: pessoa(S, "urna", NOMES), p: x.id }; };
     if (d.prop) {
       var vagas = id === "VER" ? S.cid.vagas || Math.round(lim(9 + Math.max(0, Math.log2(ele / 12000)) * 3, 9, 55)) : id === "FED" ? CAD[S.uf] || 8 : (function (f) { return f <= 12 ? f * 3 : 24 + f; })(CAD[S.uf] || 8);
       var corte = Math.max(40, Math.round(val / vagas * 0.3 * (0.85 + rnd(S, "urna") * 0.3)));
@@ -651,14 +660,14 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function titular(S, C, id) {
     var es = EL[id].es, k = es === "n" ? "f" : es, gv = S.gov[k], eu = part(C, S.partido).es, l = C.partidos.filter(function (p) { return p.id !== S.partido && Math.abs(p.es - eu) <= 2; });
     var p = gv.al === 1 && gv.p !== S.partido && rnd(S, "cartas") < 0.6 ? gv.p : pesado(S, "cartas", l, function (q) { return 0.004 + forcaPart(S, q.id, es); }).id;
-    S.tits = S.tits || {}; S.tits[id] = { n: um(S, "cartas", NOMES) + " " + um(S, "cartas", SOBRE), p: p, f: Math.round((0.15 + rnd(S, "cartas") * 0.8) * 100) / 100 };
+    S.tits = S.tits || {}; S.tits[id] = { n: pessoa(S, "cartas", NOMES), p: p, f: Math.round((0.15 + rnd(S, "cartas") * 0.8) * 100) / 100 };
   }
   var PACTO = [{ k: "rua", b: 7, e: { sau: -6, cx: -4, nome: 6 } }, { k: "pasta", b: -5, e: { base: 9, part: 5, obra: 1 } }, { k: "calado", b: 0, e: { base: 3, pop: -2 } }];
   /* == AFILHADO == */
   var TRACO = { fiel: { le: 3, cr: 0.35, fx: { base: 2 } }, tecnico: { le: 2, cr: 0.42, fx: { cx: 2 } }, midiatico: { le: 1, cr: 0.5, fx: { nome: 2 } }, ambicioso: { le: 0, cr: 0.65, fx: { part: 4, base: 1 } } }, DEGA = ["Braço direito", "Vereança", "Prefeitura", "Câmara dos Deputados", "Governo do estado"];
   function afiOk(S) { return !!(S.afi && !S.afi.fim && S.afi.le > 0); }
   function adota(S, C) {
-    var ks = Object.keys(TRACO), ops = []; while (ops.length < 2) { var k = ks.splice(Math.floor(rnd(S, "cartas") * ks.length), 1)[0], n; do { n = um(S, "cartas", NOMES) + " " + um(S, "cartas", SOBRE); } while (n === S.elenco.rival || ops.some(function (o) { return o.n === n; })); ops.push({ k: "af", n: n, tr: k }); }
+    var ks = Object.keys(TRACO), ops = []; while (ops.length < 2) { var k = ks.splice(Math.floor(rnd(S, "cartas") * ks.length), 1)[0], n; do { n = pessoa(S, "cartas", NOMES); } while (n === S.elenco.rival || ops.some(function (o) { return o.n === n; })); ops.push({ k: "af", n: n, tr: k }); }
     ops.push({ k: "so" }); return { t: "adota", ops: ops };
   }
   function romper(S, C) {
@@ -900,20 +909,20 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function extra(S, C, sorte) {
     var x = ctx(S, C), c = S.caso, exe = EXE.indexOf(x) >= 0; if (x === "dit" || x === "jov") return null;
     if (c && c.f < 5 && S.ciclo >= c.q) return { k: "caso" };
-    if (naJanela(S) && !S.arq && !(S.tri && S.tri.fim) && sorte(0.9)) return { k: "tri" };
+    if (papelPronto(S, C)) { if (sorte(0.4)) return { k: "tri" }; S.tri = { fim: 1 }; } // um sorteio por carreira: a imprensa nem sempre repara
     if (!c && ["FED", "GOV", "PRES"].indexOf(S.cargo.id) >= 0 && sorte(sujo(S) ? 0.3 : 0.17)) return { k: "caso" };
     if (exe && !S.fita && sorte(0.45)) return { k: "fita" };
-    if (!S.op6 && S.ciclo >= 3 && sujo(S) && !(c && c.f > 1 && S.ciclo - c.q < 3) && sorte(0.35)) return { k: "op6" };
+    if (!S.op6 && S.ciclo >= 3 && sujo(S) && !(c && c.f > 1 && S.ciclo - c.q < 3) && sorte(0.45)) return { k: "op6" };
     var l = ["truco", "vaza", "cinco"].filter(function (k) { return !(S.jg || {})[k] && (k !== "cinco" || comMandato(S, C)); }); if (l.length && S.ciclo >= 3 && S.ciclo - (S.jgU || 0) >= 3 && S.rival && sorte(0.4)) return { k: "jogo", id: um(S, "cartas", l) };
     return null;
   }
 
   /* == TRILHA == Nos doze primeiros anos de vida adulta, três respostas no mesmo tom podem virar arquétipo. A chance soma profissão e partido. Valores (calibrar). */
   var ARQ = {
-    out: { n: "Outsider", ic: "megafone", d: "Chega da velha política. Em partido pequeno, vale ainda mais voto.", tom: "Contra o sistema", passo: { nome: 4, base: -2, rede: 3 }, nasce: { nome: 10, pop: 6, base: -5, rede: 20 }, fx: { nome: 2, rede: 3, base: -1 } },
-    sal: { n: "Salvador da pátria", ic: "estrela", d: "Uma multidão de seguidores e nenhuma paciência para espera.", tom: "Só eu resolvo", passo: { pop: 5, rede: 3, opo: 1 }, nasce: { pop: 10, nome: 8, rede: 38 }, fx: { pop: 2, rede: 4, opo: 1 } },
-    fe: { n: "Fé, família e pátria", ic: "familia", d: "Torcida que não abandona. O povo não cai abaixo de um terço.", tom: "Valores e bandeira", passo: { base: 4, rede: 3 }, nasce: { base: 14, pop: 5, rede: 26 }, fx: { base: 2, rede: 3, opo: 1 } },
-    vil: { n: "Vilão favorito", ic: "mascara", d: "Metade vaia, metade tatua. O rastro pesa menos e a condenação não tira voto.", tom: "Sem remorso", passo: { cx: 5, nome: 3, hon: -0.6, rede: 2 }, nasce: { nome: 12, base: 7, opo: 4, rede: 24 }, fx: { nome: 2, cx: 2, rede: 3 } }
+    out: { n: "Outsider", ic: "megafone", d: "Chega da velha política. Em partido pequeno, vale ainda mais voto.", nasce: { nome: 10, pop: 6, base: -5, rede: 20 }, fx: { nome: 2, rede: 3, base: -1 } },
+    sal: { n: "Salvador da pátria", ic: "estrela", d: "Uma multidão de seguidores e nenhuma paciência para espera.", nasce: { pop: 10, nome: 8, rede: 38 }, fx: { pop: 2, rede: 4, opo: 1 } },
+    fe: { n: "Fé, família e pátria", ic: "familia", d: "Torcida que não abandona. O povo não cai abaixo de um terço.", nasce: { base: 14, pop: 5, rede: 26 }, fx: { base: 2, rede: 3, opo: 1 } },
+    vil: { n: "Vilão favorito", ic: "mascara", d: "Metade vaia, metade tatua. O rastro pesa menos e a condenação não tira voto.", nasce: { nome: 12, base: 7, opo: 4, rede: 24 }, fx: { nome: 2, cx: 2, rede: 3 } }
   };
   var AFIN = { // quanto a profissão combina com cada papel
     out: { comunicador: 25, motoboy: 25, motorista: 20, clt: 20, desempregado: 20, atleta: 15, estudante: 15, empresario: 15, herdeiro: -25, sindicalista: -10, lideranca: 5 },
@@ -921,35 +930,44 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     fe: { religioso: 30, policial: 25, agricultor: 20, clt: 10, lideranca: 10, motorista: 10, crime: -15, estudante: -10 },
     vil: { crime: 30, empresario: 20, herdeiro: 20, advogado: 15, comunicador: 15, sindicalista: 10, religioso: -20, professor: -10 }
   };
-  var CRIVO = [
-    { t: "Trinta segundos", d: "Ligaram a câmera e pediram uma frase. Uma só. Ela vai seguir você por anos.", o: { out: ["Eu não sou político", "{nome} jura que não é político, em evento de político"], sal: ["Deixa que eu resolvo", "{nome} promete resolver, e a fila começa às cinco da manhã"], fe: ["Minha família vem primeiro", "Família de {nome} aparece no vídeo, inclusive o cunhado"], vil: ["Quem não gostou, chore", "{nome} manda chorar, e a farmácia fica sem lenço"] } },
-    { t: "O buraco da avenida", d: "Um buraco engoliu meio Fusca. A imprensa chegou antes do guincho e virou para você.", o: { out: ["Culpar todos eles", "{nome} culpa todos, e todos culpam {nome}"], sal: ["Descer e empurrar", "{nome} sai do buraco com o Fusca e três convites"], fe: ["Reunir as famílias da rua", "Rua inteira dá as mãos em volta do Fusca"], vil: ["Cobrar ingresso do buraco", "Buraco de {nome} dá lucro no primeiro fim de semana"] } },
-    { t: "Seu maior defeito", d: "Entrevista ao vivo. {jornalista} quer saber o seu maior defeito. Silêncio no estúdio.", o: { out: ["Não sei fazer acordo", "Partidos confirmam o defeito de {nome} em nota conjunta"], sal: ["Trabalho demais", "{nome} trabalha demais, segundo {nome}"], fe: ["Amo demais o meu país", "Bandeira some das lojas depois da entrevista de {nome}"], vil: ["Ainda não achei nenhum", "{nome} procura defeito e acha nos outros"] } },
-    { t: "O voto combinado", d: "O grupo quer você junto numa decisão que ninguém explicou. A porta está fechada e o ar, desligado.", o: { out: ["Sair e contar na rua", "{nome} sai da reunião pela janela, com câmera embaixo"], sal: ["Dizer que o povo espera", "Povo espera {nome} na porta, com água e cadeira"], fe: ["Votar pelos meus valores", "{nome} vota com os valores, e o grupo pede cópia"], vil: ["Perguntar quanto vale", "{nome} pergunta o preço, e a sala inteira olha o teto"] } },
-    { t: "Depois da enchente", d: "A água baixou, a lama ficou e as câmeras chegaram. Trouxeram um microfone para você.", o: { out: ["Mandar os políticos saírem", "{nome} expulsa os políticos e esquece de sair"], sal: ["Entrar na lama", "{nome} carrega dois sofás e um pastor-alemão"], fe: ["Abrir a casa às famílias", "Onze famílias dormem na sala de {nome}, e uma elogia o sofá"], vil: ["Vender galocha com meu nome", "Galocha de {nome} esgota e tem o pé esquerdo menor"] } },
-    { t: "A camiseta", d: "O primo da gráfica imprime de graça. Falta a frase nas costas.", o: { out: ["Fora todos eles", "Camiseta de {nome} manda todos embora, inclusive o primo"], sal: ["Calma, eu cheguei", "Camiseta de {nome} acalma a fila do banco"], fe: ["Fé, família e pátria", "Camiseta de {nome} vira uniforme do churrasco de domingo"], vil: ["Sim, fui eu", "Camiseta de {nome} vira prova e coleção"] } },
-    { t: "Fila do restaurante", d: "Reconheceram você na fila. São quarenta pessoas, um prato do dia e muito celular.", o: { out: ["Comer em pé, com todos", "{nome} come em pé e derruba o feijão com dignidade"], sal: ["Servir as mesas", "{nome} serve quarenta pratos e acerta trinta e um"], fe: ["Puxar o hino", "Fila canta o hino, e o arroz queima com respeito"], vil: ["Furar a fila sorrindo", "{nome} fura a fila e recebe aplausos do fundo"] } }
-  ];
-  function naJanela(S) { return idade(S) >= 18 && S.ano - Math.max(S.linha[0].ano, S.nasc + 18) < 12; }
   function partidoArq(S, C, k) { var f = forcaPart(S, S.partido, "n"), es = part(C, S.partido).es; return k === "out" ? (f < 0.03 ? 20 : f > 0.08 ? -10 : 5) : k === "fe" ? (es >= 3 ? 20 : es === 2 ? 5 : -10) : k === "vil" ? (es === 2 || es === 3 ? 12 : 0) : ["recessao", "seguranca", "escandalo", "enchente"].indexOf(S.clima) >= 0 ? 15 : 8; }
   function chanceArq(S, C, k) { return lim(42 + ((AFIN[k] || {})[S.origem] || 0) + partidoArq(S, C, k), 12, 95); }
-  function telaTri(S, C) {
-    var T = S.tri = S.tri || { n: 0, p: { out: 0, sal: 0, fe: 0, vil: 0 }, q: [] }, ks = Object.keys(ARQ), pronto = ks.filter(function (k) { return T.p[k] >= 3; })[0];
-    if (pronto) return cen(S, C, "nasce", ARQ[pronto].ic, "Três respostas no mesmo tom", ARQ[pronto].n, ARQ[pronto].d + " Profissão " + sinal((AFIN[pronto] || {})[S.origem] || 0) + ", partido " + sinal(partidoArq(S, C, pronto)) + ".", [{ k: pronto, r: "Assumir o papel", d: chanceArq(S, C, pronto) + "% de o povo comprar", p: chanceArq(S, C, pronto) }, { k: "nao", r: "Recusar o rótulo", d: "Base e honra sobem" }]);
-    var l = CRIVO.map(function (_, i) { return i; }).filter(function (i) { return T.q.indexOf(i) < 0; }), i = um(S, "cartas", l), Q = CRIVO[i], lider = ks.slice().sort(function (a, b) { return T.p[b] - T.p[a]; }), fixo = T.n ? lider.filter(function (k) { return T.p[k] === T.p[lider[0]]; }).slice(0, 3) : [];
-    var ops = embaralha(S, fixo.concat(embaralha(S, ks.filter(function (k) { return fixo.indexOf(k) < 0; }))).slice(0, 3)); T.q.push(i);
-    return cen(S, C, "tri", "bandeira", "Que tipo de figura é você?", Q.t, Q.d, ops.map(function (k) { return { k: k, r: Q.o[k][0], d: ARQ[k].tom }; }), { q: i, vis: { k: "tri", p: copia(T.p) } });
+  // Papel por comportamento: o jogo compara cada escolha com as alternativas da mesma carta. Só padrão forte rende apelido, uma vez por carreira. Valores (calibrar).
+  var TOM = {
+    out: { base: -0.55, pop: 0.2, opo: 0.25, hon: 1.2, cx: -0.1 }, sal: { pop: 0.5, nome: 0.35, tec: -2.2, cx: -0.2 },
+    fe: { base: 0.55, com: 2.2, tec: -0.8, rede: 0.3 }, vil: { hon: -2.2, cx: 0.22, risco: 0.25, pop: -0.12 }
+  }, LIM_PAPEL = { out: 6, sal: 7.8, fe: 6, vil: 5.8 }, LIM_TRAI = 4;
+  function observar(S, C, c, op) {
+    if (menor(S)) return 0; var O = S.obs = S.obs || { p: { out: 0, sal: 0, fe: 0, vil: 0 }, r: {} }, virou = 0, tom = function (e, k) { return Object.keys(TOM[k]).reduce(function (a, x) { return a + (e[x] || 0) * TOM[k][x]; }, 0); };
+    var alt = c.op.filter(function (o) { return o !== op; }); if (!alt.length) return 0;
+    Object.keys(TOM).forEach(function (k) {
+      var n = lim((tom(op.a.e || {}, k) - alt.reduce(function (a, o) { return a + tom(o.a.e || {}, k); }, 0) / alt.length) / 4, -1.8, 1.8); O.p[k] = O.p[k] * 0.96 + n;
+      if (n >= 0.9) O.r[k] = c.t; if (S.arq && S.arq.k === k) { var a = S.arq.c || 0; S.arq.c = n <= -0.9 ? a + 1 : n >= 0.9 ? Math.max(0, a - 1) : a; if (S.arq.c > a) virou = 1; }
+    });
+    if (virou && S.arq.c >= LIM_TRAI) { largarPapel(S, C, 0); virou = 2; } return virou;
   }
-  function sinal(n) { return (n >= 0 ? "+" : "−") + Math.abs(n); }
+  function largarPapel(S, C, posse) {
+    var k = S.arq.k, m = posse ? "{nome}, contra tudo que está aí, agora está aí, com crachá e motorista" : { out: "{nome} aparece em jantar de cacique, e a torcida devolve a camiseta", sal: "O povo esperou {nome} resolver e foi embora na segunda senha", fe: "Torcida de {nome} dobra a bandeira e guarda no armário", vil: "{nome} faz uma gentileza em público, e o fã-clube pede reembolso" }[k], e = { rede: -14, pop: -4 };
+    S.arq = null; S.marcas.largou = { ano: S.ano, r: ARQ[k].n, t: "Perdeu o papel" }; aplicarNumeros(S, C, e); (S.notas = S.notas || []).push({ ok: false, t: texto(S, C, m), e: e, cmd: [], selo: "Não é mais " + ARQ[k].n });
+    S.historia.push({ ano: S.ano, t: "Perdeu o papel", r: ARQ[k].n, m: texto(S, C, m), ic: "porta" });
+  }
+  function papelPronto(S, C) {
+    if (S.arq || !S.obs || S.ciclo < 3 || (S.tri && S.tri.fim)) return null; var P = S.obs.p, k = Object.keys(P).sort(function (a, b) { return P[b] - LIM_PAPEL[b] - P[a] + LIM_PAPEL[a]; })[0];
+    return S.obs.r[k] && P[k] >= LIM_PAPEL[k] - ((AFIN[k] || {})[S.origem] || 0) / 25 - partidoArq(S, C, k) / 25 ? k : null;
+  }
+  var APELIDO = { out: "Contra tudo que está aí", sal: "Salvador da pátria", fe: "Fé, família e pátria", vil: "Vilão favorito" };
+  function telaTri(S, C, forca) {
+    var k = forca || papelPronto(S, C), q = 100 - Math.round(lim(chanceArq(S, C, k), 25, 75));
+    return cen(S, C, "nasce", ARQ[k].ic, "A imprensa inventou um apelido", "“" + APELIDO[k] + "”", "{jornalista} escreveu, e colou. Citou o caso “" + S.obs.r[k] + "”.", [{ k: k, r: "Abraçar", d: "Vira sua marca. Tem torcida e cobrança" }, { k: "nao", r: "Desmentir", d: q + "%: some. Senão, gruda de vez", p: q }, { k: "ign", r: "Ignorar", d: "Esfria sozinho" }], { q: k });
+  }
   function jogarTri(S, C, i) {
-    var t = S.tela, o = t.ops[i], T = S.tri;
-    if (t.k === "nasce") {
-      T.fim = 1; if (o.k === "nao") return fimCen(S, C, "Arquétipo", "porta", o.r, true, "{nome} dispensa o rótulo e continua sendo {nome}", { base: 6, hon: 1 }, "Sem rótulo");
-      var ok = rnd(S, "cartas") * 100 < o.p, A = ARQ[o.k]; if (ok) { S.arq = { k: o.k, ano: S.ano }; S.marcas["arq-" + o.k] = { ano: S.ano, r: A.n, t: "Arquétipo" }; if (S.linha.length) S.linha[S.linha.length - 1].ev.push("arq"); }
-      return fimCen(S, C, "Arquétipo", A.ic, A.n, ok, ok ? { out: "Rua adota {nome}: “finalmente alguém de fora”", sal: "Multidão pede que {nome} resolva o trânsito, a chuva e o domingo", fe: "Torcida de {nome} tem grito, bandeira e lanche comunitário", vil: "{nome} leva vaia de pé, e metade do público pede bis" }[o.k] : "O povo olhou, pensou e achou {nome} normal demais", ok ? copia(A.nasce) : { rede: 8, nome: 3 }, ok ? "Novo arquétipo: " + A.n : "Quase um mito");
-    }
-    var Q = CRIVO[t.q]; T.n++; T.p[o.k]++; if (T.n >= 5 && T.p[o.k] < 3) T.fim = 1;
-    return fimCen(S, C, Q.t, ARQ[o.k].ic, o.r, true, Q.o[o.k][1], copia(ARQ[o.k].passo), ARQ[o.k].n + ": " + T.p[o.k] + " de 3");
+    var t = S.tela, o = t.ops[i], T = S.tri = S.tri || {}; if (t.k === "tri") return fimCen(S, C, t.tit, "bandeira", o.r, true, "{nome} responde, e o assunto vira outro", { nome: 3 }, "Seguiu o jogo"); // partida salva na versão antiga
+    T.fim = 1; if (o.k === "ign") return fimCen(S, C, "Apelido", "porta", o.r, true, "{nome} não comenta, e o apelido vai parar em outro político", { nome: 4 }, "Esfriou");
+    var nega = o.k === "nao", k = nega ? t.q || Object.keys(ARQ).sort(function (a, b) { return ((T.p || {})[b] || 0) - ((T.p || {})[a] || 0); })[0] : o.k, A = ARQ[k];
+    if (nega && (o.p === undefined || rnd(S, "cartas") * 100 < o.p)) return fimCen(S, C, "Apelido", "porta", o.r, true, "{nome} desmente, e o jornal corrige na página 14", { base: 6, hon: 1 }, "Desmentido");
+    S.arq = { k: k, ano: S.ano, c: 0 }; S.marcas["arq-" + k] = { ano: S.ano, r: A.n, t: "Arquétipo" }; if (S.linha.length) S.linha[S.linha.length - 1].ev.push("arq");
+    var e = copia(A.nasce); if (nega) { e.pop = (e.pop || 0) - 6; e.opo = (e.opo || 0) + 3; }
+    return fimCen(S, C, "Apelido", A.ic, o.r, !nega, nega ? "Quanto mais {nome} desmente, mais camiseta vende" : { out: "Rua adota {nome}: “finalmente alguém de fora”", sal: "Multidão pede que {nome} resolva o trânsito, a chuva e o domingo", fe: "Torcida de {nome} tem grito, bandeira e lanche comunitário", vil: "{nome} leva vaia de pé, e metade do público pede bis" }[k], e, (nega ? "Grudou: " : "Agora é ") + A.n);
   }
   // O que o arquétipo soma na urna.
   function votoArq(S, C, d) {
@@ -1297,7 +1315,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (!d.prop) {
       rivalDe(S, C, d.es); if (familia(S, C)[S.rival.partido]) S.rival.partido = rivalPartido(S, C);
       if (S.rival.cargo === id || rnd(S, "urna") <= 0.45) c.adv = { n: S.elenco.rival, p: S.rival.partido, rival: 1 };
-      else c.adv = { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: pesado(S, "urna", C.partidos.filter(function (q) { return !familia(S, C)[q.id] && q.id !== S.rival.partido; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
+      else c.adv = { n: pessoa(S, "urna", NOMES), p: pesado(S, "urna", C.partidos.filter(function (q) { return !familia(S, C)[q.id] && q.id !== S.rival.partido; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
       if (!c.adv.rival && rnd(S, "urna") < 0.3) { var ja = S.inus || [], li = INU.map(function (_, i) { return i; }).filter(function (i) { return ja.indexOf(i) < 0; }), pn = NANICOS.filter(function (q) { return q !== S.partido; }); if (li.length) { c.inu = um(S, "urna", li); S.inus = ja.concat(c.inu); c.adv = { n: INU[c.inu].n, p: um(S, "urna", pn), inu: 1 }; } }
       S.debs = S.debs || {}; c.deb = id === "GOV" || id === "PRES" || (S.ritmo !== 2 && (!S.debs[id] || rnd(S, "cartas") < 0.5)) ? 1 : 0;
     }
@@ -1358,7 +1376,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   // Segundo turno: a apuração para no primeiro, quem ficou de fora negocia, e só então a urna decide. (calibrar)
   function primeiroTurno(S, C) {
     var c = S.camp, es = EL[c.id].es, val = Math.round(eleitorado(S, c.id) * 0.7), usados = familia(S, C), tira = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) usados[q.id] = 1; }); }; tira(c.adv.p); tira(S.rival.partido);
-    var outro = function (v) { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, es); }); tira(x.id); return { n: um(S, "urna", NOMES) + " " + um(S, "urna", SOBRE), p: x.id, f: v }; };
+    var outro = function (v) { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, es); }); tira(x.id); return { n: pessoa(S, "urna", NOMES), p: x.id, f: v }; };
     var l = [outro(0.11 + rnd(S, "urna") * 0.07), outro(0.04 + rnd(S, "urna") * 0.05)], sobra = 1 - l[0].f - l[1].f, eu = sobra * lim(0.5 + (chance(S, C, c.id) - c.u) * 0.35 + (rnd(S, "urna") - 0.5) * 0.06, 0.41, 0.59);
     c.t1 = l; return { t: "apuracao", parcial: 1, cargo: c.id, ok: true, ano: S.ano + 1, votos: Math.round(val * eu), cands: [{ eu: 1, n: S.nome, p: S.partido, f: eu }, { n: c.adv.n, p: c.adv.p, f: sobra - eu }].concat(l).map(function (x) { return { eu: x.eu, n: x.n, p: x.p, v: Math.round(val * x.f) }; }) };
   }
@@ -1447,6 +1465,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (S.salto) return;
     if (S.ciclo - (S.rol || -9) >= 2 && (x.sau < 12 || (id > 56 && rnd(S, "mundo") < (id - 56) * 0.008 + Math.max(0, 30 - x.sau) * 0.012))) { S.pedeRol = 1; if (x.sau < 1) x.sau = 1; }
     if (idade(S) > limite(S) + 1 && !EL[S.cargo.id] && !S.lic) { encerrar(S, C, "aposentadoria"); S.tela = legado(S, C); return; }
+    if (S.arq && S.arq.k === "out" && def(S, C, S.cargo.id).c === "nfe") largarPapel(S, C, 1);
     montarRoteiro(S, C);
     var av = S.aviso; S.aviso = null; if (S.cargo.id === "regime") S.gov.f = { p: S.partido, al: 1, novo: 0 };
     if (av) S.tela = { t: "resultado", res: av };
@@ -1601,7 +1620,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { PIADA_UF: PIADA_UF, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -1894,7 +1913,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     cabeca(); tempoLinha(); rodape(); ({ evento: carta, destino: pintarDestino, recomeco: pintarDestino, postura: pintarPostura, convP: pintarConvP, adota: pintarAdota, roleta: pintarRoleta, frente: pintarFrente, abs: pintarAbs, cen: pintarCen, tes: pintarTesouro, toga: pintarToga, chapa: pintarChapa, porfora: pintarPorFora, promessa: pintarPromessa, debate: pintarDebate, resultado: pintarResultado, apuracao: pintarApuracao })[t]();
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "ded9b36aa970", viu = 0;
+  var VERSAO = "43b21a09973b", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -1943,7 +1962,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function opCen(l) { return l.length < 4 ? opSimples(l) : '<div class="ops ' + (l.length === 5 ? "cinco cin2" : "quatro") + '">' + l.map(function (o, i) { return '<button class="op rl lin' + (o.off ? " apag" : "") + '"' + (o.off ? " disabled" : "") + ' data-a="i" data-v="' + i + '"><span class="ro">' + esc(o.r) + "</span><small>" + (o.off ? "Atendido" : esc(o.d)) + "</small></button>"; }).join("") + "</div>"; }
   function visCen(v) {
     if (!v) return ""; var h = "", P = function (id) { return C.partidos.filter(function (p) { return p.id === id; })[0]; };
-    if (v.k === "tri") return '<div class="vis marcas">' + Object.keys(M.ARQ).filter(function (k) { return v.p[k]; }).map(function (k) { return "<span>" + ic(M.ARQ[k].ic) + { out: "Outsider", sal: "Salvador", fe: "Fé e pátria", vil: "Vilão" }[k] + " " + [0, 1, 2].map(function (i) { return '<i class="' + (i < v.p[k] ? "on" : "") + '"></i>'; }).join("") + "</span>"; }).join("") + (v.p.out + v.p.sal + v.p.fe + v.p.vil ? "" : "<span>Três respostas no mesmo tom criam um arquétipo</span>") + "</div>";
+    if (v.k === "tri") return ""; // partida salva na versão antiga
     if (v.k === "truco") return '<div class="vis mesa"><b class="ct' + (/copas|ouros|Zap/.test(v.a) ? " vm" : "") + '">' + esc(v.a) + '</b><span>Sua carta<br><small>força ' + v.n + ' de 10</small></span><b class="ct ve">?</b><span>' + esc(S.elenco.rival.split(" ")[0]) + "</span></div>";
     if (v.k === "pistas") return '<div class="vis marcas">' + (v.l.length ? v.l.map(function (x) { return "<span>" + ic("lupa") + esc(x) + "</span>"; }).join("") : "<span>Nenhuma pista ainda</span>") + "</div>";
     if (v.k === "cad") return '<div class="vis"><svg viewBox="0 0 320 62" aria-hidden="true"><path d="M20 56H300" stroke="#4A5568"/><g style="transform:translateX(' + (200 - v.n * 45) + 'px)" stroke="#FFC93C"><path d="M0 8V54M0 32H26V54"/></g>' + palito(60, "#35D68B", 1) + palito(286, "#FF6472", -1) + "</svg></div>";
@@ -2009,8 +2028,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     return '<div><h3>Sua promessa</h3><p style="display:flex;gap:8px;align-items:center;color:var(--t2)">' + ic(p.ic) + "<span>" + esc(p.n) + ". Cobra em " + p.fim + ": " + META[p.k](p.meta) + (p.k === "ficar" || p.k === "fiel" ? "" : ". Hoje: " + a.v) + '. <b style="color:' + (a.ok ? "var(--vd)" : "var(--vm)") + '">' + (a.ok ? "Em dia" : "Em falta") + "</b></span></p></div>";
   }
   function arqFicha() {
-    if (S.arq) { var A = M.ARQ[S.arq.k]; return '<div><h3>Arquétipo: ' + esc(A.n) + '</h3><p style="display:flex;gap:8px;color:var(--t2)">' + ic(A.ic) + "<span>" + esc(A.d) + "</span></p></div>"; }
-    if (!S.tri || S.tri.fim) return ""; return "<div><h3>Que figura é você</h3>" + visCen({ k: "tri", p: S.tri.p }) + "</div>";
+    if (S.arq) { var A = M.ARQ[S.arq.k]; return '<div><h3>Arquétipo: ' + esc(A.n) + '</h3><p style="display:flex;gap:8px;color:var(--t2)">' + ic(A.ic) + "<span>" + esc(A.d) + (S.arq.c ? " Torcida desconfiada: " + S.arq.c + " de 4." : "") + "</span></p></div>"; }
+    return "";
   }
   function frenteFicha() { var f = S.fr; if (!f) return ""; return '<div class="pes"><span class="rt">' + ic("opo") + "</span><div><b>" + (f.k === "cabo" ? "Cabo de guerra: " + f.n + " de 10 com você" : esc(M.PLANO[f.pl].n)) + "</b><small>" + (f.k === "cabo" ? "Com três os feitos travam, com dois votam o mandato" : "Passo " + f.p + " de 3: " + M.PLANO[f.pl].ps[f.p - 1].toLowerCase()) + "</small></div></div>"; }
   function afilhadoFicha() {

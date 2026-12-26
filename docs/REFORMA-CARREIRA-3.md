@@ -159,4 +159,10 @@ Valores em (calibrar).
 ## Décimo sexto pedido
 
 - `NA_CAMPANHA` prende teleprompter e jingle à campanha. `familia` filtra adversários, coligação e derrotados. `primeiroTurno`, `telaApoio` e `jogarApoio` ficam na seção de campanha.
-- Arquétipos (outsider, salvador, fé e pátria, vilão): recalibragem pendente, aguardando a definição do autor.
+
+## Décimo sétimo pedido
+
+- A trilha "Que tipo de figura é você?" e o placar saíram. `observar` compara cada escolha com as alternativas da mesma carta (`TOM`), e `papelPronto` decide se há padrão.
+- Frequência simulada do apelido: 8% das carreiras ao acaso, 20% a 26% com estilo definido (estimativa).
+- `GOV` 86 para 84 e `SEN` 77,5 para 76 em `chance`, porque as perguntas antigas davam pontos (calibrar).
+- Publicação em pacote até 12/01 (créditos da Netlify): testes locais, envio para a `main` só com ok do autor.

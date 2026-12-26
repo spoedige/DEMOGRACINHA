@@ -1,4 +1,4 @@
-# Arquétipos (trilha dos doze primeiros anos), estelionato eleitoral, herança do governo anterior, apadrinhamento e forças ocultas.
+# Arquétipos (apelido por comportamento), estelionato eleitoral, herança do governo anterior, apadrinhamento e forças ocultas.
 # `tipo=fixa` entra por regra do motor (função fixas), nunca por sorteio.
 
 @h-mun-cofre onde=emu tipo=fixa ic=caixa

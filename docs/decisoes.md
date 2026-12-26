@@ -689,3 +689,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 55. **Adversário nunca é da casa:** seu partido, a federação dele e a sua coligação (com as federações dela) não disputam contra você, nem no segundo turno (`familia`).
 56. **Segundo turno em duas telas (pedido do autor):** a apuração para no primeiro turno, um derrotado pode ser procurado, com chance e preço à vista, e só então sai o resultado (calibrar). Vale para governador, presidente e prefeito de cidade com mais de 200 mil eleitores.
 57. **Teleprompter e jingle só em campanha.**
+58. **Papel por comportamento (aprovada pelo autor):** outsider, salvador, fé e pátria e vilão nascem das escolhas nas cartas comuns, sem pergunta, tom nem placar. A imprensa cola o apelido no máximo uma vez por carreira, com um sorteio único para continuar raro. Três saídas: abraçar, desmentir (pode falhar) ou ignorar.
+59. **O papel se perde (aprovada pelo autor):** quatro escolhas contrárias (as coerentes descontam) ou, para o outsider, virar ministro. Substitui a trilha dos doze primeiros anos.
+60. **Amigos do autor (pedido dele, exceção à regra de nomes fictícios):** onze nomes entram no sorteio de personagens com o mesmo peso dos demais, uma vez por carreira. Quem usa o mesmo primeiro nome não os encontra. O banqueiro do caso Miragem continua sempre inventado.
