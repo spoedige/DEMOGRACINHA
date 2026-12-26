@@ -94,3 +94,18 @@ A cadeira vazia | {rival} montou chapa com quem era seu. Um ex-aliado ligou: que
 {rival} no seu portão | O escritório do rival na sua rua tem café, ar-condicionado e a foto da sua ex-chefe de campanha.
 - Abrir um maior em frente :: cx-9 base+7 pop+4 :: Rua ganha dois escritórios e perde a vaga de estacionamento
 - Ir lá tomar o café :: com~48 nome+9 opo-8 pop+4 :: {nome} toma o café, elogia e sai com três cabos eleitorais // nome+5 opo+5 :: {nome} é fotografado ao lado do cartaz de {rival}
+
+@op-dossie onde=tod so ic=documento
+A quinta parte | O dossiê fez tanto sucesso que {jornalista} vai lançar em livro. Pedem uma frase sua para a contracapa.
+- Escrever a frase :: nome+9 im+1 opo+3 :: "Não terminei de ler", diz {nome} na contracapa
+- Processar a editora :: tec~50 pop+5 risco-6 :: Livro sai com tarjas e vende o dobro // cx-6 nome+5 :: Juiz pede um exemplar autografado
+
+@op-legenda onde=tod so ic=coroa
+O primo tesoureiro | O diretório que tomaram de você quebrou. O primo do rival gastou tudo em adesivo. Querem você de volta.
+- Voltar e pagar a conta :: part+18 cx-9 base+5 :: {nome} volta à sede e encontra nove mil adesivos
+- Deixar quebrar :: part-6 pop+4 com+1 :: Sede do diretório vira pet shop, com o mesmo chaveiro
+
+@op-video onde=tod so ic=telefone
+Fantasia de {nome} | Dois anos depois, o vídeo cortado ainda rende: há um bloco de carnaval inteiro fantasiado de você.
+- Desfilar no bloco :: pop+10 nome+10 sau-3 :: {nome} perde o concurso de sósias de {nome}
+- Pedir direito de imagem :: cx+6 pop-7 :: Bloco troca o nome e mantém o nariz

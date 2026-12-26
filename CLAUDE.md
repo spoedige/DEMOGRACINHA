@@ -37,7 +37,7 @@ Guia para quem trabalha neste repositório. Leia antes de qualquer alteração.
 
 Testes do pipeline de dados: `python3 -m unittest discover -s tests -v`, da raiz. Testes do motor: `node --test tests/motor/*.test.js`, da raiz. Simulação headless: `node tools/sim.js --cenario tools/cenarios/vereador.json` (ver `docs/especificacao-motor.md` 6.9). Testes de interface: `node --test tests/ui/*.test.js`, da raiz (Chromium a 360 px). Tela nova (D93): `public/index.html?novo=1`, seção `/* == TURNO == */` do motor e `data/catalogo/momentos.json`; turnos headless com `node tools/sim.js --turnos --n 30 --anos 30`.
 
-Jogo atual (D94): `public/index.html`. Cartas em `data/catalogo/carreira/*.txt`; depois de editar, `node tools/carreira.js` confere e embute. Testes: `node --test tests/carreira/*.test.js`. A versão anterior está em `public/classico.html`; `tests/motor`, `tests/ui` e `tools/sim.js` testam essa versão. Skills locais: `escrever-cartas` e `animacao-jogo`.
+Jogo atual (D94): `public/index.html`. Cartas em `data/catalogo/carreira/*.txt`; depois de editar cartas ou o próprio HTML, `node tools/carreira.js` confere, embute e atualiza o carimbo de versão (`public/versao.txt`). Testes: `node --test tests/carreira/*.test.js`. A versão anterior está em `public/classico.html`; `tests/motor`, `tests/ui` e `tools/sim.js` testam essa versão. Skills locais: `escrever-cartas` e `animacao-jogo`.
 
 Para economizar contexto: leia só o documento da área da tarefa. Fonte única por regra: calendário e ritmos no `GDD.md`; regras legais em `docs/regras-e-mundo.md`; fórmulas em `docs/motor-eleitoral.md`. Outros documentos citam e não redefinem. O GDD é o índice.
 

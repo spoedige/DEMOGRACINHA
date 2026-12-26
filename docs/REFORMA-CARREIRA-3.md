@@ -134,3 +134,12 @@ Valores em (calibrar).
 - **Postos novos:** Meio Ambiente (município, estado e ministério), Minas e Energia, AGU, Justiça estadual, procuradoria do município, PGR e sete ocupações fora do cargo. Cada ocupação é oferecida uma vez por carreira.
 - **Oposição:** pausa entre frentes caiu para um ciclo com mandato e três sem. Plano completo planta uma carta de consequência (`op-cpi`, `op-base`, `op-reduto`). A tela de eleição mostra quantos pontos a oposição tira.
 - **Medição** (160 carreiras, início aos 18): chega a governador 44% respondendo bem à oposição e 33% ao acaso, igual à rodada anterior.
+
+## Décimo terceiro pedido
+
+- **Planos do rival** (`PLANO`): CPI, base, reduto, dossiê, legenda e vídeo. Cada um dura até três cenas; a tela diz o que acontece no passo 3. Pausa de dois ciclos com mandato e cinco sem. As telas de plano caíram de 8,5 para 5,3 por carreira.
+- **Militância:** até quatro cartas em PL, Republicanos, PP, PSOL, UP, PCO e PSTU, com oito novas. Agora também saem para quem tem cargo de confiança.
+- **Teleprompter:** cinco falas. PL, Republicanos e PP recebem as quatro novas e caem nele com mais frequência.
+- **Defesa:** quatro cartas do ministério, a escolha do ministro e a minuta com o quartel (38% de base, calibrar).
+- **Versão:** `node tools/carreira.js` grava o carimbo no HTML e em `public/versao.txt`. Rodar depois de qualquer mudança no HTML.
+- **Medição** (480 carreiras, início aos 18): governador 40% jogando bem e 36% ao acaso. Antes, 42% e 33%.

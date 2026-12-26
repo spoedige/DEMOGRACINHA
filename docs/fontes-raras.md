@@ -44,3 +44,7 @@ r-dentadura, r-papagaio e r-numero-errado são invenção e não trazem a linha 
 | PGR | integrante da carreira, mais de 35 anos, aprovação do Senado, dois anos | https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/me-explica-mpf-como-o-procurador-geral-da-republica-e-escolhido-para-o-cargo |
 
 A confirmar: aplicação das regras de tempo de contribuição da EC 103/2019 a ministro do Supremo. As demais cartas `mil` são invenção. mil-pneu e mil-bandeira trazem o fato sem citar pessoa.
+
+| mil-ingles | discurso em inglês com "popcorn and ice cream sellers", abril de 2025 | https://yaconews.com/2025/04/popcorn-e-ice-cream-tentativa-de-ingles-de-bolsonaro-vira-meme-nas-redes-sociais/ |
+
+"Novambuco", "veado alado" e "constituição dos militares" entraram como frases soltas do teleprompter. Origem não encontrada (a confirmar).

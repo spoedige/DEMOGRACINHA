@@ -72,7 +72,7 @@ function compilar() {
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
-  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
@@ -115,13 +115,16 @@ function compilar() {
   delete conteudo._nota;
   return { conteudo, erros, ramos: [2, 3, 4].map((n) => fundura.filter((x) => (n === 4 ? x >= 4 : x === n)).length) };
 }
+// Carimbo da versão: resumo do próprio HTML. A página compara com public/versao.txt para avisar que saiu versão nova.
+const CARIMBO = /var VERSAO = "(\w+)"/;
+function carimbar(html) { const base = html.replace(CARIMBO, 'var VERSAO = "0"'); return base.replace(CARIMBO, 'var VERSAO = "' + require("crypto").createHash("sha256").update(base).digest("hex").slice(0, 12) + '"'); }
 function embutir(html, conteudo) { return html.replace(/(<script id="conteudo" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + JSON.stringify(conteudo).replace(/</g, "\\u003c") + b); }
 if (require.main === module) {
   const { conteudo, erros, ramos } = compilar(), n = conteudo.cartas.length;
   if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
-  const html = fs.readFileSync(HTML, "utf8"), novo = embutir(html, conteudo);
+  const html = fs.readFileSync(HTML, "utf8"), novo = carimbar(embutir(html, conteudo));
   if (process.argv.includes("--verificar")) { if (novo !== html) { console.error("public/index.html desatualizado: rode node tools/carreira.js"); process.exit(1); } }
-  else fs.writeFileSync(HTML, novo);
+  else { fs.writeFileSync(HTML, novo); fs.writeFileSync(path.join(path.dirname(HTML), "versao.txt"), novo.match(CARIMBO)[1] + "\n"); }
   console.log(n + " cartas, " + conteudo.cartas.reduce((a, c) => a + c.op.length, 0) + " escolhas, " + conteudo.postos.length + " postos. Histórias com 2, 3 e 4+ capítulos: " + ramos.join(", "));
 }
 module.exports = { compilar, embutir, GRUPOS };

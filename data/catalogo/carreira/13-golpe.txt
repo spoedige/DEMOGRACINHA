@@ -1,6 +1,6 @@
 # Arco do golpe. Quem tenta quase sempre perde tudo. Quem consegue governa sem voto e sem sossego.
 
-@g-minuta onde=efe tipo=golpe ic=documento
+@g-minuta onde=efe tipo=golpe ic=documento se=sem:quartel
 A minuta | Um assessor trouxe um decreto que fecha o Congresso. Falta a sua assinatura e sobra gente na sala.
 - Rasgar na frente de todos :: hon+3 base-6 nome+4 +democrata :: {nome} rasga a minuta e pede o nome de quem digitou
 - Guardar na gaveta :: base+3 risco+16 hon-1 >g-gaveta@1:85 :: Decreto dorme na gaveta e a gaveta não tem chave
@@ -63,3 +63,10 @@ A música proibida | O samba proibido fala de um rei que tinha medo de galo. O p
 O sucessor | {filho} usa o seu gabinete quando você viaja. Já mandou fazer papel timbrado.
 - Preparar a sucessão :: fa+2 opo+8 base-4 hon-1 :: Papel timbrado de {filho} tem brasão
 - Tirar a chave :: fa-2 hon+1 base+3 :: {filho} devolve a chave e guarda a cópia
+
+@g-minuta-quartel onde=efe tipo=golpe ic=policia se=tem:quartel
+A Defesa já sabe | O decreto que fecha o Congresso está na mesa. A Defesa articulou o Exército: três generais esperam no corredor.
+- Mandar todos embora :: hon+3 base-8 nome+6 +democrata :: {nome} rasga o decreto e os generais pedem carona
+- Pedir mais uma semana :: base+3 risco+18 hon-1 >g-gaveta@1:85 :: Generais voltam na semana seguinte, sem a mesma certeza
+- Assinar :: base~38 !golpe hon-4 com+2 opo+18 +golpista :: Quartel atende no primeiro toque, e o Congresso não abre // !perde !preso !ineleg:30 hon-4 pop-25 base-20 risco+40 nome+15 +golpista +reu :: Dois generais recuam, e o terceiro grava tudo
+* Tentar depor o governo por violência ou grave ameaça é crime no Brasil: 4 a 12 anos de prisão (Código Penal, art. 359-M).

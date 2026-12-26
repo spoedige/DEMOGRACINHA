@@ -105,7 +105,7 @@ test("promessa é cobrada uma vez, no fim do mandato ou na saída, e algumas sã
   }); c += S.cump || 0; q += S.queb || 0; } assert.ok(c > 40 && q > 40, c + " e " + q); assert.ok(c + q <= feitas);
 });
 test("mandato no Senado só acaba antes da hora por escolha, queda ou saúde", () => {
-  let n = 0; for (let i = 0; i < 480; i++) { let saiu = false; const S = jogar(i, (x) => { if (x.tela.t === "destino") saiu = x.tela.ops.some((o) => o.k === "aposentar"); }, { faixa: ["i24", "i35", "i50"][i % 3] }); let k = 0; S.linha.forEach((l, j) => { if (l.cargo === "SEN") { k++; n++; } else k = 0; if (!S.marcas.togado && j === S.linha.length - 1 && k % 4 && S.tela.motivo === "aposentadoria") { assert.ok(saiu || S.cargo.fim <= S.ano + 1, "mandato cortado na carreira " + i + " aos " + (S.ano - S.nasc)); } }); }
+  let n = 0; for (let i = 0; i < 640; i++) { let saiu = false; const S = jogar(i, (x) => { if (x.tela.t === "destino") saiu = x.tela.ops.some((o) => o.k === "aposentar"); }, { faixa: ["i24", "i35", "i50"][i % 3] }); let k = 0; S.linha.forEach((l, j) => { if (l.cargo === "SEN") { k++; n++; } else k = 0; if (!S.marcas.togado && j === S.linha.length - 1 && k % 4 && S.tela.motivo === "aposentadoria") { assert.ok(saiu || S.cargo.fim <= S.ano + 1, "mandato cortado na carreira " + i + " aos " + (S.ano - S.nasc)); } }); }
   assert.ok(n > 60, n);
 });
 test("quem perde a prefeitura ou o governo não é chamado pelo vencedor", () => {
@@ -201,3 +201,22 @@ test("militância: cada piada fica no seu partido", () => {
   let n = 0; for (let i = 0; i < 160; i++) jogar(i, (S) => { if (S.tela.t !== "evento") return; const c = C.cartas.find((x) => x.id === S.tela.id); if (c.k !== "mil") return; n++; assert.ok(c.se.find((q) => q[0] === "partido").slice(2).includes(S.partido), c.id); }); assert.ok(n > 30, n);
 });
 test("partida salva com profissão aposentada continua abrindo", () => { const S = filia(uf("clt"), "PSD"); S.origem = "administrador"; assert.equal(M.prof(S, C).n.split("|")[0], "Administrador"); assert.ok(!C.origens.some((o) => o.id === "administrador")); });
+
+/* == Décimo terceiro pedido == */
+test("carimbo de versão acompanha o conteúdo da página", () => {
+  const re = /var VERSAO = "(\w+)"/, v = html.match(re)[1], h = require("crypto").createHash("sha256").update(html.replace(re, 'var VERSAO = "0"')).digest("hex").slice(0, 12); assert.equal(v, h, "rode node tools/carreira.js"); assert.equal(fs.readFileSync(path.join(__dirname, "..", "..", "public", "versao.txt"), "utf8").trim(), v);
+});
+test("plano do rival: no máximo três cenas, nenhuma repetida, e todas com respostas próprias", () => {
+  const rot = [], vi = {}; Object.values(M.PLANO).forEach((P) => { assert.equal(P.c.length, 3); P.c.forEach((c) => rot.push(c[1], c[4], c[5])); }); assert.equal(new Set(rot).size, rot.length);
+  Object.keys(M.PLANO).forEach((k) => assert.ok(C.cartas.some((c) => c.id === "op-" + k), k));
+  for (let i = 0; i < 80; i++) { let ant = null, seq = []; jogar(i, (S) => { if (S.tela.t !== "frente" || S.tela.k !== "plano") return; const x = S.tela.pl + S.tela.c; vi[S.tela.pl] = 1; if (S.tela.c === 0) seq = []; assert.ok(!seq.includes(x), x); seq.push(x); }); } assert.equal(Object.keys(vi).length, 6);
+});
+test("convite de partido: no máximo dois por carreira, e a cláusula pergunta uma vez só, até na UP", () => {
+  for (let i = 0; i < 90; i++) { let n = 0, cl = 0, ant = null; const r = lances(i); let S = M.agir(nova(i), { t: "partido", id: ["UP", "PSB", "PCO"][i % 3] }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 600) { if (S.tela.t === "convP") { S.tela.clau ? cl++ : n++; S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; continue; } S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } assert.ok(n <= 2 && cl <= 1, n + " " + cl); }
+});
+test("piada de militância aparece em quase toda carreira de PL e de UP", () => {
+  for (const p of ["PL", "UP"]) { let com = 0, tot = 0; for (let i = 0; i < 60; i++) { let v = 0, ant = null; const r = lances(i); let S = M.agir(nova(i, { faixa: "i24" }), { t: "partido", id: p }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 600) { if (S.tela.t === "evento" && S.tela.id !== ant && /^mil-/.test(S.tela.id)) v++; ant = S.tela.id; S = M.agir(S, { i: S.tela.t === "convP" ? S.tela.ops.length - 1 : r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } if (v) com++; tot += v; } assert.ok(com >= 54 && tot >= 100, p + " " + com + " " + tot); }
+});
+test("Defesa articula o quartel, e isso muda a minuta", () => {
+  const S = posto(filia(uf("policial"), "PL"), "PRES", 2039); const g = (id) => C.cartas.find((c) => c.id === id); assert.ok(g("g-minuta").se.some((q) => q[0] === "sem") && g("g-minuta-quartel").se.some((q) => q[0] === "tem")); assert.ok(C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "pasta" && q[2] === "defesa" && q.length === 3)).length >= 6); assert.ok(S);
+});

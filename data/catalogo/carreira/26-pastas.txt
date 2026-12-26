@@ -113,3 +113,32 @@ Lacre trocado | Um contêiner de café saiu do seu porto com lacre novo. O cão 
 Quilômetro 214 | O buraco do quilômetro 214 já tem nome, aniversário e página na internet. O contrato de reparo venceu em março.
 - Tapar por emergência :: pop+6 obra+1 risco+4 cx-3 :: Buraco do 214 fecha e a página dele lamenta
 - Licitar do jeito certo :: tec+1 hon+1 pop-4 :: Buraco assopra mais uma velinha
+
+@y-def-tropa onde=nfe tipo=fixa ic=policia se=pasta:defesa
+Café com os comandantes | Três comandantes querem saber de que lado você está. O café é forte e a pergunta, também.
+- Do lado da Constituição :: hon+2 tec+1 base-4 +legalista :: Comandantes batem continência, um deles com atraso
+- Do lado de vocês :: base+9 risco+7 com+1 +quartel :: {nome} ganha o telefone direto dos três
+- Do lado do café :: com-1 base+2 :: {nome} repete a xícara e sai sem responder
+
+@y-def-manobra onde=nfe ic=policia se=pasta:defesa
+Exercício de terça | Um general marcou manobra com blindados na porta do Congresso, no dia da votação. Diz que é coincidência.
+- Cancelar a manobra :: hon+2 nome+8 base-6 +legalista :: Blindado volta para casa e quebra no caminho
+- Deixar desfilar :: base+8 risco+9 opo+7 +quartel :: Blindado solta fumaça preta e vira figurinha
+- Mudar para sábado :: com-1 pop+4 :: Desfile de sábado tem pipoca, balão e nenhum deputado
+
+@y-def-nota onde=nfe ic=documento se=pasta:defesa
+Nota do clube militar | Oficiais da reserva publicaram um manifesto contra o Supremo. Pedem que você assine embaixo.
+- Assinar :: base+8 risco+12 opo+8 hon-2 +quartel :: Assinatura de {nome} sai torta e em papel timbrado
+- Punir quem assinou :: com+1 hon+2 nome+7 base-7 +legalista :: Reserva reclama, a ativa finge que não viu
+- Devolver com correções :: tec+1 nome+4 :: {nome} devolve o manifesto com onze crases a menos
+
+@y-def-compra onde=nfe ic=caixa se=pasta:defesa
+Compra da tropa | A lista de compras do quartel tem salmão, uísque e leite condensado para uma década. Pedem urgência.
+- Cortar o salmão :: hon+1 tec+1 pop+6 base-5 :: Tropa descobre a sardinha e o tribunal agradece
+- Aprovar tudo :: base+8 risco+9 pop-6 :: Leite condensado chega em três caminhões blindados
+
+@z-quem-defesa onde=efe tipo=fixa ic=policia
+O nome da Defesa | Falta escolher quem comanda a Defesa. O nome certo segura o quartel. O errado também, só que para o outro lado.
+- Uma civil de carreira :: hon+1 tec+1 base-3 +legalista :: Ministra pede inventário e acha um tanque na garagem errada
+- O general mais próximo :: base+8 com+1 risco+5 +quartel :: General assume, bate continência e escolhe a própria sala
+- Um deputado aliado :: base+6 tec-1 part+4 :: Ministro pergunta onde fica a Marinha e se dá para ir a pé

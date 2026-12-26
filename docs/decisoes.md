@@ -671,3 +671,8 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 37. Administrador saiu do cadastro e deu lugar a Ex-atleta. O id antigo continua legível em `antigas`, para partidas salvas.
 38. Negociação no plenário usa o que o cargo tem na mão: Legislativo cede relatoria e troca votos; Executivo reparte cargos e libera emendas.
 39. Quem governou o Brasil leva a faixa presidencial no cartão final.
+40. A descoberta de recurso natural não chega a governador. Continua rara, por decisão do autor.
+41. Plano do rival: seis tipos, três cenas cada, com respostas próprias em cada cena. Nenhum tipo volta antes de os outros passarem.
+42. Convite de partido: no máximo dois por carreira, com doze anos entre eles. A cláusula de barreira pergunta uma vez só.
+43. A Defesa pode articular o Exército (marca `quartel`), e isso muda a minuta do golpe. O presidente escolhe o ministro.
+44. A página avisa quando sai versão nova, comparando o próprio carimbo com `public/versao.txt`, no mesmo domínio. Nada é enviado.
