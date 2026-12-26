@@ -430,6 +430,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function proxima(S, C) {
     while (!S.fim) {
+      if (S.posFuga) { S.posFuga = 0; S.tela = recomeco(S, C, "derrota"); return; }
       if (S.notas && S.notas.length) { S.tela = { t: "resultado", res: S.notas.shift() }; return; }
       if (S.togaP) { if (S.caso && S.caso.f === 2) { S.tela = telaCaso(S, C); return; } S.togaP = 0; S.tela = telaToga(S, C, "tempo"); return; }
       if (S.absG) { S.abs = S.absG; S.absG = null; }
@@ -1006,6 +1007,26 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var res = fimCen(S, C, "Operação Tridente", "policia", o.r, r === "pizza", txt, e2, { preso: "Cadeia", pizza: "Pizza", florida: "Flórida" }[r], cm); if (r === "preso") S.fr = null; res.casa = z; res.f8 = o.f; return res;
   }
 
+  /* == FUGA == Quem tem rastro e perde a eleição fica sem mandato e sem foro. Uma vez por carreira: fugir (roleta) ou ficar. Valores (calibrar). */
+  function podeFugir(S) { return !S.fuga && !S.marcas.preso && (S.st.risco >= 40 || S.ax.hon <= -3 || !!S.marcas.investigado || !!S.marcas.reu || !!(S.arq && S.arq.k === "vil")); }
+  function telaFuga(S, C) {
+    S.fuga = 1; var g = S.st.risco >= 60 || S.marcas.reu ? 1 : 0, roda = function (v) { var f = []; while (f.length < 8) ["preso", "fora", "volta", "limpo"].forEach(function (k) { if (v[k] > 0) { v[k]--; f.push(k); } }); return f; }, ops = [];
+    if (S.st.cx >= 16) ops.push({ k: "florida", r: "Flórida", f: roda({ preso: 2 + g, fora: 4 - g, volta: 1, limpo: 1 }), x: ", caixa ▼▼" });
+    ops.push({ k: "paraguai", r: "Paraguai", f: roda({ preso: 2 + g, fora: 3, volta: 3 - g }), x: "" }, { k: "fica", r: "Ficar e responder" });
+    ops.forEach(function (o) { var n = function (k) { return o.f.filter(function (y) { return y === k; }).length; }; o.d = o.f ? n("fora") + " em 8 escapa, " + n("preso") + " cadeia" + o.x : "Sem roleta. A carreira segue"; });
+    return cen(S, C, "fuga", "mala", "Sem mandato e sem foro", "Passaporte na mão", "", ops);
+  }
+  function jogarFuga(S, C, i) {
+    var o = S.tela.ops[i], par = o.k === "paraguai"; S.posFuga = 1;
+    if (o.k === "fica") return fimCen(S, C, "Passaporte na mão", "porta", o.r, true, "{nome} desfaz a mala e acha nela um protetor solar vencido", { hon: 1, base: 5, risco: 5 }, "Ficou no país");
+    var z = Math.floor(rnd(S, "urna") * 8), r = o.f[z], e = par ? {} : { cx: -12 }, cm = [], m;
+    if (r === "fora") { S.marcas[o.k] = { ano: S.ano, r: o.r, t: "Fuga" }; m = par ? "{nome} cruza a Ponte da Amizade de bigode falso e mala sem rodinha" : "{nome} é visto na Flórida, de boné, na fila do parque aquático"; encerrar(S, C, o.k); }
+    else if (r === "preso") { cm = [["preso"], ["ineleg", 8]]; e.pop = -10; e.nome = 8; S.marcas.preso = { ano: S.ano, r: o.r, t: "Fuga" }; m = par ? "{nome} é preso na ponte: o bigode falso caiu na revista" : "{nome} é preso no embarque, com protetor solar acima de 100 ml"; }
+    else if (r === "volta") { e.pop = -8; e.nome = 9; e.risco = 8; S.marcas.investigado = { ano: S.ano, r: o.r, t: "Fuga" }; m = par ? "{nome} é devolvido na fronteira e ainda paga imposto da mala" : "{nome} é deportado e volta no assento do meio"; }
+    else { e.risco = -30; e.pop = -3; delete S.marcas.investigado; m = "Processo de {nome} prescreve durante o voo, e a passagem não tem reembolso"; }
+    var res = fimCen(S, C, "Passaporte na mão", "mala", o.r, r === "fora" || r === "limpo", m, e, { fora: "Escapou", preso: "Cadeia", volta: "De volta", limpo: "Prescreveu" }[r], cm); res.casa = z; res.f8 = o.f; return res;
+  }
+
   /* == JOGOS == Truco, quem vazou e os cinco indecisos: uma vez cada por carreira. */
   var BARALHO = ["4 de copas", "5 de paus", "6 de ouros", "7 de copas", "Dama de paus", "Valete de ouros", "Rei de copas", "Ás de paus", "3 de espadas", "Zap"];
   var GENTE = ["Motorista", "Copa", "Agenda", "Vídeos"], PISTA = [["Ouvir o fundo", "Tem cachorro", "Sem cachorro"], ["Ver o horário", "Vira a noite", "Dorme cedo"], ["Seguir o barulho", "Mora na avenida", "Mora no sítio"]];
@@ -1164,7 +1185,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function jogarCen(S, C, i) {
     var k = S.tela.k; if (S.tela.ops[i].off) return null;
-    if (k === "tri" || k === "nasce") return jogarTri(S, C, i); if (k === "caso" || k === "casofim") return jogarCaso(S, C, i); if (k === "colig") return jogarColig(S, C, i); if (k === "inu") return jogarInu(S, C, i); if (k === "pesq") return jogarPesq(S, C, i); if (k === "debx") return jogarDebx(S, C, i); if (k === "apoio") return jogarApoio(S, C, i); if (k === "op6") return jogarOp6(S, C, i); if (k === "duas" || k === "duas2") return jogarDuas(S, C, i); return jogarJogo(S, C, i);
+    if (k === "tri" || k === "nasce") return jogarTri(S, C, i); if (k === "caso" || k === "casofim") return jogarCaso(S, C, i); if (k === "colig") return jogarColig(S, C, i); if (k === "inu") return jogarInu(S, C, i); if (k === "pesq") return jogarPesq(S, C, i); if (k === "debx") return jogarDebx(S, C, i); if (k === "apoio") return jogarApoio(S, C, i); if (k === "fuga") return jogarFuga(S, C, i); if (k === "op6") return jogarOp6(S, C, i); if (k === "duas" || k === "duas2") return jogarDuas(S, C, i); return jogarJogo(S, C, i);
   }
 
   /* == ROLETA == (saúde no limite) Oito casas. Operar custa caixa e tira casas ruins. */
@@ -1470,6 +1491,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var av = S.aviso; S.aviso = null; if (S.cargo.id === "regime") S.gov.f = { p: S.partido, al: 1, novo: 0 };
     if (av) S.tela = { t: "resultado", res: av };
     else if (suc) S.tela = { t: "resultado", res: { ok: suc.ok, t: S.historia[S.historia.length - 1].m, e: suc.ok ? { base: 8, part: 5 } : { opo: 8, base: -5 }, cmd: [] } };
+    else if (motivo === "derrota" && !S.pedeRol && podeFugir(S)) S.tela = telaFuga(S, C);
     else if (motivo && !S.pedeRol) S.tela = recomeco(S, C, motivo); else proxima(S, C);
   }
 
@@ -1543,6 +1565,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     ["vilao", "Vilão favorito", "Terminou amado e vaiado", function (S) { return !!S.arq && S.arq.k === "vil"; }],
     ["estelionato", "Letra miúda", "Enganou a própria torcida", function (S) { return !!S.marcas.estelionato; }],
     ["pizza", "Meia calabresa", "Escapou do caso Miragem", function (S) { return !!S.marcas.pizza; }],
+    ["paraguai", "Bigode falso", "Terminou no Paraguai", function (S) { return !!S.marcas.paraguai; }],
     ["florida", "Boné e protetor solar", "Terminou na Flórida", function (S) { return !!S.marcas.florida; }],
     ["feira", "Tinha feira cedo", "Recusou a festa do banqueiro", function (S) { return !!S.marcas.feira; }],
     ["ocultas", "Bilhete na mesa", "Renunciou culpando as forças ocultas", function (S) { return !!S.marcas.forcas; }],
@@ -1620,7 +1643,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, telaFuga: telaFuga, podeFugir: podeFugir, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -1857,16 +1880,19 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       return cartao3(i, { cor: "var(--vm)", tp: "Por fora", ic: x.ic, n: x.r, pil: '<span class="pl g"><span>+' + o.mais + '% chance</span></span><span class="pl r"><span>flagrante ' + o.p + "%</span></span>" });
     })), "torres");
   }
-  var CASA = { fim: ["#FF6472", "fim"], sequela: ["#C98A2B", "sequela"], repouso: ["#4A73C0", "repouso"], milagre: ["#35D68B", "milagre"], preso: ["#FF6472", "cadeia"], pizza: ["#35D68B", "pizza"], florida: ["#4A9BE0", "Flórida"] };
+  var CASA = { fim: ["#FF6472", "fim"], sequela: ["#C98A2B", "sequela"], repouso: ["#4A73C0", "repouso"], milagre: ["#35D68B", "milagre"], preso: ["#FF6472", "cadeia"], pizza: ["#35D68B", "pizza"], florida: ["#4A9BE0", "Flórida"], fora: ["#4A9BE0", "escapa"], volta: ["#C98A2B", "devolvido"], limpo: ["#35D68B", "prescreve"] };
+  // Legenda só com as casas que existem naquela roleta.
+  function legRol(f) { return Object.keys(CASA).filter(function (k) { return f.indexOf(k) >= 0; }).map(function (k) { return '<span><i style="background:' + CASA[k][0] + '"></i>' + f.filter(function (x) { return x === k; }).length + " " + CASA[k][1] + "</span>"; }).join(""); }
+  function rolHtml(f) { return '<div class="rol"><div class="disco" id="disco" style="background:' + disco(f) + '"></div><b class="seta"></b><p id="legR">' + legRol(f) + "</p></div>"; }
   function disco(f) { return "conic-gradient(" + f.map(function (k, i) { return CASA[k][0] + " " + i * 45 + "deg " + (i * 45 + 43.5) + "deg, #0A0D12 " + (i * 45 + 43.5) + "deg " + (i + 1) * 45 + "deg"; }).join(",") + ")"; }
   function pintarRoleta() {
     var t = S.tela, a = t.ops[0], q = function (o, k) { return o.f.filter(function (x) { return x === k; }).length; };
-    painel("jus", ic("saude") + "Hospital, " + S.ano, "O corpo pediu a palavra", "", '<div class="rol"><div class="disco" id="disco" style="background:' + disco(a.f) + '"></div><b class="seta"></b><p>' + Object.keys(CASA).map(function (k) { return '<span><i style="background:' + CASA[k][0] + '"></i>' + q(a, k) + " " + CASA[k][1] + "</span>"; }).join("") + "</p></div>" + opcoes(t.ops.map(function (o, i) {
+    painel("jus", ic("saude") + "Hospital, " + S.ano, "O corpo pediu a palavra", "", rolHtml(a.f) + opcoes(t.ops.map(function (o, i) {
       return '<button class="op rl" data-a="i" data-v="' + i + '"><span class="ro">' + { gira: "Girar a roleta", opera: "Operar e girar", parar: "Parar por aqui" }[o.k] + '</span><small>' + (o.k === "parar" ? "Encerra a carreira" : (q(o, "fim") ? q(o, "fim") + " em 8 é o fim" : "Sem risco de fim") + (o.k === "opera" ? ", caixa ▼▼▼" : "")) + "</small></button>";
     })), "torres"); SOM.sirene();
   }
   function rodarRoleta(g, ir) {
-    var d = document.getElementById("disco"); if (!d) return ir(); d.style.background = disco(g.f); d.style.transition = "transform " + 2.6 * vel() + "s cubic-bezier(.12,.7,.1,1)"; void d.offsetWidth; d.style.transform = "rotate(" + (1800 - g.casa * 45 - 21.75) + "deg)";
+    var d = document.getElementById("disco"); if (!d) return ir(); d.style.background = disco(g.f); document.getElementById("legR").innerHTML = legRol(g.f); d.style.transition = "transform " + 2.6 * vel() + "s cubic-bezier(.12,.7,.1,1)"; void d.offsetWidth; d.style.transform = "rotate(" + (1800 - g.casa * 45 - 21.75) + "deg)";
     for (var i = 0; i < 14; i++) bip(700, 0.03, "triangle", i * i * 0.0125 * vel(), 0.03); setTimeout(function () { (g.ok ? SOM.bom : SOM.ruim)(); setTimeout(ir, 700); }, 2650 * vel());
   }
   function pintarConvP() {
@@ -1913,7 +1939,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     cabeca(); tempoLinha(); rodape(); ({ evento: carta, destino: pintarDestino, recomeco: pintarDestino, postura: pintarPostura, convP: pintarConvP, adota: pintarAdota, roleta: pintarRoleta, frente: pintarFrente, abs: pintarAbs, cen: pintarCen, tes: pintarTesouro, toga: pintarToga, chapa: pintarChapa, porfora: pintarPorFora, promessa: pintarPromessa, debate: pintarDebate, resultado: pintarResultado, apuracao: pintarApuracao })[t]();
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "43b21a09973b", viu = 0;
+  var VERSAO = "9290c877e789", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -1973,10 +1999,10 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     return '<div class="vis"><svg viewBox="0 0 320 62" role="img" aria-label="Posição no espectro"><path d="M20 24H304" stroke="#4A5568"/>' + h + '<text x="20" y="54">esquerda</text><text x="160" y="54" text-anchor="middle">centro</text><text x="304" y="54" text-anchor="end">direita</text></svg></div>';
   }
   function pintarCen() {
-    var t = S.tela, cls = { op6: "jus", nasce: "tes abre", caso: "sujo", casofim: "jus", debx: "tv", truco: "sujo", inu: "abs" }[t.k] || "";
-    if (t.k === "casofim") {
-      var a = t.ops[0], q = function (k) { return a.f.filter(function (x) { return x === k; }).length; };
-      painel(cls, ic(t.ic) + esc(t.fx), t.tit, "", '<div class="rol"><div class="disco" id="disco" style="background:' + disco(a.f) + '"></div><b class="seta"></b><p>' + ["preso", "pizza", "florida"].map(function (k) { return '<span><i style="background:' + CASA[k][0] + '"></i>' + q(k) + " " + CASA[k][1] + "</span>"; }).join("") + "</p></div>" + opSimples(t.ops), "torres"); return SOM.sirene();
+    var t = S.tela, cls = { op6: "jus", nasce: "tes abre", caso: "sujo", casofim: "jus", fuga: "jus", debx: "tv", truco: "sujo", inu: "abs" }[t.k] || "";
+    if (t.k === "casofim" || t.k === "fuga") {
+      var a = t.ops[0];
+      painel(cls, ic(t.ic) + esc(t.fx), t.tit, "", rolHtml(a.f) + opSimples(t.ops), "torres"); return SOM.sirene();
     }
     painel(cls, t.k === "debx" ? '<span class="vivo">AO VIVO</span>Bloco ' + t.n + " de 3" + placar(t.pl) : ic(t.ic) + esc(t.fx), t.tit, t.tx, visCen(t.vis) + opCen(t.ops.map(function (o) { return o.k === "par" || o.k === "ap" ? Object.assign({}, o, { r: sig(o.id || o.r).replace(/^(.)(.{9,})$/, function (_, a, b) { return a + b.toLowerCase(); }) }) : o; })), { apoio: "congresso", op6: "torres", debx: "torres", caso: "torres", casofim: "torres", colig: "congresso", cinco: "camara", truco: "torres" }[t.k] || null); SOM.papel();
   }
@@ -2054,7 +2080,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     } else h = '<button class="bt s" data-a="som">' + ic(perfil.som ? "som" : "mudo") + (perfil.som ? "Som ligado" : "Som desligado") + '</button><button class="bt s" data-a="auto">' + (perfil.auto ? "Avanço automático ligado" : "Avanço só no toque") + '</button><button class="bt s" data-a="exportar">Copiar código da partida</button><div class="lin"><input id="cod" placeholder="Colar código" aria-label="Código da partida"><button class="qd" data-a="importar" aria-label="Carregar código">' + ic("ok") + '</button></div><p style="font-size:13px;color:var(--t2)">Semente ' + esc(S.semente) + '. Limpar o navegador apaga a partida.</p><button class="bt s" data-a="capa">Voltar à capa</button><button class="bt vm" data-a="encerrar">Encerrar a carreira agora</button>';
     var v = document.getElementById("gv"); v.innerHTML = '<div class="veu" data-a="fecharG"' + (troca ? ' style="animation:none"' : "") + '></div><div class="gav" role="dialog" aria-label="Ficha"' + (troca ? ' style="animation:none"' : "") + '><div class="cab"><h2>' + esc(S.nome) + '</h2><button class="qd" data-a="fecharG" aria-label="Fechar">' + ic("fechar") + '</button></div><div class="abas">' + [["ficha", "Fama"], ["gente", "Gente"], ["memoria", "Memória"], ["opcoes", "Opções"]].map(function (a) { return '<button data-a="aba" data-v="' + a[0] + '" class="' + (aba === a[0] ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</div>" + h + "</div>";
   }
-  var FIMT = { aposentadoria: "saiu pela porta da frente", saude: "parou quando o corpo pediu", vitalicio: "trocou o voto pela cadeira eterna", exilio: "saiu do país antes do amanhecer", florida: "trocou o Brasil por um condomínio na Flórida" };
+  var FIMT = { aposentadoria: "saiu pela porta da frente", saude: "parou quando o corpo pediu", vitalicio: "trocou o voto pela cadeira eterna", exilio: "saiu do país antes do amanhecer", florida: "trocou o Brasil por um condomínio na Flórida", paraguai: "atravessou a ponte e não olhou para trás" };
   var imagem = null, querImagem = false;
   // Cartão final em canvas: a mesma imagem que aparece na tela é a que sai no compartilhamento.
   function cartao(s) {
