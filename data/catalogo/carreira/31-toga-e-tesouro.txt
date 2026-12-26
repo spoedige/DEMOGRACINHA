@@ -60,7 +60,7 @@ Delação de primeira | Um empresário quer entregar 40 políticos em troca de c
 - Aceitar com prova :: tec~52 nome+11 hon+1 obra+2 opo+5 :: Planilha bate, e quarenta políticos descobrem o próprio apelido // nome+5 opo+6 :: Planilha era receita de bolo, com apelidos
 - Recusar :: pop-4 base+5 :: Empresário vende a história para uma série de TV
 
-@y-justica-jurista onde=nfe,nes,nmu ic=balanca se=pasta:justica
+@y-justica-jurista onde=nfe,nes,nmu ic=balanca se=pasta:justica,advocacia
 Parecer de domingo | Pedem que você ache base legal para uma ideia que já foi anunciada, comemorada e virou caneca.
 - Dizer que não há :: hon+2 tec+1 base-6 :: {nome} derruba a ideia, e a caneca vira item raro
 - Achar um precedente :: risco+5 base+6 hon-1 :: Precedente é de 1827 e trata de mulas

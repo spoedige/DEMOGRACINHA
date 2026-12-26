@@ -107,3 +107,9 @@ Porta de fábrica, 5h | O panfleto tem oito páginas em letra miúda. O operári
 Ato de massa | Seu ato lotou: vieram os onze. O fotógrafo pede que todos se espalhem e que alguém troque de camisa.
 - Trocar de camisa :: nome+5 base+4 hon-1 :: {nome} aparece sete vezes na mesma foto
 - Assumir os onze :: hon+2 pop+7 nome+3 :: "Dá um time", diz {nome}, e aparece um goleiro
+
+@mil-expediente onde=fora,bas,man,nom tipo=fixa ic=relogio se=origem:comunicador,partido:PL,REPUBLICANOS,NOVO
+Um dia de trabalho | Para dar exemplo, você gravou um dia inteiro de trabalho. A vista escureceu às 9h40. O expediente começou às 9h.
+- Transmitir o soro ao vivo :: nome+10 base+4 sau-5 hon-1 :: {nome} recebe alta e lança curso de produtividade deitado
+- Voltar e bater o ponto :: 50% pop+9 nome+5 sau-7 :: {nome} chega às 18h e pede aplauso para quem faz isso todo dia // sau-12 nome+6 pop-3 :: {nome} desmaia de novo, agora perto do cafezinho
+- Defender mais folga :: pop+9 base-6 com-1 sau+3 :: {nome} descobre a folga, e a militância pede explicação

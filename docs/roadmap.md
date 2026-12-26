@@ -41,6 +41,10 @@ Também: credibilidade sem duplicação (P5), influência como dimensão própri
 
 Detalhamento da suplência (ordem, suplentes individualizados do Senado, sucessão definitiva; MVP tem suplência mínima, D55); sucessão e apadrinhamento; desenvolvimento detalhado das 6 dimensões e reputação por atividade; ambição dinâmica e oportunidades que cruzam mandatos; poder entre eleições completo; legado dinâmico; conformidade eleitoral ampliada (prestação de contas, limites de gasto); facções partidárias (P2); posições partidárias secundárias (secretário-geral, tesoureiro, coordenador de campanha, D37); modelo de comparecimento sensível à conjuntura; relação entre situação jurídica das candidaturas e votos anulados (D62); coalizão de governo completa (P13); hipótese H1 de palanque presidencial, se aprovada; membros individuais, disputa interna e sucessão do grupo político; parlamentares individuais. Ranking global fora do MVP.
 
+### 3.1 Ideias guardadas pelo autor
+
+- **Diretas Já:** depois do golpe do Marechal Gabriel Higa (decisão 74), em vez de a carreira acabar ali, o jogador poderia organizar a campanha pelas eleições diretas e derrubar o marechal. Não implementar sem pedido.
+
 ## 4. Dados da etapa 1B
 
 | Arquivo | Conteúdo |

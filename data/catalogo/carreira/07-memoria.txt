@@ -1,8 +1,8 @@
 # Consequências (só aparecem porque o jogador plantou). so = nunca sorteada.
 
 @doador-cobra onde=tod so ic=caixa
-{doador} quer o troco | O empréstimo sem data ganhou data. Ele prefere receber em contrato.
-- Pagar em contrato :: risco+12 hon-3 do+2 cx+4 :: Empresa de {doador} vence licitação com um concorrente
+{doador} quer o troco | O empréstimo sem data ganhou data. Ele prefere receber em favor.
+- Pagar em favor :: risco+12 hon-3 do+2 cx+4 :: {doador} ganha a reunião que a cidade inteira espera na fila
 - Pagar em dinheiro :: cx-14 hon+1 do-1 :: {nome} vende o que tem e quita {doador}
 - Dizer que não lembra :: do-4 opo+7 com+1 risco+3 :: {doador} troca de candidato e conta por quê
 
@@ -32,9 +32,9 @@ A candidata sem voto | Ela declarou à Justiça que nunca soube da própria camp
 - Culpar o contador :: risco+9 hon-1 part+2 :: Contador nega e apresenta mensagens de {nome}
 
 @promessa-secretaria onde=tod so ic=aperto
-Cadê a secretaria? | Os três partidos daquela pizza querem o prometido. Existe uma cadeira.
+Cadê o prometido? | Os três partidos daquela pizza querem a vaga. Você só consegue arranjar uma.
 - Cumprir com um :: base-3 part+3 :: Dois partidos descobrem que a promessa era a mesma
-- Inventar duas vagas :: base+7 pop-5 tec-1 cx-4 :: Nasce a Assessoria de Assuntos Especiais
+- Prometer de novo :: base+7 hon-2 opo+3 :: Três partidos recebem a mesma promessa, agora por escrito
 - Quebrar a promessa :: base-9 com+1 hon-1 opo+5 :: Três partidos mudam de calçada
 
 @novato-explode onde=tod so ic=foguete
@@ -110,7 +110,7 @@ A avenida mais cara | O auditor dividiu o preço pelos metros. Dava para ladrilh
 - Entregar a empreiteira :: hon+2 do-3 risco-9 cx-3 :: {nome} entrega e-mails da empreiteira
 - Defender os aditivos :: risco+9 pop-5 :: Sétimo aditivo ganha capítulo próprio no relatório
 
-@cpi-relatoria onde=tod so ic=documento
+@cpi-relatoria onde=les so ic=documento
 Relatório final | A CPI que você ajudou a abrir termina. Querem você na redação do relatório.
 - Pedir indiciamentos :: nome+7 hon+1 com+1 obra+1 opo+3 :: CPI pede indiciamento de nove
 - Relatório morno :: base+7 cx+5 hon-1 :: Relatório da CPI recomenda "atenção"

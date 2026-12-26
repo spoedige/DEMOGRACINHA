@@ -25,8 +25,8 @@ Turma antiga | Dois amigos de outros tempos querem financiar a sua agenda social
 - Dizer que mudou :: hon+2 cx-3 base-5 sau-3 :: {nome} diz não e troca as fechaduras
 
 @s-cobranca onde=tod so ic=mascara
-A turma quer troco | Quem pagou a sua agenda social apareceu sem marcar. Quer nomear o chefe da fiscalização.
-- Nomear o indicado :: risco+16 base+6 hon-2 cx+5 :: Fiscalização nunca foi tão compreensiva
+A turma quer troco | Quem pagou a sua agenda social apareceu sem marcar. Quer o seu apoio para chefiar a fiscalização.
+- Apadrinhar o indicado :: risco+16 base+6 hon-2 cx+5 :: Fiscalização nunca foi tão compreensiva
 - Devolver com juros :: cx-18 risco-4 sau-4 :: {nome} quita a dívida e dorme de luz acesa
 - Contar à polícia :: hon+3 pop+6 sau-9 base-6 :: {nome} depõe e ganha escolta e insônia
 
@@ -46,6 +46,6 @@ Contribuição voluntária | Seus onze assessores devolvem parte do salário tod
 - Acabar com o costume :: hon+2 cx-6 base-3 :: Assessores recebem o salário inteiro e desconfiam
 
 @s-extrato onde=tod so ic=lupa
-Bolo de pote | A maquininha do seu gabinete vendeu noventa mil em bolo de pote. O fiscal pediu a receita.
+Bolo de pote | A maquininha daquele gabinete vendeu noventa mil em bolo de pote. O fiscal pediu a receita.
 - Mostrar a receita :: 40% risco-8 nome+5 :: Bolo de {nome} convence e vira franquia // risco+20 pop-6 :: Fiscal prova o bolo e pede a quebra de sigilo
 - Culpar a confeiteira :: hon-2 risco+4 base-5 :: Confeiteira aparece com os comprovantes

@@ -135,7 +135,7 @@ A safra do seu pai | A cooperativa que formou você está quebrando. Eram 300 fa
 - Ajudar a salvar :: base+7 cx-6 pop+5 :: Cooperativa volta a moer café
 - Recomendar a venda :: cx+4 tec+1 pop-4 do+1 :: Multinacional compra a cooperativa
 
-@r-empresario onde=tod ic=predio se=origem:empresario
+@r-empresario onde=man,nom ic=predio se=origem:empresario
 Sua empresa no edital | Sua antiga empresa quer disputar um contrato público. O sócio é seu irmão.
 - Pedir que não dispute :: hon+2 fa-2 cx-3 :: Empresa da família fica fora do edital
 - Fingir que não soube :: cx+12 risco+10 hon-2 >operacao-policial@2:50 :: Empresa vence e o nome do sócio passa batido
