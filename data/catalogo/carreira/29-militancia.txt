@@ -7,7 +7,7 @@ Culto ao estepe | Sua militância cercou um pneu na rodovia, deu as mãos e cant
 - Explicar que é um pneu :: hon+1 base-9 pop+5 :: Militância acusa {nome} de defender a bicicleta
 * Em novembro de 2022, em Irati (PR), manifestantes cantaram o Hino Nacional em volta de um pneu.
 
-@mil-pneu-volta onde=tod so ic=carro
+@mil-pneu-volta onde=tod so ic=carro se=partido:PL,REPUBLICANOS,PP
 O pneu voltou | O pneu daquele hino virou pré-candidato. Tem santinho, jingle e aparece na frente do seu grupo.
 - Oferecer a vice ao pneu :: nome+9 base+5 hon-1 :: Pneu aceita e pede sigilo sobre a calibragem
 - Impugnar a candidatura :: tec+1 opo+3 :: Justiça nega registro: pneu não comprovou domicílio
@@ -35,7 +35,7 @@ Só uma colocação | Era para votar a cor do panfleto. Quatro horas depois, há
 - Pedir para votar logo :: pop+5 base-8 :: Plenária debate se votar logo é autoritário
 - Criar um grupo de trabalho :: base+7 tec+1 obra-1 >mil-palestra-volta@2:85 :: Grupo de trabalho nasce com três subgrupos e um racha
 
-@mil-palestra-volta onde=tod so ic=documento
+@mil-palestra-volta onde=tod so ic=documento se=partido:PSOL,UP
 O relatório do GT | Aquele grupo de trabalho concluiu a primeira fase: definiu "panfleto". São 214 páginas, com glossário.
 - Ler inteiro :: tec+2 sau-3 base+5 :: {nome} lê tudo e pede uma errata, que terá grupo próprio
 - Imprimir o panfleto azul :: pop+5 base-7 obra+1 :: Panfleto sai azul, e a nota de repúdio também

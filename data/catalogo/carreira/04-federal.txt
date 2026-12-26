@@ -43,7 +43,7 @@ Cota de passagens | Sobrou cota de passagem. A família queria ver o mar.
 - Usar a cota :: fa+2 risco+6 pop-1 hon-1 >passagem-vaza@1:55 :: Família de {nome} embarca em três cadeiras oficiais
 - Pagar do bolso :: fa+2 cx-4 hon+1 :: {nome} paga excesso de bagagem como todo mundo
 
-@d-brasilia-solidao onde=lfe,sen,nfe ic=casa
+@d-brasilia-solidao onde=lfe,sen,nfe ic=casa se=idade>28,idade<60
 Apartamento funcional | Terça a quinta em Brasília, sexta a segunda na base. {filho} já não pergunta quando você volta.
 - Levar a família :: fa+3 sau+4 base-5 nome-1 :: {nome} troca a base pela mesa de jantar
 - Seguir o ritmo :: base+5 nome+3 sau-6 fa-3 :: {nome} completa 200 voos no ano

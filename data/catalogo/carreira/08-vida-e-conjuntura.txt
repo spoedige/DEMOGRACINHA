@@ -30,7 +30,7 @@ Perfil de domingo | {jornalista} quer passar uma semana ao seu lado para escreve
 - Abrir a porta :: hon~52 pop+6 nome+7 im+2 :: Perfil mostra {nome} lavando louça // pop-6 nome+5 im+1 :: Perfil conta o que {nome} diz quando acha que não escutam
 - Combinar as perguntas :: nome+3 hon-1 im-1 :: Perfil de {nome} parece folheto
 
-@a-filho-problema onde=tod ic=familia
+@a-filho-problema onde=tod ic=familia se=idade>38
 {filho} foi parar na delegacia | Briga de bar, nada grave. O delegado reconheceu o sobrenome e espera sua ligação.
 - Ligar para o delegado :: fa+1 risco+5 hon-2 >delegado-amigo@2:55 :: Boletim de ocorrência some da delegacia
 - Ir buscar como todo mundo :: fa+2 hon+1 pop+2 sau-1 :: {nome} espera três horas no banco da delegacia
@@ -82,7 +82,7 @@ A cunhada precisa | Uma pessoa da família procura emprego. Um aliado pode contr
 - Dizer não na ceia :: fa-2 hon+2 :: Ceia da família de {nome} termina antes da sobremesa
 
 @a-discurso-escola onde=tod ic=escola
-Sua antiga escola | A escola onde você estudou pede uma palavra na formatura. O teto da quadra caiu em 2019.
+Sua antiga escola | A escola onde você estudou pede uma palavra na formatura. O teto da quadra caiu faz tempo.
 - Falar do teto :: pop+5 nome+2 com+1 obra+1 :: {nome} fala do teto e o teto é consertado
 - Falar de sonhos :: pop+3 base+1 :: Metade da turma grava, metade chora
 
@@ -97,7 +97,7 @@ Você contra você | Um vídeo mostra suas duas opiniões lado a lado. A ediçã
 - Explicar a mudança :: tec~50 pop+3 tec+1 :: {nome} explica por que mudou e convence // pop-6 opo+3 :: Explicação de {nome} ganha a própria edição
 - Dizer que é montagem :: pop-7 hon-2 risco+2 :: Emissora publica as duas íntegras
 
-@a-ameaca onde=tod ic=policia se=com>3
+@a-ameaca onde=tod ic=policia se=idade>28,idade<56,com>3
 Bilhete no para-brisa | Uma folha dobrada diz a que horas {filho} sai da escola.
 - Tornar público :: nome+6 com+1 pop+4 sau-4 :: {nome} mostra ameaça e anda com escolta
 - Recuar um pouco :: com-2 fa+2 sau-1 pop-2 :: {nome} cancela agenda sem explicar
@@ -114,14 +114,14 @@ Mala no porta-malas | {doador} deixou "uma ajuda para a campanha" no seu carro. 
 - Devolver :: hon+2 do-2 cx-1 :: {nome} devolve mala que oficialmente nunca existiu
 - Pedir que registre :: cx+5 hon+1 tec+1 do-1 :: {doador} doa um terço e com recibo
 
-@a-inelegivel-familia onde=tod ic=familia se=tem:condenado
+@a-inelegivel-familia onde=tod ic=familia se=inelegivel,idade>43,tem:condenado
 O sobrenome na urna | Você não pode disputar. O sobrenome pode. {filho} tem idade e nenhuma vontade.
 - Lançar {filho} :: fa-2 base+9 nome+4 hon-1 :: {filho} promete "continuar o que começou"
 - Lançar {aliado} :: al+3 base+5 :: {aliado} carrega sua foto e seu telefone
 - Deixar passar :: hon+1 fa+2 sau+4 :: {nome} fica em casa num domingo de eleição
 
 @r-professor onde=tod ic=escola se=origem:professor
-Turma de 2011 | Um ex-aluno seu hoje lidera um movimento por salário de professor. Ele cita você.
+O melhor da turma | Um ex-aluno seu hoje lidera um movimento por salário de professor. Ele cita você.
 - Marchar com ele :: pop+6 com+1 nome+4 base-2 :: {nome} volta à passeata, agora na frente
 - Abrir uma negociação :: tec+1 base+5 com-1 :: Ex-aluno e {nome} sentam na mesma mesa
 

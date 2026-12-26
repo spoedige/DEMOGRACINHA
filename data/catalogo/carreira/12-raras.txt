@@ -29,7 +29,7 @@ Móveis parafusados | A TV convidou você de volta. As cadeiras agora estão pre
 
 @r-voto-familia onde=lfe tipo=rara ic=microfone
 Dez segundos de fama | Votação histórica, TV ligada. Cada um tem dez segundos no microfone antes do voto.
-- Dedicar à família :: pop+6 fa+1 nome+7 :: {nome} vota por {filho}, pela tia e pelo cachorro
+- Dedicar à família :: pop+6 fa+1 nome+7 :: {nome} vota pela avó, pela tia e pelo cachorro
 - Falar do assunto :: tec+2 hon+1 nome+2 :: {nome} cita o processo e confunde o plenário
 - Só dizer o voto :: hon+1 base+4 :: Voto de {nome} dura um segundo e bate recorde
 * Em 17 de abril de 2016, a Câmara autorizou um impeachment por 367 a 137. A votação passou ao vivo na TV.

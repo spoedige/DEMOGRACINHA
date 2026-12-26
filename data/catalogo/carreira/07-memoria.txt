@@ -146,7 +146,7 @@ Fita cortada, porta fechada | Um paciente filmou os corredores vazios do hospita
 - Dizer que é boicote :: pop-8 opo+4 com+1 :: Vídeo do hospital vazio chega a dez milhões
 
 @metro-pronto onde=tod so ic=onibus
-Outro cortou a fita | O metrô que você começou inaugurou hoje. Quem governa não citou seu nome.
+Outro cortou a fita | O metrô que você começou inaugurou hoje. O discurso agradeceu a todo mundo, menos a você.
 - Andar de metrô sem avisar :: pop+11 nome+7 hon+1 com-1 :: Passageiros reconhecem {nome} no vagão
 - Reclamar o crédito :: nome+6 com+1 pop+3 opo+2 :: {nome} mostra a foto do primeiro buraco
 

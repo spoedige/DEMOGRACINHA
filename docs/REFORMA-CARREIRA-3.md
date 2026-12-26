@@ -170,3 +170,4 @@ Valores em (calibrar).
 ## Décimo oitavo pedido
 
 - Auditoria sem publicação: envio para a `main` só com ok do autor. Perda de mandato antes: 16% das carreiras ao acaso e 22% jogando com cuidado, 70% delas pela votação do cabo de guerra (simulação).
+- Segunda passada: leitura das 667 cartas, 800 carreiras simuladas com checagem de estados impossíveis e partidas gravadas por 16 versões anteriores levadas até o fim na atual. Regras em `docs/decisoes.md`, 67 a 69.

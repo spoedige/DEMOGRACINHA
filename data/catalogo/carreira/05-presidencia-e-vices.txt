@@ -1,7 +1,7 @@
 # Presidente (efe) e vices (vic)
 
 @z-ministerio onde=efe ic=aperto
-Trinta e oito cadeiras | Você venceu com 27 partidos e tem 38 ministérios. A Câmara tem 513 deputados.
+Trinta e oito cadeiras | São 27 partidos na antessala e 38 ministérios. A Câmara tem 513 deputados.
 - Governar com o centrão :: base+16 tec-1 risco+7 pop-3 :: Ministério nasce com maioria e sem apresentação
 - Ministério de notáveis :: tec+3 pop+6 base-10 obra+1 :: Ministros têm doutorado e nenhum voto
 - Aliados de primeira hora :: part+8 base+3 com+1 opo+4 :: Palácio vira reunião de velhos amigos

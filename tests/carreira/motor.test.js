@@ -265,7 +265,7 @@ test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", 
 });
 /* == Décimo quinto pedido == */
 test("operação às seis: uma vez, só com rastro, três decisões, e as caixas decidem o desfecho", () => {
-  const fim = {}; let n = 0; for (let i = 0; i < 300; i++) { let passos = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "op6") return; if (!t.x.f) { n++; assert.ok(M.sujo(S)); } assert.equal(t.x.f, passos++); assert.ok(t.x.n >= 0 && t.x.n <= 6); if (t.x.f === 2) { const r = M.agir(S, { i: 0 }, C), q = parseInt(r.res.selo, 10); fim[q <= 1 ? "limpo" : q <= 3 ? "inquerito" : "reu"] = 1; if (q <= 1) assert.ok(!r.S.marcas.investigado); if (q > 3) assert.ok(r.S.marcas.reu); } }); assert.ok(passos === 0 || passos === 3, passos); } assert.ok(n > 40, n); assert.equal(Object.keys(fim).length, 3);
+  const fim = {}; let n = 0; for (let i = 0; i < 500; i++) { let passos = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "op6") return; if (!t.x.f) { n++; assert.ok(M.sujo(S)); } assert.equal(t.x.f, passos++); assert.ok(t.x.n >= 0 && t.x.n <= 6); if (t.x.f === 2) { const r = M.agir(S, { i: 0 }, C), q = parseInt(r.res.selo, 10); fim[q <= 1 ? "limpo" : q <= 3 ? "inquerito" : "reu"] = 1; if (q <= 1) assert.ok(!r.S.marcas.investigado); if (q > 3) assert.ok(r.S.marcas.reu); } }); assert.ok(passos === 0 || passos === 3, passos); } assert.ok(n > 30, n) /* taxa medida: 11% em 1.200 carreiras, média de 55 em 500 */; assert.equal(Object.keys(fim).length, 3);
 });
 test("duas pesquisas: uma vez, a amostra boa acerta mais, a terceira revela, e gastar certo ajuda na urna", () => {
   let n = 0, boa = 0; const re = /2 mil|40 bairros|Acertou/; for (let i = 0; i < 300; i++) { let v = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "duas") return; v++; n++; assert.ok(!M.EL[S.camp.id].prop); if (re.test(t.x.l[t.x.v].a)) boa++; assert.equal(t.x.l.filter((l) => re.test(l.a)).length, 1);
@@ -297,4 +297,22 @@ test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espec
 });
 test("quem perde o mandato mantém a linha do cargo até o ano da queda, e isso é raro", () => {
   let n = 0, cai = 0; const T = 260; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && S.cargo.id !== "regime") { foi = 1; n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
+});
+/* == Auditoria antes da publicação == */
+test("condenado e preso: sem nomeação por dois ciclos, sem volta à cadeira antiga, e Justiça só depois da pena", () => {
+  let n = 0; for (let i = 0; i < 400; i++) { let ant = null; jogar(i, (S) => { const p = S.marcas.preso; if (p && ant && ant !== S.cargo.id && S.ano - p.ano < 4 && S.ineleg > S.ano) { n++; const q = C.postos.find((x) => x.id === S.cargo.id); assert.ok(q && q.c === "fora", "preso assumiu " + S.cargo.id); } ant = S.cargo.id; }, { faixa: "i24" }); }
+  assert.ok(n > 0); const S = jogar(1); S.ineleg = S.ano + 8; S.marcas.condenado = { ano: S.ano - 6 }; const P = (id) => C.postos.find((x) => x.id === id);
+  assert.ok(M.barrado(S, P("min-justica"))); assert.ok(!M.barrado(S, P("min-turismo"))); assert.ok(!M.barrado(S, P("podcast"))); S.marcas.condenado.ano = S.ano; assert.ok(M.barrado(S, P("min-turismo"))); S.ineleg = S.ano - 1; assert.ok(!M.barrado(S, P("min-justica")));
+});
+test("cartas de família, partido e pena só aparecem quando fazem sentido", () => {
+  const S = jogar(2), c = (id) => C.cartas.find((x) => x.id === id), v = (id, o) => M.vale(Object.assign(JSON.parse(JSON.stringify(S)), o), C, c(id).se);
+  assert.ok(!v("a-filho-problema", { nasc: S.ano - 20 })); assert.ok(v("a-filho-problema", { nasc: S.ano - 45 }));
+  assert.ok(!v("b-coligacao-inimigo", { partido: "PCO" })); assert.ok(v("b-coligacao-inimigo", { partido: "PT" }));
+  assert.ok(!v("mil-pneu-volta", { partido: "PT" })); assert.ok(v("mil-pneu-volta", { partido: "PL" }));
+  const m = Object.assign({}, S.marcas, { condenado: { ano: 2027 } }); assert.ok(!v("a-inelegivel-familia", { marcas: m, ineleg: S.ano - 2, nasc: S.ano - 60 })); assert.ok(v("a-inelegivel-familia", { marcas: m, ineleg: S.ano + 2, nasc: S.ano - 60 }));
+  for (const x of C.cartas) if (x.id !== "a-filho-problema") assert.ok(!/\b20[012]\d\b/.test(x.t + " " + x.d), x.id + " cita ano fixo");
+});
+test("trocar de partido larga o posto de direção do antigo; partida antiga sem jogadas guardadas segue", () => {
+  const S = M.agir(nova(3), { t: "partido", id: "PT" }, C).S; M.assumir(S, C, "diretorio-mun"); M.filiar(S, C, "PSB"); assert.equal(S.cargo.id, "profissao"); M.assumir(S, C, "assessor"); M.filiar(S, C, "PT"); assert.equal(S.cargo.id, "assessor"); M.assumir(S, C, "tesoureiro"); M.filiar(S, C, "PSB", 1); assert.equal(S.cargo.id, "tesoureiro");
+  const V = M.agir(nova(4), { t: "partido", id: "PT" }, C).S; delete V.jogs; assert.ok(M.agir(V, { i: 0 }, C).S.jogs);
 });

@@ -698,3 +698,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 64. **Cargo perdido fica na linha do tempo (pedido do autor):** a linha fecha no ano da queda, marcada "caiu", e abre outra. Vale também para vice que assume.
 65. **Cassação mais rara (pedido do autor):** votação do mandato só com 1 de 10 no plenário, e chance maior de ficar (calibrar).
 66. **Cabeçalho da carta:** a crise do momento só aparece em carta sobre ela. Nas demais, sai o lugar: na cidade, no estado, em Brasília.
+67. **Pena e cargo (auditoria):** condenado ou preso fica dois ciclos sem nomeação nem posto de partido; Justiça, Segurança, Defesa e PGR, só com a pena vencida (calibrar). Prisão derruba também o mandato de quem estava licenciado.
+68. **Posto de direção é do partido (auditoria):** quem troca de partido larga presidência, tesouraria, diretório, fundação ou secretaria-geral. No convite de partido, mantém posto equivalente (convite é sem perdas).
+69. **Cartas sem data fixa (auditoria):** título e texto não citam ano; o ano real fica só na linha de fato. Condições novas: `npartido` e `inelegivel`.

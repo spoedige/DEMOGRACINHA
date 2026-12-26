@@ -25,7 +25,7 @@ Pauta parada | {rival} comanda a obstrução e nada seu é votado há dois meses
 - Governar por decreto :: com+2 obra+1 opo+8 risco+3 :: Decreto de {nome} vai parar no tribunal
 
 @o-fakenews onde=man,nom,fora,bas tipo=opo ic=telefone
-Montagem no grupo da família | Um áudio falso com a sua voz chegou a {filho} antes de chegar a você.
+Montagem no grupo da família | Um áudio falso com a sua voz chegou à sua família antes de chegar a você.
 - Processar :: tec+1 cx-3 opo-2 :: Justiça manda apagar áudio que todo mundo já ouviu
 - Rir da montagem :: pop+4 nome+4 com-1 :: {nome} dubla o próprio áudio falso
 - Devolver na mesma moeda :: opo-5 hon-3 risco+5 com+1 :: Agora é {rival} quem desmente um áudio
@@ -64,7 +64,7 @@ Quebra de decoro | {rival} leva suas falas ao conselho de ética. Pede seu manda
 - Pedir desculpa aos colegas :: com-2 base+6 pop-1 opo-4 :: Conselho arquiva após retratação
 - Defender-se gritando :: base~48 nome+9 com+2 opo+2 :: Conselho absolve {nome} em sessão tumultuada // !perde nome+8 opo+4 :: {nome} tem o mandato cassado por falta de decoro
 
-@o-convite-coalizao onde=exe tipo=opo ic=aperto se=opo>45
+@o-convite-coalizao onde=exe tipo=opo ic=aperto se=npartido:PCO,opo>45
 Bandeira branca | {rival} propõe trégua: quer uma pasta e o fim da briga. Seu grupo odeia a ideia.
 - Aceitar :: opo-20 base+8 part-7 ri+3 com-2 +tregua >rival-lembra@2:50 :: {rival} entra no governo pela porta da frente
 - Recusar :: part+5 com+1 opo+3 :: Trégua dura o tempo de um cafezinho
@@ -86,7 +86,7 @@ Mudar de lado | O governo oferece obra na sua base se você deixar a oposição.
 - Tentar derrubar a matéria :: 40% risco-3 hon-2 im-2 :: Reportagem é adiada sem explicação // pop-9 risco+5 hon-2 im-3 +investigado :: Tentativa de censura vira a manchete
 
 @j-busca onde=tod tipo=jus ic=policia se=tem:investigado,sem:reu
-Seis da manhã | Batem na sua porta com um mandado. {filho} abre de pijama.
+Seis da manhã | Batem na sua porta com um mandado. Quem mora com você abre de pijama.
 - Entregar as senhas :: risco-6 hon+1 pop-4 +reu :: Busca na casa de {nome} dura quatro horas
 - Jogar o celular na piscina :: risco+12 hon-3 pop-9 nome+6 +reu :: Mergulhador da polícia encontra o celular
 - Discursar na calçada :: com+2 nome+7 pop-2 opo+4 +reu :: {nome} fala em perseguição de roupão

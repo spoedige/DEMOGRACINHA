@@ -72,7 +72,7 @@ Dia 30 sem dinheiro | A folha não fecha. Dá para atrasar fornecedor, servidor 
 - Atrasar fornecedores :: cx+4 do-2 base-4 :: Fornecedores cortam remédio e papel
 - Usar a previdência :: risco+11 pop+2 >previdencia-rombo@3:80 :: Folha sai em dia e ninguém pergunta como
 
-@p-secretariado onde=emu ic=aperto
+@p-secretariado onde=emu ic=aperto se=npartido:PCO
 Doze cadeiras | Doze secretarias, cinco partidos e trinta e um nomes "imprescindíveis".
 - Repartir com aliados :: base+12 tec-1 risco+4 pop-2 :: Secretariado tem mais partido que ideia
 - Chamar técnicos :: tec+2 obra+1 base-8 pop+3 :: Metade do secretariado nunca pediu voto

@@ -37,7 +37,7 @@ Um distrito quer virar cidade | O distrito cresce e quer se separar. A cidade-m�
 - Defender a união :: base+5 tec+1 pop-1 :: Distrito fica, com subprefeitura prometida
 
 @e-base-regional onde=les ic=onibus
-Quarenta prefeituras | Para se reeleger você precisa rodar o interior. Seu filho apresenta um trabalho na sexta.
+Quarenta prefeituras | Para se reeleger você precisa rodar o interior. O aniversário na sua casa também é na sexta.
 - Rodar o interior :: base+8 nome+5 sau-5 fa-2 :: {nome} visita 23 cidades em 19 dias
 - Voltar na sexta :: fa+2 sau+4 base-2 :: Prefeito espera {nome} e recebe uma ligação
 
@@ -91,7 +91,7 @@ Vender a companhia de água | A venda paga as contas do mandato. O sindicato lot
 - Vender :: base~52 cx+18 pop-5 tec+1 opo+5 >agua-privada@3:80 :: Companhia de água é vendida em leilão // base-8 pop-5 opo+6 :: Assembleia rejeita a venda por dois votos
 - Manter pública :: pop+4 cx-5 obra+1 >agua-publica@3:60 :: Estado mantém a companhia e a dívida dela
 
-@g-hospital-regional onde=ees ic=saude
+@g-hospital-regional onde=ees ic=saude se=ciclo2
 Inaugurar sem médico | O hospital regional está pronto. Não tem equipe. A eleição é em cinco meses.
 - Inaugurar assim mesmo :: pop+6 risco+5 hon-1 nome+3 >hospital-vazio@1:75 :: Fita é cortada em hospital sem paciente
 - Esperar a equipe :: tec+1 hon+1 obra+2 pop-2 :: Hospital abre em silêncio e com médico

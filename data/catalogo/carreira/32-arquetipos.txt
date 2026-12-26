@@ -85,7 +85,7 @@ Forças ocultas | Apareceu um bilhete na sua mesa, com a sua letra: "renuncie, c
 - Queimar o bilhete :: base+5 sau+3 com-1 :: Bilhete queima, e o alarme do palácio também acha estranho
 * Em 25 de agosto de 1961, um presidente renunciou. A carta falava em "forças terríveis". O Congresso aceitou no mesmo dia.
 
-@z-afi-mao onde=fora,bas tipo=fixa ic=familia
+@z-afi-mao onde=fora,bas tipo=fixa ic=familia se=sem:preso,sem:condenado
 Quem você formou ligou | {afilhado} soube da derrota. Agora tem mandato e sofá novo. Pergunta do que você precisa.
 - Aceitar um lugar :: !posto:chefe-gabinete base+8 cx+6 le+1 :: {nome} vai trabalhar para quem carregava a sua pasta
 - Pedir palanque na volta :: !urna:9 le-1 nome+5 :: {afilhado} sobe no palanque e apresenta {nome} como "a escola"

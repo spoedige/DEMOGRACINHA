@@ -199,7 +199,7 @@ Convenção de cadeiras | Na convenção, os dois grupos jogam cadeiras. Uma emi
 - Separar a briga :: nome+5 com-1 base+4 sau-2 :: {nome} leva uma cadeirada pela democracia
 - Escolher um lado :: base+5 com+1 part-3 :: Grupo de {nome} vence por seis cadeiras
 
-@b-coligacao-inimigo onde=bas ic=aperto
+@b-coligacao-inimigo onde=bas ic=aperto se=npartido:PCO
 O inimigo de ontem | A chapa vence se você se unir a {rival}. A militância queimou a foto em março.
 - Fechar a aliança :: part+7 ri+2 opo-9 base-6 com-1 :: Militância recebe a foto de {rival} de volta
 - Ir sem {rival} :: base+7 com+1 part-3 :: Partido vai à eleição com quem tem
@@ -209,7 +209,7 @@ Três inaugurações | A mesma ponte já foi inaugurada duas vezes. O chefe quer
 - Organizar a terceira :: base+6 nome+3 hon-1 :: Ponte é inaugurada de novo, agora do alto
 - Sugerir outra obra :: tec+1 obra+2 base+1 :: Governo descobre obra pronta sem inaugurar
 
-@x-disputa-chapa onde=vic ic=porta
+@x-disputa-chapa onde=vic ic=porta se=ciclo2
 Trocar o vice | A reeleição vem aí e o partido do titular quer a sua vaga para um empresário.
 - Lutar pela vaga :: base~52 base+5 part+5 :: {nome} segura a vaga de vice // base-6 part-4 :: Empresário estreia de vice sorrindo
 - Negociar outra saída :: cx+6 part+4 com-1 :: {nome} cede e guarda o recibo do favor
