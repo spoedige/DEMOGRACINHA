@@ -677,3 +677,10 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 43. A Defesa pode articular o Exército (marca `quartel`), e isso muda a minuta do golpe. O presidente escolhe o ministro.
 44. A página avisa quando sai versão nova, comparando o próprio carimbo com `public/versao.txt`, no mesmo domínio. Nada é enviado.
 45. Publicação só na Netlify. A ligação com a Cloudflare é desfeita pelo autor no painel. `wrangler.jsonc` continua no repositório, sem uso.
+46. **Encenações (14º pedido, aprovado pelo autor):** debate com seis imprevistos (no máximo um por debate, em metade deles) e três jogos, uma vez cada por carreira: truco com o rival, quem vazou e os cinco indecisos. Uma encenação por ciclo, no lugar de cartas. A carta rara da cadeira saiu do sorteio e virou imprevisto do debate.
+47. **Arquétipos:** quatro papéis (outsider, salvador da pátria, "fé, família e pátria" e vilão favorito), abertos por três respostas no mesmo tom nos doze primeiros anos de vida adulta. A chance soma profissão e partido (calibrar). O vilão é caminho de sucesso: rastro pesa menos e condenação não tira voto. Trair a torcida é estelionato eleitoral: perde o arquétipo e mais da metade dos seguidores.
+48. **Caso Miragem:** banqueiro e banco fictícios. Convite, favor, quebra e roleta (cadeia, pizza ou Flórida) em 6 a 10 anos; para ministro do Supremo, a festa e o favor vêm antes da toga e a quebra, na volta.
+49. **Coligação só em eleição majoritária** (EC 97/2017). A distância no espectro pesa pouco na prefeitura, mais no estado e muito no país (calibrar).
+50. **Convites de partido:** legenda pequena recebe de dois a quatro na carreira; legenda grande, ao menos um. Substitui o teto de dois.
+51. **A fita da inauguração** é só para prefeito, governador e presidente.
+52. **Piadas por estado:** só entram depois de aprovadas pelo autor.

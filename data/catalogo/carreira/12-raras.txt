@@ -14,7 +14,8 @@ Seis da manhã | A campainha toca. É a polícia. Há dinheiro vivo na sua gavet
 - Esconder na roupa :: 12% risco+4 cx+3 :: Polícia não acha nada e {nome} não se senta // pop-20 risco+24 nome+16 opo+10 +investigado :: Revista encontra o que {nome} escondeu, e onde
 * Em 2020, uma operação da Polícia Federal achou dinheiro na cueca de um senador.
 
-@r-cadeira onde=emu,ees,lfe,lmu,fora,bas tipo=rara ic=tv
+# Saiu do sorteio: a cadeira agora é imprevisto do debate. O id fica para partidas salvas.
+@r-cadeira onde=emu,ees,lfe,lmu,fora,bas tipo=rara so ic=tv
 Debate ao vivo | {rival} repete a provocação pela terceira vez. Ao seu lado, uma cadeira. Leve.
 - Usar a cadeira :: nome+22 pop-9 com+3 sau-3 base+4 >r-parafuso@1:100 :: {nome} encerra o debate com mobília
 - Respirar fundo :: com-1 pop+5 hon+1 :: {nome} bebe água por onze segundos e vence o bloco

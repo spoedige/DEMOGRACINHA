@@ -5,8 +5,8 @@ const fs = require("node:fs"), path = require("node:path");
 const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo", "carreira"), HTML = path.join(RAIZ, "public", "index.html");
 const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
 GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
-const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le".split(" ");
-const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa"];
+const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le rede".split(" ");
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe", "urna", "trai", "posto", "rompe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa"];
 const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
 
 function efeitos(txt, err) {
@@ -29,9 +29,9 @@ function condicoes(txt, err) {
   return (txt || "").split(",").filter(Boolean).reduce((a, t) => {
     let m;
     if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
-    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|uf|cargo):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
+    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|uf|cargo|arq):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
     else if (["ciclo2", "sujo", "antigo"].includes(t)) a.push([t]);
-    else if (a.length && ["pasta", "partido", "uf"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
+    else if (a.length && ["pasta", "partido", "uf", "arq"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
     else err("condição desconhecida: " + t);
     return a;
   }, []);
@@ -72,7 +72,7 @@ function compilar() {
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
-  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;

@@ -92,8 +92,8 @@ test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () =>
 });
 test("debate: três blocos com perguntas diferentes, só em disputa majoritária, e o adversário é o da apuração", () => {
   let n = 0; for (let i = 0; i < 120; i++) { let q = [], adv = null; jogar(i, (S) => {
-    const t = S.tela; if (t.t === "debate") { if (t.n === 1) q = []; q.push(t.id); adv = t.adv.n; assert.ok(["PREF", "GOV", "SEN", "PRES"].includes(S.camp.id)); assert.equal(t.pl.length, t.n - 1); }
-    if (t.t === "apuracao" && q.length) { n++; assert.equal(q.length, 3); assert.equal(new Set(q).size, 3); assert.equal(t.cands[1].n, adv); q = []; }
+    const t = S.tela; if (t.t === "debate" || (t.t === "cen" && t.k === "debx" && !(t.x === "cadeira" && S.camp.cad))) { if (t.n === 1) q = []; q.push(t.id || t.x); adv = S.camp.adv.n; assert.ok(["PREF", "GOV", "SEN", "PRES"].includes(S.camp.id)); assert.equal(t.pl.length, t.n - 1); }
+    if (t.t === "apuracao" && q.length) { n++; if (!(S.marcas.cadeirada && q.includes("cadeira"))) assert.equal(q.length, 3); assert.equal(new Set(q).size, q.length); assert.equal(t.cands[1].n, adv); q = []; }
   }); } assert.ok(n > 100, n);
 });
 test("vencer os três blocos aumenta a chance e perder os três diminui", () => {
@@ -116,7 +116,7 @@ test("idade de entrada troca fama por saúde", () => {
 });
 test("estudante se forma", () => { const S = nova(14, { origem: "estudante", faixa: "i18" }); assert.equal(M.nomeCargo(S, C, "profissao"), "Estudante"); assert.match(M.nomeCargo(S, C, "profissao", 27), /Recém-formad/); assert.match(M.nomeCargo(S, C, "profissao", 40), /Bachare/); });
 test("redes: uma postagem por ciclo, e a ação não muda a tela", () => {
-  let S = M.agir(nova(6), { t: "partido", id: C.partidos[0].id }, C).S; const t = JSON.stringify(S.tela), r = M.agir(S, { t: "postar", k: M.onda(S, C) }, C); assert.ok(r.res.t); assert.equal(JSON.stringify(r.S.tela), t); assert.equal(M.agir(r.S, { t: "postar", k: "meme" }, C).res, null);
+  let S = M.agir(nova(6), { t: "partido", id: C.partidos[0].id }, C).S; while (!M.podePostar(S)) S = M.agir(S, { i: 0 }, C).S; const t = JSON.stringify(S.tela), r = M.agir(S, { t: "postar", k: M.onda(S, C) }, C); assert.ok(r.res.t); assert.equal(JSON.stringify(r.S.tela), t); assert.equal(M.agir(r.S, { t: "postar", k: "meme" }, C).res, null);
 });
 test("cláusula: partido pequeno fica sem TV, e a federação soma", () => {
   const S = nova(1, { forca: { m: {}, e: {}, n: { PSOL: 0.02, REDE: 0.01, PCO: 0.01, PL: 0.96 } } }); assert.ok(M.semTV(S, C, "PCO")); assert.ok(!M.semTV(S, C, "PSOL")); assert.ok(!M.semTV(S, C, "REDE")); S.ano = 2031; assert.ok(!M.semTV(S, C, "PSOL"));
@@ -155,8 +155,8 @@ test("profissão respeita a idade: estudante até 35, e aos 65 só quem pede exp
   const t = (f) => ok(f).map((o) => o.id); assert.ok(t("i35").includes("estudante") && !t("i50").includes("estudante")); ["empresario", "atleta", "policial"].forEach((o) => assert.ok(t("i65").includes(o) && !t("i15").includes(o))); Object.keys(M.FAIXA).forEach((f) => assert.ok(t(f).length >= 5, f));
 });
 test("toda carta usa ícone que existe", () => { const tem = new Set([...html.matchAll(/\bIC\.(\w+) = /g)].map((m) => m[1])), ini = html.indexOf("var IC = {"); [...html.slice(ini, html.indexOf("};", ini)).matchAll(/(\w+): "M/g)].forEach((m) => tem.add(m[1])); assert.deepEqual([...new Set(C.cartas.filter((c) => !tem.has(c.ic)).map((c) => c.id + ":" + c.ic))], []); });
-test("momento absurdo: exatamente um por carreira, e os cinco aparecem", () => {
-  const q = {}; for (let i = 0; i < 120; i++) { let ks = new Set(), blocos = 0, dentro = 0; const S = jogar(i, (S) => { const a = S.tela.t === "abs"; if (a) { ks.add(S.tela.k); if (!dentro) blocos++; } dentro = a; }); assert.equal(blocos, 1, "carreira " + i); assert.equal(ks.size, 1); q[S.abs.k] = 1; } assert.equal(Object.keys(q).length, 5);
+test("momento absurdo: exatamente um por carreira, e os quatro aparecem; a fita é só do Executivo", () => {
+  const q = {}; for (let i = 0; i < 120; i++) { let ks = new Set(), blocos = 0, dentro = 0; const S = jogar(i, (S) => { if (S.tela.t === "abs" && S.tela.k === "tesoura") assert.ok(["emu", "ees", "efe"].includes(M.ctx(S, C)), S.cargo.id); const a = S.tela.t === "abs" && S.tela.k !== "tesoura"; if (a) { ks.add(S.tela.k); if (!dentro) blocos++; } dentro = a; }); assert.equal(blocos, 1, "carreira " + i); assert.equal(ks.size, 1); q[S.abs.k] = 1; } assert.equal(Object.keys(q).length, 4);
 });
 test("momento absurdo não repete o da carreira anterior", () => { for (let i = 0; i < 40; i++) { const a = jogar(i).abs.k, b = jogar(i + 500, null, { recentes: { ["a:" + a]: 1 } }).abs.k; assert.notEqual(a, b); } });
 test("frentes da oposição: plano e cabo de guerra se alternam e só pedem mandato quando há mandato", () => {
@@ -185,9 +185,9 @@ test("descoberta: uma por carreira, acerto social leva ao espaço e erro derruba
   assert.ok(bom > 300 && ruim > 5, bom + " " + ruim);
 });
 test("Supremo: sabatina, salto no tempo, volta com fama nacional e pode disputar", () => {
-  let foi = 0; for (let k = 0; k < 30; k++) { let S = posto(filia(uf("advogado", { semente: "s" + k }), "PSD"), "FED", 2037); S.ciclo = 5; S.tela = M.telaToga(S, C, "sabatina"); S = M.agir(S, { i: k % 3 }, C).S; if (S.tela.t !== "toga") { assert.ok(!S.marcas.togado); continue; }
+  let foi = 0; for (let k = 0; k < 30; k++) { let S = posto(filia(uf("advogado", { semente: "s" + k }), "PSD"), "FED", 2037); S.ciclo = 5; S.tela = M.telaToga(S, C, "sabatina"); S = M.agir(S, { i: k % 3 }, C).S; while (S.tela.t === "cen" || S.tela.t === "resultado") { if (S.tela.t === "resultado" && !S.togaP) break; S = M.agir(S, { i: 1 }, C).S; } if (S.tela.t !== "toga") { assert.ok(!S.marcas.togado); continue; }
     const j = k % S.tela.ops.length, o = S.tela.ops[j]; assert.ok(o.idd <= 75); S = M.agir(S, { i: j }, C).S; foi++; assert.equal(S.tela.k, "salto"); assert.equal(S.linha.filter((l) => l.cargo === "stf").length, o.n / 2); assert.equal(M.idade ? M.idade(S) : S.ano - S.nasc, o.idd); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.tela.ops[0].id, "min-justica"); assert.ok(M.podeDisputar(S, C, "PRES", 2030 + 4 * 20)); assert.ok(S.nm.n >= 70);
-    let g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 300); S = M.agir(S, { i: 0 }, C).S; } }
+    let g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 300); S = M.agir(S, { i: S.tela.ops ? Math.max(0, S.tela.ops.findIndex((o) => !o.off)) : 0 }, C).S; } }
   assert.ok(foi > 12, foi);
 });
 test("Supremo e PGR só para quem é do ramo e tem idade", () => {
@@ -211,8 +211,8 @@ test("plano do rival: no máximo três cenas, nenhuma repetida, e todas com resp
   Object.keys(M.PLANO).forEach((k) => assert.ok(C.cartas.some((c) => c.id === "op-" + k), k));
   for (let i = 0; i < 80; i++) { let ant = null, seq = []; jogar(i, (S) => { if (S.tela.t !== "frente" || S.tela.k !== "plano") return; const x = S.tela.pl + S.tela.c; vi[S.tela.pl] = 1; if (S.tela.c === 0) seq = []; assert.ok(!seq.includes(x), x); seq.push(x); }); } assert.equal(Object.keys(vi).length, 6);
 });
-test("convite de partido: no máximo dois por carreira, e a cláusula pergunta uma vez só, até na UP", () => {
-  for (let i = 0; i < 90; i++) { let n = 0, cl = 0, ant = null; const r = lances(i); let S = M.agir(nova(i), { t: "partido", id: ["UP", "PSB", "PCO"][i % 3] }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 600) { if (S.tela.t === "convP") { S.tela.clau ? cl++ : n++; S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; continue; } S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } assert.ok(n <= 2 && cl <= 1, n + " " + cl); }
+test("convite de partido: de dois a quatro por carreira em legenda pequena, e a cláusula pergunta uma vez só, até na UP", () => {
+  let tot = 0; for (let i = 0; i < 90; i++) { let n = 0, cl = 0, ant = null; const r = lances(i); let S = M.agir(nova(i), { t: "partido", id: ["UP", "PSB", "PCO"][i % 3] }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 600) { if (S.tela.t === "convP") { S.tela.clau ? cl++ : n++; S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; continue; } S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } assert.ok(n <= 4 && cl <= 1 && (i % 3 === 1 || n >= 1), n + " " + cl); tot += i % 3 === 1 ? 0 : n; } assert.ok(tot / 60 >= 2, tot / 60);
 });
 test("piada de militância aparece em quase toda carreira de PL e de UP", () => {
   for (const p of ["PL", "UP"]) { let com = 0, tot = 0; for (let i = 0; i < 60; i++) { let v = 0, ant = null; const r = lances(i); let S = M.agir(nova(i, { faixa: "i24" }), { t: "partido", id: p }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 600) { if (S.tela.t === "evento" && S.tela.id !== ant && /^mil-/.test(S.tela.id)) v++; ant = S.tela.id; S = M.agir(S, { i: S.tela.t === "convP" ? S.tela.ops.length - 1 : r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } if (v) com++; tot += v; } assert.ok(com >= 54 && tot >= 100, p + " " + com + " " + tot); }
@@ -220,3 +220,34 @@ test("piada de militância aparece em quase toda carreira de PL e de UP", () => 
 test("Defesa articula o quartel, e isso muda a minuta", () => {
   const S = posto(filia(uf("policial"), "PL"), "PRES", 2039); const g = (id) => C.cartas.find((c) => c.id === id); assert.ok(g("g-minuta").se.some((q) => q[0] === "sem") && g("g-minuta-quartel").se.some((q) => q[0] === "tem")); assert.ok(C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "pasta" && q[2] === "defesa" && q.length === 3)).length >= 6); assert.ok(S);
 });
+/* == Décimo quarto pedido == */
+const cenas = (n, ver, extra) => { for (let i = 0; i < n; i++) jogar(i, (S) => { if (S.tela.t === "cen") ver(S, S.tela, i); }, extra); };
+test("partido grande: ao menos um convite na vida", () => {
+  let com = 0, n = 0; for (let i = 0; i < 50; i++) { let v = 0; const r = lances(i), F = Object.assign({}, FORCA, { PL: 0.17 }); let S = M.agir(nova(i, { faixa: "i24", forca: { m: F, e: F, n: F } }), { t: "partido", id: "PL" }, C).S; while (S.tela.t !== "fim") { if (S.tela.t === "convP" && !S.tela.clau) { v++; S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; continue; } S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } if (S.linha.length >= 12) { n++; if (v) com++; } } assert.ok(com >= n * 0.9, com + " de " + n);
+});
+test("trilha: só nos doze primeiros anos adultos, três respostas iguais abrem o arquétipo, profissão e partido mudam a chance", () => {
+  let n = 0, nasce = 0; cenas(80, (S, t) => { if (t.k === "tri") { n++; assert.ok(S.ano - Math.max(S.linha[0].ano, S.nasc + 18) < 12); assert.equal(new Set(t.ops.map((o) => o.k)).size, 3); } if (t.k === "nasce") { nasce++; assert.ok(S.tri.p[t.ops[0].k] >= 3); } }); assert.ok(n > 150 && nasce > 15, n + " " + nasce);
+  const a = filia(nova(1, { origem: "religioso" }), "PL"), b = filia(nova(1, { origem: "estudante" }), "PSOL"); assert.ok(M.chanceArq(a, C, "fe") > M.chanceArq(b, C, "fe") + 30); const F2 = { UP: 0.002, PL: 0.2 }, f = { forca: { m: F2, e: F2, n: F2 }, origem: "motoboy" }; assert.ok(M.chanceArq(filia(nova(1, f), "UP"), C, "out") > M.chanceArq(filia(nova(1, f), "PL"), C, "out"));
+});
+test("vilão: rastro pesa menos e condenação não derruba na urna", () => {
+  const S = filia(nova(3), "PSD"), V = JSON.parse(JSON.stringify(S)); [S, V].forEach((x) => { x.marcas.condenado = { ano: 2030 }; x.st.pop = 60; }); V.arq = { k: "vil", ano: 2030 }; assert.ok(M.chance(V, C, "PREF") > M.chance(S, C, "PREF"));
+});
+test("caso Miragem: três capítulos e roleta de oito casas, em seis a dez anos, com os três finais", () => {
+  const fim = {}; cenas(400, (S, t) => { if (t.k === "caso" && S.caso.f === 1) assert.ok(["FED", "GOV", "PRES"].includes(S.cargo.id) || S.togaP, S.cargo.id); if (t.k !== "casofim") return; t.ops.forEach((o) => assert.equal(o.f.length, 8)); const r = M.agir(S, { i: 0 }, C); assert.equal(t.ops[0].f[r.res.casa], r.S.caso.r); fim[r.S.caso.r] = 1; if (r.S.caso.r === "preso") assert.ok(r.S.ineleg > S.ano); if (r.S.caso.r === "florida") assert.ok(r.S.fim); }, { faixa: "i35" }); assert.equal(Object.keys(fim).length, 3, Object.keys(fim).join());
+});
+test("coligação: distância pesa pouco na cidade e muito no país; só majoritária", () => {
+  const S = filia(nova(4), "PT"); S.camp = { id: "PREF" }; S.st.base = 90; Object.assign(S.nm, { m: 90, e: 90, n: 90 }); const q = (id) => M.chanceColig(S, C, id, "PSB") - M.chanceColig(S, C, id, "PL"); assert.ok(q("PREF") < q("GOV") && q("GOV") < q("PRES")); let n = 0; cenas(80, (S, t) => { if (t.k === "colig") { n++; assert.ok(!M.EL[S.camp.id].prop && !M.EL[S.camp.id].vice); t.ops.forEach((o) => assert.notEqual(o.id, S.partido)); } }); assert.ok(n > 60, n);
+});
+test("adversário inusitado sai só dos partidos combinados e chega à apuração", () => {
+  const v = {}; let ap = 0; for (let i = 0; i < 160; i++) { let adv = null; jogar(i, (S) => { if (S.tela.t === "cen" && S.tela.k === "inu") { assert.ok(M.NANICOS.includes(S.camp.adv.p)); adv = S.camp.adv.n; v[S.camp.inu] = 1; } if (S.tela.t === "apuracao" && adv) { assert.equal(S.tela.cands[1].n, adv); adv = null; ap++; } }); } assert.equal(Object.keys(v).length, 5); assert.ok(ap > 20, ap);
+});
+test("debate: seis imprevistos, no máximo um por debate e nunca o mesmo duas vezes seguidas", () => {
+  const v = {}; for (let i = 0; i < 160; i++) { let ant = null, camp = null, k0 = null; jogar(i, (S) => { if (S.tela.t !== "cen" || S.tela.k !== "debx") return; const k = S.tela.x, c = S.camp.id + S.ano; v[k] = 1; if (c === camp) assert.equal(k, k0); else { assert.notEqual(k, ant); ant = k; } camp = c; k0 = k; }); } assert.equal(Object.keys(v).length, 6);
+});
+test("jogos: cada um no máximo uma vez, a dupla de pistas aponta uma pessoa só, indeciso atendido não repete", () => {
+  const v = {}; for (let i = 0; i < 100; i++) { const q = {}; let ant = null; jogar(i, (S) => { const t = S.tela, k = t.t === "cen" && ["truco", "vaza", "cinco"].includes(t.k) ? t.k : null; if (k && k !== ant) { q[k] = (q[k] || 0) + 1; assert.equal(q[k], 1, k); v[k] = 1; } ant = k; if (k === "vaza" && t.x.v.length === 2) assert.equal(t.x.cod.filter((c) => t.x.v.every((p) => c[p] === t.x.cod[t.x.c][p])).length, 1); if (k === "cinco") t.ops.forEach((o, j) => { if (o.off) assert.equal(JSON.stringify(M.agir(S, { i: j }, C).S), JSON.stringify(S)); }); }); } assert.equal(Object.keys(v).length, 3);
+});
+test("herança maldita só no Executivo, com partido adversário antes, e no máximo uma por mandato", () => {
+  let n = 0; for (let i = 0; i < 120; i++) { let ant = null; jogar(i, (S) => { const id = S.tela.t === "evento" && /^h-(mun|est|fed)/.test(S.tela.id) ? S.tela.id : null; if (id && id !== ant) { n++; assert.ok(["emu", "ees", "efe"].includes(M.ctx(S, C))); assert.notEqual(S.heranca.p, S.partido); } ant = id; }); } assert.ok(n > 40, n);
+});
+test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 120; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.equal(Object.keys(v).length, 3); });

@@ -1,0 +1,144 @@
+# Arquétipos (trilha dos doze primeiros anos), estelionato eleitoral, herança do governo anterior, apadrinhamento e forças ocultas.
+# `tipo=fixa` entra por regra do motor (função fixas), nunca por sorteio.
+
+@h-mun-cofre onde=emu tipo=fixa ic=caixa
+Herança maldita | O {antes} deixou a prefeitura com um cofre aberto, uma conta de luz e um bilhete: "boa sorte".
+- Abrir as contas em praça :: pop+7 tec+1 opo+6 :: Contas do {antes} são lidas em praça, e a banda toca no fim
+- Culpar por quatro anos :: base+6 opo+3 com+1 pop-2 :: "Foi o {antes}", diz {nome} sobre a chuva
+- Pagar e ficar quieto :: cx-9 hon+1 opo-6 :: {nome} paga a luz, e ninguém percebe que faltava
+
+@h-mun-obra onde=emu tipo=fixa ic=obra
+A obra do outro | O {antes} deixou metade de um ginásio: tem arquibancada e placa, faltam teto e quadra.
+- Terminar com a placa deles :: cx-9 obra+2 hon+1 opo-4 :: Ginásio abre, e a placa do {antes} agradece a {nome}
+- Trocar só a placa :: nome+6 pop-4 opo+4 hon-1 :: Placa nova de {nome} é a única parte coberta
+- Derrubar e culpar o {antes} :: cx-4 com+1 pop+3 opo+6 :: {nome} derruba o ginásio e inaugura o terreno
+
+@h-est-folha onde=ees tipo=fixa ic=documento
+Herança maldita | O {antes} entregou o estado com a folha atrasada e aumento assinado na última sexta, às 23h58.
+- Cancelar o aumento :: cx+10 pop-8 opo+7 tec+1 :: Aumento durou dois minutos, e a festa já estava paga
+- Pagar em doze vezes :: cx-8 pop+4 base+3 :: Servidor recebe o salário em carnê, com figurinha
+- Fazer turnê da herança :: nome+7 opo+5 pop+2 com+1 :: {nome} leva a dívida do {antes} para trinta cidades
+
+@h-est-obra onde=ees tipo=fixa ic=obra
+Trem de um vagão | O {antes} inaugurou um trem sem trilho. A maquete andou. O vagão está no seu estacionamento.
+- Concluir a linha :: cx-12 obra+2 pop+5 :: Trem anda, e o maquinista chora mais que o governo
+- Transformar em lanchonete :: cx+4 pop+3 nome+5 tec-1 :: Vagão vira lanchonete e chega na hora pela primeira vez
+- Mandar para auditoria :: hon+2 opo+7 im+1 :: Auditoria descobre que a maquete custou mais que o trem
+
+@h-fed-rombo onde=efe tipo=fixa ic=grafico
+Herança maldita | O {antes} deixou um rombo, trinta e sete grupos de trabalho e a senha do sistema num papel que sumiu.
+- Rede nacional com gráfico :: pop+5 opo+8 im+1 nome+4 :: Gráfico de {nome} desce tanto que sai da tela
+- Cortar fundo no primeiro dia :: cx+14 pop-9 tec+1 :: Corte chega ao cafezinho, e Brasília finalmente protesta
+- Dizer que está tudo bem :: opo-6 base+5 hon-1 >h-rombo-volta@2:75 :: {nome} diz que está tudo bem, e o dólar pergunta para quem
+
+@h-rombo-volta onde=tod so ic=grafico
+O rombo voltou | O rombo que você disse não existir fez aniversário. {jornalista} levou bolo e uma calculadora.
+- Soprar a vela :: nome+5 pop+3 hon-1 :: {nome} sopra a vela e deseja receita extraordinária
+- Admitir no ar :: hon+2 pop-4 im+1 :: {nome} admite o rombo, e o bolo é dividido em doze parcelas
+
+@h-fed-gaveta onde=efe tipo=fixa ic=cadeado
+A última gaveta | Na mesa presidencial, o {antes} deixou uma gaveta trancada com etiqueta: "não abrir antes da reeleição".
+- Arrombar ao vivo :: nome+9 pop+4 opo+7 :: Na gaveta havia outra chave, e a oposição pede calma
+- Devolver lacrada :: opo-12 base+5 hon+1 :: {antes} recebe a gaveta e não dorme por uma semana
+- Trancar com outra dentro :: com-1 base+4 risco+3 :: Próximo governo terá duas gavetas e uma etiqueta nova
+
+@z-est-geral onde=exe tipo=fixa ic=mascara
+Depois da posse | Você prometeu uma coisa na praça. O mercado, o partido e a planilha querem a outra. Ninguém leu a letra miúda.
+- Fazer o contrário :: cx+14 part+10 base+6 pop-14 rede-18 hon-2 +estelionato >z-est-conta@2:85 :: {nome} cumpre à risca o programa do adversário
+- Cumprir e pagar caro :: cx-12 pop+8 hon+1 part-5 :: Promessa de {nome} sai, e a planilha pede demissão
+- Dizer que era metáfora :: 45% nome+5 pop+2 tec-1 :: País aceita a metáfora e pede a próxima // pop-9 rede-10 hon-1 :: Eleitor imprime a metáfora e leva ao comício
+
+@z-est-out onde=man tipo=fixa ic=aperto se=arq:out
+Mesa da velha política | Os mesmos de sempre oferecem caixa, cargos e um lugar à mesa. Você se elegeu prometendo virar essa mesa.
+- Sentar e pedir o cardápio :: !trai cx+18 base+14 part+12 pop-12 hon-2 >z-est-conta@2:85 :: {nome} vai virar a mesa e pede a sobremesa
+- Virar a mesa :: rede+12 nome+8 base-12 opo+6 :: {nome} vira a mesa, e a toalha pede asilo
+- Comer em pé :: base+5 cx+5 rede-6 com-1 :: {nome} diz que em pé não conta
+
+@z-est-sal onde=man tipo=fixa ic=estrela se=arq:sal
+O milagre atrasou | Você prometeu resolver em cem dias. Passaram quatrocentos. Há uma fila na porta, com marmita e senha.
+- Vender a fila ao rival :: !trai cx+16 base+10 opo-10 pop-14 hon-2 >z-est-conta@2:85 :: {nome} fecha acordo e pede que a fila aguarde sentada
+- Atender um por um :: pop+10 sau-8 rede+8 :: {nome} atende até a madrugada e resolve um chuveiro
+- Prometer mais cem dias :: 55% rede+6 pop+3 :: Fila bate palma e renova a senha // pop-9 rede-10 :: Fila faz as contas com {nome} dentro
+
+@z-est-fe onde=man tipo=fixa ic=familia se=arq:fe
+A torcida cobrou | Sua torcida quer o que você prometeu no palanque. O partido oferece caixa para você votar o contrário.
+- Votar o contrário :: !trai cx+18 part+14 pop-10 base-10 hon-2 >z-est-conta@2:85 :: Torcida de {nome} recolhe a bandeira e pede o lanche de volta
+- Ficar com a torcida :: base+10 rede+10 part-10 cx-4 :: Torcida de {nome} canta até o segurança decorar
+- Faltar à votação :: base-5 rede-5 com-1 part+3 :: {nome} falta por motivo de dentista, no domingo
+
+@z-est-vil onde=man tipo=fixa ic=mascara se=arq:vil
+Proposta indecente | Querem limpar a sua imagem: abraço em criança, choro na TV e um pedido de desculpas ao país.
+- Pedir desculpas chorando :: !trai pop+6 hon+2 base-14 :: Fãs de {nome} se sentem traídos pela honestidade
+- Cobrar ingresso do choro :: cx+12 nome+9 rede+10 opo+4 :: Choro de {nome} tem três sessões e pipoca
+- Processar quem sugeriu :: base+7 com+1 opo+3 :: {nome} vence o processo e emoldura a sugestão
+
+@z-est-conta onde=tod so ic=voto
+Conta da traição | O panfleto antigo voltou, plastificado. Quem acreditou em você montou uma barraca e colhe assinaturas.
+- Pedir perdão na barraca :: 45% pop+9 rede+8 hon+1 :: {nome} pede perdão, assina embaixo e leva um panfleto // pop-6 nome+4 :: Barraca aceita o perdão e continua contando
+- Chamar de ingratidão :: base+6 pop-8 rede-8 com+1 :: Panfleto de {nome} ganha segunda edição, comentada
+- Comprar a barraca :: cx-9 risco+7 hon-1 :: Barraca muda de dono e passa a vender milho
+
+@z-forcas onde=exe tipo=fixa ic=documento
+Forças ocultas | Apareceu um bilhete na sua mesa, com a sua letra: "renuncie, culpe as forças ocultas e espere o povo chamar".
+- Renunciar e esperar :: 22% pop+22 nome+15 opo-25 rede+15 +forcas :: Povo vai ao aeroporto e traz {nome} de volta nos ombros // !perde nome+10 pop-12 +forcas :: Plenário aceita a renúncia em onze minutos e passa ao item seguinte
+- Culpar as forças e ficar :: nome+8 rede+6 opo+5 tec-1 :: Forças ocultas negam envolvimento em nota sem assinatura
+- Queimar o bilhete :: base+5 sau+3 com-1 :: Bilhete queima, e o alarme do palácio também acha estranho
+* Em 25 de agosto de 1961, um presidente renunciou. A carta falava em "forças terríveis". O Congresso aceitou no mesmo dia.
+
+@z-afi-mao onde=fora,bas tipo=fixa ic=familia
+Quem você formou ligou | {afilhado} soube da derrota. Agora tem mandato e sofá novo. Pergunta do que você precisa.
+- Aceitar um lugar :: !posto:chefe-gabinete base+8 cx+6 le+1 :: {nome} vai trabalhar para quem carregava a sua pasta
+- Pedir palanque na volta :: !urna:9 le-1 nome+5 :: {afilhado} sobe no palanque e apresenta {nome} como "a escola"
+- Agradecer e recusar :: hon+1 le+2 pop+3 :: {nome} recusa o cargo e aceita o café
+
+@z-afi-palanque onde=tod tipo=fixa ic=megafone
+Pasta de volta | {afilhado} cresceu e deve um favor a você. Está na hora de cobrar, ou de deixar crescer mais.
+- Cobrar em voto :: !urna:8 le-1 :: {afilhado} pede voto para {nome} em onze bairros e erra o número em um
+- Cobrar em caixa :: cx+15 risco+4 le-2 :: {afilhado} faz um jantar para {nome}, e o prato custa um carro
+- Deixar crescer :: le+2 base+5 :: {afilhado} cita {nome} no discurso duas vezes, uma delas certa
+
+@z-afi-cafe onde=tod tipo=fixa ic=faca
+Café com o inimigo | Viram {afilhado} num café com {rival}. Teve sobremesa. A sua pasta estava na mesa.
+- Cobrar lealdade :: base~48 le+4 base+5 :: {afilhado} jura que era só a sobremesa // le-2 !urna:-5 :: {afilhado} jura lealdade e pede a senha do seu e-mail
+- Cortar antes :: !rompe hon+1 nome+3 :: {nome} rompe com {afilhado} e fica com a pasta
+- Fingir que não viu :: 50% com-1 le+1 :: Café não dá em nada, e {rival} pagou a conta // !urna:-7 opo+6 le-3 :: {afilhado} entrega a sua agenda a {rival}, com os telefones
+
+@a-out-gravata onde=tod ic=porta se=arq:out
+Sem gravata | Você prometeu nunca usar gravata. O convite é formal, a foto é histórica e o porteiro é inflexível.
+- Entrar sem gravata :: rede+7 pop+4 base-4 :: {nome} entra sem gravata e sai na capa com o porteiro
+- Usar de cinto :: nome+7 rede+4 :: Gravata na cintura de {nome} vira moda por um fim de semana
+
+@a-out-ficha onde=tod ic=lupa se=arq:out
+Vinte anos disso | {jornalista} fez as contas: você está na política há mais tempo do que muita gente que chama de velha política.
+- Dizer que é infiltração :: 55% rede+7 nome+4 :: {nome} está infiltrado há anos e segue sem relatório // rede-9 pop-4 :: Infiltração de {nome} tem direito a aposentadoria
+- Admitir e rir :: hon+1 im+1 pop+4 rede-3 :: {nome} assopra vinte velinhas de novidade
+
+@a-sal-estatua onde=tod ic=estrela se=arq:sal
+Estátua de sabão | Um devoto da sua causa esculpiu você em sabão, tamanho real. Quer pôr na praça. Há previsão de chuva.
+- Inaugurar assim mesmo :: rede+9 nome+7 hon-1 :: Chove, e a praça fica limpa pela primeira vez
+- Pedir que lavem a praça :: pop+6 hon+1 :: {nome} vira espuma por uma boa causa
+
+@a-sal-cura onde=tod ic=povo se=arq:sal
+Pede ao messias | Mandaram o cachorro doente, o carro batido e um boletim escolar. Todos querem que você resolva até sexta.
+- Resolver o boletim :: pop+5 sau-3 rede+5 :: {nome} explica fração e empata com a turma
+- Criar um formulário :: tec+1 pop-4 cx-2 :: Formulário de {nome} tem fila própria
+
+@a-fe-bandeira onde=tod ic=bandeira se=arq:fe
+A maior bandeira | Sua torcida costurou uma bandeira do tamanho de um quarteirão. Falta mastro, vento e autorização.
+- Estender no estádio :: base+7 rede+8 cx-3 :: Bandeira cobre o estádio, e o gol sai por baixo
+- Doar o pano :: pop+7 hon+1 rede-2 :: Bandeira de {nome} vira trezentos uniformes escolares
+
+@a-fe-almoco onde=tod ic=familia se=arq:fe
+Almoço de domingo | Sua torcida fala tanto em família que a sua reclamou: faz três domingos que você não aparece.
+- Ir para casa :: fa+2 sau+5 base-3 :: {nome} chega para o almoço e é apresentado ao genro
+- Levar a família ao ato :: base+6 rede+5 fa-2 :: Família de {nome} segura faixa e faz cara de fome
+
+@a-vil-fa onde=tod ic=mascara se=arq:vil
+Fã-clube do vilão | Tatuaram o seu rosto. Vendem caneca com a sua pior frase. O fã-clube pede uma frase ainda pior.
+- Entregar a frase :: rede+10 nome+7 opo+4 :: Frase nova de {nome} esgota em caneca, boné e babador
+- Cobrar direito de imagem :: cx+12 rede-3 :: Fã-clube paga {nome} com orgulho e atraso
+
+@a-vil-vaia onde=tod ic=trofeu se=arq:vil
+Vaia de campeão | O estádio inteiro vaiou você por onze minutos. Mediram: é recorde. Querem entregar um troféu.
+- Receber sorrindo :: nome+10 base+5 rede+6 :: {nome} dedica o troféu a quem vaiou mais alto
+- Vaiar de volta :: com+1 rede+8 opo+4 :: {nome} vaia 40 mil pessoas e vence nos pênaltis

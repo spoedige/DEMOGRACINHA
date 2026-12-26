@@ -186,3 +186,29 @@ test("página aberta há dias avisa que saiu versão nova, e só quando saiu", {
     }
   } finally { await nav.close(); }
 });
+
+test("encenações cabem a 360x640 e respondem ao toque", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); const base = await pg.evaluate(() => JSON.stringify(__jogo.estado())), ruins = [];
+    const casos = [...Array(12).keys()].map((i) => ["tri", i]).concat(["out", "sal", "fe", "vil"].map((k) => ["nasce", k]), [1, 2, 3, 4].map((f) => ["caso", f]), ["truco", "seis", "vaza", "vaza2", "cinco", "pesq"].map((k) => [k, 0]), ["PREF", "GOV", "PRES"].flatMap((c) => [[c, 0], [c, 1]]).map((x) => ["colig", x]), [0, 1, 2, 3, 4].map((i) => ["inu", i]), ["junina", "mudo", "resposta", "vazio", "apagao"].map((k) => ["debx", k]), [0, 1, 2].map((n) => ["cadeira", n]));
+    for (const [k, v] of casos) {
+      const r = await pg.evaluate(([b, k, v]) => {
+        const s = JSON.parse(b), C = __jogo.conteudo, nm = "Epaminondas Barbalho Pinto"; for (const q in s.elenco) if (q !== "filho") s.elenco[q] = nm; s.camp = { id: "GOV", b: 0, pl: [1], q: [], n: 1, usou: [], adv: { n: nm, p: "MDB" }, xq: 1 }; s.tri = null; s.arq = null; s.st.cx = 60; let t;
+        if (k === "tri") { s.semente = "z" + v; for (const f in s.rng || {}) s.rng[f] += v * 977; s.tri = { n: 3, p: { out: 1, sal: 1, fe: 1, vil: 0 }, q: [0, 1, 2, 3, 4, 5, 6].filter((x) => x !== v % 7) }; t = Motor.telaTri(s, C); }
+        if (k === "nasce") { s.tri = { n: 3, p: { out: 0, sal: 0, fe: 0, vil: 0 }, q: [] }; s.tri.p[v] = 3; t = Motor.telaTri(s, C); }
+        if (k === "caso") { s.caso = { n: nm, f: v, x: 3, q: 1 }; t = Motor.telaCaso(s, C); }
+        if (k === "truco" || k === "seis") { t = Motor.telaJogo(s, C, "truco"); if (k === "seis") t = Object.assign({}, t, { tit: "“Seis, ladrão!”", tx: nm + " bateu na mesa e subiu a aposta. O garçom sumiu. Você paga para ver?", ops: [{ k: "ve", r: "Pagar para ver", d: "Vale seis" }, { k: "corre", r: "Correr", d: "Perde três" }] }); }
+        if (k === "vaza" || k === "vaza2") { t = Motor.telaJogo(s, C, "vaza"); if (k === "vaza2") { s.tela = t; let x = Motor.agir(s, { i: 0 }, C).S; x = Motor.agir(x, { i: 0 }, C).S; t = x.tela; } }
+        if (k === "cinco") { t = Motor.telaJogo(s, C, "cinco"); t.ops[1].off = 1; } if (k === "pesq") t = Motor.telaPesq(s, C);
+        if (k === "colig") { s.camp.id = v[0]; if (v[1]) s.camp.colig = { v: ["PSOL"], ok: ["PSOL"], t: 1, m: "REPUBLICANOS topou. Quer a vice, a foto e o ar-condicionado. Seu eleitor está confuso." }; t = Motor.telaColig(s, C); }
+        if (k === "inu") { s.camp.inu = v; s.camp.adv = { n: Motor.INU[v].n, p: "MOBILIZA", inu: 1 }; t = Motor.telaInu(s, C); } if (k === "debx") { s.camp.x = v; t = Motor.telaDebx(s, C); } if (k === "cadeira") { s.camp.x = k; s.camp.cad = v; t = Motor.telaDebx(s, C); }
+        s.tela = t; __jogo.por(s); const p = document.getElementById("pn"), x = p.querySelector(".tx"), h = p.querySelector("h2"), r = [], fx = p.querySelector(".fx"); if (x.scrollHeight > x.clientHeight + 2) r.push("texto " + x.textContent); if (h.scrollWidth > h.clientWidth + 1) r.push("título " + h.textContent); if (fx.scrollWidth > fx.clientWidth + 1) r.push("faixa " + fx.textContent); const vi = p.querySelector(".vis.marcas"); if (vi && vi.scrollHeight > vi.clientHeight + 1) r.push("marcas " + vi.textContent); const l = p.querySelector(".ops"); if (l.offsetTop + l.offsetHeight > p.clientHeight - 8 || l.scrollHeight > l.clientHeight + 30) r.push("painel " + (l.offsetTop + l.offsetHeight) + " " + l.scrollHeight + "/" + l.clientHeight);
+        p.querySelectorAll(".op").forEach((o) => { const ro = o.querySelector(".ro"), sm = o.querySelector("small"); if (ro.offsetTop < 0 || (sm && (ro.offsetTop + ro.offsetHeight > sm.offsetTop + 1 || sm.offsetTop + sm.offsetHeight > o.offsetHeight))) r.push("sobrepõe " + o.textContent); if (o.scrollHeight > o.clientHeight + 1 || o.scrollWidth > o.clientWidth + 1) r.push("opção " + o.textContent); if (o.offsetHeight < 44) r.push("toque " + o.offsetHeight + " " + o.textContent); }); return r;
+      }, [base, k, v]);
+      if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "cen-" + k + "-" + String(v).replace(",", "") + ".png" }); if (r.length) ruins.push(k + " " + v + ": " + r.join("; "));
+      await pg.click("#pn .op:not([disabled])"); await pg.waitForTimeout(40);
+    }
+    assert.deepEqual(ruins, []); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});

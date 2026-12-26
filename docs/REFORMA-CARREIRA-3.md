@@ -143,3 +143,10 @@ Valores em (calibrar).
 - **Defesa:** quatro cartas do ministério, a escolha do ministro e a minuta com o quartel (38% de base, calibrar).
 - **Versão:** `node tools/carreira.js` grava o carimbo no HTML e em `public/versao.txt`. Rodar depois de qualquer mudança no HTML.
 - **Medição** (480 carreiras, início aos 18): governador 40% jogando bem e 36% ao acaso. Antes, 42% e 33%.
+
+## Décimo quarto pedido
+
+- Motor: seção `/* == ENCENAÇÕES == */` até `/* == ROLETA == */`. Toda tela nova é `S.tela = { t: "cen", k, tit, tx, ops, vis }`, pintada por `pintarCen`. `extra()` escolhe a encenação do ciclo; `jogarCen()` despacha.
+- Cartas em `32-arquetipos.txt`: herança do governo anterior, estelionato, forças ocultas, quem você formou e oito cartas de arquétipo. As de `tipo=fixa` entram por `fixas()`.
+- Comandos novos em carta: `!urna:N` (soma N na chance até o próximo ciclo), `!trai`, `!posto:id`, `!rompe`. Efeito novo: `rede` (seguidores). Condição nova: `se=arq:out,sal,fe,vil`.
+- Calibração (estimada, 160 carreiras por início, escolhendo a melhor chance): governador em 38% (início aos 18; antes 33%) e 39% (aos 24; antes 28%). Exigência de governador subiu de 85 para 86, de senador de 77 para 77,5 e de presidente de 76 para 77. A carreira ficou cerca de 10% mais longa (120 para 132 toques aos 18).

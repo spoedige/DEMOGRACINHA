@@ -30,3 +30,9 @@ Título | Situação em até 135 letras
 
 ## Conferir
 `node tools/carreira.js --verificar` e `node --test tests/carreira/*.test.js` (o teste de tela mede se toda carta cabe a 360x640).
+
+## Recursos do 14º pedido
+
+- `rede+N` ou `rede-N`: seguidores. `se=arq:out,sal,fe,vil`: carta só de quem tem o arquétipo (outsider, salvador, fé família e pátria, vilão).
+- `!urna:N`: soma N na próxima eleição. `!trai`, `!posto:id` e `!rompe` são reservados às cartas `z-` de `32-arquetipos.txt`.
+- `tipo=fixa` depende de regra no motor: carta nova com esse tipo nunca aparece sem ela. Não usar em lote.
