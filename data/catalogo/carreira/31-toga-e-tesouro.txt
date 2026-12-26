@@ -1,0 +1,96 @@
+# Cartas acionadas pelo motor (tipo=fixa): concurso do MPF, palácio do Rio, assembleia permanente e a sequência utópica.
+
+@x-mpf onde=fora,bas,leg tipo=fixa ic=balanca se=origem:advogado
+Edital do MPF | Abriu concurso para procurador da República. São quatro fases, e só quem é da carreira pode chegar a PGR um dia.
+- Virar noites e tentar :: tec~42 nome+5 sau-5 tec+2 +procurador :: {nome} passa em 14º e decora o próprio discurso de posse // sau-6 tec+1 :: {nome} cai na prova oral, na pergunta sobre horário
+- Vender o cursinho :: cx+9 hon-1 nome+2 :: Curso de {nome} aprova onze, nenhum deles {nome}
+
+@x-rio onde=ees tipo=fixa ic=algema se=uf:RJ
+O palácio e a chave | No Palácio Guanabara, o mordomo mostra quarto, gabinete e a mala pronta que todo governador do Rio herda.
+- Deixar a mala na porta :: nome+7 pop+4 risco+4 >x-rio-volta@1:85 :: {nome} pendura o terno ao lado do agasalho com numeração
+- Instalar um cofre aberto :: hon+2 pop+7 base-7 risco-8 :: Cofre de vidro atrai turista, e o doador para de visitar
+- Perguntar quem fez a mala :: com+1 opo+5 nome+5 :: Mordomo entrega uma lista com cinco nomes e dois sobrenomes
+* Todos os governadores eleitos no Rio em 30 anos foram presos ou tirados do cargo, segundo levantamento de maio de 2026.
+
+@x-rio-volta onde=tod so ic=algema
+Campainha às seis | Tocaram a campainha às seis da manhã. Quem governou o Rio sabe: ou é a polícia, ou é a polícia.
+- Abrir de terno :: hon~50 pop+7 nome+8 risco-8 :: Era o entregador. {nome} dá gorjeta e senta no chão // risco+12 pop-8 +investigado :: Agentes elogiam o terno e levam o computador
+- Fingir que não está :: risco+6 nome+5 hon-1 :: {nome} imita secretária eletrônica por onze minutos
+
+@g-assembleia onde=efe tipo=fixa ic=documento se=partido:PCO,PSTU
+Todo poder à assembleia | Seu partido chegou ao Planalto com a militância de uma van. A pauta tem um item: fechar o Congresso. Falta assinar.
+- Rasgar a pauta :: hon+3 base-10 nome+6 +democrata :: {nome} rasga a pauta, e o partido racha entre a van e o reboque
+- Pedir vista até 2090 :: com-1 risco+8 base+3 :: Assembleia aprova o adiamento por seis a cinco
+- Assinar :: base~20 !golpe hon-4 com+2 opo+15 +golpista :: Comitê toma a TV e transmite a própria reunião // !perde !preso !ineleg:30 hon-4 pop-25 base-20 risco+40 nome+15 +golpista +reu :: Revolução para no pedágio por falta de troco
+* Tentar depor o governo por violência ou grave ameaça é crime no Brasil: 4 a 12 anos de prisão (Código Penal, art. 359-M).
+
+@u-energia onde=tod tipo=fixa ic=estrela
+Luz de graça às terças | A riqueza bem usada deu resultado: sobra energia limpa e o Brasil abastece meio mundo. Ligam para agradecer a você.
+- Pedir mais ciência :: tec+2 obra+2 nome+8 pop+6 >u-foguete@1:100 :: Cientista brasileiro volta do exterior e estranha o salário em dia
+- Pedir mais escola :: pop+10 obra+2 hon+1 >u-foguete@1:100 :: Aluno do sertão conserta reator na feira de ciências
+
+@u-foguete onde=tod so ic=foguete
+Alcântara, dez, nove, oito | O foguete brasileiro está na base com sua assinatura no casco. Querem uma frase sua para a história.
+- Dizer algo solene :: nome+12 pop+8 >u-planeta@1:100 :: Foguete sobe. A frase de {nome} é cortada pelo comercial
+- Mandar pão de queijo :: pop+14 nome+12 >u-planeta@1:100 :: Primeiro pão de queijo em órbita murcha com dignidade
+
+@u-planeta onde=tod so ic=mundo
+O mundo pede a palavra | O Brasil lidera a energia do planeta. A cúpula mundial quer saber como. Falta alguém contar, e a cadeira é sua.
+- Contar a verdade :: hon+3 nome+15 pop+12 +utopia :: {nome} explica: "Desta vez, ninguém roubou". A tradução trava
+- Propor cooperação :: com-2 nome+15 pop+12 obra+3 +utopia +diplomata :: Países assinam a paz e disputam a receita do pão de queijo
+
+@t-supremo-memoria onde=fora,bas,man tipo=fixa ic=balanca se=tem:togado
+Data venia, vizinho | Você saiu do Supremo e o Supremo não saiu de você. No condomínio, pediram seu voto sobre a vaga de garagem.
+- Votar em 180 páginas :: nome+6 pop-4 tec+1 :: Voto de {nome} sobre a garagem é lido em duas sessões
+- Pedir vista :: pop+7 com-1 :: {nome} devolve o processo da garagem depois que o carro foi vendido
+
+@y-pgr-gaveta onde=est ic=cadeado se=pasta:pgr
+A gaveta do PGR | Há 300 representações na sua mesa. Uma delas tem o nome de quem indicou você.
+- Denunciar :: hon+3 nome+12 opo+5 part-15 base-6 :: PGR denuncia quem indicou, e o elevador privativo quebra
+- Arquivar :: hon-3 base+8 im-2 risco+6 :: Gaveta de {nome} ganha vista para o lago
+- Pedir mais diligências :: com-1 tec+1 pop-2 :: Diligência pede outra diligência e as duas pedem prazo
+
+@y-pgr-lista onde=est ic=documento se=pasta:pgr
+Recondução à vista | Seu mandato de dois anos acaba na sexta. O Planalto quer saber como anda o seu humor.
+- Manter o humor :: hon+2 pop+5 part-8 :: {nome} segue de cara fechada, e a lista de cotados cresce
+- Rir da piada :: base+7 hon-2 im-1 :: {nome} ri antes do fim da piada do presidente
+
+@y-pgr-delacao onde=est ic=microfone se=pasta:pgr
+Delação de primeira | Um empresário quer entregar 40 políticos em troca de cumprir pena na própria mansão. Tem planilha com apelidos.
+- Aceitar com prova :: tec~52 nome+11 hon+1 obra+2 opo+5 :: Planilha bate, e quarenta políticos descobrem o próprio apelido // nome+5 opo+6 :: Planilha era receita de bolo, com apelidos
+- Recusar :: pop-4 base+5 :: Empresário vende a história para uma série de TV
+
+@y-justica-jurista onde=nfe,nes,nmu ic=balanca se=pasta:justica
+Parecer de domingo | Pedem que você ache base legal para uma ideia que já foi anunciada, comemorada e virou caneca.
+- Dizer que não há :: hon+2 tec+1 base-6 :: {nome} derruba a ideia, e a caneca vira item raro
+- Achar um precedente :: risco+5 base+6 hon-1 :: Precedente é de 1827 e trata de mulas
+
+@y-justica-presidio onde=nfe,nes ic=algema se=pasta:justica
+Fuga pela porta | Dois presos fugiram do presídio mais seguro do país. Saíram pela porta, que estava em manutenção.
+- Trocar a direção :: com+1 obra+1 base-3 pop+3 :: Diretor sai pela mesma porta
+- Assumir a falha :: hon+1 pop+4 opo+4 nome+4 :: {nome} mostra a porta à imprensa, e ela não fecha
+
+@y-minas-poste onde=nfe ic=estrela se=pasta:energia
+Conta de luz | A conta de luz vai subir 20%. A culpa é da seca, da chuva ou do contrato, conforme quem explica.
+- Segurar o aumento :: pop+8 cx-9 tec-1 :: Conta não sobe. A dívida, sim, e em silêncio
+- Explicar e subir :: hon+1 tec+1 pop-8 :: {nome} explica a bandeira vermelha com um gráfico verde
+
+@y-minas-mina onde=nfe ic=lupa se=pasta:energia
+A mina do senador | Um pedido de mineração pula a fila de quatro mil. O dono é cunhado de um senador e tem pressa.
+- Devolver ao fim da fila :: hon+2 base-7 im+1 :: Cunhado do senador descobre o que é protocolo
+- Dar um jeito :: base+9 risco+12 hon-2 :: Mina abre em nove dias, recorde do ministério
+
+@op-cpi onde=tod so ic=lupa
+O relatório circula | Aquela CPI acabou, mas o relatório virou apostila. {rival} distribui de graça, com o seu nome grifado.
+- Responder página por página :: hon~50 pop+8 nome+5 opo-6 :: {nome} acha onze erros no relatório e um elogio // sau-4 opo+5 pop-3 :: Resposta de {nome} tem mais páginas que o relatório
+- Mudar de assunto :: hon-1 pop-4 base+3 :: {nome} fala do tempo, e o tempo fecha
+
+@op-base onde=tod so ic=base
+A cadeira vazia | {rival} montou chapa com quem era seu. Um ex-aliado ligou: quer voltar e trazer o celular do outro lado.
+- Aceitar de volta :: base+9 hon-1 opo-5 :: Ex-aliado volta e pede a mesma sala, agora com janela
+- Bater o telefone :: com+1 pop+5 base-4 hon+1 :: {nome} desliga, e {rival} atende
+
+@op-reduto onde=tod so ic=casa
+{rival} no seu portão | O escritório do rival na sua rua tem café, ar-condicionado e a foto da sua ex-chefe de campanha.
+- Abrir um maior em frente :: cx-9 base+7 pop+4 :: Rua ganha dois escritórios e perde a vaga de estacionamento
+- Ir lá tomar o café :: com~48 nome+9 opo-8 pop+4 :: {nome} toma o café, elogia e sai com três cabos eleitorais // nome+5 opo+5 :: {nome} é fotografado ao lado do cartaz de {rival}

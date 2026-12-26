@@ -182,3 +182,13 @@ O currículo voltou | A empresa que nunca respondeu seu currículo agora quer um
 Feirão de emprego | Duas mil pessoas na fila para cento e vinte vagas. Você já esteve nela e te reconheceram.
 - Ficar na fila até o fim :: pop+9 base+3 sau-4 :: {nome} passa nove horas na fila e sai com duas mil histórias
 - Cobrar mais vagas das empresas :: tec~50 base+6 nome+6 cx-2 :: Empresas abrem mais oitenta vagas depois da conversa // opo+3 nome+2 :: Empresas prometem retorno em até cinco dias úteis
+
+@p-atl-pelada onde=tod tipo=orig se=origem:atleta ic=trofeu
+Jogo de despedida | O time da cidade quer você em campo no domingo. São noventa minutos, e você treinou no buffet.
+- Jogar o tempo todo :: 45% pop+12 nome+8 sau-3 :: {nome} faz um gol e comemora deitado por necessidade // sau-9 pop+6 nome+5 :: {nome} sai de maca e acena para a arquibancada
+- Dar o pontapé inicial :: pop+5 nome+3 :: Pontapé de {nome} acerta o prefeito e ganha replay
+
+@p-atl-publi onde=tod tipo=orig se=origem:atleta ic=tv
+Contrato vencido | Seu rosto ainda aparece numa propaganda antiga de aposta. O dinheiro cai todo mês e o eleitor viu ontem.
+- Rasgar o contrato :: hon+2 pop+5 cx-9 :: {nome} devolve o cachê e o boneco de papelão
+- Deixar rodando :: cx+10 hon-1 opo+5 :: Adversário aposta contra {nome} no site de {nome}

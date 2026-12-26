@@ -1,0 +1,67 @@
+# Militância: piada com o comportamento da torcida de cada partido, a pedido do autor (decisão 32). Nunca com fé, pessoa real ou grupo social.
+
+@mil-pneu onde=fora,bas,man tipo=mil ic=carro se=partido:PL,REPUBLICANOS,PP
+Culto ao estepe | Sua militância cercou um pneu na rodovia, deu as mãos e cantou o hino. O pneu não se pronunciou.
+- Cantar junto :: base+9 nome+8 pop-6 im-1 >mil-pneu-volta@2:80 :: {nome} acerta a segunda parte do hino, e o pneu se emociona
+- Chamar o borracheiro :: tec+1 pop+4 base-6 :: Borracheiro leva o líder do movimento para calibrar
+- Explicar que é um pneu :: hon+1 base-9 pop+5 :: Militância acusa {nome} de defender a bicicleta
+* Em novembro de 2022, em Irati (PR), manifestantes cantaram o Hino Nacional em volta de um pneu.
+
+@mil-pneu-volta onde=tod so ic=carro
+O pneu voltou | O pneu daquele hino virou pré-candidato. Tem santinho, jingle e aparece na frente do seu grupo.
+- Oferecer a vice ao pneu :: nome+9 base+5 hon-1 :: Pneu aceita e pede sigilo sobre a calibragem
+- Impugnar a candidatura :: tec+1 opo+3 :: Justiça nega registro: pneu não comprovou domicílio
+
+@mil-bandeira onde=fora,bas,man tipo=mil ic=megafone se=partido:PL,REPUBLICANOS,PP
+Pátria de quem? | No ato pela soberania, sua militância abriu uma bandeira dos Estados Unidos e cantou o Hino Nacional para ela.
+- Bater continência :: base+8 nome+7 pop-8 hon-1 :: {nome} saúda cinquenta estrelas, nenhuma do Cruzeiro do Sul
+- Trocar a bandeira :: pop+6 base-5 :: Bandeira do Brasil chega de aplicativo, atrasada
+- Dizer que era Libéria :: com-1 tec-1 nome+8 :: Embaixada da Libéria agradece o carinho e pede o vídeo
+* No 7 de Setembro de 2025, manifestantes abriram uma bandeira gigante dos Estados Unidos na Avenida Paulista.
+
+@mil-fantasia onde=fora,bas,man tipo=mil ic=mascara se=partido:PL,REPUBLICANOS,PP
+Tio Sam de Sorocaba | Metade do seu comício veio de Tio Sam e a outra metade, de Estátua da Liberdade. Faz 39 graus.
+- Discursar em inglês :: 35% nome+12 base+7 :: {nome} fala inglês por três minutos, e ninguém confere // nome+11 pop-7 opo+4 :: {nome} promete ao povo mais "chicken" e menos "taxes"
+- Distribuir água :: pop+7 hon+1 cx-2 :: Três Estátuas da Liberdade desmaiam, e {nome} segura a tocha
+
+@mil-celular onde=fora,bas,man tipo=mil ic=telefone se=partido:PL,REPUBLICANOS,PP
+Sinal para o espaço | Um grupo seu piscou a lanterna do celular para o céu e pediu ajuda a um general. Ou a quem estiver acordado.
+- Piscar junto :: base+7 nome+8 pop-6 :: Avião de carga responde piscando e muda a rota
+- Pedir para dormirem :: pop+4 base-4 sau+1 :: {nome} encerra a vigília e o plano de dados
+
+@mil-palestra onde=fora,bas,man tipo=mil ic=livro se=partido:PSOL,UP
+Só uma colocação | Era para votar a cor do panfleto. Quatro horas depois, há 31 inscritos e a primeira fala ainda contextualiza.
+- Fazer uma colocação :: com+1 nome+5 base+6 sau-4 :: Colocação de {nome} dura 40 minutos e termina em pergunta
+- Pedir para votar logo :: pop+5 base-8 :: Plenária debate se votar logo é autoritário
+- Criar um grupo de trabalho :: base+7 tec+1 obra-1 >mil-palestra-volta@2:85 :: Grupo de trabalho nasce com três subgrupos e um racha
+
+@mil-palestra-volta onde=tod so ic=documento
+O relatório do GT | Aquele grupo de trabalho concluiu a primeira fase: definiu "panfleto". São 214 páginas, com glossário.
+- Ler inteiro :: tec+2 sau-3 base+5 :: {nome} lê tudo e pede uma errata, que terá grupo próprio
+- Imprimir o panfleto azul :: pop+5 base-7 obra+1 :: Panfleto sai azul, e a nota de repúdio também
+
+@mil-roda onde=fora,bas,man tipo=mil ic=megafone se=partido:PSOL,UP
+Roda sobre a roda | Você foi pedir voto na feira. Sua militância montou uma roda de conversa em volta do vendedor de tomate.
+- Comprar o tomate :: pop+8 cx-1 base-3 :: {nome} leva dois quilos e devolve a palavra ao feirante
+- Passar o microfone :: nome+5 base+6 pop-4 :: Feirante ouve sobre a cadeia do tomate e perde a freguesia
+
+@mil-assembleia onde=fora,bas,man tipo=mil ic=povo se=partido:PCO,PSTU,PCB
+Racha no elevador | A direção inteira coube no elevador. Entre o térreo e o quinto andar, houve um racha e duas notas.
+- Assinar as duas notas :: com-1 base+4 hon-1 :: {nome} apoia as duas alas, que somam sete pessoas
+- Fundar a terceira via :: com+2 nome+7 base-5 :: Nova corrente de {nome} faz congresso na escada
+- Apertar o térreo :: base+5 sau+1 :: Reunificação dura até a porta abrir
+
+@mil-ata onde=fora,bas,man tipo=mil ic=documento se=partido:PT,PCDOB
+Análise de conjuntura | Acabou o café e a reunião não. Falta a análise de conjuntura da análise de conjuntura.
+- Pedir a palavra :: base+7 nome+3 sau-3 :: {nome} cita 1989 três vezes e ganha a mesa
+- Buscar mais café :: pop+4 base+4 cx-2 :: Café de {nome} é aprovado por aclamação, com ressalvas
+
+@mil-muro onde=fora,bas,man tipo=mil ic=porta se=partido:PSD,MDB,UNIAO
+Firme no talvez | Seu partido marcou ato a favor e ato contra, no mesmo horário. Os dois pedem a sua presença.
+- Ir aos dois :: base+9 hon-1 pop-3 :: {nome} aplaude, vaia e chega a tempo do almoço
+- Escolher um lado :: com+1 pop+7 base-7 hon+1 :: Partido abre sindicância: {nome} teve opinião
+
+@mil-planilha onde=fora,bas,man tipo=mil ic=grafico se=partido:NOVO
+Processo seletivo | Para segurar a sua faixa, a militância abriu seleção em cinco etapas. Passaram dois. Um pediu home office.
+- Contratar os dois :: tec+1 cx-3 base+4 :: Faixa de {nome} é segurada com indicador de desempenho
+- Segurar a faixa :: pop+6 sau-2 :: {nome} segura a própria faixa e cumpre a meta

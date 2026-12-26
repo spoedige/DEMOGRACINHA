@@ -31,3 +31,16 @@ Regra: a carta é fictícia e não cita pessoa nem partido. A linha "Aconteceu" 
 | r-zero-voto | mais de 400 suplentes sem voto, 2024 | https://www.congressoemfoco.com.br/noticia/6161/brasil-tera-mais-de-400-suplentes-de-vereador-com-zero-voto-entenda-por-que |
 
 r-dentadura, r-papagaio e r-numero-errado são invenção e não trazem a linha "Aconteceu".
+
+## Militância, Rio, Supremo e PGR
+
+| Carta ou regra | Fato | Fonte |
+|---|---|---|
+| mil-pneu | hino cantado em volta de um pneu, Irati (PR), nov/2022 | https://istoe.com.br/relembre-as-maiores-maluquices-feitas-por-bolsonaristas-em-atos-golpistas-de-2022/ |
+| mil-bandeira | bandeira gigante dos EUA na Paulista, 07/09/2025 | https://www.cnnbrasil.com.br/politica/bolsonaristas-estendem-bandeira-dos-eua-em-ato-pro-anistia/ |
+| x-rio | governadores eleitos no Rio em 30 anos presos ou tirados do cargo | https://www.otempo.com.br/politica/judiciario/2026/5/26/todos-os-governadores-do-rj-eleitos-nos-ultimos-30-anos-foram-presos-ou-tirados-do-cargo |
+| Supremo, idade | mais de 35 e menos de 70 anos (EC 122/2022) | https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc122.htm |
+| Supremo, saída | compulsória aos 75 | https://noticias.stf.jus.br/?p=58212 |
+| PGR | integrante da carreira, mais de 35 anos, aprovação do Senado, dois anos | https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/me-explica-mpf-como-o-procurador-geral-da-republica-e-escolhido-para-o-cargo |
+
+A confirmar: aplicação das regras de tempo de contribuição da EC 103/2019 a ministro do Supremo. As demais cartas `mil` são invenção. mil-pneu e mil-bandeira trazem o fato sem citar pessoa.

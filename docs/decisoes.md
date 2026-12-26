@@ -663,3 +663,11 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 29. Oposição tem duas frentes que se alternam na carreira: o plano do rival e o cabo de guerra no plenário. O duelo foi descartado.
 30. Toda carreira tem um momento absurdo garantido, entre cinco, sem repetir o da carreira anterior.
 31. Folclore eleitoral entra como carta rara, com fonte e sem nome de pessoa ou partido. Fato controverso é descrito como controverso.
+32. O autor autorizou sátira de partido (revê a D93 nesse ponto). Fica em cartas `tipo=mil`, com `se=partido:`, sobre o comportamento da militância. Sem pessoa real, sem piada com fé, e fato só com fonte.
+33. Prefeito no meio do mandato só renuncia para disputar governo ou Presidência. Revê a oferta de deputado estadual nesse caso; ela continua para quem já saiu da prefeitura.
+34. Advogado pode chegar ao Supremo (sabatina, salto no tempo e volta à política) e, por concurso do MPF, à PGR. Ninguém vira PGR sem ser da carreira.
+35. Descoberta de recurso natural é evento único por carreira, na Presidência ou em Minas e Energia. O fundo social, se der certo, abre a história do espaço e o legado "Cratera na Lua".
+36. PCO e PSTU na Presidência abrem a assembleia do golpe. O jogador ainda pode recusar.
+37. Administrador saiu do cadastro e deu lugar a Ex-atleta. O id antigo continua legível em `antigas`, para partidas salvas.
+38. Negociação no plenário usa o que o cargo tem na mão: Legislativo cede relatoria e troca votos; Executivo reparte cargos e libera emendas.
+39. Quem governou o Brasil leva a faixa presidencial no cartão final.

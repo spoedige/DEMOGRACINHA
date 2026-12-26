@@ -150,3 +150,28 @@ test("compartilhar antes de a imagem ficar pronta não perde o toque", { skip: !
     const [d] = await Promise.all([pg.waitForEvent("download", { timeout: 15000 }), pg.click("[data-a=compartilhar]")]); assert.equal(d.suggestedFilename(), "demogracinha.png");
   } finally { await nav.close(); }
 });
+
+test("descoberta, Supremo, cassação por cargo e faixa presidencial cabem a 360x640", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  const foto = async (n) => { if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + n + ".png" }); };
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    const base = await pg.evaluate(() => JSON.stringify(__jogo.estado())), ruins = [];
+    const por = async (id, tela, cargo, x) => {
+      await pg.evaluate(([b, t, c, x]) => { const s = Object.assign(JSON.parse(b), x || {}); s.tela = t; if (c) { s.cargo = { id: c, ini: s.ano, fim: s.ano + 3, man: 1 }; s.linha[s.linha.length - 1].cargo = c; } __jogo.por(s); }, [base, tela, cargo, x]);
+      await pg.evaluate(() => document.getAnimations().forEach((a) => a.finish())); await foto(id); ruins.push(...await pg.evaluate((id) => { const r = [], p = document.getElementById("pn"); if (!p) return r; const q = p.getBoundingClientRect(); [".tx", "h2", ".anos"].forEach((k) => { const e = p.querySelector(k); if (e && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1)) r.push(id + " " + k); }); p.querySelectorAll(".op").forEach((e, i) => { const b = e.getBoundingClientRect(); if (e.scrollHeight > e.clientHeight + 2 || b.bottom > q.bottom - 6 || b.height < 43.5) r.push(id + " opção " + i + " " + Math.round(b.height)); const f = [...e.children].map((k) => k.getBoundingClientRect()).filter((k) => k.height); f.forEach((k, j) => { if (k.top < b.top - 1 || k.left < b.left - 1 || (j && k.top < f[j - 1].bottom - 2)) r.push(id + " sobreposto " + i); }); e.querySelectorAll(".ro, .ds").forEach((k) => { if (k.scrollHeight > k.clientHeight + 2) r.push(id + " corta " + i + " " + k.textContent); }); }); return r; }, id));
+    };
+    const cinco = ["eua", "china", "privado", "social", "desvio"].map((k, i) => ({ k, p: 20 + i * 12, r: ["Chamar os Estados Unidos", "Chamar a China", "Leiloar para empresas", "Criar um fundo para o povo", "Desviar uma parte"][i] }));
+    for (const k of ["terras", "presal", "margem", "hidro"]) await por("tes-" + k, { t: "tes", k, ops: cinco }, "PRES");
+    await por("toga-1", { t: "toga", k: "sabatina", ops: [{ r: "Citar a lei", p: 60 }, { r: "Elogiar 81 senadores", p: 70 }, { r: "Dizer o que pensa", p: 40 }] }, "FED");
+    await por("toga-2", { t: "toga", k: "tempo", ops: [["Renunciar cedo", 4], ["Aposentar no prazo", 22], ["Ficar até o limite", 32]].map(([r, n]) => ({ r, n, ate: 2041 + n, idd: 43 + n })) }, "FED");
+    await por("toga-3", { t: "toga", k: "salto", de: 2041, ate: 2073, idd: 75, man: [[2043, "Epaminondas Trindade e colega se chamam de Vossa Excelência durante uma briga feia"], [2047, "Boneco inflável de Epaminondas Trindade fura na Esplanada, e os dois lados comemoram"], [2055, "Taxista de Brasília passa a citar voto de Epaminondas Trindade sem errar o artigo"]], ops: [{ r: "Pendurar a toga" }] }, "FED");
+    await por("toga-4", { t: "recomeco", motivo: "toga", ops: ["min-justica", "memorias", "movimento"].map((id) => ({ k: "posto", id, ic: "livro" })) }, "profissao");
+    for (const c of ["SEN", "GOV"]) { const L = c === "SEN"; await por("cassa-" + c, { t: "frente", k: "cassa", n: 2, ops: [{ k: "voto", r: "Enfrentar a votação", d: "51% de ficar no cargo", p: 51 }, { k: "compra", r: L ? "Trocar votos no corredor" : "Liberar emendas", d: "69%, e deixa rastro", p: 69 }, { k: "sai", r: "Renunciar antes", d: "Perde só o cargo" }] }, c); }
+    await por("destino-opo", { t: "destino", mun: 0, ano: 2030, vence: 0, opx: 22, ineleg: 0, ops: [{ k: "disputar", id: "GOV", p: 12, custo: "renuncia", ic: "predio" }, { k: "posto", id: "stf", ic: "balanca" }, { k: "ficar", id: "obras", ic: "relogio" }] }, "PREF");
+    const linha = await pg.evaluate((b) => JSON.parse(b).linha, base), L = (cargo, ano, o) => Object.assign({}, linha[0], { cargo, ano, idade: ano - 1992, fechada: 1, feitos: 2, cac: 60, ev: [], res: 1, votos: 90000 }, o);
+    await por("fim-pres", { t: "fim", motivo: "aposentadoria", grau: "Cratera na Lua", pts: 160, sonho: 0, titulos: ["utopia", "presidente", "kombi"], topo: "PRES", fama: "iniciante", votos: 9e7, cac: 96 }, "PRES", { linha: [L("VER", 2027), L("GOV", 2031), L("PRES", 2035), L("PRES", 2037)] });
+    const [arq] = await Promise.all([pg.waitForEvent("download"), pg.click("[data-a=compartilhar]")]); if (process.env.CAPTURA) await arq.saveAs(process.env.CAPTURA + "cartao-pres.png");
+    assert.deepEqual(ruins, []); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});

@@ -5,7 +5,7 @@ Guia para quem trabalha neste repositório. Leia antes de qualquer alteração.
 ## Regras invioláveis
 
 1. **Nunca usar travessão** (" — ", "—" ou "–" como pontuação) em texto do jogo, da documentação, de commits ou de comentários. Use vírgula, dois-pontos, parênteses ou ponto. Hífen em palavras compostas e em intervalos "AAAA - AAAA" do resumo é permitido.
-2. Texto em português do Brasil, UTF-8, acentuação correta. Ironia leve nas micro-crônicas e nos comentários do mundo; ofertas, dilemas e tentações com texto sóbrio. Sem sátira de partido, sem pessoa ou político real, sem humor às custas de grupos (D93).
+2. Texto em português do Brasil, UTF-8, acentuação correta. Ironia leve nas micro-crônicas e nos comentários do mundo; ofertas, dilemas e tentações com texto sóbrio. Sem pessoa ou político real, sem humor às custas de grupos (D93). Sátira de partido só nas cartas `tipo=mil`, sobre o comportamento da militância, a pedido do autor (decisão 32); nunca sobre fé.
 3. Partidos, federações, municípios e instituições públicas reais (ministérios, secretarias, autarquias e estatais, como Embratur e BNDES). Pessoas, agentes, ocupantes de cargos e eventos fictícios. Nenhum nome ou rosto de pessoa real no jogo.
 4. Nunca inventar número oficial. Marcar "(a confirmar)" o que não foi verificado em fonte oficial e "(calibrar)" todo parâmetro de balanceamento.
 5. Não copiar código, texto ou imagem do Copero. copero-99-ovr não é referência.

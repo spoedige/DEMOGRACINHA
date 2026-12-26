@@ -123,3 +123,14 @@ Valores em (calibrar).
 - **Peso na urna:** a oposição desconta a partir de 15 (era 30), com fator 0,16 (era 0,11). A exigência de Senado, governo e Presidência caiu 1, 3 e 3 pontos para compensar.
 - **Momento absurdo** (`== ABSURDO ==`, estado em `S.abs`): um por carreira, sorteado entre pastel, teleprompter, jingle, jegue e tesoura. O perfil guarda `a:<nome>` para não repetir o da carreira anterior. A frase do teleprompter e a rima do jingle vão para o cartão final; o jingle volta dois e cinco ciclos depois.
 - **Medição** (simulação, 160 carreiras, início aos 18): chega a governador 44% antes, 44% agora respondendo bem à oposição, 33% respondendo ao acaso. Custo médio da oposição: 3,4 pontos de chance (era 0,4).
+
+## Décimo segundo pedido: tesouro, toga e militância
+
+Valores em (calibrar).
+
+- **Condições novas nas cartas:** `partido:`, `uf:` e `cargo:`. Tipos novos: `mil` (militância) e `fixa` (acionada por `fixas()` no motor, com hora marcada).
+- **Descoberta** (`== TESOURO ==`, `S.tes`): quatro recursos, cinco saídas, chance à vista. O texto dá uma pista que aumenta uma das chances. Acerto: poder e desconto na urna por dois ciclos. Erro: recessão e cabo de guerra começando em três. Desvio flagrado: perda do cargo, prisão e oito anos inelegível.
+- **Supremo** (`== TOGA ==`): advogado com mais de 35 e menos de 70, cacife 50 ou mais. Saída por renúncia, aposentadoria voluntária (65 ou 62 anos, simplificada) ou compulsória aos 75. Quem volta pode disputar até os 82. Na simulação com 400 advogados, 29% passam pelo Supremo e 12% pela PGR.
+- **Postos novos:** Meio Ambiente (município, estado e ministério), Minas e Energia, AGU, Justiça estadual, procuradoria do município, PGR e sete ocupações fora do cargo. Cada ocupação é oferecida uma vez por carreira.
+- **Oposição:** pausa entre frentes caiu para um ciclo com mandato e três sem. Plano completo planta uma carta de consequência (`op-cpi`, `op-base`, `op-reduto`). A tela de eleição mostra quantos pontos a oposição tira.
+- **Medição** (160 carreiras, início aos 18): chega a governador 44% respondendo bem à oposição e 33% ao acaso, igual à rodada anterior.

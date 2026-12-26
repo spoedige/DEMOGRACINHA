@@ -26,7 +26,7 @@ Título | Situação em até 135 letras
 - A manchete conta a consequência que ninguém pediu, com uma virada. Sem moral da história.
 - Uma em cada três cartas deve plantar semente. A consequência volta ciclos depois e cita a escolha.
 - Cada baralho precisa de saída honesta, desonesta, conciliadora, brigona, populista e técnica. Nenhuma é a certa.
-- Sem pessoa real, sem sátira de partido, sem piada às custas de grupo, sem travessão, sem número oficial inventado.
+- Sem pessoa real, sátira de partido só em `29-militancia.txt` (`tipo=mil`, `se=partido:`), nunca sobre fé, sem piada às custas de grupo, sem travessão, sem número oficial inventado.
 
 ## Conferir
 `node tools/carreira.js --verificar` e `node --test tests/carreira/*.test.js` (o teste de tela mede se toda carta cabe a 360x640).

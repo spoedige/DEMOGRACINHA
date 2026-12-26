@@ -6,7 +6,7 @@ const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo
 const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
 GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
 const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le".split(" ");
-const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her"];
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa"];
 const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
 
 function efeitos(txt, err) {
@@ -29,9 +29,9 @@ function condicoes(txt, err) {
   return (txt || "").split(",").filter(Boolean).reduce((a, t) => {
     let m;
     if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
-    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
+    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|uf|cargo):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
     else if (["ciclo2", "sujo", "antigo"].includes(t)) a.push([t]);
-    else if (a.length && a[a.length - 1][0] === "pasta") a[a.length - 1].push(t);
+    else if (a.length && ["pasta", "partido", "uf"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
     else err("condição desconhecida: " + t);
     return a;
   }, []);
@@ -72,7 +72,7 @@ function compilar() {
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
-  cartas.filter((c) => c.so && !sementes.has(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
@@ -92,9 +92,10 @@ function compilar() {
     if (a.din) { j.d = a.din; j.b = Object.assign(efeitos(y, err).r, { t: t2 }); }
     return j;
   };
-  const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]) })),
+  const origem = (o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], ida: o[10], js: o[9].map((j) => jogada(j, o[0])) });
+  const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]), rq: p[9] })),
     famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), js: (f[5] || []).map((j) => jogada(j, k)) }])),
-    origens: mundo.origens.map((o) => ({ id: o[0], n: o[1], ic: o[2], e: o[3], d: o[4], dom: o[5], fx: fx(o[6]), ch: o[7], pa: o[8], ida: o[10], js: o[9].map((j) => jogada(j, o[0])) })),
+    origens: mundo.origens.map(origem), antigas: mundo.antigas.map(origem),
     partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, fed: (feds.find((f) => f.partidos.includes(p.id)) || {}).id, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
   mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
   const cam = JSON.parse(fs.readFileSync(path.join(DIR, "14-campanha.json"), "utf8")), idsQ = new Set(), lon = (t, m, q) => { if (t.length > m) erros.push("14-campanha " + q + " longo " + t.length + ": " + t); };

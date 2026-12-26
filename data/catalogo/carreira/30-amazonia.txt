@@ -1,0 +1,87 @@
+# Amazônia e meio ambiente. No plano nacional (efe), no Congresso (lfe, sen), nos ministérios e nos estados da região.
+
+@am-garimpo onde=efe ic=agua
+Rio cor de café | O satélite achou 300 balsas de garimpo num rio da Amazônia. O peixe tem mercúrio e o dono das balsas tem mandato.
+- Queimar as balsas :: obra+2 pop+6 opo+7 nome+5 do-1 >am-garimpo-volta@1:80 :: Balsas viram fumaça, e um deputado reconhece a sua
+- Prender os donos :: hon~50 hon+2 nome+9 obra+1 opo+5 :: Polícia chega ao dono, que estava na comissão de meio ambiente // opo+6 pop-4 :: Dono das balsas é avisado por quem foi buscá-lo
+- Regularizar :: cx+8 do+2 im-2 pop-7 hon-2 :: Mercúrio ganha guia de recolhimento
+
+@am-garimpo-volta onde=tod so ic=agua
+O rio clareou | Aquele rio das balsas voltou a ter peixe. Quem vivia do garimpo está sem renda e na porta da prefeitura.
+- Pagar por peixe e floresta :: obra+1 pop+7 cx-5 :: Ex-garimpeiro vira guia de pesca e mente o tamanho do peixe
+- Dar o caso por encerrado :: nome+3 pop-5 opo+4 :: Balsa nova aparece com o nome antigo pintado por cima
+
+@am-estrada onde=efe ic=trator
+Asfalto na mata | Uma rodovia de 800 km corta a floresta. Quem mora lá anda na lama; quem desmata espera o asfalto.
+- Asfaltar com fiscal :: tec~52 obra+3 pop+7 cx-9 :: Estrada abre com posto de fiscal a cada cem quilômetros // obra+1 cx-10 im-2 opo+5 >am-savana@2:70 :: Asfalto chega antes do fiscal, e a motosserra, antes do asfalto
+- Asfaltar já :: pop+9 base+6 im-2 cx-6 >am-savana@2:85 :: Caminhão passa a 100 por hora ao lado do que era mata
+- Pôr barco e avião :: hon+1 cx-6 pop-3 tec+1 :: Barco leva remédio em dois dias. A lama segue no lugar
+
+@am-savana onde=tod so ic=chuva
+A chuva não veio | Dez anos de mata derrubada cobraram a conta: o rio que voa não voou. São Paulo está sem água, e o agro, sem safra.
+- Assumir o erro :: hon+2 pop-5 opo-4 im+1 :: {nome} pede desculpa à chuva em rede nacional
+- Culpar o El Niño :: tec-2 pop-7 com+1 :: Meteorologista larga a entrevista na metade
+
+@am-cupula onde=efe tipo=ext ic=mundo
+Cúpula na floresta | Cem chefes de Estado vêm discutir o clima na Amazônia. A cidade tem hotel para nove e um motel reformado.
+- Hospedar em navio :: cx-6 nome+10 obra+1 :: Presidente europeu dorme ao lado de uma sauna de cruzeiro
+- Hospedar nas casas :: 60% pop+12 nome+12 +diplomata :: Chanceler aprende dominó e adia a volta // pop+3 nome+6 opo+4 :: Primeiro-ministro reclama do galo por via diplomática
+- Mudar para Brasília :: tec+1 pop-6 cx+3 im-1 :: Cúpula da floresta acontece num auditório com samambaia
+
+@am-bio onde=efe ic=saude
+Remédio na casca | Uma universidade da Amazônia achou numa casca de árvore um remédio que vale bilhões. Um laboratório de fora já ligou.
+- Bancar a pesquisa aqui :: tec~50 obra+3 cx+10 nome+9 pop+6 :: Remédio sai com selo de Manaus e fila de comprador // cx-8 tec+1 :: Pesquisa atrasa três anos, mas a árvore continua em pé
+- Vender a patente :: cx+12 pop-5 opo+5 >am-bio-volta@2:85 :: Laboratório paga à vista e pede sigilo
+- Dividir com quem conhece :: hon+2 pop+6 obra+1 cx+3 :: Comunidade que ensinou a usar a casca recebe a primeira parcela
+
+@am-bio-volta onde=tod so ic=saude
+Bula em outra língua | O remédio daquela casca brasileira voltou. Custa 40 vezes mais e tem foto da floresta na caixa.
+- Quebrar a patente :: com+1 pop+9 cx-4 do-1 :: Genérico de {nome} usa a mesma foto
+- Pagar o preço :: cx-9 pop-4 :: Brasil importa a própria árvore em cápsulas
+
+@am-licenca onde=lfe,sen ic=documento
+Licença por formulário | O projeto troca o estudo ambiental por uma declaração na internet. Tem uma caixinha: "li e concordo".
+- Votar a favor :: do+2 base+6 im-2 cx+4 :: Represa é licenciada às três da manhã por um CPF já falecido
+- Votar contra :: hon+1 im+1 do-2 pop+3 :: {nome} vota contra e perde o patrocínio da festa
+- Emendar o texto :: tec~52 tec+1 obra+2 nome+4 :: Emenda de {nome} separa padaria de mineradora // base-5 :: Emenda de {nome} é aceita, menos a parte que importava
+
+@am-terra onde=lfe,sen ic=trator
+Terra de ninguém | O projeto perdoa quem invadiu floresta pública na Amazônia, desde que tenha sido há bastante tempo. Ontem não vale.
+- Perdoar :: base+8 do+2 hon-1 im-2 :: Invasor de ontem apresenta foto antiga, com celular novo
+- Recusar :: hon+1 pop+4 base-6 opo+3 :: Floresta segue pública, e a cerca, também
+
+@am-marco onde=nfe,est ic=lupa se=pasta:ambiente
+Fiscal sem barco | A Amazônia tem um fiscal para cada área do tamanho de um país pequeno. O barco dele está no conserto desde março.
+- Mandar barco e gente :: cx-6 obra+2 nome+4 opo+3 :: Fiscal volta ao rio e multa quem consertava o barco
+- Fiscalizar por satélite :: tec~52 obra+2 tec+1 :: Satélite multa fazendeiro na hora do churrasco // opo+4 :: Satélite confunde floresta com campo de golfe e acerta
+
+@am-fogo onde=nfe,est,nes ic=fogo se=pasta:ambiente
+Dia do fogo | Fazendeiros combinaram a queimada por aplicativo. O grupo tem 70 pessoas, e uma delas trabalha para você.
+- Entregar as conversas :: hon+2 nome+8 do-2 base-5 :: Polícia chega antes do fósforo, com os áudios
+- Demitir em silêncio :: risco+8 hon-1 base+2 :: Servidor sai do cargo e continua no grupo
+- Mandar brigada :: obra+1 cx-5 pop+5 :: Brigada apaga o fogo e recebe multa por estacionar
+
+@am-onca onde=nes,nmu,nfe,est ic=estrela se=pasta:ambiente
+Hóspede pintada | Uma onça apareceu no estacionamento da repartição. Os servidores votaram: ela pode ficar com a vaga do diretor.
+- Devolver à mata :: obra+1 pop+6 nome+4 :: Onça volta para casa e o diretor também
+- Dar o crachá :: pop+8 nome+8 tec-1 :: Onça bate meta de frequência na primeira semana
+
+@am-lixao onde=nmu,nes ic=caixa se=pasta:ambiente
+Aterro com prazo | O lixão deveria ter fechado há anos. O novo prazo vence sexta, como os outros.
+- Fechar na sexta :: cx-7 obra+2 pop+5 opo+3 :: Lixão fecha e deixa urubu desempregado
+- Pedir mais prazo :: base+4 im-1 risco+3 :: Novo prazo já nasce com o próximo agendado
+
+@am-carbono onde=nes,nfe ic=grafico se=pasta:ambiente
+Ar por atacado | Uma empresa quer comprar crédito de carbono de uma floresta. Ela existe no contrato e em três versões do mapa.
+- Mandar medir :: tec+2 cx+4 hon+1 :: Floresta do contrato é um condomínio com duas palmeiras
+- Assinar logo :: cx+12 risco+12 hon-2 :: Brasil vende o mesmo ar três vezes no mesmo dia
+
+@am-estado onde=ees ic=trator se=uf:AM,PA,AC,RO,RR,AP,TO,MA,MT
+Motosserra no palácio | Metade do seu estado é floresta. A outra metade quer saber quando ela acaba. Os dois lados votam em você.
+- Pagar para manter em pé :: cx-7 obra+2 pop+5 im+1 :: Produtor recebe pela árvore e batiza a maior de {nome}
+- Afrouxar a regra :: do+2 base+7 im-2 pop-3 :: Área verde do estado passa a incluir o campo de futebol
+
+@am-petroleo onde=ees,sen,les,lfe ic=caixa se=uf:RJ,ES,SP,AP,RN,SE
+Royalties na conta | O petróleo do litoral rendeu mais que o previsto. O dinheiro acaba um dia. A lista de pedidos, não.
+- Guardar num fundo :: tec+1 cx+7 pop-4 obra+1 :: Fundo rende e vira o prédio mais visitado por políticos
+- Gastar em obra :: obra+3 pop+6 cx-4 opo+2 :: Cidade ganha calçadão de porcelanato e segue sem esgoto
