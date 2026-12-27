@@ -265,7 +265,7 @@ var Motor = (function () {
   var AMIGOS = ["Yan Vieira", "Daniel Carvalho", "Antônio Soares", "Amoedinho Junior", "Larissa Eme", "Gustavo Rocha", "Gustavo Ernandes", "Stevens José", "José Augusto", "Neto", "Marechal Gabriel Higa", "Giovanni França"], HIGA = "Marechal Gabriel Higa", P_HIGA = 0.5, P_HIGA_PRES = 0.19; // chance de golpe na posse, pedida pelo autor
   function limpo(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().split(/\s+/).map(function (p) { return p === "amoedinho" ? "amoedo" : p; }); }
   function amigos(S, l) { var eu = limpo(S.nome)[0]; return AMIGOS.filter(function (a) { return limpo(a).indexOf(eu) < 0 && (S.amg || []).indexOf(a) < 0 && (l !== HOMENS || a !== "Larissa Eme"); }); }
-  var PESO = { "Stevens José": 3, "José Augusto": 3, "Giovanni França": 3, "Daniel Carvalho": 3 }; // quem aparecia pouco pesa o triplo; Daniel só existe em disputa federal (pedido do autor)
+  var PESO = { "Stevens José": 3, "José Augusto": 3, "Giovanni França": 3, "Daniel Carvalho": 5 }; // quem aparecia pouco pesa o triplo; Daniel só existe em disputa ao Senado ou à Presidência (pedido do autor)
   function pessoa(S, fluxo, l, es) {
     var am = []; amigos(S, l).forEach(function (a) { if (a !== "Daniel Carvalho" || es === "n") for (var k = 0; k < (PESO[a] || 1); k++) am.push(a); }); var i = Math.floor(rnd(S, fluxo) * (l.length + am.length)); if (i < l.length) return l[i] + " " + um(S, fluxo, SOBRE);
     S.amg = (S.amg || []).concat(am[i - l.length]); return am[i - l.length];
@@ -631,7 +631,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var T1 = S.camp && S.camp.t1, d = EL[id], u = S.camp && S.camp.u !== undefined ? S.camp.u : rnd(S, "urna"), ok = u < p, ele = eleitorado(S, id), val = Math.round(ele * 0.7), r = { t: "apuracao", cargo: id, ok: ok, ch: Math.round(p * 100), ano: S.ano + 1, clima: S.clima };
     if (!d.prop && !d.vice) rivalDe(S, C, d.es);
     var rn = S.elenco.rival, rp = S.rival.partido, usados = familia(S, C), tira = function (id) { var fe = part(C, id).fed; C.partidos.forEach(function (q) { if (q.id === id || (fe && q.fed === fe)) usados[q.id] = 1; }); }; tira(rp); if (S.camp && S.camp.adv) tira(S.camp.adv.p);
-    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); tira(x.id); return { n: pessoa(S, "urna", NOMES, d.es), p: x.id }; };
+    var outro = function () { var x = pesado(S, "urna", C.partidos.filter(function (q) { return !usados[q.id]; }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }); tira(x.id); return { n: pessoa(S, "urna", NOMES, d === EL.SEN ? "n" : d.es), p: x.id }; };
     if (d.prop) {
       var vagas = id === "VER" ? S.cid.vagas || Math.round(lim(9 + Math.max(0, Math.log2(ele / 12000)) * 3, 9, 55)) : id === "FED" ? CAD[S.uf] || 8 : (function (f) { return f <= 12 ? f * 3 : 24 + f; })(CAD[S.uf] || 8);
       var corte = Math.max(40, Math.round(val / vagas * 0.3 * (0.85 + rnd(S, "urna") * 0.3)));
@@ -1054,21 +1054,22 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
 
   /* == PIADAS DOS AMIGOS == Só quando a pessoa é a adversária na urna, e uma vez por carreira. Cinco delas mexem na disputa. */
+  var CERTIDAO = ["Astrogildo Pamplona", "Hermenegildo Zanforlin", "Waldisney Cotrim", "Percival Montezuma", "Orozimbo Bragantino", "Ubirajara Piratininga"]; // nomes que não aparecem em nenhum outro lugar do jogo
   var OVOS = {
     "Gustavo Rocha": [0.5, "Colunista flagra Gustavo Rocha em jantar romântico, e a esposa dele jantava em casa"], "Yan Vieira": [0.5, "Yan Vieira larga a política para virar bispo e leva o jingle", "sai"],
     "Amoedinho Junior": [0.5, "Amoedinho Junior abandona a disputa para ser sócio de um banco", "sai"], "Antônio Soares": [0.5, "Antônio Soares se queima com um pastel e discursa por mímica"],
-    "Larissa Eme": [0.5, "Larissa Eme larga tudo e viaja para o interior do Sudeste Asiático, sem data de volta", "sai"], "Neto": [0.5, "Neto se revela um Novo e troca de partido no meio da campanha", "novo"],
+    "Larissa Eme": [0.5, "Larissa Eme larga tudo e viaja para o interior do Sudeste Asiático, sem data de volta", "sai"], "Neto": [0.5, "Neto revela que nunca se chamou Neto. Na certidão está {certidao}", "nome"],
     "Stevens José": [1, "Stevens José muda o domicílio eleitoral para {destino} e some da disputa", "sai"], "José Augusto": [1, "José Augusto tem um ataque de fúria no debate, taca um pequi em {quem} e vira notícia"],
     "Giovanni França": [0.5, "Giovanni França rompe o ligamento cruzado anterior na pelada e deixa a vaga para o herdeiro", "herdeiro"], "Daniel Carvalho": [1, "Daniel Carvalho, carioca, propõe levar a capital de volta para o Rio de Janeiro"], "Gustavo Ernandes": [1, "Gustavo Ernandes propõe criar o município de Neves e já tem o hino"]
   };
   function ovo(S, C) {
     var c = S.camp, n = c.adv.n, q = OVOS[n], es = EL[c.id].es; if (!q || (S.ovo || {})[n]) return false;
-    if (n === "Gustavo Ernandes" && (S.uf !== "PE" || es === "m")) return false; if (n === "José Augusto") c.deb = 1; if (n === "Neto" && (familia(S, C).NOVO || !C.partidos.some(function (p) { return p.id === "NOVO"; }) || c.adv.p === "NOVO")) return false;
+    if (n === "Gustavo Ernandes" && (S.uf !== "PE" || es === "m")) return false; if (n === "José Augusto") c.deb = 1;
     S.ovo = S.ovo || {}; S.ovo[n] = 1; if (rnd(S, "cartas") >= q[0]) return false;
     var m = q[1].replace("{destino}", S.uf === "SP" && S.cid.nome === "São Paulo" ? "Mauá" : um(S, "cartas", S.uf === "SP" && S.cid.nome === "Mauá" ? ["São Paulo"] : ["São Paulo", "Mauá"])).replace("{quem}", um(S, "cartas", ["um cinegrafista", "um cartaz", "um copo d'água"])), selo = "Virou notícia";
     if (n === "Yan Vieira") S.marcas.bispo = { ano: S.ano, r: n, t: "Eleição" };
-    if (q[2] === "novo") { c.adv.p = "NOVO"; if (c.adv.rival) S.rival.partido = "NOVO"; } else if (q[2]) { var nv = q[2] === "herdeiro" ? "Giovanni França Filho" : pessoa(S, "urna", NOMES, es); c.adv.n = nv; if (c.adv.rival) { S.rival.n = S.elenco.rival = nv; S.rival.desde = S.ciclo; S.rival.perdeu = 0; S.nomesR = (S.nomesR || []).concat(nv); } selo = "Entra " + nv; }
-    if (q[2] && q[2] !== "herdeiro") { c.b += 3; selo += ". Ajuda na urna"; }
+    if (q[2]) { var nv = q[2] === "herdeiro" ? "Giovanni França Filho" : q[2] === "nome" ? um(S, "cartas", CERTIDAO) : pessoa(S, "urna", NOMES, c.id === "SEN" ? "n" : es); m = m.replace("{certidao}", nv); c.adv.n = nv; if (c.adv.rival) { S.rival.n = S.elenco.rival = nv; S.rival.desde = S.ciclo; S.rival.perdeu = 0; S.nomesR = (S.nomesR || []).concat(nv); } selo = (q[2] === "nome" ? "Agora é " : "Entra ") + nv; }
+    if (q[2] === "sai") { c.b += 3; selo += ". Ajuda na urna"; }
     c.meio = 1; var r = fimCen(S, C, "Notícia da campanha", "jornal", n, true, m, {}, selo); r.ovo = 1; return true;
   }
 
@@ -1584,7 +1585,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (!d.prop) {
       rivalDe(S, C, d.es); if (familia(S, C)[S.rival.partido]) S.rival.partido = rivalPartido(S, C);
       if (S.rival.cargo === id || rnd(S, "urna") <= 0.45) c.adv = { n: S.elenco.rival, p: S.rival.partido, rival: 1 };
-      else c.adv = { n: pessoa(S, "urna", NOMES, d.es), p: pesado(S, "urna", C.partidos.filter(function (q) { return !familia(S, C)[q.id] && !parentes(C, q.id, S.rival.partido); }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
+      else c.adv = { n: pessoa(S, "urna", NOMES, d === EL.SEN ? "n" : d.es), p: pesado(S, "urna", C.partidos.filter(function (q) { return !familia(S, C)[q.id] && !parentes(C, q.id, S.rival.partido); }), function (q) { return 0.003 + forcaPart(S, q.id, d.es); }).id };
       if (!c.adv.rival && rnd(S, "urna") < 0.3) { var ja = S.inus || [], li = INU.map(function (_, i) { return i; }).filter(function (i) { return ja.indexOf(i) < 0; }), pn = NANICOS.filter(function (q) { return !familia(S, C)[q] && !parentes(C, q, S.rival.partido); }); if (li.length) { c.inu = um(S, "urna", li); S.inus = ja.concat(c.inu); c.adv = { n: INU[c.inu].n, p: um(S, "urna", pn), inu: 1 }; } }
       S.debs = S.debs || {}; c.deb = id === "GOV" || id === "PRES" || (S.ritmo !== 2 && (!S.debs[id] || rnd(S, "cartas") < 0.5)) ? 1 : 0;
     }
@@ -2260,7 +2261,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     document.getElementById("djA").onclick = function () { SOM.toque(); var os = document.querySelector("#pn .ops"); if (os) { os.style.visibility = "hidden"; os.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); } [function () { alvos(8, 950); }, passeata, narrativa, function () { alvos(12, 900, 1); }, queda][t.f](); };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "23cb9e371cb0", viu = 0;
+  var VERSAO = "54adea2532e4", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
