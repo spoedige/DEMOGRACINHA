@@ -238,7 +238,7 @@ test("partida salva com a tela antiga de arquétipo continua", () => {
   const S = nova(2); S.tri = { n: 1, p: { out: 1, sal: 0, fe: 0, vil: 0 }, q: [0] }; S.tela = { t: "cen", k: "tri", ic: "bandeira", fx: "x", tit: "Trinta segundos", tx: "y", ops: [{ k: "out", r: "Eu não sou político", d: "z" }], q: 0, vis: { k: "tri", p: S.tri.p } }; const r = M.agir(S, { i: 0 }, C); assert.equal(r.S.tela.t, "resultado"); S.tela = { t: "cen", k: "nasce", tit: "x", tx: "y", ops: [{ k: "out", r: "a", d: "b", p: 50 }, { k: "nao", r: "c", d: "d" }] }; assert.ok(M.agir(S, { i: 1 }, C).S.tri.fim); assert.equal(M.agir(S, { i: 0 }, C).S.arq.k, "out");
 });
 test("vilão: rastro pesa menos e condenação não derruba na urna", () => {
-  const S = filia(nova(3), "PSD"), V = JSON.parse(JSON.stringify(S)); [S, V].forEach((x) => { x.marcas.condenado = { ano: 2030 }; x.st.pop = 60; }); V.arq = { k: "vil", ano: 2030 }; assert.ok(M.chance(V, C, "PREF") > M.chance(S, C, "PREF"));
+  const S = filia(nova(3), "PSD"), V = JSON.parse(JSON.stringify(S)); [S, V].forEach((x) => { x.marcas.condenado = { ano: 2030 }; x.st.pop = 60; x.st.cx = 60; x.nm.m = 60; }); V.arq = { k: "vil", ano: 2030 }; assert.ok(M.chance(S, C, "PREF") > 0.02, "a conta não pode estar no piso"); assert.ok(M.chance(V, C, "PREF") > M.chance(S, C, "PREF"));
 });
 test("caso Miragem: três capítulos e roleta de oito casas, em seis a dez anos, com os três finais", () => {
   const fim = {}; cenas(400, (S, t) => { if (t.k === "caso" && S.caso.f === 1) assert.ok(["FED", "GOV", "PRES"].includes(S.cargo.id) || S.togaP, S.cargo.id); if (t.k !== "casofim") return; t.ops.forEach((o) => assert.equal(o.f.length, 8)); const r = M.agir(S, { i: 0 }, C); assert.equal(t.ops[0].f[r.res.casa], r.S.caso.r); fim[r.S.caso.r] = 1; if (r.S.caso.r === "preso") assert.ok(r.S.ineleg > S.ano); if (r.S.caso.r === "florida") assert.ok(r.S.fim); }, { faixa: "i35" }); assert.equal(Object.keys(fim).length, 3, Object.keys(fim).join());
@@ -388,4 +388,10 @@ test("Diretas Já: cinco atos, a nota abre a zona da queda, vitória segue a car
 test("jornal: mesmo peso para todos, fixo na carreira, e no Rio Grande do Sul sempre O SemMinuto", () => {
   const q = {}; for (let i = 0; i < 1200; i++) { const n = M.jornal(nova(i)); assert.equal(n, M.jornal(nova(i))); q[n] = (q[n] || 0) + 1; } assert.equal(Object.keys(q).length, M.JORNAIS.length); for (const n in q) assert.ok(q[n] > 150 && q[n] < 250, n + " " + q[n]);
   for (let i = 0; i < 30; i++) assert.equal(M.jornal(nova(i, { uf: "RS" })), "O SemMinuto");
+});
+test("dinheiro: cargo paga, campanha grande custa mais, fundo segue o tamanho do partido e o caixa não vive no vermelho", () => {
+  const S = M.agir(nova(2), { t: "partido", id: C.partidos[0].id }, C).S, c = (id) => M.campanhaCusta(S, C, id); assert.ok(c("VER") < c("PREF") && c("EST") < c("FED") && c("FED") < c("SEN") && c("SEN") < c("GOV") && c("GOV") < c("PRES"));
+  const antes = c("PRES"); S.forca.n = Object.assign({}, S.forca.n, { [S.partido]: 0.2 }); assert.ok(c("PRES") < antes); assert.ok(M.fundo(S, C) <= 0.75);
+  S.cargo = { id: "FED", ini: 2027, fim: 2031, man: 1 }; assert.ok(M.renda(S, C) > 0); S.cargo = { id: "profissao", ini: 2027, fim: 0, man: 0 }; assert.equal(M.renda(S, C), 0);
+  const l = []; for (let i = 0; i < 200; i++) jogar(i, (S) => { if (S.tela.t === "destino" && M.EL[S.cargo.id]) l.push(S.st.cx); }); l.sort((a, b) => a - b); const med = l[l.length >> 1]; assert.ok(med > 24 && med < 50, med);
 });

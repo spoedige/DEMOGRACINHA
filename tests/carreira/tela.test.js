@@ -234,7 +234,7 @@ test("Diretas Já: os cinco atos cabem a 360x640, terminam sozinhos e não mexem
   try {
     await Promise.all([0, 1, 2, 3, 4].map(async (f) => {
       const pg = await nav.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 }); pg.on("pageerror", (e) => erros.push(e.message)); await pg.goto(URL_ + "#diretas"); await pg.waitForSelector("#djA");
-      await pg.evaluate((f) => { const s = __jogo.estado(); s.dj = { p: [80, 60, 90, 70].slice(0, f) }; s.tela = Motor.telaDiretas(s); __jogo.por(s); }, f); await pg.click("#djA"); await pg.waitForTimeout(350);
+      await pg.evaluate((f) => { const s = __jogo.estado(); s.dj = { p: [80, 60, 90, 70].slice(0, f) }; s.tela = Motor.telaDiretas(s); __jogo.por(s); }, f); await pg.click("#djA"); await pg.waitForTimeout(700); // depois da animação de entrada
       if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "dj-" + f + ".png" });
       const ruim = await pg.evaluate(() => { const p = document.getElementById("pn"), r = [], c = p.getBoundingClientRect(); if (p.scrollHeight > p.clientHeight + 1) r.push("painel estoura"); p.querySelectorAll("button").forEach((b) => { const q = b.getBoundingClientRect(); if (q.height < 44) r.push("toque " + b.textContent); if (q.left < c.left || q.right > c.right || q.bottom > c.bottom) r.push("fora " + b.className + b.textContent); }); return r; }); assert.deepEqual(ruim, [], "ato " + (f + 1));
       if (f < 4) await pg.waitForFunction((f) => __jogo.estado().tela.f === f + 1, f, { timeout: 20000 });
