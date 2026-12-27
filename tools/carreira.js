@@ -113,6 +113,11 @@ function compilar() {
     const q = "33-lembrancas \"" + x[1] + "\": "; if (![0, 1, 2, 3, 4, 5, 6].includes(x[0])) erros.push(q + "nível de 0 a 6"); if (x[1].length > 34) erros.push(q + "passa de 34 caracteres"); if (/[—–{}]/.test(x[1])) erros.push(q + "travessão ou chave");
     if (jaL.has(x[1])) erros.push(q + "repetida"); jaL.add(x[1]); return { g: x[0], t: x[1], se: condicoes(x[2], (m) => erros.push(q + m)) };
   });
+  const dec = JSON.parse(fs.readFileSync(path.join(DIR, "34-decretos.json"), "utf8"));
+  conteudo.decretos = dec.decretos; dec.decretos.forEach((d) => {
+    const q = "34-decretos \"" + d[0] + "\": ", mede = (t, n) => { if (t.length > n) erros.push(q + "passa de " + n + ": " + t); if (/[—–]/.test(t)) erros.push(q + "travessão"); };
+    mede(d[0], 40); mede(d[1], 135); if (d.length !== 4) erros.push(q + "são duas opções"); [d[2], d[3]].forEach((o) => { mede(o[0], 30); mede(o[3], 92); if (!(Math.abs(o[1]) <= 12)) erros.push(q + "adesão de -12 a 12"); Object.keys(o[2]).forEach((k) => { if (!ALVOS.includes(k)) erros.push(q + "efeito " + k); }); });
+  });
   // Ramificação: maior corrente de cartas ligadas por semente. Corrente circular é erro.
   const por = new Map(cartas.map((c) => [c.id, c])), fundo = (id, pilha) => { if (pilha.includes(id)) { erros.push("ramificação circular: " + pilha.concat(id).join(" > ")); return 0; } const c = por.get(id); return c ? 1 + Math.max(0, ...c.op.flatMap((o) => [o.a, o.b]).flatMap((x) => (x && x.s) || []).map((s) => fundo(s[0], pilha.concat(id)))) : 0; };
   const fundura = cartas.filter((c) => !c.so).map((c) => fundo(c.id, []));
