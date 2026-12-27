@@ -431,3 +431,21 @@ test("outra cidade: só depois de duas derrotas, sempre menor e no mesmo estado,
 test("auditoria 2: troca de partido no Executivo mantém o próprio governo aliado", () => {
   const S = base2(4, { faixa: "i24" }); S.cargo = { id: "PREF", ini: 2027, fim: S.ano + 3, man: 1 }; S.gov.m = { p: "PSB", al: 1, novo: 0 }; S.tela = { t: "resultado", res: { ok: 1, t: "", e: {}, cmd: [] } }; const r = M.agir(S, { t: "trocar", id: "MDB" }, C).S; if (r.partido === "MDB") { assert.equal(r.gov.m.p, "MDB"); assert.equal(r.gov.m.al, 1); }
 });
+const sem = (i, cargo, x) => { const S = base2(i, { faixa: "i35", ufs: [{ u: "GO", c: ["cGO", "Goiânia", 1030274], e: 4870354, f: FORCA }, { u: "AM", c: ["cAM", "Manaus", 1446122], e: 2647748, f: FORCA }] }, "PSB"); S.cargo = { id: cargo, ini: S.ano - 2, fim: S.ano + 1, man: 1 }; return Object.assign(S, x); };
+const joga = (S, t, i) => { S.tela = t; return M.agir(S, { i }, C).S; };
+test("frente parlamentar: ajuda na urna, briga com o partido e expulsa quem trai", () => {
+  let S = sem(1, "FED"); const firme = () => ({ ...sem(1, "FED").st, pop: 60, base: 60, cx: 60 }); S.st = firme(); S.nm.e = 60; const p0 = M.chance(S, C, "FED"); S = joga(S, M.telaBct(S, C), 3); assert.equal(S.bct.k, "mun"); S.st = firme(); S.nm = { ...sem(1, "FED").nm, e: 60 }; assert.ok(M.chance(S, C, "FED") > p0);
+  const a = S.st.part; S = joga(S, M.telaQuestao(S, C), 0); assert.ok(S.st.part < a && S.bct.f === 2); for (let k = 0; k < 3 && S.bct; k++) { S.bct.v = []; S = joga(S, M.telaQuestao(S, C), 1); } assert.equal(S.bct, null); assert.equal(M.telaNv(S, C, "questao"), null);
+});
+test("orçamento, reforma e indicações: efeito certo, sem caixa ainda há saída, e o indicado rende depois", () => {
+  let S = sem(2, "PRES"); S.st.cx = 0; let t = M.telaOrca(S, C); assert.deepEqual([...t.ops].map((o) => o.off), [0, 1, 1]);
+  const ref = (i) => { let s = sem(3, "GOV"); s.st.base = 40; s.st.opo = 50; s.tela = M.telaReforma(s, C); for (let k = 0; k < 3; k++) s = M.agir(s, { i }, C).S; assert.equal(s.tela.t, "resultado"); return s.st; }, a = ref(0), b = ref(1); assert.ok(a.base > b.base && a.risco > b.risco && a.opo < b.opo);
+  for (let i = 0, n = 0; i < 40 && !n; i++) { S = sem(i, "PRES"); S = joga(S, M.telaLista(S, C), 2); if (S.ind) { n = 1; assert.equal(S.ind[0].ate, S.ciclo + 2); } assert.ok(i < 39); }
+});
+test("incorporação pela cláusula: mandato fica, sigla muda e a disputa interna vem depois", () => {
+  let n = 0; for (let i = 0; i < 30; i++) { const F = Object.fromEntries(C.partidos.map((p) => [p.id, p.id === "PSB" ? 0.001 : 0.04])); let S = sem(i, "FED", { ano: 2033 }); S.cargo.fim = 2034; S.forca.n = F; const t = M.telaNv(S, C, "inc"); if (!t) continue; n++; S = joga(S, t, i % 3); const W = M.mundo(S, C); assert.equal(S.cargo.id, "FED"); assert.equal(S.partido, t.nv[0]); assert.ok(!W.partidos.some((p) => p.id === "PSB")); assert.equal(W.partidos.filter((p) => p.id === S.partido).length, 1); assert.ok(S.forca.n[S.partido] >= 0.04); assert.ok(S.inter); } assert.ok(n > 20);
+  const S = sem(1, "FED"); S.partido = "PCO"; S.forca.n.PCO = 0; assert.equal(M.telaNv(S, C, "inc"), null);
+});
+test("paraquedista: só com nome nacional; muda o estado e abre Senado ou governo lá", () => {
+  let n = 0; for (let i = 0; i < 30; i++) { let S = sem(i, "FED", { ano: 2033 }); S.cargo.fim = 2034; S.max = 6; S.st.pop = 80; S.st.base = 80; S.st.cx = 70; S.nm.n = 40; assert.equal(M.telaPara(S, C), null); S.nm.n = 80; const t = M.telaPara(S, C); if (!t) continue; n++; const o = t.ops[0]; S = joga(S, t, 0); assert.equal(S.uf, o.u.u); assert.equal(S.cid.nome, o.u.c[1]); assert.equal(S.eleUF, o.u.e); assert.ok(S.marcas.paraquedista); let g = 0; while (S.tela.t !== "destino" && g++ < 6) S = M.agir(S, { i: 0 }, C).S; assert.ok(S.tela.ops.some((q) => q.k === "disputar" && q.id === o.id), JSON.stringify(S.tela.ops)); } assert.ok(n > 8);
+});
