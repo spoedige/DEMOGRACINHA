@@ -1,0 +1,411 @@
+# Lote 7: 80 cartas de início de carreira (20 jov, 30 fora, 15 bas, 15 lmu).
+
+# === JOVEM (onde=jov: 20 cartas, 10 sérias e 10 engraçadas) ===
+
+@l7-jov-quadra onde=jov ic=escola
+Telhado da quadra | Choveu dentro da quadra na aula de educação física. A direção diz que o pedido está na fila há meses.
+- Organizar mutirão de cartas :: base+6 tec+1 pop+3 :: Cem cartas de alunos chegam à secretaria na segunda
+- Filmar a poça na rede social :: 55% nome+8 pop+4 opo+3 :: Vídeo da piscina escolar vira notícia no portal // opo+4 base-3 :: Direção suspende o uso da quadra por uma semana
+
+@l7-jov-biblioteca onde=jov ic=livro
+Livros trancados | A biblioteca da escola só abre duas horas por semana porque falta voluntário para cuidar do empréstimo.
+- Montar escala com a turma :: base+6 hon+1 tec+2 sau-2 :: Biblioteca abre todo dia no intervalo com lista de espera
+- Cobrar a direção na reunião :: com+1 nome+5 base-2 :: Direção abre a sala e pede ajuda para catalogar mil livros
+
+@l7-jov-uniforme onde=jov ic=povo
+Regra do agasalho | A escola proibiu blusa de frio sem o brasão no dia mais gelado do ano. Metade da turma treme no pátio.
+- Negociar com a coordenação :: tec+1 base+5 com-1 :: Coordenação libera casaco comum até o inverno acabar
+- Entrar todo mundo de cobertor :: 50% nome+9 pop+6 opo+3 :: Protesto de cobertor na escola vira pauta de rádio // opo+5 base-4 :: Turma passa a primeira aula ouvindo sermão no pátio
+
+@l7-jov-jornalzinho onde=jov ic=jornal
+Mural do corredor | O mural de notícias da escola só publica avisos de prova. Querem você editando a folha do mês.
+- Publicar cobranças da turma :: nome+6 com+1 im+2 opo+2 :: Mural ganha fila de leitura antes do sinal bater
+- Entrevistar os funcionários :: hon+1 pop+5 im+1 :: Porteiro vira capa do mural e ganha aplauso no recreio
+
+@l7-jov-feira-ciencias onde=jov ic=grafico
+Feira de orçamento | Seu grupo da feira de ciências quer mostrar para onde vai a verba da escola usando números reais do portal.
+- Montar o painel completo :: tec+3 nome+5 hon+1 sau-2 :: Jurados tiram foto do gráfico e pedem cópia do trabalho
+- Fazer vulcão de bicarbonato :: sau+2 tec-1 pop+2 :: Vulcão explode na mesa do diretor e rende nota máxima
+
+@l7-jov-cantina onde=jov ic=torta
+Salgado de ouro | A cantina dobrou o preço do salgado de um mês para o outro. A turma quer boicote na quinta-feira.
+- Puxar o boicote com marmita :: 60% pop+7 base+5 nome+4 :: Pátio vira piquenique coletivo e preço recua // base-4 pop-2 :: Metade da turma fura o boicote no cheiro da coxinha
+- Pesquisar preços no bairro :: tec+2 pop+4 base+3 :: Lista de preços do bairro entra na pauta do conselho
+
+@l7-jov-simulado onde=jov ic=documento
+Simulado vazado | Alguém jogou o gabarito do simulado no grupo da sala na noite anterior. Metade já decorou as respostas.
+- Avisar a professora :: hon+2 tec+1 base-6 :: Simulado é refeito e a sala olha feio para {nome}
+- Fazer a prova sem olhar :: hon+1 tec+1 :: {nome} tira nota média e dorme sem peso na cabeça
+- Usar o gabarito também :: tec-1 hon-2 risco+4 :: Metade da sala erra exatamente a mesma questão
+
+@l7-jov-estacao onde=jov ic=onibus
+Ônibus que não para | O ônibus escolar passa direto no ponto da sua rua quando está cheio. Dez alunos chegam atrasados todo dia.
+- Anotar placas e horários :: tec+2 hon+1 pop+5 :: Planilha de atrasos faz a empresa trocar o motorista
+- Ocupar o banco do ponto :: 55% nome+7 pop+5 opo+2 :: Foto dos mochileiros no ponto circula na cidade // pop-3 sau-2 :: Ônibus passa direto e todos chegam na segunda aula
+
+@l7-jov-palestra onde=jov ic=microfone
+Político na escola | Um vereador conhecido veio fazer palestra na escola e abriu três minutos para perguntas da plateia.
+- Fazer pergunta difícil :: 50% nome+8 com+1 im+1 opo+3 :: Vereador gagueja diante de duzentos alunos // com+1 base-3 :: Vereador elogia o entusiasmo e muda de assunto
+- Entregar lista de pedidos :: tec+1 base+5 pop+3 :: Lista assinada pela sala entra na agenda da câmara
+
+@l7-jov-grupo-familia onde=jov ic=familia
+Almoço de domingo | A conversa da família virou debate político acalorado e seu tio perguntou de que lado você está.
+- Responder com calma :: hon+1 com-1 tec+1 :: Sobremesa chega antes de alguém levantar da mesa
+- Defender sua posição firme :: com+2 nome+4 base+3 :: Almoço rende convite para falar no clube do bairro
+
+@l7-jov-torneio onde=jov ic=trofeu
+Interclasse travado | O torneio da escola quase foi cancelado por falta de bola e juiz. Todo mundo olhou para você.
+- Organizar vaquinha de moedas :: base+6 pop+5 sau-2 :: Interclasse acontece com duas bolas novas e apito emprestado
+- Pedir patrocínio na padaria :: 60% pop+6 nome+4 base+4 :: Padaria doa camisas com nome de pão nas costas // pop-2 base-2 :: Padaria oferece só dez pães doces para a final
+
+@l7-jov-meme onde=jov ic=telefone
+Corte no intervalo | Gravaram você tropeçando no degrau enquanto discursava no pátio. O vídeo virou figurinha na escola.
+- Rir e usar de abertura :: pop+6 nome+5 com-1 :: {nome} começa discurso seguinte avisando sobre o degrau
+- Pedir para tirarem do grupo :: opo+3 nome+3 pop-3 :: Figurinha ganha versão animada em cinco minutos
+
+@l7-jov-radio-recreio onde=jov ic=megafone
+Rádio do recreio | A caixinha de som do intervalo está sob seu comando. Parte quer música alta; outra quer recados do grêmio.
+- Alternar música e recado :: base+5 pop+4 tec+1 :: Rádio do recreio vira o único aviso que a escola escuta
+- Só discursos de cinco minutos :: nome+4 pop-5 com+1 :: Alunos inventam fone de ouvido de papel no pátio
+
+@l7-jov-corte-cabelo onde=jov ic=mascara
+Foto da carteirinha | O partido convidou jovens para um congresso na capital e pediu foto formal para o crachá do evento.
+- Ir de tênis e camiseta :: pop+5 nome+4 part-3 :: Crachá de {nome} contrasta com trinta gravatas na foto
+- Emprestar paletó do parente :: part+5 base+3 pop-2 :: Paletó sobra nos ombros e vira apelido no ônibus
+
+@l7-jov-arvore onde=jov ic=agua
+Árvore no estacionamento | Querem cortar a mangueira antiga do pátio para abrir três vagas de carro. A turma faz sombra ali.
+- Colher assinaturas no portão :: pop+6 base+5 hon+1 :: Quinhentas assinaturas mantêm a mangueira de pé
+- Propor vagas no fundo :: 55% tec+2 pop+5 base+4 :: Estacionamento vai para o fundo e a sombra fica // base-3 pop-2 :: Direção acha o fundo longe e adia a obra
+
+@l7-jov-debate-sala onde=jov ic=balanca
+Júri simulado | Na aula de história, o sorteio colocou você para defender justamente a ideia com que você menos concorda.
+- Defender com bons argumentos :: tec+3 nome+5 com-1 :: Sala aplaude e pergunta se {nome} mudou de lado
+- Recusar o papel no sorteio :: hon+1 com+2 tec-1 :: Professor reduz a nota e elogia a teimosia
+
+@l7-jov-coleta onde=jov ic=casa
+Roupas de inverno | A campanha do agasalho da escola arrecadou pouco. Faltam três dias para entregar no abrigo do bairro.
+- Bater nas casas do quarteirão :: pop+7 base+5 sau-3 :: Quarteirão inteiro esvazia armário para a turma de {nome}
+- Fazer desafio nas redes :: 50% nome+7 pop+5 :: Escola recebe três vezes mais casacos que o previsto // pop-2 nome+1 :: Desafio rende curtidas e só quatro casacos
+
+@l7-jov-ventilador onde=jov ic=fogo
+Calor na sala quatro | Três ventiladores queimaram na semana de prova. A turma ameaça assistir aula no corredor.
+- Levar a turma para o pátio :: 50% pop+6 com+1 nome+5 :: Aula sob a árvore rende foto no jornal local // opo+3 base-3 :: Coordenação manda todos de volta com advertência
+- Negociar troca de sala :: tec+1 base+4 pop+2 :: Turma consegue sala fresca sem perder o dia de prova
+
+@l7-jov-palanque-pai onde=jov ic=povo
+Sábado de bandeira | Um conhecido da família pediu ajuda para segurar bandeira na esquina no sábado de sol forte.
+- Ir e conversar com quem passa :: base+6 part+4 sau-3 :: {nome} volta com o rosto vermelho e dez telefones novos
+- Ajudar só na organização :: tec+1 part+3 base+2 :: Esquema de água e sombra salva os voluntários da esquina
+
+@l7-jov-perfil-falso onde=jov ic=lupa
+Conta de fofoca | Criaram um perfil anônimo na escola publicando fofoca sobre alunos e miraram no seu nome no grêmio.
+- Responder com humor curto :: pop+6 nome+4 opo-3 :: Perfil anônimo perde a graça antes da sexta-feira
+- Investigar quem administra :: 55% tec+1 opo-5 base+4 :: Administrador apaga a conta ao ouvir a própria frase // opo+4 pop-2 :: Busca acusa a pessoa errada e vira confusão no corredor
+
+# === SEM CARGO (onde=fora: 30 cartas, 15 sérias e 15 engraçadas) ===
+
+@l7-fora-associacao onde=fora ic=povo
+Eleição do bairro | A associação de moradores vai eleger nova diretoria no domingo. Ninguém quer assumir a tesouraria.
+- Disputar a presidência :: 55% base+8 nome+5 pop+4 :: {nome} vence a associação por dezessete votos // base-3 nome+2 :: Chapa rival vence e oferece a tesouraria a {nome}
+- Ficar na fiscalização :: tec+2 hon+1 base+4 :: Relatório de {nome} encontra recibos sumidos da gestão antiga
+
+@l7-fora-lombada onde=fora ic=onibus
+Esquina sem sinal | Dois carros bateram de novo na esquina da escola do bairro. Vizinhos querem fechar a rua no horário de pico.
+- Puxar abaixo-assinado técnico :: tec+2 pop+5 base+4 :: Protocolo com fotos faz a prefeitura instalar faixa elevada
+- Fechar a esquina com cones :: 50% nome+7 pop+5 opo+4 :: Trânsito para por uma hora e a TV chega antes do fiscal // pop-4 opo+4 :: Motoristas brigam com os vizinhos e culpam {nome}
+
+@l7-fora-boleto-luz onde=fora ic=caixa
+Luz cortada na véspera | Sem salário de cargo, a conta de luz venceu na véspera de uma reunião na sua sala com lideranças do bairro.
+- Fazer a reunião na varanda :: pop+6 hon+1 sau-2 :: Reunião à luz do poste da rua rende dez apoiadores fiéis
+- Pedir adiantamento no bico :: cx+5 sau-3 base+2 :: {nome} faz plantão dobrado para pagar a luz e o café
+
+@l7-fora-curriculo onde=fora ic=documento
+Entrevista de emprego | O dono de uma loja grande oferece emprego fixo, mas exige que você pare de falar de política na cidade.
+- Aceitar o emprego :: cx+9 sau+2 nome-4 part-3 :: {nome} quita boletos e some das rodas da praça
+- Recusar e seguir nos bicos :: cx-4 base+5 nome+4 hon+1 :: {nome} segue apertado e com o microfone livre
+
+@l7-fora-posto-fila onde=fora ic=saude
+Fila às quatro | O posto do bairro distribui só vinte senhas por manhã. Você chegou às quatro e há quarenta pessoas na calçada.
+- Levar os nomes à ouvidoria :: tec+2 pop+5 hon+1 :: Ouvidoria amplia senhas no mês seguinte
+- Fazer transmissão ao vivo :: 55% nome+8 pop+4 im+1 opo+3 :: Vídeo da madrugada faz o secretário aparecer às sete // pop-4 opo+3 :: Pacientes reclamam de câmera na cara de madrugada
+
+@l7-fora-pelada onde=fora ic=trofeu
+Torneio de várzea | O campeonato de futebol de várzea do bairro ficou sem juiz na final de domingo. Pedem que você apite.
+- Apitar a final :: 45% pop+7 base+5 nome+4 :: {nome} apita firme e ganha churrasco dos dois times // pop-6 base-4 nome+3 :: Pênalti aos 44 faz metade do bairro vaiar {nome}
+- Ficar na torcida conversando :: base+4 pop+2 :: {nome} assiste à final e sai com convite para três festas
+
+@l7-fora-aluguel-comite onde=fora ic=casa
+Sala na garagem | Um amigo empresta a garagem da oficina para reuniões do seu grupo, mas o barulho do compressor não deixa ouvir nada.
+- Adaptar o horário após as seis :: base+5 sau-2 cx+2 :: Reunião na garagem ganha banco de madeira e café forte
+- Alugar sala no centro :: cx-7 nome+4 base+3 :: Sala arrumada impressiona visitas e esvazia o bolso
+
+@l7-fora-live-vazia onde=fora ic=telefone
+Quatro pessoas na live | Você preparou pauta por três dias para sua live de quarta. Entraram quatro pessoas, duas são da sua família.
+- Seguir a live até o fim :: hon+1 tec+1 nome+3 :: Trecho gravado circula no domingo e alcança dois mil
+- Encerrar em cinco minutos :: sau+2 nome-2 :: {nome} agradece aos quatro e desliga antes do café esfriar
+
+@l7-fora-festa-junina onde=fora ic=torta
+Bingo da quermesse | Chamaram você para cantar as pedras do bingo da quermesse. O microfone alcança três quarteirões.
+- Cantar sem pedir voto :: pop+7 base+4 hon+1 :: Quermesse lota e ninguém reclama de discurso fora de hora
+- Pôr recado entre as pedras :: nome+5 pop-4 com+1 :: Plateia grita "canta a pedra" no meio da fala de {nome}
+
+@l7-fora-buraco-bolo onde=fora ic=carro
+Aniversário do buraco | Um buraco na avenida do bairro completou um ano. Vizinhos querem cantar parabéns com bolo de verdade.
+- Levar bolo e chamar a rádio :: 60% nome+8 pop+6 im+1 :: Prefeitura tapa o buraco no dia seguinte ao parabéns // pop-3 nome+2 :: Bolo cai na poça e vira piada nos grupos do bairro
+- Protocolar pedido formal :: tec+1 base+3 pop+1 :: Protocolo ganha número de doze dígitos e nenhum asfalto
+
+@l7-fora-chefe-ciume onde=fora ic=relogio
+Aviso no trabalho | Seu chefe no emprego privado chamou você de canto: suas faltas para reuniões do bairro estão irritando a equipe.
+- Usar férias na pré-campanha :: cx-5 base+6 nome+4 :: {nome} gasta as férias andando de porta em porta
+- Reduzir reuniões para a noite :: cx+4 sau-4 base+3 :: {nome} bate o ponto às oito e faz reunião às dez
+
+@l7-fora-santinho-erro onde=fora ic=carta
+Número trocado | A gráfica imprimiu cinco mil panfletos da sua apresentação com o telefone errado no rodapé. O erro foi seu.
+- Pagar nova impressão :: cx-7 tec+1 hon+1 :: Nova remessa sai certa e o mês fica curto
+- Corrigir na caneta com amigos :: base+5 sau-4 cx+2 :: Dez voluntários passam a madrugada riscando o número errado
+
+@l7-fora-vizinho-som onde=fora ic=megafone
+Caixa de som na madrugada | Um vizinho influente no bairro faz festa alta toda sexta. Metade da rua pede que você tome partido.
+- Conversar com o vizinho antes :: 55% base+6 pop+4 com-1 :: Vizinho baixa o volume e vira apoiador de {nome} // base-5 pop-2 :: Vizinho aumenta o som e chama {nome} de chato
+- Ficar fora da briga :: pop-2 base-2 sau+2 :: Dois lados da rua dizem que {nome} foge de problema
+
+@l7-fora-curso-oratoria onde=fora ic=microfone
+Curso de oratória | Um radialista aposentado cobra caro por seis aulas particulares para tirar seus vícios de fala antes da campanha.
+- Fazer as seis aulas :: cx-6 tec+2 nome+4 :: {nome} para de dizer "né" a cada quatro palavras
+- Treinar no espelho de graça :: cx+2 com+1 :: {nome} fala firme no espelho e tropeça no microfone real
+
+@l7-fora-desabafo-derrota onde=fora ic=porta
+Segunda-feira pós-urna | No dia seguinte à derrota, a rua está cheia de papéis no chão e o grupo pergunta se o projeto acabou.
+- Varrer a rua com a equipe :: pop+7 hon+2 base+5 sau-3 :: Foto de {nome} varrendo a calçada roda a cidade inteira
+- Sumir por um mês :: sau+6 base-5 nome-3 :: Grupo esfria enquanto {nome} desliga o telefone
+
+@l7-fora-entrevista-blog onde=fora ic=jornal
+Blog da cidade | Um blogueiro novo pede entrevista longa sobre sua trajetória. Tem pouca audiência, mas lê tudo o que você diz.
+- Dar entrevista caprichada :: im+2 tec+1 nome+4 :: Entrevista vira referência quando portais maiores procuram {nome}
+- Responder por áudio apressado :: sau+1 im-2 nome-1 :: Blog publica transcrição literal com todos os pigarros
+
+@l7-fora-dono-mercado onde=fora ic=caixa
+Apoio do mercadinho | O dono do maior mercado do bairro quer apoiar seu nome, mas pede que você critique a feira livre concorrente.
+- Recusar a condição :: hon+2 pop+5 base-3 :: Feirantes aplaudem {nome} e mercado tira o cartaz da porta
+- Aceitar o apoio do mercado :: cx+8 base+4 pop-6 hon-1 :: Cartaz no mercado rende caixa e cara feia na feira
+
+@l7-fora-churrasco-vazio onde=fora ic=torta
+Quinze quilos de carne | Você marcou encontro de apoiadores no sábado. Comprou carne para oitenta pessoas; apareceram doze.
+- Servir bem e ouvir os doze :: base+6 pop+4 cx-4 :: Os doze viram núcleo fiel que organiza três ruas
+- Mudar de assunto e cancelar :: base-5 cx-3 pop-2 :: Sobra carne no congelador e fofoca no bairro
+
+@l7-fora-grupo-zap onde=fora ic=telefone
+Corrente no grupo | O grupo de apoiadores que você criou virou palco de briga sobre futebol e receitas de chá o dia inteiro.
+- Colocar regras claras :: tec+1 base+4 com-1 :: Grupo fica menor e passa a combinar reuniões de verdade
+- Deixar livre para engajar :: pop+3 base-2 :: Ninguém lê o aviso da reunião no meio de cem figurinhas
+
+@l7-fora-agua-falta onde=fora ic=agua
+Torneira seca | Três ruas estão há quatro dias sem água. A companhia não atende o telefone e o calor passa dos trinta graus.
+- Levar baldes com vizinhos :: pop+7 base+5 sau-3 :: Mutirão da água junta moradores que nunca se falavam
+- Ir à porta da companhia :: 55% nome+7 pop+4 opo+3 :: Caminhão-pipa sai no fim da tarde após pressão de {nome} // opo+3 pop-2 :: Portão fica fechado e {nome} fala para o muro
+
+@l7-fora-sindicato-convite onde=fora ic=aperto
+Cadeira na assembleia | O sindicato local convida você para falar dois minutos numa assembleia cheia, sob vaias de parte da mesa.
+- Falar firme sobre a pauta :: 50% nome+7 base+6 com+1 :: Plateia cala a mesa e aplaude a fala curta de {nome} // pop-4 base-4 com+1 :: Vaias abafam o microfone e {nome} desce antes do fim
+- Agradecer e ouvir no fundo :: base+3 com-1 tec+1 :: {nome} anota reivindicações e ganha conversa no café
+
+@l7-fora-foto-cachorro onde=fora ic=estrela
+Cachorro no comício | Um vira-lata caramelo entrou no meio do seu vídeo de apresentação e roubou a cena deitando no seu pé.
+- Adotar o momento no vídeo :: pop+7 nome+6 :: Cachorro ganha mais elogios que o plano de {nome}
+- Regravar tudo sério :: tec+1 nome-1 pop-2 :: Vídeo limpo tem metade das curtidas e nenhum comentário
+
+@l7-fora-parente-critica onde=fora ic=familia
+Crítica em casa | Sua família reclama que você gasta fins de semana inteiros na rua e falta nos aniversários de casa.
+- Reservar o domingo para casa :: sau+5 hon+1 base-4 :: Domingo em casa devolve o fôlego e acalma os ânimos
+- Explicar que é fase curta :: base+4 sau-3 :: Família aceita a promessa e cobra a data no calendário
+
+@l7-fora-pesquisa-porta onde=fora ic=lupa
+Caderno na mão | Você decide ouvir cem moradores de porta em porta antes de escolher suas bandeiras. O bairro tem ladeira.
+- Fazer as cem portas :: tec+2 pop+6 base+5 sau-4 :: Caderno de {nome} lista problemas que nenhum vereador sabia
+- Ouvir só a praça central :: sau+2 tec-1 pop+2 :: Lista repete o que todo mundo já diz na rádio
+
+@l7-fora-moto-quebrada onde=fora ic=carro
+Pneu furado | Seu transporte quebrou a dois quilômetros de uma reunião importante no distrito rural. Vai chover.
+- Ir a pé mesmo na chuva :: pop+6 base+5 sau-4 :: {nome} chega encharcado e ganha respeito da sala inteira
+- Remarcar para a outra semana :: sau+2 base-5 :: Metade das lideranças marca com {rival} no domingo
+
+@l7-fora-cartorio-taxa onde=fora ic=balanca
+Certidão atrasada | Na véspera do prazo partidário, falta uma certidão de cartório e a fila dá volta no saguão.
+- Esperar na fila até fechar :: hon+1 tec+1 sau-3 :: Certidão sai às dezessete e cinquenta e oito em ponto
+- Pedir favor a conhecido :: risco+6 base+3 hon-2 :: Papel sai em dez minutos e o conhecido anota a data
+
+@l7-fora-rival-cumprimento onde=fora ic=aperto
+Encontro na padaria | Você dá de cara com {rival} na fila do pão no sábado cedo. A padaria inteira observa.
+- Cumprimentar e seguir :: pop+4 com-1 opo-3 :: Padaria elogia a educação e comenta por três dias
+- Cobrar promessa ali mesmo :: 45% nome+7 com+2 pop+3 opo+4 :: {rival} paga o pão correndo e sai sem troco // pop-5 opo+4 :: Clientes pedem paz na fila do café da manhã
+
+@l7-fora-doacao-pequena onde=fora ic=caixa
+Vaquinha do bairro | Apoiadores sugerem uma rifa de cesta básica para bancar impressão de material simples.
+- Fazer rifa com conta aberta :: cx+5 hon+2 pop+4 :: Planilha da rifa no mural rende confiança no bairro
+- Bancar sozinho no cartão :: cx-6 tec+1 :: Material sai rápido e a fatura chega em dobro
+
+@l7-fora-palestra-igreja onde=fora ic=povo
+Salão da comunidade | Um salão comunitário abre espaço para moradores ouvirem novos nomes antes do período eleitoral.
+- Falar só de problemas locais :: pop+6 tec+1 base+4 :: Moradores aplaudem quem conhece o nome das ruas
+- Fazer discurso de grande palco :: nome+4 pop-4 com+1 :: Salão cochicha que {nome} já acha que está em Brasília
+
+@l7-fora-velho-cabo onde=fora ic=mascara
+Cabo eleitoral caro | Um cabo eleitoral famoso no bairro oferece "garantir mil votos" em troca de pagamento adiantado em dinheiro.
+- Montar equipe própria :: hon+2 base+5 cx+2 :: Equipe própria trabalha de graça e rende voto real
+- Pagar metade adiantado :: 35% base+7 cx-6 risco+5 :: Cabo entrega rua cheia na caminhada // cx-7 base-3 risco+6 :: Cabo some com o adiantamento antes do primeiro panfleto
+
+# === BASTIDOR E PARTIDO (onde=bas: 15 cartas, 8 sérias e 7 engraçadas) ===
+
+@l7-bas-ata-sumida onde=bas ic=documento
+Ata na gaveta | A ata da reunião que aprovou a executiva sumiu na véspera do registro no cartório eleitoral.
+- Reconvocar assinatura de todos :: hon+2 tec+1 sau-3 part+4 :: Diretório passa a madrugada colhendo quinze firmas
+- Refazer a ata sem avisar :: risco+9 hon-3 part+3 :: Cartório aceita o papel, mas um membro guarda a cópia antiga
+
+@l7-bas-cafe-gabinete onde=bas ic=torta
+Orçamento do cafezinho | O gasto com café, bolo e água no gabinete passou do dobro depois que três aliados passaram a despachar ali.
+- Cortar o banquete :: cx+5 tec+1 base-4 :: Reuniões no gabinete ficam mais curtas e produtivas
+- Manter a mesa farta :: base+6 cx-5 :: Gabinete vira ponto de encontro do andar inteiro
+
+@l7-bas-fila-microfone onde=bas ic=megafone
+Ordem da fala | Num evento do partido, doze dirigentes querem falar antes do convidado principal. O salão já está cansado.
+- Cortar para três falas curtas :: tec+1 pop+4 part-5 :: Evento acaba no horário e nove caciques saem emburrados
+- Deixar todos falarem :: part+6 pop-5 sau-2 :: Convidado principal fala para catorze cadeiras vazias
+
+@l7-bas-planilha-filiados onde=bas ic=grafico
+Lista desatualizada | Metade dos telefones da lista de filiados do partido não existe mais. Faltam três semanas para a convenção.
+- Ligar um por um na sede :: base+7 part+5 sau-3 :: Partido descobre trezentos filiados ativos que ninguém chamava
+- Comprar disparo em massa :: 50% nome+5 part+4 cx-5 :: Mensagens lotam a convenção no domingo // cx-5 pop-4 risco+3 :: Metade das mensagens cai no número de adversários
+
+@l7-bas-agenda-dupla onde=bas ic=relogio
+Dois eventos às sete | Você marcou o chefe no jantar dos empresários e no bingo do bairro no mesmo horário. Só dá para ir a um.
+- Priorizar o bairro :: pop+5 base+4 cx-4 :: Chefe ganha aplauso no bairro e perde um doador
+- Fazer vinte minutos em cada :: 55% base+5 nome+4 sau-3 :: Chefe chega nos dois e sai na foto dos dois // pop-4 base-4 :: Trânsito trava no meio e o chefe perde os dois eventos
+
+@l7-bas-carro-som-quebra onde=bas ic=onibus
+Gerador no meio do ato | O carro de som do partido pifou dez minutos antes do comício principal. A praça está esperando.
+- Alugar som de emergência :: cx-7 part+5 base+4 :: Ato começa no horário com caixa emprestada de banda local
+- Puxar discurso no megafone :: pop+6 nome+4 part-3 :: Discurso no megafone vira cena improvisada que comove
+
+@l7-bas-estagiario-erro onde=bas ic=telefone
+Post no perfil errado | Um estagiário publicou foto de churrasco pessoal na conta oficial do partido e já tem cem comentários.
+- Apagar e brincar com o erro :: pop+5 im+1 part+2 :: Seguidores elogiam a picanha e esquecem a gafe
+- Demitir o estagiário na hora :: part+3 hon-1 pop-4 :: Estagiário vira assunto na página de memes da cidade
+
+@l7-bas-briga-cadeira onde=bas ic=faca
+Cadeira da frente | Dois dirigentes veteranos discutem aos gritos por quem senta ao lado do presidente estadual na foto oficial.
+- Tirar cadeiras da frente :: com-1 base+5 part+4 :: Foto em pé acaba com a briga e reduz o discurso
+- Dar razão ao mais antigo :: part+5 base-4 :: Dirigente preterido passa o evento inteiro de braços cruzados
+
+@l7-bas-nota-grafica onde=bas ic=caixa
+Falta de recibo | Um fornecedor de bandeiras entrega tudo no prazo, mas avisa que só emite nota se cobrar trinta por cento a mais.
+- Exigir nota e pagar mais :: hon+2 tec+1 cx-6 :: Prestação de contas fecha sem dor de cabeça no tribunal
+- Aceitar sem nota :: cx+4 risco+9 hon-2 :: Bandeiras tremulam bonitas até a auditoria perguntar por elas
+
+@l7-bas-discurso-lido onde=bas ic=livro
+Texto de oito páginas | O candidato do partido pediu um discurso marcante. Você escreveu duas páginas; ele quer oito com citações.
+- Segurar nas duas páginas :: tec+2 pop+4 part-3 :: Discurso curto rende aplauso e corte bom no jornal
+- Entregar as oito páginas :: part+4 pop-5 :: Plateia aplaude na página três achando que já acabou
+
+@l7-bas-filiacao-parente onde=bas ic=familia
+Sobrinho na equipe | Um dirigente forte pede vaga na assessoria para um sobrinho que nunca trabalhou em gabinete.
+- Criar teste prático antes :: tec+2 hon+1 part-4 :: Sobrinho desiste na segunda pergunta sobre horário
+- Dar a vaga de recepção :: part+6 base+3 tec-1 :: Sobrinho confunde o nome do presidente do partido no telefone
+
+@l7-bas-chapa-vazia onde=bas ic=voto
+Falta nome na proporcional | Faltam dez dias para fechar a chapa proporcional e o partido ainda precisa de quatro nomes competitivos.
+- Buscar lideranças comunitárias :: 55% part+7 base+6 pop+3 :: Quatro nomes de bairro levantam a chapa inteira // part-3 base-2 :: Lideranças exigem fundo que o partido não tem
+- Completar com a executiva :: part+4 base-2 :: Executiva entra na urna só para cumprir tabela
+
+@l7-bas-camiseta-cor onde=bas ic=mascara
+Camiseta da cor errada | Chegaram duas mil camisetas da campanha, mas a estamparia errou o tom e ficou igual à cor de {rival}.
+- Trocar toda a remessa :: cx-7 part+4 tec+1 :: Campanha atrasa quatro dias e evita confusão na avenida
+- Usar assim mesmo :: pop-3 nome+4 cx+2 :: Militantes de {partido} confundem o próprio bloco na passeata
+
+@l7-bas-reuniao-madrugada onde=bas ic=aperto
+Coligação emperrada | Duas siglas aliadas travaram a negociação por causa do tempo de rádio. Já passa de uma da manhã.
+- Propor divisão por pesquisa :: tec+2 base+5 com-1 :: Números na mesa destravam o acordo antes das duas
+- Passar para a estadual :: part+4 base-4 :: Estadual decide de longe e desagrada os dois grupos locais
+
+@l7-bas-jornalista-corredor onde=bas ic=jornal
+Off no corredor | {jornalista} aborda você no corredor da sede perguntando se há racha interno na chapa.
+- Dar resposta institucional :: part+4 im-1 :: Nota sai curta e sem nome de ninguém na coluna
+- Explicar o cenário em off :: 55% im+3 base+3 :: Coluna elogia a maturidade do grupo // part-6 risco+3 :: Fala em off sai entre aspas no domingo
+
+# === VEREADOR (onde=lmu: 15 cartas, 7 sérias e 8 engraçadas) ===
+
+@l7-lmu-buraco-emenda onde=lmu ic=trator
+Asfalto ou creche | Sua emenda impositiva paga ou o recapeamento de três ruas comerciais ou a reforma do telhado de uma creche.
+- Reformar a creche :: pop+6 hon+1 base-3 :: Creche abre seca na chuva e comerciantes cobram o asfalto
+- Recapear as três ruas :: base+6 cx+4 pop-2 :: Comerciantes aplaudem e pais mostram baldes na creche
+
+@l7-lmu-sessao-vazia onde=lmu ic=congresso
+Quórum por um | A sessão de terça quase cai por falta de quórum, mas na pauta há um projeto importante sobre transporte escolar.
+- Ligar para colegas voltarem :: base+6 tec+1 pop+4 :: Sessão segura o quórum e aprova o transporte escolar
+- Deixar cair e denunciar :: nome+6 com+1 base-6 :: {nome} grava vídeo no plenário vazio e irrita a bancada
+
+@l7-lmu-placar-voto onde=lmu ic=voto
+Voto secreto na mesa | Propõem tornar secreto o voto de uma moção contra o prefeito. A galeria grita por voto aberto.
+- Defender voto aberto :: pop+7 hon+2 base-5 :: Galeria aplaude {nome} e metade da base fica sem graça
+- Acompanhar o voto secreto :: base+6 pop-6 hon-1 :: Moção cai no escuro e ninguém assume o voto no corredor
+
+@l7-lmu-corte-arvore onde=lmu ic=agua
+Poda na avenida | Moradores protestam na câmara contra lei que facilita o corte de árvores antigas para ampliar estacionamentos.
+- Apresentar emenda de reposição :: tec+2 pop+5 base+2 :: Lei passa obrigando plantar três árvores para cada corte
+- Votar contra o projeto inteiro :: pop+6 com+1 base-4 :: Projeto é barrado e construtoras fecham a cara para {nome}
+
+@l7-lmu-taxa-lixo onde=lmu ic=caixa
+Taxa na conta de água | O Executivo manda projeto criando taxa do lixo cobrada junto na conta de água. A votação é na quarta.
+- Votar contra a taxa :: pop+8 base-5 com+1 :: Taxa é adiada e a prefeitura corta limpeza de praças
+- Isentar bairros populares :: 55% tec+2 pop+6 base+4 :: Emenda social passa e reduz o estrago na conta // pop-5 base-3 :: Base derruba a emenda e aprova a taxa cheia
+- Votar a favor do pacote :: base+7 cx+4 pop-9 :: Conta de água sobe e o telefone de {nome} não para
+
+@l7-lmu-mocao-time onde=lmu ic=trofeu
+Moção de aplauso | Colegas passaram duas horas votando moções de aplauso para times de várzea enquanto o projeto do posto espera.
+- Pedir inversão de pauta :: tec+1 pop+5 base-4 :: Projeto do posto entra antes dos aplausos e passa no fim
+- Apresentar uma moção também :: base+4 pop-2 :: Sessão dura cinco horas e o posto fica para a próxima semana
+
+@l7-lmu-gabinete-fila onde=lmu ic=povo
+Quarenta pedidos | Seu gabinete amanheceu com fila de moradores pedindo remédio, vaga em creche e poda de árvore no mesmo dia.
+- Protocolar tudo na pasta :: tec+2 pop+5 sau-3 :: Metade dos pedidos anda e a fila volta menor na semana
+- Prometer resolver na hora :: pop+4 hon-2 opo+4 :: Na sexta seguinte a fila dobra cobrando a promessa
+
+@l7-lmu-viagem-congresso onde=lmu ic=mala
+Congresso na praia | A câmara liberou diárias para um encontro de vereadores numa cidade turística durante a semana de votações.
+- Recusar a viagem :: pop+6 hon+2 base-5 :: {nome} fica no plenário enquanto seis colegas mandam foto do mar
+- Ir e apresentar relatório :: tec+1 base+3 pop-4 :: Relatório de vinte páginas não abafa a foto no saguão do hotel
+
+@l7-lmu-feriado-novo onde=lmu ic=relogio
+Dia da paçoca | Um colega pede seu apoio para criar o Dia Municipal da Paçoca em troca de voto no seu projeto de saneamento.
+- Fechar a troca :: base+5 pop+2 tec-1 :: Cidade ganha saneamento no papel e feriado sem folga
+- Recusar e buscar outros votos :: 50% hon+1 tec+2 pop+4 :: Saneamento passa sem paçoca por dois votos // base-3 pop-2 :: Projeto cai e o Dia da Paçoca passa por unanimidade
+
+@l7-lmu-som-tribuna onde=lmu ic=microfone
+Discurso para ninguém | Às dez da noite, sobram só você, o presidente da mesa e o taquígrafo. É a sua vez na tribuna.
+- Falar firme para o registro :: hon+1 tec+1 nome+3 :: Trecho nos anais vira prova em reportagem meses depois
+- Abrir mão da fala :: sau+2 base+3 :: Presidente agradece e encerra a sessão em trinta segundos
+
+@l7-lmu-fiscal-posto onde=lmu ic=lupa
+Visita surpresa | Moradores denunciam que o médico do posto bate ponto e sai antes das dez. Você pode fazer vistoria hoje.
+- Ir ao posto com testemunha :: 60% pop+7 hon+2 nome+5 opo+3 :: Relatório de {nome} faz a escala voltar a funcionar // pop-3 opo+4 :: Médico estava em visita domiciliar e cobra desculpa
+- Enviar requerimento escrito :: tec+1 base+3 pop+1 :: Resposta oficial chega em trinta dias dizendo que está normal
+
+@l7-lmu-projeto-copiado onde=lmu ic=documento
+Lei igual à vizinha | Seu assessor entregou um projeto de lei pronto, mas você nota que o texto ainda tem o nome da cidade vizinha.
+- Reescrever para a cidade :: tec+2 hon+1 sau-2 :: Projeto sai ajustado à realidade local e passa na comissão
+- Só trocar o nome da cidade :: risco+5 tec-1 hon-1 :: Vereador rival lê no plenário o artigo sobre um rio que não existe
+
+@l7-lmu-placa-rua onde=lmu ic=predio
+Rua com dois nomes | Dois projetos antigos deram nomes diferentes para a mesma rua. Os correios devolvem cartas há seis meses.
+- Fazer audiência com moradores :: pop+6 tec+1 base+3 :: Moradores escolhem o nome antigo e as cartas voltam a chegar
+- Escolher o nome do aliado :: base+5 pop-5 :: Moradores colam placa de papelão por cima da oficial
+
+@l7-lmu-transmissao onde=lmu ic=tv
+Câmera desligada | A transmissão pela internet das sessões da câmara está quebrada há dois meses. O contrato de reparo está parado.
+- Transmitir pelo celular :: nome+7 pop+6 base-5 :: Audiência das sessões triplica e colegas vigiam o que falam
+- Cobrar licitação da mesa :: tec+1 hon+1 base+2 :: Mesa promete consertar a câmera depois do recesso
+
+@l7-lmu-estacionamento-camara onde=lmu ic=carro
+Vaga demarcada | A mesa quer reservar a rua inteira na frente da câmara só para carros dos vereadores. Moradores reclamam.
+- Votar contra a reserva :: pop+6 hon+1 base-4 :: Rua segue livre e colegas chegam reclamando de caminhada
+- Aceitar só em dia de sessão :: base+4 tec+1 pop-2 :: Placa nova confunde motoristas de segunda a domingo
