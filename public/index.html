@@ -952,8 +952,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (!c && ["FED", "GOV", "PRES"].indexOf(S.cargo.id) >= 0 && sorte(sujo(S) ? 0.3 : 0.17)) return { k: "caso" };
     if (exe && !S.fita && sorte(0.45)) return { k: "fita" };
     if (!S.op6 && S.ciclo >= 3 && sujo(S) && !(c && c.f > 1 && S.ciclo - c.q < 3) && sorte(0.45)) return { k: "op6" };
-    if (S.vz === undefined) S.vz = sorte(P_VAZA) ? 1 : 0; // uma vez por carreira se decide se o vazamento existe
-    var l = ["truco", "vaza", "cinco"].filter(function (k) { return !(S.jg || {})[k] && (k !== "cinco" || comMandato(S, C)) && (k !== "vaza" || S.vz); }); if (l.length && S.ciclo >= 3 && S.ciclo - (S.jgU || 0) >= 3 && S.rival && sorte(0.4)) return { k: "jogo", id: um(S, "cartas", l) };
+    if (S.vz === undefined) S.vz = sorte(P_VAZA) ? 1 : 0; if (S.tk === undefined) S.tk = sorte(P_TRUCO) ? 1 : 0; // uma vez por carreira se decide se o vazamento e o truco existem
+    var l = ["truco", "vaza", "cinco"].filter(function (k) { return !(S.jg || {})[k] && (k !== "cinco" || comMandato(S, C)) && (k !== "vaza" || S.vz) && (k !== "truco" || S.tk); }); if (l.length && S.ciclo >= 3 && S.ciclo - (S.jgU || 0) >= 3 && S.rival && sorte(0.4)) return { k: "jogo", id: um(S, "cartas", l) };
     return null;
   }
 
@@ -1113,7 +1113,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
 
   /* == JOGOS == Truco, quem vazou e os cinco indecisos: uma vez cada por carreira. */
   var BARALHO = ["4 de copas", "5 de paus", "6 de ouros", "7 de copas", "Dama de paus", "Valete de ouros", "Rei de copas", "Ás de paus", "3 de espadas", "Zap"];
-  var P_VAZA = 0.25;
+  var P_VAZA = 0.25, P_TRUCO = 0.41;
   var GENTE = ["Motorista", "Copa", "Agenda", "Vídeos"], PISTA = [["Ouvir o fundo", "Tem cachorro", "Sem cachorro"], ["Ver o horário", "Vira a noite", "Dorme cedo"], ["Seguir o barulho", "Mora na avenida", "Mora no sítio"]];
   var QUER = [["Uma ponte com placa", { cx: -8 }, 85, "caixa"], ["Cargo para o genro", { hon: -0.8, risco: 3 }, 90, "honra"], ["Uma foto de mão dada", { nome: -3 }, 65, "fama"], ["Seu apoio daqui a dois anos", { part: -6 }, 75, "partido"], ["Que você pare de ligar", { sau: 1 }, 45, "nada"], ["Um elogio na tribuna", { pop: -3 }, 70, "povo"], ["Ambulância na cidade dele", { cx: -6 }, 80, "caixa"], ["Lugar no seu avião", { opo: 4 }, 75, "oposição"]];
   function telaJogo(S, C, id) {
@@ -2074,7 +2074,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     document.getElementById("djA").onclick = function () { SOM.toque(); [function () { alvos(8, 950); }, passeata, narrativa, function () { alvos(12, 900, 1); }, queda][t.f](); };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "8ec19b6be579", viu = 0;
+  var VERSAO = "29120a3a46f2", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {

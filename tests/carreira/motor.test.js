@@ -305,9 +305,9 @@ test("exílio: a base inflada e o aliado mudam a roleta, e cada casa leva aonde 
   assert.ok(mora > 5 && voltas > 40, mora + " " + JSON.stringify(d)); assert.deepEqual(Object.keys(d).sort(), ["anistia", "esquece", "preso"]);
   const S = candidatoFujao(3, 70), q = (a, al) => { S.exil = { k: "florida", n: 1, a, p: 1 }; S.gov.f.al = al; return M.casasExil(S).filter((c) => c === "anistia").length; }; assert.deepEqual([q(1, -1), q(3, -1), q(3, 1), q(5, 1)], [1, 3, 5, 5]);
 });
-test("vazamento em cerca de um quarto das carreiras e marechal presidente em cerca de 2%", () => {
-  let v = 0, h = 0; const T = 900; for (let i = 0; i < T; i++) { let a = 0, b = 0; const S = jogar(i, (S) => { if (S.tela.t === "cen" && S.tela.k === "vaza") a = 1; if (S.tela.t === "resultado" && S.tela.res.selo === "Continência") b = 1; }); v += a; h += b || S.marcas.marechal ? 1 : 0; }
-  assert.ok(v / T > 0.17 && v / T < 0.33, "vazamento " + v / T); assert.ok(h / T > 0.006 && h / T < 0.036, "marechal " + h / T);
+test("vazamento em cerca de um quarto das carreiras, truco em 40% e marechal presidente em cerca de 2%", () => {
+  let v = 0, h = 0, k = 0; const T = 900; for (let i = 0; i < T; i++) { let a = 0, b = 0, c = 0; const S = jogar(i, (S) => { if (S.tela.t === "cen" && S.tela.k === "vaza") a = 1; if (S.tela.t === "cen" && S.tela.k === "truco") c = 1; if (S.tela.t === "resultado" && S.tela.res.selo === "Continência") b = 1; }); v += a; k += c; h += b || S.marcas.marechal ? 1 : 0; }
+  assert.ok(v / T > 0.17 && v / T < 0.33, "vazamento " + v / T); assert.ok(k / T > 0.32 && k / T < 0.48, "truco " + k / T); assert.ok(h / T > 0.006 && h / T < 0.036, "marechal " + h / T);
 });
 test("seguidores crescem com a fama e com a praça", () => {
   const f = (m, e, n, rede, cid) => { const S = nova(1); S.nm = { m, e, n }; S.rede = rede; S.cid.eleitorado = cid || 300000; return M.seguidores(S); };
