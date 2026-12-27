@@ -173,3 +173,4 @@ Valores em (calibrar).
 - Segunda passada: leitura das 667 cartas, 800 carreiras simuladas com checagem de estados impossíveis e partidas gravadas por 16 versões anteriores levadas até o fim na atual. Regras em `docs/decisoes.md`, 67 a 69.
 - Relato de jogador: dois candidatos do PT ao governo. Causa: a urna do vice sorteava adversário pelo partido do jogador, não pelo do titular. Regras em `docs/decisoes.md`, 71 e 72.
 - Auditoria externa conferida, cassação mais rara e golpe do Marechal: `docs/decisoes.md`, 73 a 75. Perda de mandato em simulação: 9% ao acaso e 6% jogando com cuidado (antes, 11% e 14%).
+- Seguidores, vazamento raro, exílio com anistia, marechal em 3% e lembranças do fim: `docs/decisoes.md`, 77 a 81.

@@ -1,0 +1,19 @@
+{
+  "_nota": "Como a cidade lembra de você no fim. [nível 0 a 6, texto até 34 caracteres, condição opcional]. Nível: 0 Rodapé, 1 Nota de jornal, 2 Nome de rua, 3 Nome de escola, 4 Nome de avenida, 5 Capítulo de livro, 6 Estátua na praça. Condições iguais às das cartas, mais foi:CARGO (ocupou o cargo) e fim:MOTIVO.",
+  "lembrancas": [
+    [0, "Aquele do santinho no bueiro", ""],
+    [0, "Resposta errada de palavra cruzada", ""],
+    [1, "Foto cortada na coluna social", ""],
+    [1, "Pergunta de rádio às seis da manhã", ""],
+    [2, "Rua sem saída, com boa sombra", ""],
+    [2, "Travessa que o GPS não acha", ""],
+    [3, "Creche com fila de espera", ""],
+    [3, "Biblioteca de bairro, bem cuidada", "hon>2"],
+    [4, "Viaduto que todos chamam de outro", ""],
+    [4, "Avenida com radar na descida", "hon<0"],
+    [5, "Questão de vestibular", ""],
+    [5, "Tese que ninguém leu até o fim", ""],
+    [6, "Estátua com pombo cativo", ""],
+    [6, "Feriado municipal, sem emenda", ""]
+  ]
+}

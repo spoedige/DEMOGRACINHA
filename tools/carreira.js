@@ -29,7 +29,7 @@ function condicoes(txt, err) {
   return (txt || "").split(",").filter(Boolean).reduce((a, t) => {
     let m;
     if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
-    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|npartido|uf|cargo|arq):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
+    else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|npartido|uf|cargo|arq|foi|fim):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
     else if (["ciclo2", "sujo", "antigo", "inelegivel"].includes(t)) a.push([t]);
     else if (a.length && ["pasta", "partido", "uf", "arq"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
     else err("condição desconhecida: " + t);
@@ -108,6 +108,11 @@ function compilar() {
   conteudo.promessas = cam.promessas.map((r) => { lon(r[2], LIM.rotulo, "promessa"); return { k: r[0], c: r[1].split(","), n: r[2], ic: r[3] }; });
   conteudo.porfora = cam.porfora.map((r) => { lon(r[0], LIM.rotulo, "por fora"); [r[4], r[5]].forEach((x) => lon(x, LIM.manchete, "manchete")); return { r: r[0], b: r[1], p: r[2], ic: r[3], ok: r[4], no: r[5] }; });
   conteudo.posts = Object.entries(cam.posts).map(([k, r]) => { lon(r[0], LIM.rotulo, "post"); r[3].concat(r[4]).forEach((x) => lon(x, LIM.manchete, "manchete")); return { k, r: r[0], ic: r[1], ax: r[2], ok: r[3], no: r[4] }; });
+  const lem = JSON.parse(fs.readFileSync(path.join(DIR, "33-lembrancas.json"), "utf8")), jaL = new Set();
+  conteudo.lembra = lem.lembrancas.map((x) => {
+    const q = "33-lembrancas \"" + x[1] + "\": "; if (![0, 1, 2, 3, 4, 5, 6].includes(x[0])) erros.push(q + "nível de 0 a 6"); if (x[1].length > 34) erros.push(q + "passa de 34 caracteres"); if (/[—–{}]/.test(x[1])) erros.push(q + "travessão ou chave");
+    if (jaL.has(x[1])) erros.push(q + "repetida"); jaL.add(x[1]); return { g: x[0], t: x[1], se: condicoes(x[2], (m) => erros.push(q + m)) };
+  });
   // Ramificação: maior corrente de cartas ligadas por semente. Corrente circular é erro.
   const por = new Map(cartas.map((c) => [c.id, c])), fundo = (id, pilha) => { if (pilha.includes(id)) { erros.push("ramificação circular: " + pilha.concat(id).join(" > ")); return 0; } const c = por.get(id); return c ? 1 + Math.max(0, ...c.op.flatMap((o) => [o.a, o.b]).flatMap((x) => (x && x.s) || []).map((s) => fundo(s[0], pilha.concat(id)))) : 0; };
   const fundura = cartas.filter((c) => !c.so).map((c) => fundo(c.id, []));

@@ -284,8 +284,38 @@ test("amigos do autor: mesma proporção dos outros nomes, sem repetir, e nunca 
   assert.equal(Object.keys(q).length, 12); assert.ok(Math.abs(n / tot - 12 / 48) < 0.03, n / tot);
   const fora = (nome) => M.AMIGOS.filter((a) => !M.amigos({ nome }, null).includes(a)); assert.deepEqual(fora("Gustavo Lima"), ["Gustavo Rocha", "Gustavo Ernandes"]); assert.deepEqual(fora("antonio"), ["Antônio Soares"]); assert.deepEqual(fora("Amoedo"), ["Amoedinho Junior"]); assert.deepEqual(fora("Gabriel"), ["Marechal Gabriel Higa"]); assert.deepEqual(fora("JOSÉ"), ["Stevens José", "José Augusto"]); ["Yan", "Larissa", "Stevens", "Neto", "Daniel"].forEach((x) => assert.equal(fora(x).length, 1)); assert.equal(fora("Fulana").length, 0);
 });
-test("fuga: só para quem tem rastro e perdeu a eleição, uma vez, com roleta de oito casas e quatro desfechos", () => {
-  const d = {}; let n = 0; for (let i = 0; i < 300; i++) { let v = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "cen" || t.k !== "fuga") return; v++; n++; assert.equal(S.cargo.id, "profissao"); assert.ok(S.der > 0 && !M.EL[S.cargo.id]); t.ops.forEach((o, j) => { if (!o.f) { const r = M.agir(S, { i: j }, C).S; assert.ok(!r.fim); assert.equal(M.agir(r, {}, C).S.tela.t, "recomeco"); return; } assert.equal(o.f.length, 8); const r = M.agir(S, { i: j }, C), c = o.f[r.res.casa]; d[c] = 1; if (c === "fora") { assert.equal(r.S.fim, o.k); assert.equal(M.agir(r.S, {}, C).S.tela.t, "fim"); } else { assert.ok(!r.S.fim); assert.equal(M.agir(r.S, {}, C).S.tela.t, "recomeco"); } if (c === "preso") assert.ok(r.S.ineleg > S.ano); }); }); assert.ok(v <= 1); } assert.ok(n > 25, n); assert.deepEqual(Object.keys(d).sort(), ["fora", "limpo", "preso", "volta"]);
+function candidatoFujao(i, risco) { // perde a Presidência com rastro e sem mandato: a fuga aparece na virada
+  const S = M.agir(nova(i, { faixa: "i50" }), { t: "partido", id: "PSB" }, C).S; while (S.ano % 4 !== 1) S.ano++; S.nasc = S.ano - 45; S.st.risco = risco; S.st.sau = 90; S.st.cx = 60; S.ult = { t: "apuracao", ok: false, cargo: "PRES" }; S.tela = S.ult; S.prox = null; M.virar(S, C); return S;
+}
+test("fuga: só para quem tem rastro e perdeu a Presidência, com roleta de oito casas", () => {
+  for (let i = 0; i < 200; i++) { let ant = null; jogar(i, (S) => { if (S.tela.t === "cen" && S.tela.k === "fuga") { const l = S.linha[S.linha.length - 2]; assert.equal(l.alvo, "PRES"); assert.equal(l.res, 0); assert.ok(!M.EL[S.cargo.id]); } ant = S; }, { faixa: "i50" }); }
+  const d = {}; let n = 0; for (let i = 0; i < 60; i++) { const S = candidatoFujao(i, 70); if (S.tela.k !== "fuga") continue; n++; S.tela.ops.forEach((o, j) => { const r = M.agir(S, { i: j }, C), p = M.agir(r.S, {}, C).S.tela; if (!o.f) return assert.equal(p.t, "recomeco"); assert.equal(o.f.length, 8); const c = o.f[r.res.casa]; d[c] = 1; assert.ok(!r.S.fim); if (c === "fora") assert.equal(p.k, "exil"); else assert.equal(p.t, "recomeco"); if (c === "preso") assert.ok(r.S.ineleg > S.ano); }); }
+  assert.ok(n > 40, n); assert.deepEqual(Object.keys(d).sort(), ["fora", "limpo", "preso", "volta"]); assert.notEqual(candidatoFujao(1, 0).tela.k, "fuga");
+});
+test("exílio: a base inflada e o aliado mudam a roleta, e cada casa leva aonde a tela diz", () => {
+  const d = {}; let mora = 0, voltas = 0; for (let i = 0; i < 400; i++) {
+    let S = candidatoFujao(i, 30 + i % 60); if (S.tela.k !== "fuga") continue; S.exil = { k: i % 2 ? "florida" : "paraguai", n: 0, a: 1, p: 1 }; S.fuga = 1; S.tela = M.telaExil(S, C); const r = lances(i); let g = 0;
+    while (S.exil && !S.fim) {
+      assert.ok(g++ < 4); const t = S.tela, x = M.agir(S, { i: r(t.ops.length) }, C), o = t.ops.find((q) => q.r === x.S.historia[x.S.historia.length - 1].r); assert.equal(t.k, "exil"); assert.equal(t.ops[0].f.length, 8); assert.equal(t.ops[0].d, t.ops[0].f.filter((c) => c === "anistia").length + " em 8 dá anistia");
+      if (x.S.exil) { assert.equal(x.S.ano, S.ano + 2); assert.ok(x.S.exil.a > S.exil.a); S = M.agir(x.S, {}, C).S; continue; }
+      if (o && o.k === "mora") { mora++; assert.ok(x.S.fim); S = x.S; break; } if (x.S.fim === "marechal") { S = x.S; break; }
+      const c = o.f[x.res.casa]; d[c] = (d[c] || 0) + 1; if (c === "esquece") assert.equal(x.S.fim, S.exil.k); else { assert.ok(!x.S.fim); const p = M.agir(x.S, {}, C).S; assert.equal(p.tela.t, "recomeco"); if (c === "anistia") { voltas++; assert.equal(p.ineleg, 0); assert.ok(!p.marcas.investigado); } else assert.ok(p.ineleg > p.ano); } S = x.S;
+    }
+  }
+  assert.ok(mora > 5 && voltas > 40, mora + " " + JSON.stringify(d)); assert.deepEqual(Object.keys(d).sort(), ["anistia", "esquece", "preso"]);
+  const S = candidatoFujao(3, 70), q = (a, al) => { S.exil = { k: "florida", n: 1, a, p: 1 }; S.gov.f.al = al; return M.casasExil(S).filter((c) => c === "anistia").length; }; assert.deepEqual([q(1, -1), q(3, -1), q(3, 1), q(5, 1)], [1, 3, 5, 5]);
+});
+test("vazamento em cerca de um quarto das carreiras e marechal presidente em cerca de 3%", () => {
+  let v = 0, h = 0; const T = 900; for (let i = 0; i < T; i++) { let a = 0, b = 0; const S = jogar(i, (S) => { if (S.tela.t === "cen" && S.tela.k === "vaza") a = 1; if (S.tela.t === "resultado" && S.tela.res.selo === "Continência") b = 1; }); v += a; h += b || S.fim === "marechal" ? 1 : 0; }
+  assert.ok(v / T > 0.17 && v / T < 0.33, "vazamento " + v / T); assert.ok(h / T > 0.01 && h / T < 0.05, "marechal " + h / T);
+});
+test("seguidores crescem com a fama e com a praça", () => {
+  const f = (m, e, n, rede, cid) => { const S = nova(1); S.nm = { m, e, n }; S.rede = rede; S.cid.eleitorado = cid || 300000; return M.seguidores(S); };
+  const ver = f(40, 3, 0, 15), dep = f(60, 40, 8, 25), gov = f(80, 75, 30, 35), pres = f(95, 95, 85, 50);
+  assert.ok(ver > 3000 && ver < 50000, ver); assert.ok(dep > 1e5 && dep < 1.5e6, dep); assert.ok(gov > 1e6, gov); assert.ok(pres > 1e7 && pres < 5e7, pres); assert.ok(f(40, 3, 0, 60) > ver); assert.ok(f(40, 0, 0, 6, 5000) < 1500);
+});
+test("lembrança do fim combina com o nível e com a condição", () => {
+  const nomes = new Set(); for (let i = 0; i < 150; i++) { const t = jogar(i).tela; assert.ok(t.lem); nomes.add(t.lem); const x = C.lembra.find((l) => l.t === t.lem); if (x) assert.equal(M.GRAUS[x.g][1], t.grau); else assert.ok(t.lem === t.grau); } assert.ok(nomes.size > 10, nomes.size);
 });
 /* == Décimo oitavo pedido == */
 test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espectro", () => {
@@ -339,8 +369,8 @@ test("cadeira vitalícia, estatal e convite respeitam pena, idade e mandato", ()
   assert.ok(vit > 10 && est > 3, vit + " " + est);
 });
 test("Marechal: 1% de golpe na posse, encerra a carreira, e não aparece para quem se chama Gabriel", () => {
-  const B = M.agir(nova(5), { t: "partido", id: "PSB" }, C).S; let g = 0; const N = 6000; for (let i = 0; i < N; i++) { const S = Object.assign({}, B, { rng: { mundo: M.semear("mar" + i), urna: 1, cartas: 1 }, notas: [], historia: [], marcas: {}, fim: null, aviso: null }); if (M.posse(S, C, M.HIGA)) { g++; assert.equal(S.fim, "marechal"); assert.ok(S.marcas.marechal); } else { assert.equal(S.fim, null); assert.equal(S.notas.length, 1); } }
-  assert.ok(g / N > 0.006 && g / N < 0.014, g / N); const G = nova(6, { nome: "Gabriel Souza" }); G.notas = []; for (let i = 0; i < 400; i++) { G.rng.mundo = M.semear("g" + i); assert.ok(!M.posse(G, C, null)); } assert.equal(G.notas.length, 0);
+  const B = M.agir(nova(5), { t: "partido", id: "PSB" }, C).S; let g = 0; const N = 6000; for (let i = 0; i < N; i++) { const S = Object.assign({}, B, { rng: { mundo: M.semear("mar" + i), urna: 1, cartas: 1 }, notas: [], historia: [], marcas: {}, fim: null, aviso: null }); if (M.posse(S, C, M.HIGA, true)) { g++; assert.equal(S.fim, "marechal"); assert.ok(S.marcas.marechal); } else { assert.equal(S.fim, null); assert.equal(S.notas.length, 1); } }
+  assert.ok(g / N > 0.006 && g / N < 0.014, g / N); const G = nova(6, { nome: "Gabriel Souza" }); G.notas = []; G.hg = 1; for (let i = 0; i < 400; i++) { G.rng.mundo = M.semear("g" + i); assert.ok(!M.posse(G, C, null)); } assert.equal(G.notas.length, 0);
   assert.ok(!M.posse(Object.assign({}, B, { notas: [] }), C, "Fulano de Tal"));
 });
 test("um dia de trabalho: influencer do PL, Republicanos ou Novo, em metade das carreiras e uma vez só", () => {
