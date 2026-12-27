@@ -80,8 +80,12 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.01em; }
 /* resultado */
 .man { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; animation: entraJ .35s var(--sai); }
 @keyframes entraJ { from { opacity: 0; transform: scale(.94) rotate(-1.2deg); } }
+.pn.djp0 .ops { flex: none; height: 54px; min-height: 0; } .pn.djp0 .ops .op { min-height: 0; height: 54px; padding: 3px 6px; } .pn.djp0 .ops .op .ro { font-size: 13.5px; line-height: 1.1; padding: 0; } .pn.djp0 .ops .op small { line-height: 1.1; } .pn.djp0 .tx { height: 22px; white-space: nowrap; margin-bottom: 8px; } .dj { position: relative; flex: 1; min-height: 118px; margin: 0 0 8px; border-radius: 12px; background: #0A0D1299; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .dj #djA { width: auto; padding: 0 22px; }
+.djp { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--am); } .djm { font-weight: 800; font-size: 19px; text-align: center; } .djo { font-size: 18px; text-align: center; padding: 0 10px; } .djb { display: flex; gap: 8px; } .djb button { text-align: center; justify-content: center; min-height: 48px; min-width: 92px; border-radius: 10px; background: #2A3342; color: #F3F5F8; font-weight: 700; font-size: 15px; } .djb .vd { background: #35D68B; color: #06120C; }
+.alvo { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; font-size: 22px; display: grid; place-items: center; color: #06120C; } .alvo.vd { background: #35D68B; } .alvo.ve { background: #FF6472; border-radius: 10px; } .alvo.foi { opacity: .35; }
+.djr { position: relative; width: 88%; height: 30px; border-radius: 8px; background: linear-gradient(90deg, #D93A4A, #E8A93A 40%, #E8A93A 60%, #D93A4A); } .djr u { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); background: #35D68B; } .djr i { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: #fff; border-radius: 2px; }
 .jor { background: #F2EDE1; color: #17140E; border-radius: 6px; padding: 10px 14px 13px; box-shadow: 0 8px 22px #0008; transform: rotate(-.6deg); }
-.jor small { display: flex; justify-content: space-between; border-bottom: 1.5px solid #17140E; padding-bottom: 3px; margin-bottom: 7px; font: 600 11.5px Georgia, serif; color: #3E382B; } .jor b { font: 700 20px/1.2 Georgia, "Times New Roman", serif; display: block; text-wrap: balance; }
+.njor { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; padding-right: 8px; } .jor small { display: flex; justify-content: space-between; border-bottom: 1.5px solid #17140E; padding-bottom: 3px; margin-bottom: 7px; font: 600 11.5px Georgia, serif; color: #3E382B; } .jor b { font: 700 20px/1.2 Georgia, "Times New Roman", serif; display: block; text-wrap: balance; }
 .ganhos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-height: 30px; } .ganhos .pl { padding: 4px 10px; } .ganhos .fm { background: var(--am); color: #1B1503; } .ganhos .sm { background: #3A3012; color: var(--am); }
 .seg { height: 26px; font-size: 12.5px; color: var(--t2); text-align: center; position: relative; flex: none; display: grid; place-content: center; width: 100%; } .seg::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: 0; height: 3px; border-radius: 2px; background: var(--c3); } .seg i { position: absolute; left: 25%; width: 50%; bottom: 0; height: 3px; border-radius: 2px; background: var(--am); transform-origin: left; z-index: 1; } .seg.auto i { animation: enche 4.2s linear forwards; } .seg:not(.auto) i { display: none; }
 @keyframes enche { from { transform: scaleX(0); } }
@@ -262,6 +266,9 @@ var Motor = (function () {
     var am = amigos(S, l), i = Math.floor(rnd(S, fluxo) * (l.length + am.length)); if (i < l.length) return l[i] + " " + um(S, fluxo, SOBRE);
     S.amg = (S.amg || []).concat(am[i - l.length]); return am[i - l.length];
   }
+  // Um jornal por carreira, com o mesmo peso para todos. No Rio Grande do Sul é sempre o mesmo.
+  var JORNAIS = ["Gazeta de", "Folha de", "Diário de", "Tribuna de", "Arauto de", "O Observador de"];
+  function jornal(S) { if (S.uf === "RS") return "O SemMinuto"; var j = JORNAIS[semear(S.semente + "jornal") % JORNAIS.length]; return j === "Folha de" && S.cid.nome === "São Paulo" ? "Folha da Capital" : j + " " + S.cid.nome; }
   // Posse de presidente que não é o jogador. O marechal pode chegar lá por qualquer papel ou pelo sorteio de um nome comum.
   function posse(S, C, n, certo) {
     if (!certo && S.hg === undefined) S.hg = rnd(S, "mundo") < P_HIGA_PRES ? 1 : 0; if (!certo && !S.hg) return false; // sem disputa direta com o jogador, só em poucas carreiras
@@ -269,7 +276,7 @@ var Motor = (function () {
     if (n !== HIGA) return false;
     if (rnd(S, "mundo") >= P_HIGA) { S.notas.push({ ok: true, t: HIGA + " assume a Presidência e pede que o hino toque em marcha lenta", e: {}, cmd: [], selo: "Continência" }); return false; }
     S.marcas.marechal = { ano: S.ano, r: "Golpe de Estado", t: HIGA }; S.aviso = { ok: false, t: HIGA + " assume, fecha o Congresso e cancela as eleições. As suas também.", e: {}, cmd: [], selo: "Golpe de Estado" };
-    S.historia.push({ ano: S.ano, t: "Golpe de Estado", r: HIGA + " toma o poder", m: S.aviso.t, ic: "coroa" }); encerrar(S, C, "marechal"); return true;
+    S.historia.push({ ano: S.ano, t: "Golpe de Estado", r: HIGA + " toma o poder", m: S.aviso.t, ic: "coroa" }); S.dj = { p: [] }; return true;
   }
   function criar(cfg, C) {
     var h = semear(cfg.semente), S = { v: 1, semente: cfg.semente, rng: { mundo: h, urna: semear(cfg.semente + "u"), cartas: semear(cfg.semente + "c") },
@@ -445,6 +452,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function proxima(S, C) {
     while (!S.fim) {
+      if (S.dj) { S.tela = telaDiretas(S); return; }
       if (S.exil) { S.tela = telaExil(S, C); return; }
       if (S.posFuga) { S.posFuga = 0; S.tela = recomeco(S, C, "derrota"); return; }
       if (S.notas && S.notas.length) { S.tela = { t: "resultado", res: S.notas.shift() }; return; }
@@ -1058,6 +1066,20 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var res = fimCen(S, C, "Passaporte na mão", "mala", o.r, r === "fora" || r === "limpo", m, e, { fora: "Escapou", preso: "Cadeia", volta: "De volta", limpo: "Prescreveu" }[r], cm); res.casa = z; res.f8 = o.f; return res;
   }
 
+  /* == DIRETAS == Depois do golpe do Marechal: cinco atos. O motor só recebe a nota de cada ato (0 a 100); a tela cuida do tempo e do toque. Quem não quer ou não pode jogar no tempo pula o ato. Valores (calibrar). */
+  function mediaDj(S) { var p = S.dj.p; return p.length ? p.reduce(function (a, b) { return a + b; }, 0) / p.length : 0; }
+  function telaDiretas(S) { var f = S.dj.p.length, m = mediaDj(S); return { t: "dj", f: f, z: Math.round(8 + m * 0.06), ops: [{ k: "auto", r: "Pular o ato", d: f === 4 ? Math.round(15 + m * 0.6) + "% de derrubar" : "Decide na sorte" }, { k: "sai", r: "Desistir", d: "Encerra a carreira" }] }; }
+  function jogarDiretas(S, C, a) {
+    var t = S.tela, o = a.t ? null : t.ops[a.i], v = a.t ? lim(Math.round(+a.v || 0), 0, 100) : 0, T = "Diretas Já", g;
+    if (o && o.k === "sai") { S.dj = null; encerrar(S, C, "marechal"); return fimCen(S, C, T, "porta", o.r, false, "{nome} recolhe a faixa, e o " + HIGA + " manda passar a ferro", {}, "O regime ficou"); }
+    if (o) v = t.f === 4 ? (rnd(S, "urna") * 100 < Math.round(15 + mediaDj(S) * 0.6) ? 100 : 0) : Math.round(30 + rnd(S, "urna") * 40);
+    if (t.f < 4) { S.dj.p.push(v); S.tela = telaDiretas(S); return { ok: v >= 50, v: v }; }
+    g = v >= 100; S.dj = null;
+    if (!g) { encerrar(S, C, "marechal"); return fimCen(S, C, T, "coroa", "A queda", false, HIGA + " balança, segura no quepe e fica", {}, "O regime ficou"); }
+    S.marcas.diretas = { ano: S.ano, r: "O regime caiu", t: T }; if (S.cargo.id !== "PRES") novoGoverno(S, C, "f"); S.impulso = { f: 5, ate: S.ciclo + 2 };
+    return fimCen(S, C, T, "megafone", "A queda", true, "Diretas já! O regime caiu, e o " + HIGA + " devolve a faixa pelo correio", { nome: 20, pop: 15, base: 12, opo: -12 }, "O povo vota de novo");
+  }
+
   /* == EXILIO == Depois da fuga: até duas rodadas de dois anos inflando a base de longe. Cada uma muda as casas da roleta da anistia, e aliado na Presidência soma duas. Valores (calibrar). */
   function casasExil(S) {
     var x = S.exil, a = Math.min(5, x.a + (S.gov.f.al === 1 ? 2 : 0)), p = Math.min(3, x.p), v = { anistia: a, preso: p, esquece: 8 - a - p }, f = [];
@@ -1635,6 +1657,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     ["vilao", "Vilão favorito", "Terminou amado e vaiado", function (S) { return !!S.arq && S.arq.k === "vil"; }],
     ["estelionato", "Letra miúda", "Enganou a própria torcida", function (S) { return !!S.marcas.estelionato; }],
     ["pizza", "Meia calabresa", "Escapou do caso Miragem", function (S) { return !!S.marcas.pizza; }],
+    ["diretas", "Diretas Já", "Derrubou o regime do Marechal", function (S) { return !!S.marcas.diretas; }],
     ["anistiado", "Voltou de trio elétrico", "Fugiu do país e voltou anistiado", function (S) { return !!S.marcas.anistia; }],
     ["paraguai", "Bigode falso", "Terminou no Paraguai", function (S) { return S.fim === "paraguai"; }],
     ["florida", "Boné e protetor solar", "Terminou na Flórida", function (S) { return S.fim === "florida"; }],
@@ -1682,7 +1705,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function podeTrocar(S, C) { var d = EL[S.cargo.id]; return { pode: !!S.tela && (S.tela.t === "destino" || S.tela.t === "evento") && !S.trocou && S.cargo.id !== "regime", risco: !!(d && d.prop && S.cargo.fim > S.ano + 1) }; }
   function agir(S0, a, C) {
-    var S = copia(S0), res = null, t = S.tela.t; S.jogs = S.jogs || {}; if (S.rede === undefined) { S.rede = 6; S.notas = []; S.ritmo = 1; } // partidas anteriores a esta versão
+    var S = copia(S0), res = null, t = S.tela.t; if (a.t === "dj" && t !== "dj") return { S: S, res: null }; S.jogs = S.jogs || {}; if (S.rede === undefined) { S.rede = 6; S.notas = []; S.ritmo = 1; } // partidas anteriores a esta versão
     if (!a.t && (S.tela.ops || t === "postura") && !(a.i >= 0 && a.i < (S.tela.ops ? S.tela.ops.length : 3))) return { S: S, res: null };
     if (a.t === "partido") {
       var ini = !S.partido; if (!ini && !podeTrocar(S, C).pode) throw new Error("troca de partido fora de hora");
@@ -1695,6 +1718,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     else if (t === "abs") res = jogarAbs(S, C, a.i);
     else if (t === "cen") res = jogarCen(S, C, a.i);
     else if (t === "tes") res = jogarTesouro(S, C, a.i);
+    else if (t === "dj") res = jogarDiretas(S, C, a);
     else if (t === "toga") jogarToga(S, C, a.i);
     else if (t === "chapa") pactuar(S, C, a.i);
     else if (t === "porfora") decidirPorFora(S, C, a.i);
@@ -1717,7 +1741,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, podeAliar: podeAliar, vale: vale, virar: virar, GRAUS: GRAUS, filiar: filiar, barrado: barrado, parentes: parentes, posse: posse, HIGA: HIGA, titular: titular, telaFuga: telaFuga, telaExil: telaExil, casasExil: casasExil, podeFugir: podeFugir, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, podeAliar: podeAliar, vale: vale, virar: virar, GRAUS: GRAUS, filiar: filiar, barrado: barrado, parentes: parentes, posse: posse, HIGA: HIGA, titular: titular, telaFuga: telaFuga, telaExil: telaExil, casasExil: casasExil, telaDiretas: telaDiretas, jornal: jornal, JORNAIS: JORNAIS, podeFugir: podeFugir, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, podePostar: podePostar, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -1766,7 +1790,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   /* == SAVE == */
   function ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento: a partida segue em memória */ } }
-  function salvar() { if (S) gravar(CHAVE, S); }
+  var ensaio = 0; // #diretas no endereço abre só a campanha, sem tocar na partida salva
+  function salvar() { if (S && !ensaio) gravar(CHAVE, S); }
   function aviso(t) { var e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); e.textContent = t; app.appendChild(e); setTimeout(function () { e.remove(); }, 2800); }
 
   /* == DADOS == (cidades e força dos partidos, do próprio domínio; sem rede, usa capitais) */
@@ -1980,7 +2005,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function armar(ms) { clearTimeout(tempo); if (perfil.auto && ritmo() > 0 && !calmo) tempo = setTimeout(function () { if (!gaveta && S && S.tela.t === "resultado" && !ocupado) { agir({}); pintar(); } else if (gaveta) armar(); }, (ms || 4200) * vel()); }
   function pintarResultado() {
     var r = S.tela.res, p = document.getElementById("pn"), g = pilulasSoltas(r);
-    p.className = "pn" + (r.tv ? " tv" : r.lum ? " tes" : ""); p.innerHTML = cena(CENAS[M.ctx(S, C)]) + '<div class="man"><div class="jor"><small><span>Gazeta de ' + esc(S.cid.nome) + "</span><span>" + S.ano + "</span></small><b>" + esc(r.t) + '</b></div><div class="ganhos">' + g + "</div>" + (r.f ? '<p class="real">' + ic("lupa") + "<span><b>Aconteceu.</b> " + esc(r.f) + "</span></p>" : "") + "</div>" + seguir(); armar(r.f ? 9000 : 0);
+    p.className = "pn" + (r.tv ? " tv" : r.lum ? " tes" : ""); p.innerHTML = cena(CENAS[M.ctx(S, C)]) + '<div class="man"><div class="jor"><small><span class="njor">' + esc(M.jornal(S)) + "</span><span>" + S.ano + "</span></small><b>" + esc(r.t) + '</b></div><div class="ganhos">' + g + "</div>" + (r.f ? '<p class="real">' + ic("lupa") + "<span><b>Aconteceu.</b> " + esc(r.f) + "</span></p>" : "") + "</div>" + seguir(); armar(r.f ? 9000 : 0);
   }
   function pilulasSoltas(r) {
     var h = Object.keys(r.e).filter(function (k) { return ROT[k]; }).slice(0, 4).map(function (k) { return '<span class="pl"><span style="gap:5px">' + ic(k) + " " + ROT[k] + setas(k, r.e[k]) + "</span></span>"; }).join("");
@@ -2007,13 +2032,49 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function confete(cor) { if (calmo) return; var c = document.createElement("canvas"); c.className = "conf"; app.appendChild(c); c.width = app.clientWidth; c.height = app.clientHeight; var x = c.getContext("2d"), l = [], i; for (i = 0; i < 90; i++) l.push([c.width / 2, c.height * 0.72, (acaso() - 0.5) * 11, -6 - acaso() * 11, [cor, "#FFC93C", "#35D68B", "#F3F5F8"][i % 4], acaso() * 6]); var t = 0; (function q() { x.clearRect(0, 0, c.width, c.height); l.forEach(function (p) { p[0] += p[2]; p[1] += p[3]; p[3] += 0.34; p[2] *= 0.99; x.fillStyle = p[4]; x.save(); x.translate(p[0], p[1]); x.rotate(p[5] + t / 9); x.fillRect(-4, -2.500, 8, 5); x.restore(); }); if (t++ < 110) requestAnimationFrame(q); else c.remove(); })(); }
   function pintar() {
     if (!S) return;
+    if (ensaio && !S.dj && S.tela.t !== "resultado") { ensaio = 0; S = null; history.replaceState(null, "", location.pathname + location.search); return capa(); }
     var t = S.tela.t; if (t === "partidos") { P = null; telaPartidos(); return; } if (t === "fim") { pintarLegado(S, true); return; }
     if (!document.getElementById("pn")) { montar(); return; }
     if (t === "sonho") { agir({ i: 0 }); return pintar(); }
-    cabeca(); tempoLinha(); rodape(); ({ evento: carta, destino: pintarDestino, recomeco: pintarDestino, postura: pintarPostura, convP: pintarConvP, adota: pintarAdota, roleta: pintarRoleta, frente: pintarFrente, abs: pintarAbs, cen: pintarCen, tes: pintarTesouro, toga: pintarToga, chapa: pintarChapa, porfora: pintarPorFora, promessa: pintarPromessa, debate: pintarDebate, resultado: pintarResultado, apuracao: pintarApuracao })[t]();
+    cabeca(); tempoLinha(); rodape(); ({ evento: carta, destino: pintarDestino, recomeco: pintarDestino, postura: pintarPostura, convP: pintarConvP, adota: pintarAdota, roleta: pintarRoleta, frente: pintarFrente, abs: pintarAbs, cen: pintarCen, tes: pintarTesouro, toga: pintarToga, dj: pintarDiretas, chapa: pintarChapa, porfora: pintarPorFora, promessa: pintarPromessa, debate: pintarDebate, resultado: pintarResultado, apuracao: pintarApuracao })[t]();
+  }
+  /* == DIRETAS, TELA == Cinco atos com duas peças: alvo que some e janela de tempo. Relógio pelo tempo real, nunca por quadro. Tempos em ms (calibrar). */
+  var ATOS = [["O manifesto", "Toque nos panfletos antes da censura.", "Panfletar"], ["A passeata", "Toque na ordem que o carro de som gritar.", "Ocupar a praça"], ["A narrativa", "Desminta só quando o botão ficar verde.", "Ir ao ar"], ["O plenário", "Trave os votos verdes. Deixe os vermelhos.", "Abrir votação"], ["A queda", "Trave no verde três vezes. Três erros perdem.", "Dar o primeiro golpe"]];
+  var BOATO = ["“A praça estava vazia”", "“Eram todos turistas”", "“O povo adora o quepe”"], ORDEM = ["Avançar", "Resistir", "Recuar"];
+  function pintarDiretas() {
+    var t = S.tela, A = ATOS[t.f]; painel("jus djp0", ic("megafone") + "Diretas Já, ato " + (t.f + 1) + " de 5", A[0], A[1], '<div class="dj" id="dj"><button class="bt" id="djA">' + A[2] + "</button></div>" + opSimples(t.ops), "congresso");
+    var d = document.getElementById("dj"), k = calmo ? 1.8 : 1, vivo = function () { return d.isConnected && !ocupado; };
+    var toque = function (b, f) { b.addEventListener("pointerdown", function (e) { e.preventDefault(); f(b); }); b.addEventListener("click", function (e) { if (!e.detail) f(b); }); }; // o dedo vale no encostar; o clique sem ponteiro é teclado
+    var fim = function (v, m) { if (!vivo()) return; d.innerHTML = '<p class="djm" role="status">' + m + "</p>"; (v >= 50 ? SOM.bom : SOM.ruim)(); ocupado = true; setTimeout(function () { ocupado = false; if (!S || S.tela.t !== "dj") return; var r = agir({ t: "dj", v: v }).res; pintar(); if (r && r.selo && r.ok) confete("#35D68B"); }, 1100); };
+    var alvos = function (tot, dur, grade) { // atos 1 e 4
+      var n = 0, bom = 0, vm = 0; d.innerHTML = '<i class="djp"></i>'; (function prox() {
+        if (!vivo()) return; d.querySelectorAll(".alvo").forEach(function (x) { x.remove(); }); if (n >= tot) { var q = tot - vm; return fim(Math.max(0, Math.round((bom / q) * 100)), bom + " de " + q + (grade ? " votos travados" : " panfletos na rua")); }
+        var mau = grade && (n % 4 === 1 || (n % 4 === 3 && acaso() < 0.5)), b = document.createElement("button"), foi = 0, x = grade ? Math.floor(acaso() * 5) * 20 + 10 : 9 + acaso() * 82, y = grade ? 28 + Math.floor(acaso() * 2) * 46 : 24 + acaso() * 52; if (mau) vm++; n++;
+        b.className = "alvo " + (mau ? "ve" : "vd"); b.style.left = x + "%"; b.style.top = y + "%"; b.innerHTML = ic(mau ? "cadeado" : grade ? "voto" : "documento"); b.setAttribute("aria-label", mau ? "Voto contra, não toque" : grade ? "Voto indeciso" : "Panfleto"); d.appendChild(b);
+        d.querySelector(".djp").style.width = n / tot * 100 + "%"; toque(b, function () { if (foi) return; foi = 1; if (mau) bom = Math.max(0, bom - 1); else bom++; bip(mau ? 200 : 700 + bom * 60, 0.08, "triangle"); b.classList.add("foi"); }); setTimeout(prox, dur * k);
+      })();
+    };
+    var passeata = function () {
+      var n = 0, bom = 0, tm, atual; d.innerHTML = '<i class="djp"></i><b class="djo"></b><div class="djb">' + ORDEM.map(function (x) { return "<button>" + x + "</button>"; }).join("") + "</div>"; var o = d.querySelector(".djo"), bs = d.querySelectorAll(".djb button");
+      var prox = function () { clearTimeout(tm); if (!vivo()) return; if (n >= 6) return fim(Math.round(bom / 6 * 100), bom + " de 6 quarteirões firmes"); var a; do { a = Math.floor(acaso() * 3); } while (a === atual); atual = a; n++; o.textContent = ["→ ", "■ ", "← "][a] + ORDEM[a].toUpperCase(); d.querySelector(".djp").style.width = n / 6 * 100 + "%"; tm = setTimeout(prox, 1500 * k); };
+      bs.forEach(function (b, i) { toque(b, function () { if (!vivo()) return; if (i === atual) bom++; bip(i === atual ? 760 : 200, 0.08, "triangle"); prox(); }); }); prox();
+    };
+    var narrativa = function () {
+      var n = 0, bom = 0, tm, abre = 0; d.innerHTML = '<b class="djo"></b><div class="djb"><button>Desmentir</button></div>'; var o = d.querySelector(".djo"), b = d.querySelector(".djb button");
+      var prox = function () { clearTimeout(tm); if (!vivo()) return; if (n >= 3) return fim(Math.round(bom / 3 * 100), bom + " de 3 mentiras no chão"); abre = 0; b.className = ""; b.textContent = "Espere"; o.textContent = BOATO[n++]; tm = setTimeout(function () { abre = 1; b.className = "vd"; b.textContent = "Desmentir"; tm = setTimeout(prox, 1000 * k); }, 700 + acaso() * 1300); };
+      toque(b, function () { if (!vivo()) return; if (abre) bom++; bip(abre ? 800 : 200, 0.08, "triangle"); prox(); }); prox();
+    };
+    var queda = function () { // a zona pintada tem t.z% da barra; vale mais 1% de cada lado
+      var est = 0, erros = 0, VELO = [1200, 750, 500], pos = 0, t0 = performance.now(); d.innerHTML = '<b class="djo"></b><div class="djr"><u style="width:' + t.z + '%"></u><i></i></div><div class="djb"><button>Travar</button></div>'; var o = d.querySelector(".djo"), c = d.querySelector(".djr i"), b = d.querySelector(".djb button");
+      var diz = function () { o.textContent = ["1º golpe: a pressão", "2º golpe: o desgaste", "3º golpe: a queda"][est] + (erros ? ". Erros: " + erros + " de 3" : ""); };
+      var onde = function (q) { var x = (q - t0) / (VELO[est] * k) % 2; return x > 1 ? 2 - x : x; };
+      (function q(a) { if (!vivo()) return; pos = onde(a); c.style.left = pos * 100 + "%"; requestAnimationFrame(q); })(t0); diz();
+      toque(b, function () { if (!vivo()) return; if (Math.abs(onde(performance.now()) - 0.5) * 100 <= t.z / 2 + 1) { est++; bip(700 + est * 200, 0.12, "triangle"); if (est === 3) return fim(100, "DIRETAS JÁ!"); } else { erros++; est = Math.max(0, est - 1); bip(180, 0.15, "sawtooth"); if (erros === 3) return fim(0, "O quepe não caiu"); } t0 = performance.now(); diz(); });
+    };
+    document.getElementById("djA").onclick = function () { SOM.toque(); [function () { alvos(8, 950); }, passeata, narrativa, function () { alvos(12, 900, 1); }, queda][t.f](); };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "b7475e6902bd", viu = 0;
+  var VERSAO = "16bcb3d5a3b8", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -2266,6 +2327,7 @@ criar: function (v, b) {
   if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("selo");
   window.addEventListener("resize", rolar);
   window.__jogo = { estado: function () { return S; }, por: function (s) { S = s; montar(); }, conteudo: C };
+  if (location.hash === "#diretas") { ensaio = 1; S = M.criar({ semente: "ensaio" + Date.now(), nome: "Você", genero: "m", origem: "estudante", uf: "SP", cid: { id: 1, nome: "Ensaio", eleitorado: 3e5 }, eleUF: 34e6 }, C); S = M.agir(S, { t: "partido", id: C.partidos[0].id }, C).S; S.dj = { p: [] }; S.tela = M.telaDiretas(S); montar(); } else
   capa();
 })();
 </script>
