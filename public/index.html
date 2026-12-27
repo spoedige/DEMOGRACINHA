@@ -259,7 +259,7 @@ var Motor = (function () {
   function primeiraUrna(S) { var a = S.ano + 1; while (!(a % 4 === 0 && S.uf !== "DF" && a - S.nasc >= 18) && !(a % 4 === 2 && a + 1 - S.nasc >= 21)) a++; return a; }
   function destinoJovem(S) { var l = Object.keys(JOV).sort(function () { return rnd(S, "cartas") - 0.5; }).slice(0, 3); return { t: "destino", jov: 1, ano: S.ano + 1, mun: municipal(S.ano + 1), urna: primeiraUrna(S), ops: l.map(function (k) { return { k: "jov", id: k }; }) }; }
   // Amigos do autor (pedido dele): cada um pesa o mesmo que um nome comum, aparece uma vez por carreira e some se o jogador usa o mesmo primeiro nome.
-  var AMIGOS = ["Yan Vieira", "Daniel Carvalho", "Antônio Soares", "Amoedinho Junior", "Larissa Eme", "Gustavo Rocha", "Gustavo Ernandes", "Stevens José", "José Augusto", "Neto", "Marechal Gabriel Higa", "Giovanni França"], HIGA = "Marechal Gabriel Higa", P_HIGA = 0.01, P_HIGA_PRES = 0.25; // chance de golpe na posse, pedida pelo autor
+  var AMIGOS = ["Yan Vieira", "Daniel Carvalho", "Antônio Soares", "Amoedinho Junior", "Larissa Eme", "Gustavo Rocha", "Gustavo Ernandes", "Stevens José", "José Augusto", "Neto", "Marechal Gabriel Higa", "Giovanni França"], HIGA = "Marechal Gabriel Higa", P_HIGA = 0.5, P_HIGA_PRES = 0.19; // chance de golpe na posse, pedida pelo autor
   function limpo(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().split(/\s+/).map(function (p) { return p === "amoedinho" ? "amoedo" : p; }); }
   function amigos(S, l) { var eu = limpo(S.nome)[0]; return AMIGOS.filter(function (a) { return limpo(a).indexOf(eu) < 0 && (S.amg || []).indexOf(a) < 0 && (l !== HOMENS || a !== "Larissa Eme"); }); }
   function pessoa(S, fluxo, l) {
@@ -2074,7 +2074,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     document.getElementById("djA").onclick = function () { SOM.toque(); [function () { alvos(8, 950); }, passeata, narrativa, function () { alvos(12, 900, 1); }, queda][t.f](); };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "16bcb3d5a3b8", viu = 0;
+  var VERSAO = "8ec19b6be579", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
