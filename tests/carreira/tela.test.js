@@ -246,3 +246,10 @@ test("Diretas Já: os cinco atos cabem a 360x640, terminam sozinhos e não mexem
     })); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+test("capa: o desenho nunca encosta no título, nem com todos os botões à mostra", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); await pg.evaluate(() => localStorage.setItem("demogracinha.save", "{}")); await pg.reload(); await pg.waitForSelector("[data-a=classico]"); assert.ok(await pg.isVisible("[data-a=continuar]"));
+    for (const [width, height] of [[360, 560], [360, 627], [360, 640], [390, 844]]) { await pg.setViewportSize({ width, height }); const r = await pg.evaluate(() => { const c = document.querySelector(".cartaz").getBoundingClientRect(), h = document.querySelector(".capa h1").getBoundingClientRect(), t = document.querySelector(".tela"); return [c.bottom <= h.top, c.height >= 150, t.scrollHeight <= t.clientHeight]; }); assert.deepEqual(r, [true, true, true], width + "x" + height); }
+  } finally { await nav.close(); }
+});

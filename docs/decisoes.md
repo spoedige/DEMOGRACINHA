@@ -728,3 +728,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 94. Regime do Marechal dura vinte anos: dois decretos antes de cada ato das Diretas Já (`34-decretos.json`, 20 cartas). A adesão somada mexe na nota final. Quem vence pode seguir carreira até os 82 anos.
 95. Presidente nacional do partido recebe propostas e faz convites de coligação, federação e fusão, com 2d6 contra um alvo que depende do tamanho e da distância no espectro. Na fusão, as duas siglas somem daquela partida e o jogador batiza a nova (`S.mapa` e `mundo()`; o conteúdo original nunca muda). No máximo duas fusões por carreira.
 96. Auditoria 2 do Gemini (`AUDITORIA-GEMINI-2.md`): os 14 achados B1 a B14 foram conferidos no código e corrigidos.
+97. Capa: o desenho ocupa só o espaço que os botões deixam (antes, altura fixa, e o título caía em cima das cartas). Entram a urna com a faixa presidencial no púlpito, o Congresso, a Catedral e o Alvorada.
