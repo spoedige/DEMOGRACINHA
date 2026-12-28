@@ -1139,6 +1139,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var pd = um(S, "cartas", q[1]); q = [q[0], pd[0], pd[1]];
     var m = texto(S, C, q[1]).replace("{destino}", S.uf === "SP" && S.cid.nome === "São Paulo" ? "Mauá" : um(S, "cartas", S.uf === "SP" && S.cid.nome === "Mauá" ? ["São Paulo"] : ["São Paulo", "Mauá"])).replace("{quem}", um(S, "cartas", ["um cinegrafista", "um cartaz", "um copo d'água"])), selo = "Virou notícia";
     if (n === "Yan Vieira") S.marcas.bispo = { ano: S.ano, r: n, t: "Eleição" };
+    if (q[2] && (S.amg || []).indexOf(n) < 0) S.amg = (S.amg || []).concat(n); // quem sai não volta como o próprio substituto
     if (q[2]) { var nv = q[2] === "herdeiro" ? "Giovanni França Filho" : q[2] === "nome" ? um(S, "cartas", CERTIDAO) : pessoa(S, "urna", NOMES, c.id === "SEN" ? "n" : es); m = m.replace("{certidao}", nv); c.adv.n = nv; if (c.adv.rival) { S.rival.n = S.elenco.rival = nv; S.rival.desde = S.ciclo; S.rival.perdeu = 0; S.nomesR = (S.nomesR || []).concat(nv); } selo = (q[2] === "nome" ? "Agora é " : "Entra ") + nv; }
     if (q[2] === "sai") { c.b += 3; selo += ". Ajuda na urna"; } else if (pd[2]) { c.b += pd[2]; selo = "Ajuda você na urna"; }
     c.meio = 1; var r = fimCen(S, C, "Notícia da campanha", "jornal", n, true, m, {}, selo); r.ovo = 1; return true;
@@ -2890,7 +2891,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "781616784a02", viu = 0;
+  var VERSAO = "853bb7a11fa7", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
