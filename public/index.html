@@ -2910,7 +2910,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "f7547e012c4a", viu = 0;
+  var VERSAO = "3114e4c7e876", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3162,7 +3162,9 @@ criar: function (v, b) {
       carregarCidades().then(function () { if (!F.cid) F.cid = CAP[0]; abrir({ semente: "c1-" + (Date.now() % 1e8).toString(36).toUpperCase() + sorteio(1296).toString(36).toUpperCase(), nome: F.nome || "Fulano", genero: F.genero, origem: F.origem, faixa: F.faixa, ritmo: perfil.ritmo, antigo: a && a.n !== F.nome ? { n: a.n, g: a.g } : null, recentes: perfil.recentes }, F.cid); });
     },
     // Desafio do dia: mesma semente, cidade, profissão e idade para todo mundo na mesma data. Sem servidor.
+    // O desafio usa o mesmo save da carreira: com uma em andamento, o primeiro toque só avisa e o segundo abre.
     desafio: function (v, b) {
+      var sv = ler(CHAVE); if (sv && sv.tela && sv.tela.t !== "fim" && !b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Tocar de novo"; return aviso("O desafio entra no lugar da carreira de " + sv.nome + ". Toque de novo para trocar."); }
       var d = hoje(), n = M.semear("desafio" + d), o = C.origens[n % C.origens.length], cd = CAP[(n >>> 5) % CAP.length], a = perfil.ult; b.disabled = true;
       abrir({ semente: "dia-" + d, desafio: d, nome: a && a.nome || (F = { genero: "m" }, nomeNovo()), genero: a ? a.genero : "m", origem: o.id, faixa: (function (l) { return l[(n >>> 9) % l.length]; })(Object.keys(M.FAIXA).filter(function (k) { return M.faixaOk(o, k); })), recentes: {} }, cd);
     },

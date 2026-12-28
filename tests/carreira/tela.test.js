@@ -127,7 +127,7 @@ test("telas novas cabem a 360x640: apadrinhar, chapa, por fora, cláusula, rolet
     await pg.evaluate(() => { const s = __jogo.estado(); s.camp = null; s.cargo.id = "profissao"; s.tela = { t: "evento", id: __jogo.conteudo.cartas.find((c) => c.o.length >= 14 && !c.k && !c.so).id, k: "", ops: [0, 1] }; s.postou = null; __jogo.por(s); });
     await pg.click("[data-a=redes]"); await foto("redes"); assert.match(await pg.locator(".gav").innerText(), /seguidores/); assert.equal(await pg.locator(".posts button").count(), 0); await pg.click(".gav .qd"); assert.ok(await pg.isVisible(".op"));
     assert.equal(await pg.locator(".dock [data-a=ritmo]").count(), 0); assert.equal(await pg.evaluate(() => __jogo.estado().ritmo), 2); await pg.click(".dock [data-a=trocar]"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); assert.ok(await pg.isVisible(".dock")); assert.deepEqual(erros, []);
-    await pg.evaluate(() => { const s = __jogo.estado(); s.linha.push(s.linha[0]); }); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.match(await pg.evaluate(() => __jogo.estado().semente), /^dia-/); assert.deepEqual(erros, []);
+    await pg.evaluate(() => { const s = __jogo.estado(); s.linha.push(s.linha[0]); }); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.match(await pg.evaluate(() => __jogo.estado().semente), /^dia-/); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
 test("frentes da oposição e momentos absurdos cabem a 360x640 e a jogada animada chega ao resultado", { skip: !chromium, timeout: 170000 }, async () => {
@@ -341,10 +341,22 @@ test("abrir o Desafio do dia ou a Nova carreira e desistir não tira a carreira 
     for (const desvio of ["desafio", "nova"]) {
       const pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
       await comecar(pg); await avancar(pg, 40); assert.notEqual(await pg.evaluate(() => __jogo.estado().tela.t), "fim"); await pg.reload();
-      if (desvio === "desafio") { await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); }
+      if (desvio === "desafio") { await pg.click("[data-a=desafio]"); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); }
       else { await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); await pg.click("[data-a=capa]"); }
       await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn"); await encerrar(pg);
       const p = await perfilSalvo(pg); assert.equal(p.carreiras.length, 1, "a carreira encerrada não entrou na Estante depois de " + desvio); assert.deepEqual(erros, []); await pg.close();
     }
+  } finally { await nav.close(); }
+});
+test("Desafio do dia avisa antes de entrar no lugar da carreira em andamento", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); await avancar(pg, 30); const antes = await saveSalvo(pg); await pg.reload();
+    await pg.click("[data-a=desafio]"); assert.ok(await pg.isVisible(".capa"), "o primeiro toque só avisa"); assert.ok((await pg.textContent(".toast")).includes(antes.nome)); assert.equal(await pg.evaluate(() => document.documentElement.scrollWidth), 360);
+    const b = await pg.$eval("[data-a=desafio]", (e) => { const q = e.getBoundingClientRect(); return { h: q.height, cabe: e.scrollWidth <= e.clientWidth + 1 }; }); assert.ok(b.h >= 43.5 && b.cabe, "o botão de confirmar não coube");
+    assert.deepEqual(await saveSalvo(pg), antes, "a carreira mudou antes da confirmação");
+    await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.deepEqual(await saveSalvo(pg), antes, "a carreira só é trocada na urna (decisão 134)");
+    await pg.click("[data-a=voltarP]"); await pg.evaluate(() => localStorage.removeItem("demogracinha.carreira.v1")); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); // sem carreira em andamento, um toque basta
+    assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
