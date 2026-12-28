@@ -70,3 +70,64 @@ A Defesa já sabe | O decreto que fecha o Congresso está na mesa. A Defesa arti
 - Pedir mais uma semana :: base+3 risco+18 hon-1 >g-gaveta@1:85 :: Generais voltam na semana seguinte, sem a mesma certeza
 - Assinar :: base~38 !golpe hon-4 com+2 opo+18 +golpista :: Quartel atende no primeiro toque, e o Congresso não abre // !perde !preso !ineleg:30 hon-4 pop-25 base-20 risco+40 nome+15 +golpista +reu :: Dois generais recuam, e o terceiro grava tudo
 * Tentar depor o governo por violência ou grave ameaça é crime no Brasil: 4 a 12 anos de prisão (Código Penal, art. 359-M).
+
+# === O REGIME TEM NOME: cartas de cada estilo ===
+@g-ben-sorvete onde=dit ic=torta se=regime:ben
+Vale-sorvete | O programa de sorvete para todos virou o maior gasto do governo. O sabor é um só: o seu preferido.
+- Manter o sorvete :: pop+8 cx-9 :: País engorda dois quilos e agradece a {nome}
+- Trocar por eleição :: opo-10 pop+5 base-8 hon+1 :: Povo aceita a urna e pergunta se ainda tem casquinha
+
+@g-ben-critica onde=dit ic=carta se=regime:ben
+Caixa de sugestões | Você abriu uma caixa de sugestões. Chegaram onze mil. Todas dizem a mesma palavra, com cinco letras: "saída".
+- Ler em rede nacional :: pop+7 opo-5 base-5 :: {nome} lê onze mil vezes a mesma palavra
+- Falar em porta de emergência :: pop-4 opo+4 cx-3 :: Palácio ganha onze mil placas de saída
+
+@g-ent-rio onde=dit ic=agua se=regime:ent
+Um rio à venda | Um consórcio estrangeiro quer comprar um rio. Pergunta se a margem vem junto e se aceita cartão.
+- Vender o rio :: cx+13 pop-9 opo+6 hon-1 :: Rio ganha catraca, e o peixe passa a pagar entrada
+- Alugar por trinta anos :: cx+6 pop-4 base+2 :: Rio alugado volta em trinta anos, se chover
+
+@g-ent-hino onde=dit ic=megafone se=regime:ent
+Intervalo no hino | Uma marca paga para pôr um anúncio de quinze segundos no meio do hino nacional.
+- Aceitar o anúncio :: cx+10 pop-8 nome+4 :: Torcida vaia o anúncio e decora o telefone da loja
+- Recusar :: pop+5 cx-3 hon+1 :: Hino segue inteiro, e a marca compra a bandeira do mastro
+
+@g-mon-coroacao onde=dit ic=coroa se=regime:mon
+Coroa emprestada | A coroa não ficou pronta. O museu empresta uma, com seguro, luva branca e devolução às 18h.
+- Coroar até as 18h :: nome+7 cx-5 base+4 :: Reinado de {nome} começa às 16h e a coroa volta às 17h50
+- Coroar com chapéu de palha :: pop+7 base-5 :: Chapéu de palha vira símbolo real e esgota na feira
+
+@g-mon-duques onde=dit ic=aperto se=regime:mon
+Fila para duque | Oitocentos aliados pedem título de nobreza. O país tem terra para doze duques e um barão magro.
+- Vender os títulos :: cx+9 base+5 opo+5 hon-1 :: Barão do Estacionamento toma posse da vaga 14
+- Nomear só doze :: base-6 pop+4 :: Setecentos e oitenta e oito plebeus fundam a oposição
+
+@g-pro-boletim onde=dit ic=sol se=regime:pro
+Boletim do futuro | Você anuncia o futuro toda segunda, ao vivo. O Instituto de Meteorologia pede para conferir antes.
+- Prever sol no feriado :: 50% pop+9 nome+4 :: Faz sol, e {nome} cobra direito autoral // pop-7 opo+4 :: Chove no feriado, e o sol é demitido
+- Deixar o instituto prever :: tec+1 pop+3 nome-3 :: Instituto acerta tudo, e a audiência cai pela metade
+
+@g-pro-loteria onde=dit ic=dado se=regime:pro
+Os seis números | O povo quer saber: se você prevê o futuro, por que nunca disse os números da loteria?
+- Dizer seis números :: 30% pop+12 nome+8 cx-6 :: Seis números saem, e o prêmio é dividido por 40 milhões // pop-9 opo+5 :: Nenhum número sai, e o país pede reembolso
+- Dizer que o futuro não aposta :: com+1 pop-3 :: {nome} recusa a loteria e prevê um domingo tranquilo
+
+@g-sup-aplauso onde=dit ic=povo se=regime:sup
+Quarenta minutos de palmas | O aplauso do seu discurso já dura quarenta minutos. Ninguém quer ser o primeiro a parar.
+- Parar com um gesto :: pop+4 sau+2 base-3 :: {nome} levanta a mão, e três mil pessoas sentam ao mesmo tempo
+- Deixar seguir :: base+6 pop-5 opo+3 :: Aplauso entra pela madrugada e ganha turno e lanche
+
+@g-sup-retrato onde=dit ic=estrela se=regime:sup
+Retrato oficial | Cada casa deve ter um retrato seu. A gráfica errou, e dez milhões saíram com bigode.
+- Adotar o bigode :: nome+7 pop+4 cx-2 :: {nome} aparece de bigode, e o país finge que sempre foi assim
+- Recolher os retratos :: cx-8 base+3 opo+3 :: Dez milhões de bigodes voltam para a gráfica
+
+@g-mar-desfile onde=dit ic=policia se=regime:mar
+Desfile sem combustível | O desfile tem vinte tanques e gasolina para três. O general sugere empurrar.
+- Empurrar os tanques :: pop-4 opo+4 nome+5 base+3 :: Vinte tanques passam a pé pela avenida
+- Desfilar de bicicleta :: pop+7 cx+3 base-6 :: Tropa de bicicleta toca a campainha em marcha
+
+@g-mar-corneta onde=dit ic=relogio se=regime:mar
+Corneta às cinco | O toque de alvorada agora é obrigatório em todo o país. O corneteiro oficial pegou gripe.
+- Tocar você mesmo :: nome+6 pop+4 sau-4 :: {nome} toca às cinco e desafina em rede nacional
+- Liberar até as sete :: pop+8 base-5 :: País ganha duas horas de sono e chama de abertura

@@ -743,3 +743,5 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 109. Gato e rato variado: quatro títulos com frase por número de provas (24 no total), sem repetir na carreira; manchetes de cada desfecho em rodízio; "Virar obra" uma vez por esquema; parte das rodadas vai direto à perseguição, nunca duas seguidas nem com quatro provas ou mais.
 110. Auditoria 3 do Gemini: oito dos nove achados corrigidos (o da PGR valia só para os esquemas, as cartas já eram filtradas). Daniel Carvalho segue como caçador, porque o autor pediu todos os amigos.
 111. Afilhado político: a manchete diz o lugar ("a Prefeitura de São Paulo"), usa a cidade ou o estado vizinho se a cadeira já tem dono, e ele só vence no ano da eleição do cargo.
+112. Golpe do jogador: seis títulos para o regime (Ditador benevolente, Autocrata entreguista, Monarca absolutista, Grande profeta, Supremo líder, O Marechal). O título vira o nome do cargo, tem efeito por ciclo, muda a chance de prorrogar ou abrir e traz duas cartas próprias. O profeta prevê tempo e economia, sem tocar em fé.
+113. O resultado dos dados fica 2 s na tela (antes 0,85 a 1 s); tocar adianta.

@@ -491,3 +491,13 @@ test("auditoria 3: esquema para durante o regime, e o partido que incorpora mant
 test("afilhado: a manchete diz o lugar conquistado, nunca a cadeira que já é sua", () => {
   let v = 0; for (let i = 0; i < 200; i++) jogar(i, (S) => { const m = JSON.stringify([S.tela, S.notas || []]); assert.ok(!/ao cargo \(/.test(m)); if (/Quem você apadrinhou/.test(m) && /(vence|conquista|ganha) (a Prefeitura|o Governo) d/.test(m)) { v++; if (S.cargo.id === "GOV") assert.ok(!/(vence|conquista|ganha) o Governo do estado/.test(m)); if (/(vence|conquista|ganha) a Prefeitura d/.test(m)) assert.equal(S.ano % 4, 1, "prefeitura fora do ano municipal: " + S.ano); } }); assert.ok(v > 5, v);
 });
+test("regime do jogador: o golpe pede um título entre seis, e ele muda o cargo, as cartas e as chances", () => {
+  const ks = Object.keys(M.REG); assert.equal(ks.length, 6); let vis = {}, viu = {};
+  for (let i = 0; i < 700; i++) {
+    let S = M.agir(nova(i), { t: "partido", id: C.partidos[i % 29].id }, C).S; const r = lances(i); S.cargo = { id: "PRES", ini: 2027, fim: 2030, man: 1 }; S.max = 9; S.linha[0].cargo = "PRES"; S.tela = { t: "evento", id: "g-minuta", k: "golpe", ops: [0, 1, 2] };
+    S = M.agir(S, { i: 2 }, C).S; if (S.cargo.id !== "regime") continue; let g = 0, k = null;
+    while (S.tela.t !== "fim") { assert.ok(g++ < 600); if (S.tela.k === "reg") { assert.equal(k, null); k = ks[i % 6]; S = M.agir(S, { i: i % 6 }, C).S; assert.equal(S.reg, k); assert.equal(M.nomeCargo(S, C, "regime"), M.REG[k].n.split("|")[S.genero === "f" ? 1 : 0]); viu[k] = 1; continue; }
+      if (S.tela.t === "evento") { const m = S.tela.id.match(/^g-(ben|ent|mon|pro|sup|mar)-/); if (m) { assert.equal(m[1], S.reg); vis[m[1]] = 1; } } if (S.tela.regime) assert.ok(k, "destino antes do título");
+      S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; }
+  } assert.equal(Object.keys(viu).length, 6); assert.equal(Object.keys(vis).length, 6, Object.keys(vis).join());
+});
