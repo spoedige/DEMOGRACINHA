@@ -13,7 +13,7 @@ Lucro extra no caixa | O trimestre rendeu sobra recorde. A Fazenda quer o divide
 - Reinvestir nos poços :: tec+2 obra+1 base-5 cx-3 :: Sonda nova sai do papel e a Fazenda fica olhando o extrato
 - Dividir meio a meio :: base+2 tec+1 cx+2 :: Ninguém sai feliz da reunião, o que conta como acordo
 
-@l8-petro-posto onde=est ic=fogo se=pasta:petroleo
+@l8-petro-posto onde=est ic=fogo se=pasta:combustivel
 Gasolina com limão | Fiscais acham uma rede de postos vendendo combustível com água de torneira e essência de limão. O dono é aliado do governo.
 - Lacrar os postos na hora :: pop+8 hon+1 base-5 :: Motoristas elogiam {nome} e perdem o cheirinho cítrico do escapamento
 - Aplicar multa e dar prazo :: base+4 cx+3 pop-5 risco+4 :: Postos trocam o limão por água pura até a segunda vistoria
@@ -81,7 +81,7 @@ Teto do consignado | O conselho reduziu o juro máximo do empréstimo para apose
 
 @l8-prev-carimbo onde=est ic=documento se=pasta:previdencia
 O papel verde | Uma agência ainda exige declaração em formulário verde que nenhuma papelaria vende mais. O servidor diz que está no manual.
-- Abolir o formulário hoje :: pop+6 tec+1 obra+1 :: Manual antigo vai para o museu e a fila anda em papel branco
+- Abolir o formulário hoje :: pop+6 tec+1 base-4 :: Manual antigo vai para o museu e a fila anda em papel branco
 - Imprimir um lote verde :: cx-3 pop-4 base+2 :: Papelaria antiga reabre só para vender o bloco à agência
 
 # === MERENDA (3) ===
@@ -173,8 +173,8 @@ Fuga de pesquisadores | Três cientistas do projeto de trigo tropical receberam 
 
 @l8-pes-banana onde=est ic=torta se=pasta:pesquisa
 Banana quadrada | Um laboratório criou uma banana mais fácil de empilhar no caminhão. O mercado achou esquisita e a internet não perdoou.
-- Entrar na brincadeira :: nome+6 pop+5 tec+1 :: {nome} explica a geometria da fruta e a banana vira febre na feira
-- Guardar a pesquisa na gaveta :: tec-1 pop-2 :: Banana quadrada volta ao laboratório para arredondar as pontas
+- Entrar na brincadeira :: nome+6 pop+5 base-3 :: {nome} explica a geometria da fruta e a banana vira febre na feira
+- Guardar a pesquisa na gaveta :: base+4 tec-1 pop-2 :: Banana quadrada volta ao laboratório para arredondar as pontas
 
 @l8-pes-gado onde=est ic=trator se=pasta:pesquisa
 Boi de baixo carbono | Pesquisadores criam ração que corta em um terço o gás do rebanho. Os criadores só topam se provarem que o bife não muda.
@@ -183,7 +183,7 @@ Boi de baixo carbono | Pesquisadores criam ração que corta em um terço o gás
 
 # === SANEAMENTO (6, onde=nes) ===
 @l8-san-rodizio onde=nes ic=agua se=pasta:saneamento
-Represa em 18% | Sem chuva há quatro meses, a represa principal chegou a 18%. Técnicos pedem rodízio imediato de dois dias sem água por semana.
+Represa em 18% | Quatro meses sem chuva. Os técnicos pedem rodízio já, com dois dias sem água por semana.
 - Decretar o rodízio hoje :: tec+2 pop-7 obra+1 :: Cidade enche balde na terça e salva a represa em novembro
 - Reduzir a pressão à noite :: 55% pop+2 tec+1 :: Chuva chega na última semana e evita o racionamento // pop-9 opo+6 obra-1 :: Torneira seca de dia e a companhia culpa a bomba
 - Puxar água da reserva morta :: obra+1 cx-6 pop+3 tec-1 :: Água volta com gosto de barro e vira pauta no jornal local
@@ -207,7 +207,7 @@ Piscina sem registro | Fiscais acham um condomínio de luxo com ligação clande
 @l8-san-hidrometro onde=nes ic=agua se=pasta:saneamento
 Conta de estádio | Um aposentado de casa pequena recebeu conta de água de oito mil reais. O sistema garante que ele encheu um lago no quintal.
 - Cancelar e trocar o relógio :: pop+7 hon+1 cx-2 :: Relógio novo marca vinte reais e o aposentado oferece um café
-- Mandar abrir protocolo :: pop-6 im-2 :: Aposentado aparece no telejornal segurando a conta e um balde vazio
+- Mandar abrir protocolo :: cx+4 pop-6 im-2 :: Aposentado aparece no telejornal segurando a conta e um balde vazio
 
 @l8-san-buraco onde=nes ic=trator se=pasta:saneamento
 O quadrado de brita | A equipe consertou o vazamento na terça e deixou um quadrado de brita no meio da rua. Já virou ponto de referência do bairro.
@@ -216,7 +216,7 @@ O quadrado de brita | A equipe consertou o vazamento na terça e deixou um quadr
 
 # === ABASTECIMENTO (5, onde=nes) ===
 @l8-aba-desperdicio onde=nes ic=torta se=pasta:abastecimento
-Vinte toneladas por dia | Todo amanhecer, vinte toneladas de fruta madura vão para o lixo no pátio. Entidades pedem um banco de alimentos dentro do galpão.
+Vinte toneladas por dia | Vinte toneladas de fruta madura vão para o lixo toda manhã. Pedem um banco de alimentos no galpão.
 - Abrir o banco de alimentos :: pop+9 hon+1 obra+1 cx-4 :: Cozinhas comunitárias enchem o caminhão antes das nove
 - Liberar a retirada no portão :: pop+3 opo+3 tec-1 :: Fila no portão trava a saída dos caminhões de entrega
 

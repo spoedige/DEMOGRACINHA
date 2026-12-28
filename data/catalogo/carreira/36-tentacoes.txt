@@ -297,3 +297,13 @@ Folha reaproveitada | Sobrou um abaixo-assinado por ventilador, com trezentos no
 Acordo da cantina | O dono da cantina oferece salgado de graça para a sua chapa. Basta esquecer a reclamação do preço.
 - Esquecer a reclamação :: base+6 cx+4 pop-4 hon-2 :: Reclamação da coxinha é arquivada com molho
 - Levar a reclamação adiante :: pop+7 hon+1 base-2 :: Coxinha baixa de preço e de tamanho
+
+@y-anp-bloco onde=est ic=mundo se=pasta:combustivel
+Leilão na praia | O bloco de petróleo mais caro do leilão fica em frente à praia mais bonita do país. O prefeito já fez a camiseta.
+- Tirar o bloco do leilão :: pop+7 hon+1 cx-6 base-3 :: Praia sai do leilão, e a camiseta vira pano de chão
+- Leiloar com regra dura :: 55% cx+9 tec+1 :: Bloco é vendido, e a plataforma fica além do horizonte // pop-7 opo+4 :: Turista fotografa a plataforma ao pôr do sol
+
+@y-anp-bomba onde=est ic=lupa se=pasta:combustivel
+A bomba que arredonda | Um chip nas bombas entrega 940 mililitros e cobra um litro. O sindicato dos postos chama de "arredondamento".
+- Fazer blitz nacional :: pop+8 cx-3 base-5 :: Litro volta a ter mil mililitros, e motorista estranha a sobra
+- Dar trinta dias para ajustar :: base+5 pop-5 hon-1 :: Chip ganha trinta dias para esquecer matemática

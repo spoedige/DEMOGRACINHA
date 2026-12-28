@@ -88,7 +88,7 @@
 ["funasa","Presidente da Funasa","est",5,"f",42,"saude","saude","obra+2 base+4"],
 ["porto","Presidente da Autoridade Portuária de Santos","est",5,"f",46,"predio","porto","cx+5 base+3"],
 ["petrobras","Presidente da Petrobras","est",6,"f",60,"fogo","petroleo","cx+6 nome+5 base+3 risco+2"],
-["anp","Diretor-geral da ANP|Diretora-geral da ANP","est",5,"f",48,"fogo","petroleo","tec+1 cx+4 nome+2"],
+["anp","Diretor-geral da ANP|Diretora-geral da ANP","est",5,"f",48,"fogo","combustivel","tec+1 cx+4 nome+2"],
 ["anatel","Presidente da Anatel","est",5,"f",46,"telefone","telecom","cx+4 tec+1 nome+3"],
 ["aneel","Diretor-geral da Aneel|Diretora-geral da Aneel","est",5,"f",46,"estrela","luz","cx+4 tec+1 nome+3"],
 ["anvisa","Diretor-presidente da Anvisa|Diretora-presidente da Anvisa","est",5,"f",46,"saude","vigilancia","tec+2 nome+4"],

@@ -458,7 +458,7 @@ test("esquema: entrar paga e chama um amigo do autor que ainda não apareceu; re
 });
 test("esquema de estatal: toda pasta nova tem esquema próprio e carta própria", () => {
   for (const p of C.postos.filter((q) => q.c === "est" && q.id !== "pgr" && q.id !== "ibge" && q.id !== "embrapa")) assert.ok(C.esquemas.some((e) => e.o.includes("est") && (!e.pa.length || e.pa.includes(p.pa))), p.id);
-  for (const pa of ["petroleo", "telecom", "luz", "vigilancia", "previdencia", "merenda", "itaipu", "estradas", "planos", "comunicacao", "pesquisa"]) assert.ok(C.cartas.some((c) => c.o.includes("est") && (c.se || []).some((s) => s[0] === "pasta" && s.includes(pa))), pa);
+  for (const pa of ["petroleo", "combustivel", "telecom", "luz", "vigilancia", "previdencia", "merenda", "itaipu", "estradas", "planos", "comunicacao", "pesquisa"]) assert.ok(C.cartas.some((c) => c.o.includes("est") && (c.se || []).some((s) => s[0] === "pasta" && s.includes(pa))), pa);
 });
 test("caçada: os quatro jogos se alternam, e a prova fica entre zero e seis", () => {
   for (let i = 0; i < 60; i++) { let S = cacado(i, "GOV", { q: i % 5 }); const r = lances(i), v = new Set(); for (let k = 0; k < 4; k++) { S.tela = M.telaCaca(S, C); v.add(S.tela.t === "barra" ? "barra" : S.tela.k); let g = 0; while (S.tela.t !== "resultado") { assert.ok(g++ < 9); S = M.agir(S, { i: r(S.tela.ops.length) }, C).S; } assert.ok(S.gr.fio >= 0 && S.gr.fio <= 6); S.gr.fio = 3; } assert.equal(v.size, 4); }
