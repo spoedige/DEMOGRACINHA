@@ -375,3 +375,24 @@ test("importar código que não abre devolve a partida que estava e não toca no
     assert.match(await colar(await codigo("s.nome = 'Importada da Silva'")), /Partida carregada/); assert.equal((await saveSalvo(pg)).nome, "Importada da Silva"); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+test("toque duplo em Toque para seguir não decide a carta seguinte", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); let duplos = 0;
+    const tela = () => pg.evaluate(() => { const s = __jogo.estado(); return JSON.stringify([s.tela, s.ciclo, s.ano, s.rng]); });
+    for (let i = 0; i < 200 && duplos < 12; i++) {
+      if ((await pg.evaluate(() => __jogo.estado().tela.t)) === "fim") break;
+      const seg = await pg.$("#pn [data-a=segue]"); if (!seg) { await avancar(pg, 1); continue; }
+      const q = await seg.boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2;
+      await pg.mouse.click(x, y); const depois = await tela(), opcoes = await pg.locator(".ops .op").count(); await pg.waitForTimeout(200); await pg.mouse.click(x, y); await pg.waitForTimeout(80);
+      if (!opcoes) continue; duplos++; assert.equal(await tela(), depois, "o segundo toque decidiu a tela seguinte");
+    }
+    assert.ok(duplos >= 6, "poucos toques duplos sobre opções: " + duplos);
+    // Passado o instante, o toque vale; e teclado não espera.
+    for (let i = 0; i < 40 && !(await pg.locator(".ops .op:not([disabled])").count()); i++) await avancar(pg, 1);
+    let a = await tela(); await pg.waitForTimeout(450); await pg.click(".ops .op:not([disabled])"); await pg.waitForTimeout(80); assert.notEqual(await tela(), a, "o toque normal deixou de valer");
+    for (let i = 0; i < 40 && !(await pg.locator(".ops .op:not([disabled])").count()); i++) await avancar(pg, 1);
+    a = await tela(); await pg.focus(".ops .op:not([disabled])"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(80); assert.notEqual(await tela(), a, "o teclado ficou preso na espera");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});

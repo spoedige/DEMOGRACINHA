@@ -2910,7 +2910,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "054e7cf6e44c", viu = 0;
+  var VERSAO = "81a5dd892bc5", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3190,7 +3190,13 @@ criar: function (v, b) {
   function baixar(f) { var a = document.createElement("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); aviso("Imagem salva."); }
   function copiar(t, ok) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso(ok); }).catch(function () { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); var f = document.execCommand("copy"); a.remove(); aviso(f ? ok : "Não consegui copiar."); }); }
   function guardaNome() { var n = document.getElementById("nome"); if (n) F.nome = n.value.trim() || F.nome; }
-  app.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b && !b.disabled) AC[b.dataset.a](b.dataset.v, b); });
+  // Toque duplo: a tela seguinte aparece na hora e o segundo toque cairia numa opção que ninguém leu. Opção não aceita toque logo depois de outro.
+  // Só para dedo e mouse (detail > 0); teclado e leitor de tela não têm esse engano e seguem sem espera. Tempo em ms (calibrar).
+  var tocou = 0;
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"), a = b && b.dataset.a, dedo = e.detail > 0, agora = Date.now(); if (!b || b.disabled || (a === "i" && dedo && agora - tocou < 350)) return;
+    if (dedo && (a === "i" || a === "segue")) tocou = agora; AC[a](b.dataset.v, b);
+  });
   app.addEventListener("input", function (e) { if (e.target.id === "cid" && cidades) listarCidades(e.target.value); });
   document.addEventListener("keydown", function (e) { if (!gaveta) return; if (e.key === "Escape") return fecharGaveta();
     if (e.key !== "Tab") return; var l = [].slice.call(document.querySelectorAll("#gv button:not([disabled]), #gv input")), a = document.activeElement, i = l.indexOf(a); if (!l.length) return; // o foco fica dentro da gaveta
