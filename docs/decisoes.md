@@ -759,3 +759,9 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 124. Exigência de voto subiu um pouco para senador, governador e presidente, para compensar os bônus novos. (calibrar)
 125. Cartas de derrota só saem no ciclo seguinte a uma derrota (condição `perdeu`). Quem só terminou o mandato recebe outra versão da ligação do afilhado.
 126. O rival tem mandato com prazo: quem venceu ocupa o cargo até o fim, tenta ficar uma vez e só depois mira outro. Enquanto ocupa, não some nem troca de alvo.
+127. Auditoria 4 do Gemini conferida. Aceitos onze dos doze achados do motor. O H9 virou texto: a busca segue uma vez por carreira (decisão 114), e no segundo caso o investigador explica por que a dispensou.
+128. CPI só convoca quem fez algo: precisa de uma escolha anterior que aumentou o rastro, e a primeira tela diz o ano e a escolha. Fora do Legislativo, exige também cacife 40. (calibrar)
+129. O caderno da rifa só volta a partir dos 35 anos, como o autor havia pedido.
+130. Uma cadeira, uma pessoa: quem assume o Executivo tira o rival do cargo. No Distrito Federal o rival disputa só cargo estadual, e nenhum rival tem terceiro mandato seguido.
+131. Projeto do segundo mandato seguido ajuda o sucessor indicado (8 pontos), e não a própria urna. (calibrar)
+132. Auditoria de design 1: corrigidos os defeitos sem mudar o visual. A troca de identidade (jornal, repartição ou urna) espera a escolha do autor.

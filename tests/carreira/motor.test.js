@@ -260,7 +260,7 @@ test("jogos: cada um no máximo uma vez, a dupla de pistas aponta uma pessoa só
 test("herança maldita só no Executivo, com partido adversário antes, e no máximo uma por mandato", () => {
   let n = 0; for (let i = 0; i < 120; i++) { let ant = null; jogar(i, (S) => { const id = S.tela.t === "evento" && /^h-(mun|est|fed)/.test(S.tela.id) ? S.tela.id : null; if (id && id !== ant) { n++; assert.ok(["emu", "ees", "efe"].includes(M.ctx(S, C))); assert.notEqual(S.heranca.p, S.partido); } ant = id; }); } assert.ok(n > 40, n);
 });
-test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 120; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.deepEqual(Object.keys(v).sort(), ["z-afi-cafe", "z-afi-mao", "z-afi-palanque", "z-afi-porta"]); });
+test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 260; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.deepEqual(Object.keys(v).sort(), ["z-afi-cafe", "z-afi-mao", "z-afi-palanque", "z-afi-porta"]); });
 test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", () => {
   const U = Object.keys(M.PIADA_UF); assert.equal(U.length, 27); let n = 0;
   for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.equal(S.tela.res.t, M.PIADA_UF[uf]); if (uf === "TO") assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
@@ -494,7 +494,7 @@ test("afilhado: a manchete diz o lugar conquistado, nunca a cadeira que já é s
 test("regime do jogador: o golpe pede um título entre seis, e ele muda o cargo, as cartas e as chances", () => {
   const ks = Object.keys(M.REG); assert.equal(ks.length, 6); let vis = {}, viu = {};
   for (let i = 0; i < 700; i++) {
-    let S = M.agir(nova(i), { t: "partido", id: C.partidos[i % 29].id }, C).S; const r = lances(i); S.cargo = { id: "PRES", ini: 2027, fim: 2030, man: 1 }; S.max = 9; S.linha[0].cargo = "PRES"; S.tela = { t: "evento", id: "g-minuta", k: "golpe", ops: [0, 1, 2] };
+    let S = M.agir(nova(i), { t: "partido", id: C.partidos[i % 29].id }, C).S; const r = lances(i); S.cargo = { id: "PRES", ini: 2027, fim: 2030, man: 1 }; S.max = 9; S.linha[0].cargo = "PRES"; S.tela = { t: "evento", id: "g-minuta", k: "golpe", ops: [0, 1, 2] }; S.vistos["g-minuta"] = 0;
     S = M.agir(S, { i: 2 }, C).S; if (S.cargo.id !== "regime") continue; let g = 0, k = null;
     while (S.tela.t !== "fim") { assert.ok(g++ < 600); if (S.tela.k === "reg") { assert.equal(k, null); k = ks[i % 6]; S = M.agir(S, { i: i % 6 }, C).S; assert.equal(S.reg, k); assert.equal(M.nomeCargo(S, C, "regime"), M.REG[k].n.split("|")[S.genero === "f" ? 1 : 0]); viu[k] = 1; continue; }
       if (S.tela.t === "evento") { const m = S.tela.id.match(/^g-(ben|ent|mon|pro|sup|mar)-/); if (m) { assert.equal(m[1], S.reg); vis[m[1]] = 1; } } if (S.tela.regime) assert.ok(k, "destino antes do título");
@@ -523,11 +523,26 @@ test("gente da geração: sobe com você, volta em cargo mais alto e nunca é o 
   const p = {}; for (let i = 0; i < 260; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k !== "turma") return; v++; const t = S.turma.find((x) => x.n === S.tela.n); assert.ok(t.nv >= 2 && S.ano - t.ano >= 6); assert.notEqual(t.n, S.elenco.rival); assert.ok(S.tela.tx.includes(M.ondeT(t))); p[t.p] = 1; }); assert.ok(v <= 4); } assert.deepEqual(Object.keys(p).sort(), ["c", "d", "j"]);
 });
 test("CPI: uma por carreira, três rodadas, relator só no Legislativo, e todos os desfechos existem", () => {
-  const f = {}; for (let i = 0; i < 420; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k !== "cpi") return; assert.equal(S.cpi.n, v++); if (S.cpi.p === "rel" && !v) assert.ok(["lmu", "les", "lfe", "sen"].includes(M.def(S, C, S.cargo.id).c)); if (S.cpi.n === 2) [0, 1, 2].forEach((i) => { const r = M.agir(S, { i }, C); f[S.cpi.p + r.res.selo] = 1; if (r.res.selo === "Vem inquérito") assert.ok(r.S.marcas.investigado); }); }); assert.ok(v === 0 || v === 3, v); } assert.equal(Object.keys(f).length, 6, Object.keys(f).join());
+  const f = {}; for (let i = 0; i < 420; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k !== "cpi") return; assert.equal(S.cpi.n, v++); if (S.cpi.p === "rel" && !v) assert.ok(["lmu", "les", "lfe", "sen"].includes(M.def(S, C, S.cargo.id).c)); if (S.cpi.n === 2) [0, 1, 2].forEach((i) => { const r = M.agir(S, { i }, C); f[S.cpi.p + r.res.selo.replace(/^Holofote.*/, "Holofote")] = 1; if (r.res.selo === "Vem inquérito") assert.ok(r.S.marcas.investigado); }); }); assert.ok(v === 0 || v === 3, v); } assert.equal(Object.keys(f).length, 6, Object.keys(f).join());
 });
 test("quem só terminou o mandato não recebe carta de derrota", () => {
   const D = ["z-afi-mao", "f-oposicao-chama", "f-depois-da-derrota", "l7-fora-desabafo-derrota"], v = {}; for (let i = 0; i < 700; i++) { let u = null; jogar(i, (S) => { const t = S.tela; if (t.t === "apuracao" && !t.parcial && S.ult) u = { ok: S.ult.ok, c: S.ciclo + 1 }; if (t.t !== "evento") return; if (D.includes(t.id)) { v.perdeu = 1; assert.ok(u && !u.ok && u.c === S.ciclo, t.id + " " + JSON.stringify(u) + S.ciclo); } if (t.id === "z-afi-porta") { v.saiu = 1; assert.ok(!u || u.c !== S.ciclo, "saiu"); } }); } assert.deepEqual(Object.keys(v).sort(), ["perdeu", "saiu"]);
 });
 test("rival que venceu ocupa o cargo até o fim do mandato, e a tela não diz que ele mira a própria cadeira", () => {
   const v = {}; for (let i = 0; i < 260; i++) { let g = null; jogar(i, (S) => { const r = S.rival, f = r ? M.rivalFaz(S) : ""; if (r && r.ate > S.ano + 1) { assert.ok(!/mira/.test(f), f); if (f) { v.ocupa = 1; if (g && g.n === r.n && g.ate === r.ate) assert.equal(g.c, r.cargo); g = { n: r.n, ate: r.ate, c: r.cargo }; } } else if (/mira/.test(f)) v.mira = 1; else if (/ficar/.test(f)) v.fica = 1; }); } assert.deepEqual(Object.keys(v).sort(), ["fica", "mira", "ocupa"]);
+});
+
+test("auditoria 4: uma cadeira por pessoa, rival dentro da lei e do Distrito Federal, CPI com motivo", () => {
+  let con = 0;
+  for (let i = 0; i < 260; i++) jogar(i + 9000, (S) => {
+    const v = S.rival, x = M.def(S, C, S.cargo.id).c;
+    if (v) {
+      if (S.uf === "DF") assert.ok(!["VER", "PREF", "VPREF"].includes(v.cargo), "rival municipal no DF");
+      if (["PREF", "GOV", "PRES"].includes(S.cargo.id) && v.ate && !["apuracao", "resultado"].includes(S.tela.t)) assert.notEqual(v.cargo, S.cargo.id, "duas pessoas na mesma cadeira");
+      if (v.cargo && M.EL[v.cargo].exe) assert.ok((v.man || 1) <= 2, "terceiro mandato do rival");
+    }
+    if (S.tela.k === "cpi" && S.cpi.p === "con") { con++; if (!S.cpi.n) assert.ok(S.culpa && /Querem saber de \d{4}/.test(JSON.stringify(S.tela)), "CPI sem motivo"); if (!["lmu", "les", "lfe", "sen"].includes(x)) assert.doesNotMatch(JSON.stringify(S.tela.ops), x === "est" ? /ex-secretário/ : /ex-assessor/); }
+    if (S.tela.id === "c-jov-caderno") assert.ok(S.ano - S.nasc >= 35);
+  }, i % 5 ? undefined : { uf: "DF" });
+  assert.ok(con > 0);
 });

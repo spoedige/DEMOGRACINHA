@@ -270,13 +270,13 @@ A terceira chapa | O favorito do grêmio tem quatro votos de vantagem. Um amigo 
 
 @c-jov-rifa onde=jov ic=trofeu
 Taxa administrativa | Você cuida da rifa do interclasse. Dá para separar 15% como "custo de organização". O mural está vazio.
-- Cobrar a taxa :: cx+9 hon-2 risco+4 +mochila >c-jov-caderno@4:75 :: Bola nova chega, e a conta fica para a recuperação
+- Cobrar a taxa :: cx+9 hon-2 risco+4 +mochila >c-jov-caderno@9:75 :: Bola nova chega, e a conta fica para a recuperação
 - Pôr a conta no mural :: pop+5 hon+2 base+3 :: Planilha da rifa vira a coisa mais lida da escola
 
-@c-jov-caderno onde=tod so ic=livro
-Caderno da 2ª série B | Um ex-colega achou o caderno da rifa do interclasse. Tem as contas, os 15% e um desenho seu.
+@c-jov-caderno onde=tod so ic=livro se=idade>34
+O caderno da rifa | Um ex-colega de escola guardou o caderno daquela rifa e levou ao jornal. Tem as contas, os 15% e um desenho seu.
 - Dizer que era matemática :: 45% pop+3 nome+3 :: Professor de matemática confirma que {nome} faltava muito // pop-6 risco+4 :: Colunista refaz a conta, e a bola saiu por três bolas
-- Comprar vinte bolas novas :: cx-6 pop+6 hon+1 :: Escola ganha vinte bolas com quinze anos de atraso
+- Comprar vinte bolas novas :: cx-6 pop+6 hon+1 :: Escola ganha vinte bolas com quase vinte anos de atraso
 
 @c-jov-carteirinha onde=jov ic=documento
 Meia-entrada inteira | A gráfica da esquina faz carteirinha de estudante e deixa uma parte com você. O preço é o dobro do oficial.
