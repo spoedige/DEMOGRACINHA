@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direção C: Urna e Estúdio de Apuração - 360x640</title>
+<style>
+  :root {
+    --chumbo: #14181C; --chumbo2: #1E242B; --carcaca: #D8D4C8; --lcd: #E8EFE6;
+    --tinta: #14181C; --branco: #F5F6F7; --cinza: #B4BCC4;
+    --confirma: #1B7A43; --corrige: #B44B00; --vivo: #C82333;
+    --mono: ui-monospace, "Courier New", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0C0E10; color: var(--branco); font: 14px/1.35 var(--sans); padding: 20px; }
+  header.doc { max-width: 1520px; margin: 0 auto 18px; border-bottom: 3px solid var(--confirma); padding-bottom: 10px; }
+  header.doc h1 { font: 800 21px var(--sans); letter-spacing: -.01em; }
+  header.doc p { color: var(--cinza); margin-top: 4px; }
+  .grade { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+  .rotulo-tela { text-align: center; font: 700 12px var(--mono); color: var(--cinza); margin-bottom: 6px; text-transform: uppercase; }
+  .moldura { width: 360px; height: 640px; background: var(--chumbo); color: var(--branco); border: 2px solid #3A424C; box-shadow: 0 14px 36px #000a; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* Tarja de telejornal no topo */
+  .tarja { background: var(--chumbo2); border-bottom: 3px solid var(--carcaca); padding: 8px 10px; display: grid; grid-template-columns: 58px 1fr; gap: 8px; align-items: center; }
+  .cac-u { background: var(--carcaca); color: var(--tinta); border: 2px solid var(--tinta); text-align: center; padding: 2px; }
+  .cac-u small { display: block; font: 800 10px var(--mono); }
+  .cac-u b { font: 900 26px/1 var(--mono); }
+  .tarja h2 { font: 800 16.5px/1.1 var(--sans); text-transform: uppercase; letter-spacing: .01em; }
+  .tarja .sub { font: 700 11.5px var(--mono); color: var(--cinza); margin-top: 3px; }
+
+  .med-u { display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1114; border-bottom: 1px solid #303842; }
+  .med-u div { padding: 4px; text-align: center; font: 700 10.5px var(--mono); color: var(--cinza); border-right: 1px solid #262D35; }
+  .med-u div:last-child { border-right: 0; }
+  .med-u b { display: block; color: var(--branco); font-size: 13px; }
+  .med-u .mal b { color: #FF8A94; }
+
+  .tl-u { flex: 1; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  .tl-u .tr { display: grid; grid-template-columns: 32px 1fr 34px 58px; gap: 6px; padding: 4px 6px; background: var(--chumbo2); border-left: 3px solid #55606E; font: 600 12px var(--mono); align-items: center; }
+  .tl-u .tr.ag { border-left-color: var(--confirma); background: #1B2822; }
+
+  /* Carcaça física da urna embaixo */
+  .urna-box { height: 320px; flex: none; background: var(--carcaca); color: var(--tinta); border-top: 4px solid #8E8A7E; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .lcd { background: var(--lcd); border: 2px solid var(--tinta); padding: 8px 10px; flex: none; }
+  .lcd .fx { display: flex; justify-content: space-between; font: 700 11px var(--mono); color: #364038; border-bottom: 1px solid #9AA89B; padding-bottom: 3px; margin-bottom: 4px; }
+  .lcd h3 { font: 800 18px/1.12 var(--sans); }
+  .lcd p { font: 500 13px/1.32 var(--sans); margin-top: 3px; color: #1E2620; }
+  .teclas { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tecla { background: #1C2024; color: var(--branco); border: 2px solid #0B0D0F; box-shadow: 0 3px 0 #0006; padding: 8px 6px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+  .tecla strong { font: 700 13px/1.18 var(--sans); }
+  .tecla small { font: 700 11.5px var(--mono); color: #D2DAE2; border-top: 1px solid #353C44; padding-top: 4px; }
+  .tecla.vd { border-top: 4px solid var(--confirma); }
+  .tecla.lr { border-top: 4px solid var(--corrige); }
+  .tecla.br { background: #FAF9F5; color: var(--tinta); }
+  .tecla.br small { color: #3A3F45; border-top-color: #CCC8BC; }
+
+  .dock-u { height: 44px; flex: none; display: grid; grid-template-columns: 1fr 1fr; background: #0E1114; border-top: 2px solid #303842; }
+  .dock-u button { border: 0; background: none; color: var(--branco); font: 700 12px var(--mono); border-right: 1px solid #303842; cursor: pointer; }
+  .dock-u button:last-child { border-right: 0; }
+
+  /* Capa */
+  .capa-u { justify-content: space-between; padding: 14px; background: var(--chumbo); }
+  .tarja-capa { border-left: 5px solid var(--confirma); padding-left: 10px; }
+  .tarja-capa small { font: 700 11.5px var(--mono); color: var(--cinza); letter-spacing: .06em; }
+  .tarja-capa h1 { font: 900 32px/1 var(--sans); margin-top: 4px; letter-spacing: -.02em; }
+  .urna-hero { background: var(--carcaca); color: var(--tinta); border: 2px solid #8E8A7E; padding: 12px; }
+  .urna-hero .lcd { margin-bottom: 10px; }
+  .urna-hero .b3 { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; }
+  .urna-hero .b3 span { height: 34px; display: grid; place-items: center; font: 800 11.5px var(--mono); border: 1.5px solid var(--tinta); }
+  .bt-u { width: 100%; height: 48px; background: var(--confirma); color: #fff; border: 2px solid #0B3A1E; font: 800 15px var(--mono); cursor: pointer; letter-spacing: .04em; }
+  .bt-u.sec { background: var(--chumbo2); color: var(--branco); border-color: #46505C; font-size: 13px; }
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .badge-vivo { background: var(--vivo); color: #fff; padding: 1px 6px; font: 800 11px var(--mono); }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>Direção C: Urna e Estúdio de Apuração</h1>
+  <p>Chumbo de estúdio (#14181C) no topo + carcaça física da urna (#D8D4C8) e visor LCD (#E8EFE6) no painel de decisão. Contraste: 15,5:1 no visor e 16,5:1 no topo.</p>
+</header>
+<div class="grade">
+
+  <!-- 1. CAPA -->
+  <div>
+    <div class="rotulo-tela">1. Capa (360x640)</div>
+    <div class="moldura capa-u">
+      <div class="tarja-capa">
+        <small>SIMULADOR DE CARREIRA POLÍTICA</small>
+        <h1>DEMOGRACINHA</h1>
+      </div>
+      <div class="urna-hero">
+        <div class="lcd">
+          <div class="fx"><span>JUSTIÇA ELEITORAL DA FICÇÃO</span><span>SEÇÃO 001</span></div>
+          <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
+            <span style="border:2px solid #14181C;width:36px;height:44px;display:grid;place-items:center;font:900 26px var(--mono)">?</span>
+            <span style="border:2px solid #14181C;width:36px;height:44px;display:grid;place-items:center;font:900 26px var(--mono)">?</span>
+            <div style="font:700 13px var(--sans)">Do grêmio ao Planalto.<br><span style="font-weight:500;font-size:12px">Dá para jogar no café.</span></div>
+          </div>
+        </div>
+        <div class="b3">
+          <span style="background:#fff">BRANCO</span>
+          <span style="background:var(--corrige);color:#fff">CORRIGE</span>
+          <span style="background:var(--confirma);color:#fff">CONFIRMA</span>
+        </div>
+      </div>
+      <div>
+        <button class="bt-u">CONFIRMA · ENTRAR</button>
+        <div class="dupla">
+          <button class="bt-u sec">Desafio do dia</button>
+          <button class="bt-u sec">Estante 0/90</button>
+        </div>
+        <p style="font:600 11.5px var(--mono);color:var(--cinza);margin-top:8px;text-align:center">Partidos e lugares são reais. Pessoas são inventadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CARTA COMUM -->
+  <div>
+    <div class="rotulo-tela">2. Carta Comum (360x640)</div>
+    <div class="moldura">
+      <div class="tarja">
+        <div class="cac-u"><small>CACIFE</small><b>77</b></div>
+        <div><h2>Governador · SP</h2><div class="sub">SOLIDARIEDADE · 49 ANOS · ☰</div></div>
+      </div>
+      <div class="med-u">
+        <div>POVO<b>64</b></div><div>BASE<b>58</b></div><div>CAIXA<b>72</b></div><div>SAÚDE<b>76</b></div><div class="mal">OPOS.<b>38</b></div>
+      </div>
+      <div class="tl-u">
+        <div class="tr"><span>39</span><span>Prefeito (PSD)</span><span>68</span><span>18 mil</span></div>
+        <div class="tr"><span>43</span><span>Dep. Federal</span><span>79</span><span>195 mil</span></div>
+        <div class="tr ag"><span>49</span><span>Governador</span><span>77</span><span>413 mil</span></div>
+      </div>
+      <section class="urna-box">
+        <div class="lcd">
+          <div class="fx"><span>2041 · NO ESTADO</span><span>DECISÃO</span></div>
+          <h3>Leilão da rodovia</h3>
+          <p>O edital está pronto. Ganha quem cobrar menos ou quem pagar mais ao estado.</p>
+        </div>
+        <div class="teclas">
+          <button class="tecla vd"><strong>Menor tarifa</strong><small>Povo ▲▲<br>Feito ▲▲</small></button>
+          <button class="tecla br"><strong>Maior outorga</strong><small>Caixa ▲▲▲<br>Povo ▼▼</small></button>
+          <button class="tecla lr"><strong>Empresa amiga</strong><small>Caixa ▲▲▲<br>Rastro ▲▲▲</small></button>
+        </div>
+      </section>
+      <nav class="dock-u"><button>REDES · 18,0M</button><button>PARTIDO</button></nav>
+    </div>
+  </div>
+
+  <!-- 3. DEBATE COM DADOS -->
+  <div>
+    <div class="rotulo-tela">3. Debate com Dados (360x640)</div>
+    <div class="moldura">
+      <div class="tarja">
+        <div class="cac-u"><small>CACIFE</small><b>77</b></div>
+        <div><h2>Governador · SP</h2><div class="sub">SOLIDARIEDADE · CAMPANHA · ☰</div></div>
+      </div>
+      <div class="med-u">
+        <div>POVO<b>64</b></div><div>BASE<b>58</b></div><div>CAIXA<b>72</b></div><div>SAÚDE<b>76</b></div><div class="mal">OPOS.<b>38</b></div>
+      </div>
+      <div class="tl-u">
+        <div class="tr"><span>43</span><span>Dep. Federal</span><span>79</span><span>195 mil</span></div>
+        <div class="tr ag"><span>49</span><span>Governador</span><span>77</span><span>413 mil</span></div>
+      </div>
+      <section class="urna-box">
+        <div class="lcd">
+          <div class="fx"><span class="badge-vivo">AO VIVO</span><span>BLOCO 3 DE 3 · 1x1</span></div>
+          <h3>Três bairros</h3>
+          <p>Hermenegildo Vasconcelos pede três bairros de São José do Rio Preto. 2 dados contra o rival.</p>
+        </div>
+        <div class="teclas">
+          <button class="tecla lr"><strong>Citar de memória</strong><small>Bônus -2<br>34%</small></button>
+          <button class="tecla vd"><strong>Contar quem recebeu</strong><small>Bônus +1<br>66%</small></button>
+          <button class="tecla br"><strong>Admitir que chegou agora</strong><small>Sem bônus<br>56%</small></button>
+        </div>
+      </section>
+      <nav class="dock-u"><button>REDES · 18,0M</button><button>PARTIDO</button></nav>
+    </div>
+  </div>
+
+  <!-- 4. RESULTADO -->
+  <div>
+    <div class="rotulo-tela">4. Resultado (360x640)</div>
+    <div class="moldura">
+      <div class="tarja">
+        <div class="cac-u"><small>CACIFE</small><b>80</b></div>
+        <div><h2>Governador · SP</h2><div class="sub">SOLIDARIEDADE · 49 ANOS · ☰</div></div>
+      </div>
+      <div class="med-u">
+        <div>POVO<b>72</b></div><div>BASE<b>52</b></div><div>CAIXA<b>83</b></div><div>SAÚDE<b>76</b></div><div class="mal">OPOS.<b>38</b></div>
+      </div>
+      <div class="tl-u">
+        <div class="tr"><span>43</span><span>Dep. Federal</span><span>79</span><span>195 mil</span></div>
+        <div class="tr ag"><span>49</span><span>Governador</span><span>80</span><span>413 mil</span></div>
+      </div>
+      <section class="urna-box">
+        <div class="lcd" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px">
+          <div class="fx"><span>TRIBUNA DE SÃO JOSÉ DO RIO PRETO</span><span>2041</span></div>
+          <h3 style="font-family:Georgia,serif;font-size:18px;line-height:1.2">Epaminondas Barbalho Pinto aprova a reforma às quatro da manhã e a oposição pede café</h3>
+          <div style="font:700 12px var(--mono);color:#1B7A43;margin-top:4px">POVO ▲▲ · BASE ▼▼ · CAIXA ▲▲▲ · FEITOS ▲▲</div>
+        </div>
+        <button class="bt-u" style="height:44px;font-size:14px">CONFIRMA · SEGUIR ▸</button>
+      </section>
+      <nav class="dock-u"><button>REDES · 18,0M</button><button>PARTIDO</button></nav>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

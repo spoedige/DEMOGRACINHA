@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direção A: Edição Extra (Jornal Impresso Popular) - 360x640</title>
+<style>
+  :root {
+    --papel: #F4EFE4; --papel2: #EAE2D0; --papel3: #DFD5BF;
+    --tinta: #151310; --tinta2: #4A4338; --fio: #2A251E;
+    --manchete: #B81D24; --verde: #166534; --ocre: #8A5A00; --azul: #1C457A;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #2B2722; color: #F4EFE4; font: 14px/1.35 var(--sans); padding: 20px; }
+  header.doc { max-width: 1520px; margin: 0 auto 18px; border-bottom: 2px solid #8A5A00; padding-bottom: 10px; }
+  header.doc h1 { font: 700 22px var(--serif); }
+  header.doc p { color: #D8CEBA; margin-top: 4px; }
+  .grade { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+  .moldura { width: 360px; height: 640px; background: var(--papel); color: var(--tinta); border: 2px solid #151310; box-shadow: 0 14px 36px #0008; overflow: hidden; display: flex; flex-direction: column; position: relative;
+    background-image: radial-gradient(rgba(21,19,16,.045) 1px, transparent 0); background-size: 4px 4px; }
+  .rotulo-tela { text-align: center; font: 700 12px var(--mono); color: #D8CEBA; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Cabeçalho de jornal */
+  .cab-j { padding: 8px 10px 6px; border-bottom: 3px double var(--tinta); background: var(--papel); }
+  .cab-j .meta { display: flex; justify-content: space-between; font: 700 11px var(--mono); color: var(--tinta2); border-bottom: 1px solid var(--fio); padding-bottom: 3px; margin-bottom: 5px; }
+  .cab-j .id-row { display: grid; grid-template-columns: 60px 1fr; gap: 8px; align-items: center; }
+  .cac-j { border: 2px solid var(--tinta); background: var(--papel2); text-align: center; padding: 3px 2px; }
+  .cac-j small { display: block; font: 700 10px var(--mono); letter-spacing: .08em; color: var(--tinta2); }
+  .cac-j b { font: 900 28px/1 var(--serif); }
+  .quem-j h2 { font: 700 17px/1.1 var(--serif); }
+  .quem-j .sub { font: 600 12px var(--sans); color: var(--tinta2); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .quem-j .tag { border: 1px solid var(--tinta); padding: 0 5px; font: 700 11px var(--mono); background: var(--papel2); }
+
+  /* Medidores tipo cotação de jornal */
+  .med-j { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1.5px solid var(--tinta); background: var(--papel2); }
+  .med-j div { padding: 4px 5px; border-right: 1px solid #C5B99F; font: 700 11px var(--mono); text-align: center; }
+  .med-j div:last-child { border-right: 0; }
+  .med-j u { display: block; height: 4px; background: #D2C7B0; margin-top: 3px; text-decoration: none; }
+  .med-j i { display: block; height: 100%; background: var(--verde); }
+  .med-j .mal i { background: var(--manchete); }
+
+  /* Linha do tempo em tabela editorial */
+  .tl-j { flex: 1; padding: 6px 10px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+  .tl-j .th, .tl-j .tr { display: grid; grid-template-columns: 32px 1fr 34px 58px 28px; gap: 5px; align-items: center; }
+  .tl-j .th { font: 700 11px var(--mono); color: var(--tinta2); border-bottom: 1px solid var(--fio); padding-bottom: 2px; }
+  .tl-j .tr { font-size: 12.5px; padding: 4px 0; border-bottom: 1px dotted #B7AA91; }
+  .tl-j .tr.ag { background: var(--papel2); border-left: 3px solid var(--manchete); padding-left: 4px; font-weight: 700; }
+  .tl-j .tr b { display: block; font-family: var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-j .tr small { display: block; font: 600 11px var(--mono); color: var(--tinta2); }
+  .tl-j .num { font: 700 12px var(--mono); text-align: center; }
+  .tl-j .vt { font: 700 12px var(--mono); color: var(--verde); text-align: right; }
+
+  /* Painel fixo (312px) */
+  .pn-j { height: 312px; flex: none; margin: 0 10px 8px; border-top: 3px solid var(--tinta); border-bottom: 2px solid var(--tinta); padding: 8px 0 6px; display: flex; flex-direction: column; }
+  .pn-j .chapeu { font: 700 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--manchete); display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .pn-j h3 { font: 700 20px/1.12 var(--serif); margin-bottom: 4px; }
+  .pn-j .lede { font: 400 13.5px/1.35 var(--sans); color: #26221C; margin-bottom: 8px; }
+  .ops-j { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .op-j { border: 1.5px solid var(--tinta); background: #FAF6EC; padding: 7px 6px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+  .op-j strong { font: 700 13.5px/1.18 var(--serif); }
+  .op-j .eff { border-top: 1px solid #CFC4AC; padding-top: 4px; font: 700 11.5px var(--mono); display: flex; flex-direction: column; gap: 2px; }
+  .up { color: var(--verde); } .dn { color: var(--manchete); }
+
+  /* Rodapé */
+  .dock-j { height: 44px; flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--tinta); background: var(--papel2); }
+  .dock-j button { border: 0; background: none; font: 700 12.5px var(--mono); color: var(--tinta); border-right: 1px solid var(--fio); cursor: pointer; }
+  .dock-j button:last-child { border-right: 0; }
+
+  /* Capa */
+  .capa-j { padding: 12px 14px 14px; justify-content: space-between; }
+  .mast { border-top: 4px solid var(--tinta); border-bottom: 3px double var(--tinta); padding: 8px 0 6px; text-align: center; }
+  .mast .ed { display: flex; justify-content: space-between; font: 700 11px var(--mono); color: var(--tinta2); margin-bottom: 4px; }
+  .mast h1 { font: 900 32px/1 var(--serif); letter-spacing: -.02em; }
+  .mast .sub { font: 700 12px var(--mono); color: var(--manchete); margin-top: 4px; letter-spacing: .05em; }
+  .gravura { border: 1.5px solid var(--tinta); background: var(--papel2); padding: 8px; margin: 8px 0; }
+  .gravura svg { width: 100%; height: 185px; display: block; }
+  .capa-j .chamada { font: 400 14.5px/1.35 var(--serif); margin-bottom: 10px; }
+  .bt-j { width: 100%; height: 48px; border: 2px solid var(--tinta); background: var(--tinta); color: var(--papel); font: 700 15px var(--sans); cursor: pointer; letter-spacing: .02em; }
+  .bt-j.sec { background: var(--papel2); color: var(--tinta); font-size: 13.5px; }
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+  /* Debate com dados */
+  .tarja-tv { background: var(--manchete); color: #fff; padding: 2px 6px; font: 700 11px var(--mono); }
+  .placar-j { display: inline-flex; gap: 4px; }
+  .placar-j i { width: 10px; height: 10px; border: 1.5px solid var(--tinta); display: inline-block; }
+  .placar-j .v { background: var(--verde); } .placar-j .d { background: var(--manchete); }
+  .dados-box { border: 1.5px dashed var(--tinta); background: var(--papel2); padding: 6px 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--mono); }
+  .d-mini { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--tinta); background: #fff; font: 900 14px var(--mono); }
+
+  /* Resultado */
+  .extra-box { border: 2px solid var(--tinta); background: #FAF6EC; padding: 10px 12px; margin: 6px 0 10px; }
+  .extra-box .topo-e { display: flex; justify-content: space-between; font: 700 11px var(--mono); border-bottom: 1.5px solid var(--tinta); padding-bottom: 3px; margin-bottom: 6px; color: var(--tinta2); }
+  .extra-box h4 { font: 700 20px/1.18 var(--serif); }
+  .carimbo-j { display: inline-block; border: 2px solid var(--manchete); color: var(--manchete); font: 900 12px var(--mono); padding: 2px 8px; transform: rotate(-2deg); text-transform: uppercase; }
+  .ganhos-j { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .ganhos-j span { border: 1px solid var(--tinta); background: var(--papel2); padding: 3px 7px; font: 700 12px var(--mono); }
+  .seg-j { height: 44px; border: 1.5px solid var(--tinta); background: var(--papel2); color: var(--tinta); font: 700 13px var(--mono); width: 100%; cursor: pointer; margin-top: auto; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>Direção A: Edição Extra (Jornal Impresso Popular)</h1>
+  <p>Paleta de papel jornal (#F4EFE4), tinta preta (#151310) e carimbo vermelho (#B81D24). Contraste principal: 16,0:1. Zero glow, zero caixa arredondada genérica.</p>
+</header>
+<div class="grade">
+
+  <!-- 1. CAPA -->
+  <div>
+    <div class="rotulo-tela">1. Capa (360x640)</div>
+    <div class="moldura capa-j">
+      <div class="mast">
+        <div class="ed"><span>EDIÇÃO NACIONAL</span><span>ANO I · N. 01</span><span>PREÇO: 1 VOTO</span></div>
+        <h1>DEMOGRACINHA</h1>
+        <div class="sub">JORNAL DA CARREIRA POLÍTICA BRASILEIRA</div>
+      </div>
+      <div class="gravura">
+        <svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="#EAE2D0"/>
+          <path d="M0 142H320" stroke="#151310" stroke-width="2"/>
+          <rect x="142" y="24" width="16" height="118" fill="#151310"/>
+          <rect x="162" y="24" width="16" height="118" fill="#151310"/>
+          <path d="M88 142c5-24 40-24 46 0Z" fill="#FAF6EC" stroke="#151310" stroke-width="2"/>
+          <path d="M186 122h54c-5 22-48 22-54 0Z" fill="#FAF6EC" stroke="#151310" stroke-width="2"/>
+          <rect x="20" y="96" width="54" height="68" fill="#FAF6EC" stroke="#151310" stroke-width="2" transform="rotate(-6 47 130)"/>
+          <text x="47" y="132" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#151310" transform="rotate(-6 47 130)">CORONEL</text>
+          <text x="47" y="148" text-anchor="middle" font-family="monospace" font-weight="700" font-size="9" fill="#B81D24" transform="rotate(-6 47 130)">VOTE 00</text>
+          <rect x="246" y="96" width="54" height="68" fill="#FAF6EC" stroke="#151310" stroke-width="2" transform="rotate(6 273 130)"/>
+          <text x="273" y="132" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#151310" transform="rotate(6 273 130)">RAPOSA</text>
+          <text x="273" y="148" text-anchor="middle" font-family="monospace" font-weight="700" font-size="9" fill="#166534" transform="rotate(6 273 130)">CONFIRMA</text>
+          <rect x="112" y="128" width="96" height="40" fill="#DFD5BF" stroke="#151310" stroke-width="2"/>
+          <rect x="118" y="134" width="52" height="28" fill="#FAF6EC" stroke="#151310" stroke-width="1.5"/>
+          <text x="144" y="152" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#151310">URNA</text>
+          <rect x="176" y="152" width="26" height="10" fill="#166534"/>
+        </svg>
+      </div>
+      <p class="chamada">Uma vida inteira na política brasileira, do grêmio ao Planalto. Dá para jogar no intervalo do café.</p>
+      <div>
+        <button class="bt-j">ENTRAR NA POLÍTICA</button>
+        <div class="dupla">
+          <button class="bt-j sec">Desafio do dia</button>
+          <button class="bt-j sec">Estante 0/90</button>
+        </div>
+        <p style="font:600 11.5px var(--mono);color:var(--tinta2);margin-top:8px;text-align:center">Partidos e lugares são reais. Pessoas são inventadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CARTA COMUM -->
+  <div>
+    <div class="rotulo-tela">2. Carta Comum (360x640)</div>
+    <div class="moldura">
+      <div class="cab-j">
+        <div class="meta"><span>CADERNO ESTADO · SP</span><span>2041 · 49 ANOS</span><span>MENU ☰</span></div>
+        <div class="id-row">
+          <div class="cac-j"><small>CACIFE</small><b>77</b></div>
+          <div class="quem-j">
+            <h2>Governador</h2>
+            <div class="sub"><span class="tag">SOLIDARIEDADE</span><span>Raposa · Em alta</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="med-j">
+        <div>Povo<u><i style="width:64%"></i></u></div>
+        <div>Base<u><i style="width:58%"></i></u></div>
+        <div>Caixa<u><i style="width:72%"></i></u></div>
+        <div>Saúde<u><i style="width:76%"></i></u></div>
+        <div class="mal">Opos.<u><i style="width:38%"></i></u></div>
+      </div>
+      <div class="tl-j">
+        <div class="th"><span>ID</span><span>CARGO</span><span class="num">CAC</span><span style="text-align:right">VOTOS</span><span class="num">OBR</span></div>
+        <div class="tr"><span class="num">39</span><div><b>Prefeito</b><small>2031 · PSD</small></div><span class="num">68</span><span class="vt">18 mil</span><span class="num">5</span></div>
+        <div class="tr"><span class="num">43</span><div><b>Deputado federal</b><small>2035 · SOLIDARIEDADE</small></div><span class="num">79</span><span class="vt">195 mil</span><span class="num">3</span></div>
+        <div class="tr ag"><span class="num">49</span><div><b>Governador</b><small>2041 · SOLIDARIEDADE</small></div><span class="num">77</span><span class="vt">413 mil</span><span class="num">3</span></div>
+      </div>
+      <section class="pn-j">
+        <div class="chapeu"><span>NO ESTADO · ECONOMIA</span><span>PÁG. A4</span></div>
+        <h3>Leilão da rodovia</h3>
+        <p class="lede">O edital está pronto. Ganha quem cobrar menos pedágio do motorista ou quem pagar mais ao caixa do estado.</p>
+        <div class="ops-j">
+          <button class="op-j"><strong>Menor tarifa</strong><div class="eff"><span class="up">Povo ▲▲</span><span class="up">Feito ▲▲</span></div></button>
+          <button class="op-j"><strong>Maior outorga</strong><div class="eff"><span class="up">Caixa ▲▲▲</span><span class="dn">Povo ▼▼</span></div></button>
+          <button class="op-j"><strong>Empresa amiga</strong><div class="eff"><span class="up">Caixa ▲▲▲</span><span class="dn">Rastro ▲▲▲</span></div></button>
+        </div>
+      </section>
+      <nav class="dock-j"><button>REDES · 18,0M</button><button>TROCAR PARTIDO</button></nav>
+    </div>
+  </div>
+
+  <!-- 3. DEBATE COM DADOS -->
+  <div>
+    <div class="rotulo-tela">3. Debate com Dados (360x640)</div>
+    <div class="moldura">
+      <div class="cab-j">
+        <div class="meta"><span>ESPECIAL ELEIÇÕES · SP</span><span>2042 · 50 ANOS</span><span>MENU ☰</span></div>
+        <div class="id-row">
+          <div class="cac-j"><small>CACIFE</small><b>77</b></div>
+          <div class="quem-j">
+            <h2>Governador</h2>
+            <div class="sub"><span class="tag">SOLIDARIEDADE</span><span>Campanha · 1º turno</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="med-j">
+        <div>Povo<u><i style="width:64%"></i></u></div>
+        <div>Base<u><i style="width:58%"></i></u></div>
+        <div>Caixa<u><i style="width:72%"></i></u></div>
+        <div>Saúde<u><i style="width:76%"></i></u></div>
+        <div class="mal">Opos.<u><i style="width:38%"></i></u></div>
+      </div>
+      <div class="tl-j">
+        <div class="th"><span>ID</span><span>CARGO</span><span class="num">CAC</span><span style="text-align:right">VOTOS</span><span class="num">OBR</span></div>
+        <div class="tr"><span class="num">43</span><div><b>Deputado federal</b><small>2035 · SOLIDARIEDADE</small></div><span class="num">79</span><span class="vt">195 mil</span><span class="num">3</span></div>
+        <div class="tr ag"><span class="num">49</span><div><b>Governador</b><small>2041 · SOLIDARIEDADE</small></div><span class="num">77</span><span class="vt">413 mil</span><span class="num">3</span></div>
+      </div>
+      <section class="pn-j">
+        <div class="chapeu"><span class="tarja-tv">AO VIVO · BLOCO 3 DE 3</span><span class="placar-j"><i class="v"></i><i class="d"></i><i></i></span></div>
+        <h3>Três bairros</h3>
+        <p class="lede">Hermenegildo Vasconcelos pede o nome de três bairros de São José do Rio Preto. Sem olhar para o assessor.</p>
+        <div class="dados-box">
+          <span>2 DADOS vs. RIVAL</span>
+          <span style="display:flex;gap:4px;align-items:center"><span class="d-mini">5</span><span class="d-mini">4</span><span class="up">+1</span></span>
+        </div>
+        <div class="ops-j">
+          <button class="op-j"><strong>Citar de memória</strong><div class="eff"><span class="dn">Bônus -2</span><span>34%</span></div></button>
+          <button class="op-j"><strong>Contar quem recebeu</strong><div class="eff"><span class="up">Bônus +1</span><span>66%</span></div></button>
+          <button class="op-j"><strong>Admitir que chegou agora</strong><div class="eff"><span>Sem bônus</span><span>56%</span></div></button>
+        </div>
+      </section>
+      <nav class="dock-j"><button>REDES · 18,0M</button><button>TROCAR PARTIDO</button></nav>
+    </div>
+  </div>
+
+  <!-- 4. RESULTADO -->
+  <div>
+    <div class="rotulo-tela">4. Resultado (360x640)</div>
+    <div class="moldura">
+      <div class="cab-j">
+        <div class="meta"><span>CADERNO ESTADO · SP</span><span>2041 · 49 ANOS</span><span>MENU ☰</span></div>
+        <div class="id-row">
+          <div class="cac-j"><small>CACIFE</small><b>80</b></div>
+          <div class="quem-j">
+            <h2>Governador</h2>
+            <div class="sub"><span class="tag">SOLIDARIEDADE</span><span>Raposa · Virou capa</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="med-j">
+        <div>Povo<u><i style="width:72%"></i></u></div>
+        <div>Base<u><i style="width:52%"></i></u></div>
+        <div>Caixa<u><i style="width:83%"></i></u></div>
+        <div>Saúde<u><i style="width:76%"></i></u></div>
+        <div class="mal">Opos.<u><i style="width:38%"></i></u></div>
+      </div>
+      <div class="tl-j">
+        <div class="th"><span>ID</span><span>CARGO</span><span class="num">CAC</span><span style="text-align:right">VOTOS</span><span class="num">OBR</span></div>
+        <div class="tr"><span class="num">43</span><div><b>Deputado federal</b><small>2035 · SOLIDARIEDADE</small></div><span class="num">79</span><span class="vt">195 mil</span><span class="num">3</span></div>
+        <div class="tr ag"><span class="num">49</span><div><b>Governador</b><small>2041 · SOLIDARIEDADE</small></div><span class="num">80</span><span class="vt">413 mil</span><span class="num">5</span></div>
+      </div>
+      <section class="pn-j">
+        <div class="chapeu"><span>EDIÇÃO DO DIA SEGUINTE</span><span class="carimbo-j">VIROU CAPA</span></div>
+        <div class="extra-box">
+          <div class="topo-e"><span>TRIBUNA DE SÃO JOSÉ DO RIO PRETO</span><span>2041</span></div>
+          <h4>Epaminondas Barbalho Pinto aprova a reforma às quatro da manhã e a oposição pede café</h4>
+        </div>
+        <div class="ganhos-j">
+          <span class="up">Povo ▲▲</span>
+          <span class="dn">Base ▼▼</span>
+          <span class="up">Caixa ▲▲▲</span>
+          <span class="up">Feitos ▲▲</span>
+          <span style="color:var(--ocre)">Isso pode voltar</span>
+        </div>
+        <button class="seg-j">TOQUE PARA SEGUIR ▸</button>
+      </section>
+      <nav class="dock-j"><button>REDES · 18,0M</button><button>TROCAR PARTIDO</button></nav>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
