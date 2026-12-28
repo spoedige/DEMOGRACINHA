@@ -105,6 +105,7 @@
     [6, "Busto polido só na ponta do nariz", ""],
     [6, "Estátua olhando para o banco", "cx>70"],
     [6, "Praça que só enche no carnaval", ""],
-    [6, "Busto que ainda rende discussão", "foi:PRES,com>3"]
-  ]
+    [6, "Busto que ainda rende discussão", "foi:PRES,com>3"],
+[2,"Grêmio que nunca fechou as contas","tem:mochila,hon<0"],[1,"Bolo de aniversário de processo","tem:prescrito"],[4,"Avenida pronta, conta em aberto","tem:prescrito,hon<0"],[5,"Capítulo sobre fugas elegantes","tem:escapou"],[6,"Estátua com tornozeleira","tem:algema"]
+]
 }

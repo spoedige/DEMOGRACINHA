@@ -227,7 +227,7 @@ Caderno na mão | Você decide ouvir cem moradores de porta em porta antes de es
 
 @l7-fora-moto-quebrada onde=fora ic=carro
 Pneu furado | Seu transporte quebrou a dois quilômetros de uma reunião importante no distrito rural. Vai chover.
-- Ir a pé mesmo na chuva :: pop+6 base+5 sau-4 :: {nome} chega encharcado e ganha respeito da sala inteira
+- Ir a pé mesmo na chuva :: pop+6 base+5 sau-4 :: {nome} chega pingando e ganha respeito da sala inteira
 - Remarcar para a outra semana :: sau+2 base-5 :: Metade das lideranças marca com {rival} no domingo
 
 @l7-fora-cartorio-taxa onde=fora ic=balanca

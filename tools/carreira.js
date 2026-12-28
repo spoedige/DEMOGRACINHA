@@ -113,6 +113,13 @@ function compilar() {
     const q = "33-lembrancas \"" + x[1] + "\": "; if (![0, 1, 2, 3, 4, 5, 6].includes(x[0])) erros.push(q + "nível de 0 a 6"); if (x[1].length > 34) erros.push(q + "passa de 34 caracteres"); if (/[—–{}]/.test(x[1])) erros.push(q + "travessão ou chave");
     if (jaL.has(x[1])) erros.push(q + "repetida"); jaL.add(x[1]); return { g: x[0], t: x[1], se: condicoes(x[2], (m) => erros.push(q + m)) };
   });
+  const esqs = JSON.parse(fs.readFileSync(path.join(DIR, "35-esquemas.json"), "utf8")), jaE = new Set();
+  conteudo.esquemas = esqs.esquemas.map((x) => {
+    const q = "35-esquemas \"" + x[0] + "\": ", mede = (t, n) => { if (typeof t !== "string" || t.length > n) erros.push(q + "passa de " + n + ": " + t); if (/[\u2014\u2013]/.test(t)) erros.push(q + "travessão"); };
+    if (x.length !== 11) erros.push(q + "são 11 campos"); if (jaE.has(x[0])) erros.push(q + "repetido"); jaE.add(x[0]); mede(x[4], LIM.titulo); mede(x[5], LIM.texto); mede(x[8], 22); mede(x[9], LIM.manchete); if ((x[10] || []).length !== 3) erros.push(q + "três itens no triturador"); (x[10] || []).forEach((t) => mede(t, 26));
+    x[1].forEach((o) => { if (!GRUPOS.tod.includes(o)) erros.push(q + "contexto " + o); }); x[2].forEach((o) => { if (!PASTAS.has(o)) erros.push(q + "pasta " + o); }); if (!(x[6] > 0 && x[6] <= 16 && x[7] > 0 && x[7] <= 10)) erros.push(q + "caixa fora da faixa");
+    return { id: x[0], o: x[1], pa: x[2], ic: x[3], t: x[4], d: x[5], cx: x[6], r: x[7], op: x[8], m: x[9], it: x[10] };
+  });
   const dec = JSON.parse(fs.readFileSync(path.join(DIR, "34-decretos.json"), "utf8"));
   conteudo.decretos = dec.decretos; dec.decretos.forEach((d) => {
     const q = "34-decretos \"" + d[0] + "\": ", mede = (t, n) => { if (t.length > n) erros.push(q + "passa de " + n + ": " + t); if (/[—–]/.test(t)) erros.push(q + "travessão"); };
@@ -122,6 +129,9 @@ function compilar() {
   const por = new Map(cartas.map((c) => [c.id, c])), fundo = (id, pilha) => { if (pilha.includes(id)) { erros.push("ramificação circular: " + pilha.concat(id).join(" > ")); return 0; } const c = por.get(id); return c ? 1 + Math.max(0, ...c.op.flatMap((o) => [o.a, o.b]).flatMap((x) => (x && x.s) || []).map((s) => fundo(s[0], pilha.concat(id)))) : 0; };
   const fundura = cartas.filter((c) => !c.so).map((c) => fundo(c.id, []));
   if (/[—–]/.test(JSON.stringify(cam))) erros.push("travessão em 14-campanha");
+  // Ícone sem desenho virava estrela na tela, sem aviso.
+  const h0 = fs.readFileSync(HTML, "utf8"), i0 = h0.indexOf("var IC = {"), tem = new Set([...h0.slice(i0, h0.indexOf("};", i0)).matchAll(/(\w+): "M/g)].map((m) => m[1]));
+  cartas.concat(conteudo.postos, conteudo.esquemas).forEach((c) => { if (!tem.has(c.ic)) erros.push("ícone sem desenho (" + c.ic + "): " + c.id); });
   delete conteudo._nota;
   return { conteudo, erros, ramos: [2, 3, 4].map((n) => fundura.filter((x) => (n === 4 ? x >= 4 : x === n)).length) };
 }

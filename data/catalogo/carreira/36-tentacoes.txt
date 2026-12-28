@@ -1,0 +1,299 @@
+# Tentações: dinheiro fácil, sempre com uma saída limpa. Escândalos inventados sobre práticas conhecidas; ninguém real aparece. Valores (calibrar).
+
+# === LEGISLATIVO E EXECUTIVO ===
+@c-jabuti onde=les,lfe,sen ic=documento
+Jabuti na árvore | A lei da merenda vai a voto às três da manhã. Um lobista pede um artigo novo, que perdoa a dívida dos cassinos.
+- Pôr o jabuti no texto :: 55% cx+13 base+7 risco+5 hon-2 +jabuti >c-jabuti-volta@1:45 :: Lei da merenda é aprovada, e os cassinos agradecem a sobremesa // pop-8 opo+6 risco+8 hon-2 +jabuti :: Jornal acha o jabuti de {nome} na página 212, ainda na árvore
+- Ler o artigo em voz alta :: nome+7 hon+1 base-6 :: {nome} lê o artigo no microfone, e ninguém admite ser o dono
+- Tirar sem fazer barulho :: tec+1 base+2 :: Artigo some do texto, e o lobista some do corredor
+
+@c-jabuti-volta onde=tod so ic=lupa
+O dono do jabuti | Acharam o arquivo original da lei. O computador que escreveu o artigo dos cassinos tem o seu nome.
+- Dizer que emprestou a senha :: 40% opo-3 :: Senha de {nome} estava num papel colado na tela // pop-8 risco+9 im-1 :: Perito nota que o texto tem o bordão de {nome}
+- Assumir e pedir a revogação :: pop+3 hon+1 base-6 :: {nome} revoga o próprio jabuti e perde o convite do cassino
+
+@c-ong onde=lfe,les,emu ic=povo
+Fundada na quinta | O Instituto Amanhã Melhor pede verba para capacitar mil jovens. Foi fundado na quinta. Hoje é segunda.
+- Mandar a verba :: cx+9 base+5 risco+6 hon-2 >c-ong-padaria@1:80 :: Instituto de quatro dias recebe verba de quatro anos
+- Pedir três anos de contas :: tec+1 hon+1 base-3 :: Instituto pede prazo para existir há três anos
+
+@c-ong-padaria onde=tod so ic=torta
+Sede própria | {jornalista} foi à sede do Instituto Amanhã Melhor. É uma padaria. O padeiro é o presidente e não sabia.
+- Dizer que é padaria-escola :: 35% pop+4 risco-2 >c-ong-conta@1:70 :: Padaria-escola forma a primeira turma de pão na chapa // pop-7 risco+8 im-1 >c-ong-conta@1:90 :: Padeiro diz na TV que nunca viu jovem capacitado
+- Suspender o convênio :: risco-3 cx-5 hon+1 :: {nome} suspende o convênio e leva seis pães
+
+@c-ong-conta onde=tod so ic=balanca
+A conta do pão | O tribunal de contas quer a verba de volta, com juros. O padeiro contratou advogado e está muito falante.
+- Devolver tudo :: cx-13 risco-9 hon+1 :: {nome} devolve o dinheiro, e o tribunal pede o troco
+- Recorrer até o fim :: 45% risco-3 cx-4 :: Recurso de {nome} entra na fila atrás de 1998 // risco+12 pop-6 +investigado :: Padeiro entrega a planilha, com receita no verso
+
+@c-guardanapo onde=exe ic=trator
+Clube da obra | Três empreiteiras chegam com os lotes divididos num guardanapo. Entregam antes da eleição, se ninguém de fora concorrer.
+- Aceitar o guardanapo :: obra+2 cx+11 risco+6 hon-2 >c-guardanapo-volta@2:65 :: Três empresas disputam três obras e vencem uma cada
+- Abrir para quem quiser :: 60% obra+1 hon+1 tec+1 :: Empresa de fora vence e cobra um terço a menos // base-5 opo+3 :: Concorrência trava, e o canteiro vira estacionamento
+
+@c-guardanapo-volta onde=tod so ic=documento
+O guardanapo fala | Um sócio brigou com os outros dois e guardou o guardanapo. Tem os lotes, os valores e uma mancha de molho.
+- Dizer que era o cardápio :: 35% risco-2 nome+3 :: Perícia confirma o molho e fica em dúvida quanto ao resto // risco+12 pop-8 +investigado :: Cardápio de {nome} tinha três pontes e um viaduto
+- Romper com o clube :: risco+4 cx-7 hon+1 pop+3 :: {nome} cancela os lotes e almoça sem guardanapo
+
+@c-gps-trator onde=lfe,sen ic=trator
+Quarenta tratores | Sobrou uma cota de quarenta máquinas para prefeitos amigos. O sistema não pergunta quem indicou.
+- Distribuir sem assinar :: base+11 part+5 cx+4 risco+5 hon-1 >c-gps-volta@1:55 :: Quarenta cidades ganham trator de um padrinho misterioso
+- Assinar cada um :: base+5 pop+3 hon+1 part-3 :: {nome} assina quarenta tratores, e o partido estranha a caneta
+
+@c-gps-volta onde=tod so ic=mundo
+O trator tem GPS | A auditoria cruzou os mapas. Nove tratores nunca saíram da mesma fazenda, e ela tem piscina e heliponto.
+- Mandar buscar as máquinas :: risco-4 base-6 pop+3 :: Nove tratores voltam com cheiro de cloro
+- Culpar o satélite :: 30% risco-2 :: Satélite erra por onze metros, e {nome} comemora // risco+9 pop-6 im-1 :: Satélite manda foto do churrasco
+
+@c-cache onde=emu ic=microfone
+Show de aniversário | O posto está sem médico, e o empresário traz pacote fechado: cantor famoso, palco e "retorno para a campanha".
+- Fechar o pacote :: 55% pop+9 cx+9 risco+6 hon-2 :: Cidade canta junto, e ninguém pergunta o preço // pop-8 risco+8 opo+5 :: Justiça bloqueia a conta, e o palco fica pronto sem cantor
+- Chamar a banda da cidade :: pop+4 cx+2 hon+1 :: Banda da cidade toca três horas e pede só o lanche
+
+# === FORA DO CARGO ===
+@c-destrava onde=fora ic=telefone se=nome>25
+Um café com alguém | Uma empresa paga muito bem por um "relatório de conjuntura". O relatório é você marcar um café com um secretário.
+- Marcar o café :: cx+12 base+3 hon-1 risco+2 :: Relatório de {nome} tem uma página, um horário e um endereço
+- Escrever o relatório de fato :: cx+4 tec+1 hon+1 :: {nome} entrega oitenta páginas, e a empresa pergunta do café
+
+@c-instituto onde=fora ic=predio se=nome>30
+Instituto Você | Empresários topam bancar um instituto de estudos com o seu nome. O primeiro estudo é uma viagem sua pelo estado.
+- Abrir e viajar :: cx+9 nome+5 base+4 hon-1 risco+3 :: Instituto de {nome} estuda trinta cidades e todas as churrascarias
+- Abrir e publicar as contas :: nome+4 tec+1 hon+1 cx-3 :: Instituto publica as contas, e dois doadores ficam tímidos
+
+@c-cunhado-limpeza onde=fora ic=mala se=derrotas>0
+A empresa do cunhado | Seu cunhado abriu uma firma de limpeza e quer você de sócio oculto. O cliente é o governo de um aliado.
+- Entrar como sócio oculto :: cx+12 risco+7 hon-2 >c-cunhado-volta@1:50 :: Firma do cunhado limpa quatro prédios e cobra por nove
+- Recusar no almoço :: hon+1 cx-2 :: Cunhado de {nome} passa a sobremesa em silêncio
+
+@c-cunhado-volta onde=tod so ic=casa
+Nove prédios | O fiscal procurou os nove prédios que a firma do cunhado limpa. Achou quatro. Um dos outros é a casa dele.
+- Dizer que nunca foi sócio :: 45% base+2 :: Cunhado assume tudo e pede só um panetone // risco+10 pop-6 :: Contrato social tem a letra de {nome}, com coraçãozinho
+- Devolver a sua parte :: cx-10 risco-6 hon+1 :: {nome} devolve a parte que nunca teve
+
+@c-portais onde=fora ic=jornal se=nome>20
+Três portais e uma fofoca | Oferecem três portais de notícia e uma página de fofoca. Todos "independentes". A pauta chega de você, às nove.
+- Comprar o pacote :: cx-8 rede+9 opo-7 nome+4 hon-2 :: Enquete dos três portais dá {nome} na frente com 104%
+- Criar um boletim assinado :: rede+4 nome+3 hon+1 :: Boletim de {nome} tem mil leitores e nenhum robô
+
+@c-legenda onde=fora,bas ic=porta
+Aluguel de legenda | Um diretório deve oito meses de aluguel. Quem pagar vira dono informal da chave, e da lista de candidatos.
+- Pagar e cobrar pela vaga :: part+9 base+5 cx+4 hon-2 risco+4 :: Vaga na chapa ganha preço, boleto e desconto para grupo
+- Pagar sem pedir nada :: cx-6 part+6 hon+1 :: {nome} paga o aluguel, e o diretório procura a pegadinha
+
+@c-emprestimo onde=fora ic=caixa se=cx<40
+Sem data para pagar | Um empresário oferece quitar os seus boletos. Sem juros e sem data. Só pede que você "não esqueça".
+- Aceitar o empréstimo :: cx+13 sau+3 risco+3 hon-1 >c-emprestimo-volta@2:60 :: Boletos de {nome} somem, e ganham um dono só
+- Vender o carro :: cx+6 hon+1 pop+2 :: {nome} vende o carro e descobre o horário do ônibus
+
+@c-emprestimo-volta onde=man,nom so ic=caixa
+Ele não esqueceu | O empresário dos boletos apareceu. Não quer o dinheiro. Quer escolher quem fiscaliza a empresa dele.
+- Dar a vaga :: base+4 risco+8 hon-2 :: Fiscal novo já conhece a empresa: trabalhava lá
+- Pagar o que deve :: cx-12 hon+1 risco-3 :: {nome} paga o empréstimo, e o empresário pede recibo pela primeira vez
+
+@c-porta-giratoria onde=nfe,est,nes ic=porta
+A multa pode esperar | Uma empresa pede para rever uma multa enorme. O diretor dela elogia a sua voz e pergunta se você dá palestras.
+- Rever com carinho :: base+4 risco+5 hon-2 +giratoria >c-porta-palestra@1:90 :: Multa encolhe na lavagem
+- Manter a multa :: hon+1 tec+1 nome+4 base-4 :: Multa fica, e o elogio à voz de {nome} acaba
+
+@c-porta-palestra onde=fora so ic=megafone
+Palestra de uma hora | A empresa da multa quer uma palestra sua, por um valor que dá um apartamento. A plateia são os três donos.
+- Dar a palestra :: cx+15 hon-1 pop-3 :: {nome} fala uma hora para três pessoas, e duas dormem
+- Recusar o cachê :: hon+2 pop+3 :: {nome} recusa a palestra e fala de graça na escola
+
+@c-especialista onde=fora ic=tv se=nome>25
+Especialista independente | Uma associação de casas de aposta paga por entrevistas em que você, por acaso, defende casas de aposta.
+- Virar especialista :: cx+11 nome+5 hon-1 risco+2 +lobby-bets :: {nome} explica na TV que aposta é um tipo de poupança
+- Avisar quem paga :: cx+4 hon+1 nome+3 :: {nome} fala do patrocínio no ar, e o cachê encolhe
+
+# === LOBBY DE SETOR (a marca lobby- rende caixa e volta no debate) ===
+@c-bets onde=lfe,sen ic=trofeu
+A camisa do time | Um projeto proíbe propaganda de aposta no futebol. As casas de aposta mandaram camisa, ingresso e uma proposta.
+- Derrubar o projeto :: cx+11 rede+4 hon-1 risco+4 +lobby-bets >c-bets-volta@1:60 :: Projeto cai nos acréscimos, com o voto de {nome}
+- Votar pela proibição :: pop+6 hon+1 base-4 :: Time pequeno perde a camisa, e {nome} ganha a arquibancada
+
+@c-bets-volta onde=tod so ic=povo
+A galeria das mães | Trinta mães vieram com o extrato dos filhos. O maior gasto do mês é um tigre de desenho animado.
+- Mudar de lado :: pop+7 hon+1 cx-5 -lobby-bets :: {nome} muda de lado, e o tigre cancela o convite
+- Falar em liberdade :: com+1 pop-7 cx+4 :: {nome} fala em liberdade, e a galeria mostra o boleto
+
+@c-redes onde=lfe,sen,efe ic=telefone
+Golpe patrocinado | O projeto faz as plataformas pagarem por anúncio de golpe. Elas preferem que você defenda a "liberdade digital".
+- Travar o projeto :: cx+8 rede+11 im-2 hon-1 +lobby-redes :: Projeto trava, e os vídeos de {nome} dobram de alcance
+- Pôr para votar :: pop+5 im+2 rede-7 hon+1 :: Projeto anda, e o último vídeo de {nome} tem nove visualizações
+
+@c-apps onde=lmu,lfe ic=carro
+Piso do entregador | O aplicativo quer enterrar o piso mínimo dos entregadores. Oferece apoio e um cupom de dez reais.
+- Enterrar o piso :: cx+10 nome+3 pop-6 opo+3 hon-1 +lobby-apps :: Buzinaço na porta de {nome} dura o tempo de três entregas
+- Aprovar o piso :: pop+7 base+3 cx-4 :: Entregadores comemoram o piso e trazem a pizza ainda quente
+
+@c-planos onde=lfe,sen ic=saude
+Letra miúda | Uma emenda deixa os planos de saúde recusarem mais exames. São quatro linhas, e a página tem quarenta.
+- Assinar a emenda :: 60% cx+12 base+4 hon-2 risco+4 +lobby-planos :: Emenda passa, e ninguém chega à linha 38 // pop-9 im-2 hon-2 +lobby-planos :: Jornal põe a linha 38 na capa, com a foto de {nome}
+- Ler em voz alta no plenário :: pop+6 nome+5 base-5 :: Plenário escuta as quatro linhas e finge procurar a caneta
+
+@c-bancos onde=lfe,sen ic=caixa
+O juro do cartão | Um projeto limita o juro do cartão de crédito. Um banqueiro convida você para um jantar sem cardápio e sem preço.
+- Segurar na gaveta :: cx+13 base+4 hon-1 risco+4 +lobby-bancos :: Projeto dorme na gaveta e rende juros
+- Levar a voto :: pop+8 nome+4 cx-5 base-3 :: {nome} leva o juro a voto e janta em casa
+
+@c-pecado onde=lfe,sen ic=fogo
+Imposto do pecado | A lista do imposto mais alto tem refrigerante e cigarro eletrônico. O setor jura que um deles é fruta.
+- Tirar da lista :: cx+10 base+3 tec-1 im-2 hon-1 :: Refrigerante de uva entra na lei como hortifrúti
+- Manter na lista :: tec+1 im+2 pop+3 base-4 :: Médicos elogiam {nome}, e o setor suspende a cesta
+
+# === ESTATAIS ===
+@c-fundo-pensao onde=est ic=predio
+O resort do fundo | O fundo de pensão da casa quer comprar um resort de {doador}. O laudo diz "vista para o mar". Fica no cerrado.
+- Dar o aval :: cx+11 base+5 risco+6 hon-2 >c-fundo-volta@3:55 :: Fundo compra o resort, e o mar fica para a segunda fase
+- Pedir outro laudo :: tec+1 hon+1 base-4 :: Novo laudo acha o mar a novecentos quilômetros
+
+@c-fundo-volta onde=tod so ic=sol
+O mar não veio | Os aposentados da estatal foram conhecer o resort que é deles. Acharam uma piscina de plástico e um guarda.
+- Dizer que você já tinha saído :: 50% opo+2 :: Aval de {nome} se perde numa mudança de prédio // pop-7 risco+8 :: Aval aparece, com a assinatura de {nome} e areia
+- Explicar aos aposentados :: pop+4 hon+1 sau-3 :: {nome} ouve os aposentados por quatro horas, na piscina
+
+@c-patrocinio onde=est ic=estrela
+Logomarca na festa | Uma produtora ligada ao partido quer patrocínio da estatal para um festival. O orçamento tem dois cachês por cantor.
+- Aprovar o patrocínio :: cx+7 part+7 nome+4 risco+5 hon-1 :: Logomarca da estatal aparece maior que o palco
+- Aprovar metade :: 60% part+3 nome+3 tec+1 :: Festival acontece com um cachê por cantor // part-5 base-2 :: Produtora cancela e culpa a chuva da semana que vem
+- Recusar :: hon+1 part-6 tec+1 :: Partido de {nome} assiste ao festival pela televisão
+
+@c-conselho-ouro onde=est ic=mala
+Um pedido do grupo | Um grupo amigo pede uma decisão favorável, sem pressa. Comenta que tem uma cadeira vazia no conselho.
+- Decidir a favor :: base+4 risco+4 hon-2 +giratoria >c-conselho-vaga@1:85 :: Decisão favorável sai numa sexta, às 18h47
+- Decidir pelo parecer :: tec+1 hon+1 base-3 :: Parecer vence, e a cadeira continua vazia
+
+@c-conselho-vaga onde=fora so ic=mala
+Quarentena criativa | A cadeira do conselho ainda está vazia. São quatro reuniões por ano, com almoço. A lei pede quarentena antes.
+- Assumir já, "como ouvinte" :: cx+14 sau+3 risco+5 pop-3 :: Ouvinte {nome} recebe por ouvir, e ouve bem
+- Esperar a quarentena :: cx+7 hon+1 sau+2 :: {nome} espera os meses da lei e chega para a sobremesa
+
+# === ESTATAIS E AGÊNCIAS NOVAS: O DIA A DIA ===
+@y-petro-preco onde=est ic=fogo se=pasta:petroleo
+O preço da bomba | O barril subiu lá fora. O palácio quer segurar o preço até domingo. Domingo tem eleição.
+- Segurar o preço :: pop+7 base+5 cx-7 tec-1 :: Gasolina fica parada até domingo, às 17h01
+- Repassar o aumento :: tec+1 cx+7 pop-8 base-4 :: Caminhoneiro escreve o nome de {nome} no para-choque
+
+@y-petro-plataforma onde=est ic=fogo se=pasta:petroleo
+Mancha no mar | Um cano da plataforma vazou. O relatório interno diz "gotejamento". A foto de satélite discorda.
+- Divulgar o tamanho real :: hon+2 im+2 cx-6 pop-2 :: {nome} mostra a foto antes do jornal
+- Manter o "gotejamento" :: 35% cx+3 :: Corrente leva a mancha embora // pop-9 im-2 risco+6 :: Gotejamento chega a quatro praias
+
+@y-anatel-torre onde=est ic=telefone se=pasta:telecom
+Uma barrinha | O mapa oficial diz que a cidade tem sinal. O prefeito mandou uma foto: ele, no telhado, com uma barrinha.
+- Multar as operadoras :: pop+7 cx+3 base-4 :: Operadoras recebem a multa por carta, porque a ligação caiu
+- Dar mais dois anos :: base+5 pop-5 hon-1 :: Prefeito compra uma escada maior
+
+@y-anatel-cobranca onde=est ic=telefone se=pasta:telecom
+Alô, senhor Carlos? | O país recebe dez ligações por dia procurando um tal de Carlos. Uma delas tocou na sua posse.
+- Bloquear os robôs :: pop+9 base-3 tec+1 :: Telefone do país fica mudo, e as avós estranham
+- Abrir consulta pública :: tec+1 pop-3 :: Consulta pública recebe quarenta mil ligações de robôs
+
+@y-aneel-bandeira onde=est ic=estrela se=pasta:luz
+Bandeira nova | Choveu pouco. A área técnica quer uma bandeira acima da vermelha. Sugeriram roxa.
+- Criar a bandeira roxa :: tec+1 cx+5 pop-9 :: Conta chega roxa, e o país toma banho mais curto
+- Adiar para o ano que vem :: pop+5 tec-1 base+3 :: Conta fica igual e guarda rancor para janeiro
+
+@y-aneel-apagao onde=est ic=estrela se=pasta:luz
+Um galho | Nove estados ficaram no escuro. A distribuidora mandou o laudo: foi um galho. Um só.
+- Exigir a foto do galho :: nome+6 pop+5 base-3 :: Galho é apresentado à imprensa e parece surpreso
+- Aceitar o laudo :: base+4 pop-6 :: Galho é multado em nome da árvore
+
+@y-anvisa-fila onde=est ic=saude se=pasta:vigilancia
+Oitocentos na fila | Há oitocentos remédios esperando análise. O de um laboratório amigo pede para passar na frente do de câncer.
+- Respeitar a fila :: hon+1 tec+1 base-4 :: Fila anda, e o laboratório senta no fim dela
+- Passar o amigo na frente :: cx+8 base+4 risco+6 hon-2 :: Creme para calvície fica pronto antes do inverno
+
+@y-anvisa-suplemento onde=est ic=saude se=pasta:vigilancia
+Pó milagroso | Um pó vendido na internet promete músculo, cabelo e foco. O laudo achou farinha e um pouco de giz.
+- Recolher do mercado :: pop+5 hon+1 rede-4 :: Influenciadores choram a farinha recolhida
+- Exigir aviso no rótulo :: tec+1 pop-3 base+2 :: Rótulo novo avisa: pode conter bolo
+
+@y-inss-fila onde=est ic=relogio se=pasta:previdencia
+Dois milhões na fila | A fila da aposentadoria tem dois milhões de pessoas. Uma delas fez 104 anos e mandou um bolo.
+- Fazer mutirão no domingo :: pop+8 sau-4 obra+1 :: Mutirão aposenta o senhor do bolo, que pede revisão
+- Contratar um robô :: 45% tec+2 obra+1 pop+3 :: Robô lê mil pedidos por hora e não toma café // pop-8 tec-1 :: Robô nega a aposentadoria do senhor de 104 por falta de idade
+
+@y-inss-vivo onde=est ic=relogio se=pasta:previdencia
+Prova de vida | O sistema deu como mortas onze mil pessoas. Três delas estão no balcão, muito irritadas.
+- Pedir desculpa e pagar :: pop+6 hon+1 cx-4 :: Onze mil brasileiros voltam à vida com correção monetária
+- Pedir que provem :: pop-8 tec+1 :: Aposentado apresenta a si mesmo, e o sistema pede outra via
+
+@y-fnde-onibus onde=est ic=onibus se=pasta:merenda
+Mil ônibus amarelos | Chegaram mil ônibus escolares. Faltam motorista, estrada e, em duzentas cidades, a escola.
+- Mandar onde há estrada :: tec+1 obra+1 base-4 :: Ônibus chegam a quem tem estrada, e o resto manda carta
+- Mandar para todos :: base+8 pop+3 tec-1 :: Ônibus amarelo vira biblioteca, galinheiro e ponto de encontro
+
+@y-itaipu-vizinho onde=est ic=mundo se=pasta:itaipu
+Reunião em dois idiomas | O lado paraguaio quer rever o preço da energia. A reunião começou em portunhol e terminou em mímica.
+- Ceder um pouco :: base+4 cx-5 nome+4 :: Acordo sai em dois idiomas, com três erros em cada
+- Segurar o preço :: cx+6 tec+1 com+1 :: Reunião acaba sem acordo e com muito tereré
+
+@y-antt-pedagio onde=est ic=carro se=pasta:estradas
+Pedágio sem estrada | A empresa já cobra o pedágio. O asfalto vem "na próxima etapa". O motorista paga para ver o buraco.
+- Suspender a cobrança :: pop+9 base-5 nome+4 :: Cancela sobe, e o buraco continua de graça
+- Dar mais prazo :: cx+4 pop-7 base+3 hon-1 :: Prazo novo vence depois do contrato
+
+@y-ans-carteirinha onde=est ic=saude se=pasta:planos
+Negado pelo aplicativo | Um plano de saúde negou uma cirurgia em quatro segundos. O paciente nem tinha terminado de digitar.
+- Multar o plano :: pop+8 cx+3 base-4 :: Plano recebe a multa em quatro segundos e recorre em três
+- Pedir explicação :: tec+1 pop-4 :: Plano explica em noventa páginas, sem o nome do paciente
+
+@y-ebc-audiencia onde=est ic=tv se=pasta:comunicacao
+Traço de audiência | A TV pública marcou traço no horário nobre. O palácio quer no lugar um programa sobre o palácio.
+- Pôr desenho animado :: pop+7 part-4 :: Capivara animada bate o jornal das oito
+- Pôr o palácio :: part+7 base+3 pop-4 hon-1 :: Programa do palácio tem um espectador, e ele trabalha lá
+
+@y-embrapa-semente onde=est ic=trator se=pasta:pesquisa
+Feijão que não queima | Pesquisadores criaram um feijão que resiste à seca. Pedem verba. Uma multinacional pede exclusividade.
+- Distribuir a semente :: pop+7 tec+1 obra+1 cx-4 :: Feijão chega ao sertão antes da chuva
+- Vender a exclusividade :: cx+10 pop-5 hon-1 :: Feijão ganha marca, embalagem e preço de camarão
+
+@y-companhia-agua onde=nes ic=agua se=pasta:saneamento
+Água cor de chá | A água saiu marrom em três bairros. O laboratório da companhia diz que é "potável e com personalidade".
+- Beber um copo ao vivo :: 50% nome+8 pop+6 :: {nome} bebe, sorri e aparece bem no jornal da noite // sau-9 pop-3 nome+5 :: {nome} bebe, sorri e some por três dias
+- Trocar a rede :: obra+2 cx-7 :: Troca de canos acha encanamento do tempo do Império
+
+@y-ceasa-tomate onde=nes ic=torta se=pasta:abastecimento
+Guerra do tomate | Quatro atacadistas controlam os boxes e o preço do tomate. O quinto apareceu com um caminhão e um advogado.
+- Sortear os boxes :: pop+6 hon+1 base-5 :: Sorteio dá box ao quinto, e o tomate cai pela metade
+- Deixar como está :: base+5 cx+4 pop-4 hon-1 :: Tomate mantém o preço e a companhia
+
+# === JOVEM (15 a 17) ===
+@c-jov-fantasma onde=jov ic=voto
+A terceira chapa | O favorito do grêmio tem quatro votos de vantagem. Um amigo topa lançar uma chapa de mentira só para dividir.
+- Lançar a chapa fantasma :: 60% base+7 part+4 hon-2 :: {nome} vence por quatro votos, e a terceira chapa some no recreio // base-4 pop-4 hon-2 :: Chapa fantasma ganha a eleição e gosta do cargo
+- Disputar no voto :: 45% base+5 nome+5 hon+1 :: {nome} vence por dois votos e uma recontagem // nome+3 hon+1 :: {nome} perde por quatro e cumprimenta o vencedor
+
+@c-jov-rifa onde=jov ic=trofeu
+Taxa administrativa | Você cuida da rifa do interclasse. Dá para separar 15% como "custo de organização". O mural está vazio.
+- Cobrar a taxa :: cx+9 hon-2 risco+4 +mochila >c-jov-caderno@4:75 :: Bola nova chega, e a conta fica para a recuperação
+- Pôr a conta no mural :: pop+5 hon+2 base+3 :: Planilha da rifa vira a coisa mais lida da escola
+
+@c-jov-caderno onde=tod so ic=livro
+Caderno da 2ª série B | Um ex-colega achou o caderno da rifa do interclasse. Tem as contas, os 15% e um desenho seu.
+- Dizer que era matemática :: 45% pop+3 nome+3 :: Professor de matemática confirma que {nome} faltava muito // pop-6 risco+4 :: Colunista refaz a conta, e a bola saiu por três bolas
+- Comprar vinte bolas novas :: cx-6 pop+6 hon+1 :: Escola ganha vinte bolas com quinze anos de atraso
+
+@c-jov-carteirinha onde=jov ic=documento
+Meia-entrada inteira | A gráfica da esquina faz carteirinha de estudante e deixa uma parte com você. O preço é o dobro do oficial.
+- Fechar com a gráfica :: cx+8 pop+3 hon-1 risco+4 +mochila :: Fila da carteirinha dá volta na quadra
+- Brigar pelo preço oficial :: pop+6 tec+1 hon+1 :: Carteirinha sai pela metade, e a gráfica muda de esquina
+
+@c-jov-lanche onde=jov ic=onibus
+Ônibus com sanduíche | Um político da cidade paga ônibus e lanche se você levar cinquenta colegas para o fundo da foto.
+- Encher o ônibus :: part+7 base+5 cx+4 hon-2 +mochila :: Cinquenta colegas aplaudem na hora do suco
+- Levar só quem quiser :: part+3 hon+1 pop+2 :: Sete colegas vão ao ato e fazem perguntas
+
+@c-jov-assinatura onde=jov ic=carta
+Folha reaproveitada | Sobrou um abaixo-assinado por ventilador, com trezentos nomes. A juventude do partido quer ver a sua força.
+- Trocar o cabeçalho :: 60% part+7 nome+4 hon-2 risco+4 +mochila :: Trezentos alunos apoiam {nome} e seguem com calor // part-5 pop-4 hon-2 :: Alguém lê "queremos ventilador" na página dois
+- Colher assinaturas novas :: part+4 base+4 sau-3 hon+1 :: {nome} volta com noventa nomes e nenhum ventilador
+
+@c-jov-coxinha onde=jov ic=torta
+Acordo da cantina | O dono da cantina oferece salgado de graça para a sua chapa. Basta esquecer a reclamação do preço.
+- Esquecer a reclamação :: base+6 cx+4 pop-4 hon-2 :: Reclamação da coxinha é arquivada com molho
+- Levar a reclamação adiante :: pop+7 hon+1 base-2 :: Coxinha baixa de preço e de tamanho
