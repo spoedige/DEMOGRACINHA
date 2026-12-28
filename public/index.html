@@ -1190,8 +1190,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
 
   function telaCerco(S, C) {
-    var g = S.gr, e = esqDe(C, g.e); if (!g.j) g.j = cacador(S); var ops = [], p1 = Math.round(lim(chanceDin(S, ["tec", 48]) - g.v * 2, 15, 80)), p2 = Math.round(lim(30 + S.rede * 0.35 + S.ax.com * 4 + (S.st.base - 40) * 0.3, 10, 80));
-    if (S.st.cx >= 30) ops.push({ k: "ouro", r: "Banca de ouro", d: "70% de anular. Caixa ▼▼▼", p: 70 });
+    var g = S.gr, e = esqDe(C, g.e); if (!g.j) g.j = cacador(S); var ops = [], p1 = Math.round(lim(chanceDin(S, ["tec", 40]) - g.v * 3, 12, 70)), p2 = Math.round(lim(23 + S.rede * 0.35 + S.ax.com * 4 + (S.st.base - 40) * 0.3, 10, 80));
+    if (S.st.cx >= 30) ops.push({ k: "ouro", r: "Banca de ouro", d: "62% de anular. Caixa ▼▼▼", p: 62 });
     ops.push({ k: "defesa", r: "Responder por escrito", d: p1 + "% de absolvição", p: p1 }, { k: "povo", r: "Chamar o povo", d: p2 + "%: perseguição cola", p: p2 }, { k: "delata", r: "Entregar o grupo", d: "Sem cadeia. Perde cargo e base" });
     return cen(S, C, "cerco", "balanca", "Operação " + e.op, (ela(g.j) ? "A juíza " : "O juiz ") + curtoN(g.j) + " recebeu a pasta", g.n + " juntou seis provas e pôs etiqueta em todas. É a última conversa.", ops);
   }
@@ -1205,7 +1205,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   // Entre um ciclo e outro: esquema ligado acumula prova, parado esfria, e quatro ciclos parado prescreve.
   function passaGato(S, C) {
-    var g = S.gr; if (!gatoVivo(S)) return; if (g.on) { g.fio = Math.min(6, g.fio + (rnd(S, "mundo") < 0.75 ? 1 : 0)); return; }
+    var g = S.gr; if (!gatoVivo(S)) return; if (g.on) { g.fio = Math.min(6, g.fio + (rnd(S, "mundo") < 0.9 ? 1 : 0) + (g.v >= 2 ? 1 : 0)); return; } // insistir muito acelera
     if (!(faro(S, "calma") && (S.ciclo - g.off) % 2)) g.fio = Math.max(0, g.fio - 1);
     if (S.ciclo - g.off >= 3) { g.fim = 1; delete S.marcas.investigado; delete S.marcas.reu; S.marcas.prescrito = { ano: S.ano, r: esqDe(C, g.e).t, t: "Prescrição" }; var e = { risco: -18, nome: 3 }; aplicarNumeros(S, C, e); S.notas.push({ ok: true, t: "Processo contra " + S.nome + " prescreve, e " + g.n + " manda um bolo com velinha", e: e, cmd: [], selo: "Prescreveu" }); }
   }
@@ -2580,7 +2580,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "e0886a96dbd2", viu = 0;
+  var VERSAO = "5a5ee3fab147", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
