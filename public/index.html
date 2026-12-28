@@ -2910,7 +2910,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "9fa349d38b70", viu = 0;
+  var VERSAO = "f7547e012c4a", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3145,6 +3145,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function vizinhas(cid, sem) { return (cidades || []).filter(function (m) { return m.uf === cid.uf && m.eleitorado < cid.eleitorado * 0.7; }).map(function (m) { return [m.id, m.nome, m.eleitorado, M.semear(sem + m.id)]; }).sort(function (a, b) { return a[3] - b[3]; }).slice(0, 6).map(function (m) { return m.slice(0, 3); }); }
   function abrir(cfg, cid) { C = C.base || C; carregarCidades().then(function () { return carregarForca(cid); }).then(function (d) { S = M.criar(Object.assign({ perto: vizinhas(cid, cfg.semente), ufs: outrosEstados(cid.uf, cfg.semente), uf: cid.uf, cid: { id: cid.id, nome: cid.nome, eleitorado: cid.eleitorado, vagas: d.vagas }, eleUF: d.eleUF, forca: d.forca }, cfg), C); P = null; telaPartidos(); }); }
   // Carreira largada no meio também conta como carta vista. Sem isso, recomeçar trazia sempre as mesmas.
+  // Só vale quando a partida nova é confirmada na urna: quem abre a criação e desiste segue com a carreira intacta, e ela ainda entra na Estante.
   function largar() { var v = ler(CHAVE); if (v && v.vistos && !v.contado && !v.desafio && v.linha && v.linha.length > 1) { lembrar(v); gravar(CHAVE_P, perfil); v.contado = 1; gravar(CHAVE, v); } }
   function lembrar(s) {
     var q = perfil.recentes; Object.keys(q).forEach(function (k) { q[k] *= 0.75; if (q[k] < 0.1) delete q[k]; }); var mais = function (k) { q[k] = (q[k] || 0) + 1; };
@@ -3157,19 +3158,19 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     lugar: function () { guardaNome(); telaLugar(); }, voltarC: function () { pintarCriacao(); }, uf: function (v) { F.uf = v; telaLugar(); }, cidade: function () { var b = cidades.filter(function (m) { return m.uf === F.uf; }); F.cid = b[sorteio(b.length)]; pintarCriacao(); }, cid: function (v) { F.cid = cidades.filter(function (m) { return String(m.id) === v; })[0]; pintarCriacao(); },
 criar: function (v, b) {
       guardaNome(); if (!F.cid) return telaLugar(); perfil.ult = { nome: F.nome, genero: F.genero, origem: F.origem, cid: F.cid, faixa: F.faixa }; gravar(CHAVE_P, perfil); b.disabled = true; b.textContent = "Abrindo as urnas...";
-      largar(); var a = perfil.carreiras[0];
+      var a = perfil.carreiras[0];
       carregarCidades().then(function () { if (!F.cid) F.cid = CAP[0]; abrir({ semente: "c1-" + (Date.now() % 1e8).toString(36).toUpperCase() + sorteio(1296).toString(36).toUpperCase(), nome: F.nome || "Fulano", genero: F.genero, origem: F.origem, faixa: F.faixa, ritmo: perfil.ritmo, antigo: a && a.n !== F.nome ? { n: a.n, g: a.g } : null, recentes: perfil.recentes }, F.cid); });
     },
     // Desafio do dia: mesma semente, cidade, profissão e idade para todo mundo na mesma data. Sem servidor.
     desafio: function (v, b) {
-      var d = hoje(), n = M.semear("desafio" + d), o = C.origens[n % C.origens.length], cd = CAP[(n >>> 5) % CAP.length], a = perfil.ult; b.disabled = true; largar();
+      var d = hoje(), n = M.semear("desafio" + d), o = C.origens[n % C.origens.length], cd = CAP[(n >>> 5) % CAP.length], a = perfil.ult; b.disabled = true;
       abrir({ semente: "dia-" + d, desafio: d, nome: a && a.nome || (F = { genero: "m" }, nomeNovo()), genero: a ? a.genero : "m", origem: o.id, faixa: (function (l) { return l[(n >>> 9) % l.length]; })(Object.keys(M.FAIXA).filter(function (k) { return M.faixaOk(o, k); })), recentes: {} }, cd);
     },
     redes: function () { abrirRedes(); },
     sigla: function () { var a = document.getElementById("sigN").value.trim().toUpperCase(), r; if (!M.siglaOk(C, a)) return aviso("De 2 a 12 letras ou números, sem repetir sigla que já existe."); r = agir({ t: "sigla", sigla: a, nome: document.getElementById("sigM").value }).res; if (r) { SOM.bom(); confete(C.partidos.filter(function (p) { return p.id === S.partido; })[0].cor); } pintar(); },
     ritmo: function (v) { guardaNome(); perfil.ritmo = +v; gravar(CHAVE_P, perfil); pintarCriacao(); },
     part: function (v) { P = v; SOM.tecla(); telaPartidos(); }, corrige: function () { P = null; SOM.tecla(); telaPartidos(); }, branco: function () { aviso("Voto em branco não elege ninguém. Nem você."); },
-    confirma: function () { SOM.urna(); var ini = !S.partido, r = agir({ t: "partido", id: P }); montar(); if (!ini && r.res) aviso(r.res.t); },
+    confirma: function () { SOM.urna(); var ini = !S.partido; if (ini) largar(); var r = agir({ t: "partido", id: P }); montar(); if (!ini && r.res) aviso(r.res.t); },
     trocar: function () { gaveta = null; P = null; telaPartidos(); }, fecharP: function () { montar(); },
     i: function (v) { escolher(+v); }, segue: function () { if (ocupado) return; SOM.papel(); if (S.tela.t === "apuracao") nLinhas = -1; agir({}); pintar(); },
     gaveta: abrirGaveta, fecharG: fecharGaveta, aba: function (v) { aba = v; pintarGaveta(); }, som: function () { perfil.som = perfil.som ? 0 : 1; gravar(CHAVE_P, perfil); pintarGaveta(); SOM.toque(); }, visual: function () { perfil.visual = perfil.visual ? 0 : 1; gravar(CHAVE_P, perfil); vestir(); SOM.papel(); pintarGaveta(); }, auto: function () { perfil.auto = perfil.auto ? 0 : 1; gravar(CHAVE_P, perfil); pintarGaveta(); },

@@ -329,3 +329,22 @@ test("visual Jornal: opcional, guardado no aparelho, legível e sem mudar nada d
     assert.deepEqual(ruins, {}); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+// Ajudas dos testes de save: carreira já filiada, alguns toques e o perfil guardado no aparelho.
+async function comecar(pg) { await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); }
+async function avancar(pg, n) { for (let i = 0; i < n; i++) { await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"); if (b) b.click(); else { const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); } }, i); await pg.waitForTimeout(12); } }
+const perfilSalvo = (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem("demogracinha.perfil.v1")));
+const saveSalvo = (pg) => pg.evaluate(() => { const k = Object.keys(localStorage).filter((x) => /^demogracinha\.carreira/.test(x))[0]; return k ? JSON.parse(localStorage.getItem(k)) : null; });
+async function encerrar(pg) { await pg.click("#quem"); await pg.click("[data-a=aba][data-v=opcoes]"); await pg.click("[data-a=encerrar]"); await pg.click("[data-a=encerrar]"); await pg.waitForSelector(".leg"); }
+test("abrir o Desafio do dia ou a Nova carreira e desistir não tira a carreira em andamento da Estante", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    for (const desvio of ["desafio", "nova"]) {
+      const pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+      await comecar(pg); await avancar(pg, 40); assert.notEqual(await pg.evaluate(() => __jogo.estado().tela.t), "fim"); await pg.reload();
+      if (desvio === "desafio") { await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); }
+      else { await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); await pg.click("[data-a=capa]"); }
+      await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn"); await encerrar(pg);
+      const p = await perfilSalvo(pg); assert.equal(p.carreiras.length, 1, "a carreira encerrada não entrou na Estante depois de " + desvio); assert.deepEqual(erros, []); await pg.close();
+    }
+  } finally { await nav.close(); }
+});
