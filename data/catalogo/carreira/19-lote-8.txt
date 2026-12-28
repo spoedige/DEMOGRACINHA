@@ -1,0 +1,241 @@
+# Lote 8: dia a dia das estatais, agências reguladoras e companhias estaduais.
+# 33 est (3 por pasta) + 11 nes (6 saneamento, 5 abastecimento). Metade sérias, metade engraçadas.
+
+# === PETROLEO (3) ===
+@l8-petro-refinaria onde=est ic=fogo se=pasta:petroleo
+Obra parada na refinaria | Uma refinaria está pela metade há anos. A empreiteira pede aditivo para retomar, e a auditoria manda abrir nova licitação.
+- Licitar tudo de novo :: tec+1 hon+1 obra-1 base-4 :: Nova licitação começa com trinta caixas de papel e mato alto
+- Fechar o aditivo com teto :: 55% obra+2 cx-5 base+4 :: Chaminé da refinaria solta fumaça pela primeira vez // cx-8 risco+6 opo+4 :: Aditivo acaba antes do telhado e o tribunal pergunta pelo troco
+
+@l8-petro-dividendo onde=est ic=caixa se=pasta:petroleo
+Lucro extra no caixa | O trimestre rendeu sobra recorde. A Fazenda quer o dividendo inteiro agora; os engenheiros pedem verba para novos poços.
+- Repassar tudo ao Tesouro :: base+7 cx+6 tec-1 :: Fazenda comemora o depósito e pergunta pelo próximo trimestre
+- Reinvestir nos poços :: tec+2 obra+1 base-5 cx-3 :: Sonda nova sai do papel e a Fazenda fica olhando o extrato
+- Dividir meio a meio :: base+2 tec+1 cx+2 :: Ninguém sai feliz da reunião, o que conta como acordo
+
+@l8-petro-posto onde=est ic=fogo se=pasta:petroleo
+Gasolina com limão | Fiscais acham uma rede de postos vendendo combustível com água de torneira e essência de limão. O dono é aliado do governo.
+- Lacrar os postos na hora :: pop+8 hon+1 base-5 :: Motoristas elogiam {nome} e perdem o cheirinho cítrico do escapamento
+- Aplicar multa e dar prazo :: base+4 cx+3 pop-5 risco+4 :: Postos trocam o limão por água pura até a segunda vistoria
+
+# === TELECOM (3) ===
+@l8-tel-leilao onde=est ic=telefone se=pasta:telecom
+Sinal no fim do mapa | Operadoras querem desconto no leilão de frequência em troca de levar torre a trezentas vilas hoje sem sinal nenhum.
+- Aceitar a troca com meta :: 60% pop+6 obra+2 cx-4 :: Primeira vila manda foto da torre no grupo da família // cx-6 pop-4 base+3 :: Operadoras pagam barato e instalam a torre no quintal da capital
+- Cobrar o valor cheio :: cx+8 tec+1 pop-4 :: Leilão bate recorde e as trezentas vilas seguem no telhado
+
+@l8-tel-orelhao onde=est ic=telefone se=pasta:telecom
+O último orelhão | O contrato obriga a manter quatrocentos orelhões ativos. O relatório mostra que só um recebe chamada, sempre um trote às três.
+- Trocar por wi-fi na praça :: pop+7 tec+1 cx-3 :: Praça ganha internet grátis e o autor do trote muda para o chat
+- Manter os orelhões :: base+3 pop-3 tec-1 :: Quatrocentos orelhões seguem limpos, brilhando e mudos
+
+@l8-tel-cancelar onde=est ic=telefone se=pasta:telecom
+Flauta doce na espera | A ouvidoria testou cancelar um plano de celular. Ficou quarenta minutos ouvindo flauta doce até a ligação cair sozinha.
+- Exigir cancelar em um clique :: pop+9 nome+4 base-5 :: Flauta doce sai do ar e operadoras descobrem a pressa
+- Abrir mesa de diálogo :: base+4 pop-5 im-1 :: Mesa de diálogo toca flauta doce no elevador da agência
+
+# === LUZ (3) ===
+@l8-luz-solar onde=est ic=sol se=pasta:luz
+Sol demais ao meio-dia | Painéis solares de telhado lotam a rede no almoço e desarmam transformadores. A distribuidora quer taxar quem gera energia.
+- Criar taxa de uso da rede :: tec+1 cx+5 pop-8 base+4 :: Dono de telhado solar recebe conta por gerar luz demais
+- Exigir investimento na rede :: pop+7 base-6 obra+1 :: Distribuidora promete reforçar os cabos na próxima primavera
+- Limitar a injeção no pico :: tec+1 pop-3 base-2 :: Sol do meio-dia fica aguardando autorização da agência
+
+@l8-luz-renovacao onde=est ic=estrela se=pasta:luz
+Mais trinta anos | A concessionária que deixou bairros inteiros no escuro pede renovação antecipada do contrato por mais três décadas.
+- Condicionar a metas rígidas :: tec+2 pop+5 base-4 :: Contrato novo exige luz acesa até quando chove
+- Renovar sem mexer muito :: base+6 cx+5 pop-7 risco+4 :: Concessionária comemora trinta anos novos no escuro
+- Recomendar a troca :: 45% pop+9 nome+6 base-7 :: Licitação nova atrai três grupos e assusta o setor // opo+6 cx-5 base-6 :: Processo para na Justiça e a antiga fica por liminar
+
+@l8-luz-poste onde=est ic=estrela se=pasta:luz
+Ninho de fios | Um bolo de fios mortos entortou o poste na avenida central. A companhia de luz e as de internet dizem que o fio é da outra.
+- Cortar tudo sem etiqueta :: pop+8 com+1 base-4 :: Dois provedores somem do mapa e o poste volta a ficar reto
+- Dar noventa dias de prazo :: base+3 pop-4 :: Em noventa dias, o poste ganha mais seis cabos e um ninho de bem-te-vi
+
+# === VIGILANCIA (3) ===
+@l8-vig-vape onde=est ic=fogo se=pasta:vigilancia
+Fumaça com sabor | Fabricantes pressionam para liberar o cigarro eletrônico e arrecadar imposto. Sociedades médicas ameaçam nota pública.
+- Manter a proibição :: hon+1 tec+2 im+2 base-5 :: Proibição fica de pé e a indústria pede nova audiência
+- Liberar com regra rígida :: cx+7 base+5 pop-4 im-2 :: Aparelho ganha selo oficial e sabor de menta com advertência
+
+@l8-vig-generico onde=est ic=saude se=pasta:vigilancia
+Patente vencida na sexta | Um remédio caro perde a patente na sexta. Um laboratório nacional pede análise expressa do genérico para derrubar o preço.
+- Dar prioridade ao genérico :: pop+8 tec+1 base-4 :: Remédio cai pela metade na farmácia e o importado sobe o tom
+- Seguir a ordem de chegada :: tec+1 base+4 pop-5 :: Genérico espera a vez atrás de três cremes hidratantes
+
+@l8-vig-queijo onde=est ic=torta se=pasta:vigilancia
+Queijo na tábua | Um fiscal autuou uma queijaria premiada do interior por maturar em tábua de madeira. Uma bancada inteira veio reclamar.
+- Criar regra para o artesanal :: pop+7 tec+1 base+4 cx-2 :: Queijo artesanal ganha selo próprio e mesa na agência
+- Manter a autuação :: tec+1 hon+1 pop-6 base-5 :: Tábua de madeira vai a julgamento e o interior manda um queijo de protesto
+
+# === PREVIDENCIA (3) ===
+@l8-prev-pericia onde=est ic=relogio se=pasta:previdencia
+Perícia pelo vídeo | Faltam peritos médicos no interior. A diretoria propõe liberar perícia por chamada de vídeo para zerar a fila em três meses.
+- Liberar a perícia por vídeo :: 60% pop+8 obra+2 tec+1 :: Fila encolhe pela metade e o interior agradece o sinal // pop-5 risco+5 tec-1 :: Sistema aprova atestado lido de cabeça para baixo
+- Fazer concurso para peritos :: tec+1 hon+1 cx-6 pop-3 :: Edital sai no diário e a fila compra cadeira dobrável
+
+@l8-prev-consignado onde=est ic=caixa se=pasta:previdencia
+Teto do consignado | O conselho reduziu o juro máximo do empréstimo para aposentados. Em resposta, os bancos suspenderam o crédito no dia seguinte.
+- Manter o teto novo :: pop+7 com+1 base-5 :: Bancos ficam uma semana de braços cruzados e voltam na terça
+- Recompor parte do juro :: base+5 pop-5 tec+1 :: Crédito volta no mesmo dia com juro de meio-termo
+
+@l8-prev-carimbo onde=est ic=documento se=pasta:previdencia
+O papel verde | Uma agência ainda exige declaração em formulário verde que nenhuma papelaria vende mais. O servidor diz que está no manual.
+- Abolir o formulário hoje :: pop+6 tec+1 obra+1 :: Manual antigo vai para o museu e a fila anda em papel branco
+- Imprimir um lote verde :: cx-3 pop-4 base+2 :: Papelaria antiga reabre só para vender o bloco à agência
+
+# === MERENDA (3) ===
+@l8-mer-creche onde=est ic=escola se=pasta:merenda
+Creches pela metade | Trezentas creches pararam na altura da janela. Prefeitos pedem reajuste pelo preço do cimento para concluir a obra.
+- Repactuar e concluir :: obra+2 cx-7 pop+6 base+5 :: Trezentas creches ganham telhado depois de quatro anos de sol
+- Cobrar a obra original :: tec+1 hon+1 base-7 pop-3 :: Prefeitos devolvem a planta e a parede espera o próximo governo
+
+@l8-mer-livro onde=est ic=livro se=pasta:merenda
+Mapa de cabeça para baixo | A gráfica entregou dois milhões de livros onde um estado sumiu do mapa e o maior rio corre para a montanha.
+- Recolher e reimprimir :: cx-6 tec+1 hon+1 pop+2 :: Estado volta ao mapa antes da prova bimestral
+- Mandar folha de errata :: cx+2 pop-6 im-2 :: Professores colam adesivo no mapa e viram notícia na TV
+
+@l8-mer-kit onde=est ic=escola se=pasta:merenda
+Tablet sem fogão | Um prefeito do interior pede verba para cem tablets de última geração. A mesma escola está sem fogão na cozinha há um ano.
+- Trocar o pedido pelo fogão :: pop+7 hon+1 base-4 obra+1 :: Merenda volta a sair quente e o prefeito cancela a foto
+- Aprovar os tablets :: base+6 cx-4 pop-5 risco+4 :: Alunos recebem tablet novo e almoçam biscoito olhando a tela
+
+# === ITAIPU (3) ===
+@l8-ita-turbina onde=est ic=agua se=pasta:itaipu
+Turbina em revisão | O reservatório está cheio, mas uma turbina exige parada de quarenta dias antes do verão. O setor elétrico pede que adie.
+- Parar agora pela segurança :: tec+2 obra+1 base-4 :: Turbina volta nova antes do calor e o relatório respira
+- Empurrar para o outono :: 50% cx+5 base+4 :: Turbina aguenta o verão no limite e ninguém nota // cx-8 opo+6 tec-2 :: Peça quebra no pico de janeiro e a conta dobra
+
+@l8-ita-ponte onde=est ic=mundo se=pasta:itaipu
+Convênio de longe | Um deputado aliado pede verba socioambiental da usina para reformar uma praça a mil e quinhentos quilômetros do lago.
+- Recusar por distância :: hon+1 tec+1 base-6 im+1 :: Deputado jura que a água da chuva um dia chega ao lago
+- Aprovar o convênio :: base+8 part+4 risco+5 hon-1 :: Praça distante ganha placa da usina e uma fonte seca
+
+@l8-ita-carpa onde=est ic=agua se=pasta:itaipu
+Carpa na comporta | Um cardume enorme ocupou o canal de manutenção e virou ponto de ônibus de excursão na porta da usina.
+- Organizar visita guiada :: pop+6 nome+4 cx-2 :: Mirante das carpas bate recorde de selfies no feriado
+- Fechar o acesso à barragem :: tec+1 pop-4 :: Turistas fotografam o portão e as carpas seguem tranquilas
+
+# === ESTRADAS (3) ===
+@l8-est-duplicacao onde=est ic=trator se=pasta:estradas
+Pedra dura na serra | A concessionária atrasou a duplicação em quatro anos. Diz que a pedra da serra saiu mais dura do que o projeto previa.
+- Aplicar multa e reduzir tarifa :: pop+8 tec+1 base-6 :: Pedágio cai na cabine e a concessionária acha uma britadeira
+- Aceitar o novo cronograma :: base+5 cx+3 pop-7 hon-1 :: Pedra da serra ganha mais quatro anos de descanso
+
+@l8-est-frete onde=est ic=carro se=pasta:estradas
+Tabela da safra | Caminhoneiros ameaçam parar a rodovia se a agência não reajustar a tabela mínima do frete antes da colheita. O agro chiou.
+- Atualizar a tabela hoje :: pop+4 base-4 com+1 :: Rodovia segue aberta e o produtor recalcula a conta no papel
+- Manter a tabela atual :: 50% base+5 tec+1 :: Categoria recua e a safra escoa sem fila // pop-6 opo+6 base-3 :: Caminhões param no acostamento e a fila passa de trinta quilômetros
+- Criar câmara de mediação :: com-1 base+2 pop-2 :: Câmara termina com café morno e uma trégua de quinze dias
+
+@l8-est-balanca onde=est ic=carro se=pasta:estradas
+Balança desligada | Caminhões com o dobro do peso passam sorrindo pela balança da rodovia, desligada há oito meses por falta de tomada.
+- Religar com gerador hoje :: obra+1 tec+1 cx-3 pop+4 :: Primeira hora de balança ligada esvazia a pista da direita
+- Esperar o contrato da obra :: pop-4 base+3 obra-1 :: Asfalto afunda devagar enquanto a tomada passa pela licitação
+
+# === PLANOS (3) ===
+@l8-pla-rol onde=est ic=saude se=pasta:planos
+Terapia fora da lista | Famílias pedem a inclusão de uma terapia nova no rol obrigatório. As operadoras avisam que o preço médio vai subir no país.
+- Incluir no rol obrigatório :: pop+9 hon+1 base-6 :: Famílias comemoram na porta e o setor marca reunião no Planalto
+- Aprovar só com laudo extra :: tec+1 pop-3 base+3 :: Decisão agrada ao jurídico e cria mais duas filas no consultório
+
+@l8-pla-cancelamento onde=est ic=documento se=pasta:planos
+Corte sem aviso | Uma operadora cancelou doze mil planos de famílias em tratamento contínuo, citando uma cláusula no rodapé do contrato.
+- Proibir o corte imediato :: pop+9 nome+5 base-6 :: Doze mil carteirinhas voltam ao ar antes do fim da tarde
+- Abrir prazo de defesa :: base+4 pop-7 im-2 :: Operadora apresenta defesa de trezentas páginas com letra pequena
+
+@l8-pla-rede onde=est ic=saude se=pasta:planos
+Hospital que virou garagem | O aplicativo de um plano lista três hospitais na cidade. Um virou estacionamento e dois nunca tiveram contrato com eles.
+- Multar e suspender vendas :: pop+8 tec+1 base-5 :: Plano para de vender novos contratos até achar um hospital de verdade
+- Mandar atualizar o aplicativo :: base+3 pop-5 :: Estacionamento sai da lista e ganha duas estrelas no aplicativo
+
+# === COMUNICACAO (3) ===
+@l8-com-greve onde=est ic=tv se=pasta:comunicacao
+Telejornal sem âncora | Jornalistas da emissora pública cruzaram os braços pedindo autonomia e reajuste. O jornal da noite entra no ar em duas horas.
+- Negociar e garantir autonomia :: im+3 pop+5 part-5 cx-3 :: Jornal entra no ar no horário e faz pergunta difícil ao governo
+- Pôr reprise de documentário :: part+4 im-3 pop-4 :: Documentário sobre orquídeas vai ao ar pela quinta vez na semana
+
+@l8-com-futebol onde=est ic=trofeu se=pasta:comunicacao
+Terceira divisão ao vivo | A emissora comprou o campeonato estadual da terceira divisão para levantar o Ibope. A câmera principal travou no escanteio.
+- Narrar tudo pela câmera fixa :: nome+5 pop+4 :: Escanteio vira o ponto mais famoso do domingo na internet
+- Interromper e pedir desculpa :: tec+1 pop-3 nome-2 :: Torcida volta para o rádio e o técnico reclama da iluminação
+
+@l8-com-radio onde=est ic=microfone se=pasta:comunicacao
+O locutor da madrugada | O programa de cartas da rádio pública dá mais audiência que o noticiário, mas o locutor alfineta o governo toda noite.
+- Deixar o locutor no ar :: pop+7 im+2 part-5 :: Audiência dobra na madrugada e o palácio compra um radinho
+- Trocar o horário do programa :: part+6 im-3 pop-5 :: Locutor vai para as quatro da manhã e leva os ouvintes juntos
+
+# === PESQUISA (3) ===
+@l8-pes-bolsa onde=est ic=livro se=pasta:pesquisa
+Fuga de pesquisadores | Três cientistas do projeto de trigo tropical receberam oferta de fora com o triplo do salário. A pesquisa está na reta final.
+- Criar bolsa de retenção :: tec+2 obra+2 cx-5 :: Cientistas ficam no laboratório e o trigo passa no teste de calor
+- Deixar ir e formar novos :: cx+3 tec-2 obra-1 :: Estagiários herdam trinta cadernos com letra de médico
+
+@l8-pes-banana onde=est ic=torta se=pasta:pesquisa
+Banana quadrada | Um laboratório criou uma banana mais fácil de empilhar no caminhão. O mercado achou esquisita e a internet não perdoou.
+- Entrar na brincadeira :: nome+6 pop+5 tec+1 :: {nome} explica a geometria da fruta e a banana vira febre na feira
+- Guardar a pesquisa na gaveta :: tec-1 pop-2 :: Banana quadrada volta ao laboratório para arredondar as pontas
+
+@l8-pes-gado onde=est ic=trator se=pasta:pesquisa
+Boi de baixo carbono | Pesquisadores criam ração que corta em um terço o gás do rebanho. Os criadores só topam se provarem que o bife não muda.
+- Fazer churrasco às cegas :: 65% pop+6 tec+2 base+4 :: Criadores escolhem o bife novo sem saber e fecham parceria // pop-3 base-4 :: Churrasqueiro passa do ponto e ninguém aprova nada
+- Publicar só o artigo :: tec+2 nome+3 base-3 :: Artigo ganha prêmio lá fora e o boi segue no pasto de sempre
+
+# === SANEAMENTO (6, onde=nes) ===
+@l8-san-rodizio onde=nes ic=agua se=pasta:saneamento
+Represa em 18% | Sem chuva há quatro meses, a represa principal chegou a 18%. Técnicos pedem rodízio imediato de dois dias sem água por semana.
+- Decretar o rodízio hoje :: tec+2 pop-7 obra+1 :: Cidade enche balde na terça e salva a represa em novembro
+- Reduzir a pressão à noite :: 55% pop+2 tec+1 :: Chuva chega na última semana e evita o racionamento // pop-9 opo+6 obra-1 :: Torneira seca de dia e a companhia culpa a bomba
+- Puxar água da reserva morta :: obra+1 cx-6 pop+3 tec-1 :: Água volta com gosto de barro e vira pauta no jornal local
+
+@l8-san-tarifa onde=nes ic=caixa se=pasta:saneamento
+Conta 14% mais cara | A conta de luz das bombas disparou e a companhia fechou no vermelho. A diretoria pede reajuste de 14% já no mês que vem.
+- Aplicar o reajuste inteiro :: cx+8 tec+1 pop-8 base-3 :: Companhia respira no azul e o consumidor fecha o registro
+- Dividir em duas vezes :: cx+3 pop-3 base+2 :: Conta sobe em duas parcelas e rende duas semanas de bronca
+- Segurar e cortar despesas :: pop+6 cx-6 sau-2 :: Companhia corta o café e adia a troca de caminhões
+
+@l8-san-esgoto onde=nes ic=trator se=pasta:saneamento
+Vala na avenida | Para parar de jogar esgoto no rio, é preciso abrir uma vala de seis meses na avenida comercial. Os lojistas ameaçam fechar tudo.
+- Abrir a vala e concluir :: obra+2 pop-5 tec+1 :: Lojistas reclamam seis meses e depois inauguram calçada seca
+- Trabalhar só na madrugada :: obra+1 cx-6 pop+4 :: Obra custa mais caro e acorda quem mora acima da farmácia
+
+@l8-san-gato onde=nes ic=lupa se=pasta:saneamento
+Piscina sem registro | Fiscais acham um condomínio de luxo com ligação clandestina há cinco anos. O síndico jura que era um "teste de pressão".
+- Cortar a água e cobrar tudo :: pop+8 cx+6 hon+1 base-4 :: Condomínio paga a conta atrasada e descobre o preço da piscina
+- Negociar parcelamento discreto :: cx+4 base+4 risco+4 pop-4 :: Síndico encerra o teste de pressão em vinte e quatro parcelas
+
+@l8-san-hidrometro onde=nes ic=agua se=pasta:saneamento
+Conta de estádio | Um aposentado de casa pequena recebeu conta de água de oito mil reais. O sistema garante que ele encheu um lago no quintal.
+- Cancelar e trocar o relógio :: pop+7 hon+1 cx-2 :: Relógio novo marca vinte reais e o aposentado oferece um café
+- Mandar abrir protocolo :: pop-6 im-2 :: Aposentado aparece no telejornal segurando a conta e um balde vazio
+
+@l8-san-buraco onde=nes ic=trator se=pasta:saneamento
+O quadrado de brita | A equipe consertou o vazamento na terça e deixou um quadrado de brita no meio da rua. Já virou ponto de referência do bairro.
+- Asfaltar no mesmo dia :: cx-4 pop+6 obra+1 :: Motoristas estranham passar reto onde antes desviavam
+- Deixar para a prefeitura :: pop-5 opo+3 :: Companhia e prefeitura trocam ofícios enquanto a brita ganha mato
+
+# === ABASTECIMENTO (5, onde=nes) ===
+@l8-aba-desperdicio onde=nes ic=torta se=pasta:abastecimento
+Vinte toneladas por dia | Todo amanhecer, vinte toneladas de fruta madura vão para o lixo no pátio. Entidades pedem um banco de alimentos dentro do galpão.
+- Abrir o banco de alimentos :: pop+9 hon+1 obra+1 cx-4 :: Cozinhas comunitárias enchem o caminhão antes das nove
+- Liberar a retirada no portão :: pop+3 opo+3 tec-1 :: Fila no portão trava a saída dos caminhões de entrega
+
+@l8-aba-carga onde=nes ic=povo se=pasta:abastecimento
+Portaria fechada às três | Carregadores trancaram a entrada da central às três da manhã. Pedem crachá oficial, área de descanso e seguro de trabalho.
+- Negociar o crachá e abrir :: pop+5 base+4 cx-4 :: Portaria abre às cinco e o tomate chega antes do almoço
+- Chamar reforço para liberar :: com+1 base-5 pop-5 opo+5 :: Caminhões entram às sete sob buzinaço e feira cara
+
+@l8-aba-cebola onde=nes ic=lupa se=pasta:abastecimento
+O rei da cebola | O saco de cebola triplicou na semana. Produtores apontam um galpão trancado com quarenta cargas guardadas esperando alta.
+- Vistoriar e notificar o galpão :: pop+8 hon+1 base-5 :: Galpão abre as portas e a cebola faz o atacadista chorar
+- Dizer que é lei do mercado :: base+4 pop-7 im-1 :: Tempero da semana vira luxo e meme no telejornal
+
+@l8-aba-gatos onde=nes ic=casa se=pasta:abastecimento
+Patrulha felina | Setenta gatos moram no pavilhão das verduras e acabaram com os ratos. A vigilância sanitária deu até sexta para retirar todos.
+- Fazer feira de adoção :: pop+7 cx-3 hon+1 :: Sessenta gatos ganham casa e os feirantes adotam o resto no papel
+- Ignorar o prazo da vigilância :: 50% pop+3 base+2 :: Gatos somem na hora da vistoria e voltam no almoço // cx-6 opo+4 im-1 :: Pavilhão leva multa e os gatos saem na foto do jornal
+
+@l8-aba-estacionamento onde=nes ic=carro se=pasta:abastecimento
+Leitor de placa limpa | O sistema novo da portaria só libera caminhão com placa limpa. Choveu na serra e a fila de carga já passa de três quilômetros.
+- Abrir a cancela no manual :: pop+6 base+4 tec-1 :: Funcionário anota placa no caderno e salva a feira da manhã
+- Instalar lavador de placa :: cx-5 obra+1 pop-2 :: Caminhões ganham banho na traseira e entram com duas horas de atraso
