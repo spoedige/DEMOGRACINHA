@@ -396,3 +396,28 @@ test("toque duplo em Toque para seguir não decide a carta seguinte", { skip: !c
     assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+// Altura útil baixa: em pé com a barra do navegador (375x553 é o iPhone SE no Safari) e deitado. Nada pode ficar cortado sem rolagem.
+for (const [w, h] of [[375, 553], [360, 560], [320, 480], [640, 360], [844, 390]]) test("painel e rodapé alcançáveis a " + w + "x" + h, { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); for (const s of ["[data-a=criar]", ".ufs button:nth-child(3)", "#sug button", "[data-a=criar]", ".grade button:nth-child(9)", "[data-a=confirma]"]) { await pg.waitForSelector(s); await pg.evaluate((q) => document.querySelector(q).click(), s); } await pg.waitForSelector(".op");
+    // Alcançável: dentro da tela e por cima de tudo, depois de rolar só o que o dedo consegue rolar (overflow auto), nunca o que está cortado.
+    const presos = () => pg.evaluate(async () => {
+      const r = [], rola = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 1) return p; } return null; };
+      for (const b of document.querySelectorAll("#pn button, #dock button, #quem")) {
+        if (!b.getBoundingClientRect().width) continue;
+        for (let p = rola(b), n = 0; p && n < 4; p = rola(p), n++) { const q = b.getBoundingClientRect(), a = p.getBoundingClientRect(); if (q.top < a.top) p.scrollTop -= a.top - q.top + 4; else if (q.bottom > a.bottom) p.scrollTop += q.bottom - a.bottom + 4; }
+        await new Promise((f) => requestAnimationFrame(f)); const q = b.getBoundingClientRect(), alvo = (y) => { const e = document.elementFromPoint(q.left + q.width / 2, y); return e && (e === b || b.contains(e)); };
+        if (q.top < -1 || q.bottom > innerHeight + 1 || !alvo(q.top + q.height * 0.2) || !alvo(q.bottom - q.height * 0.2)) r.push(b.textContent.trim().slice(0, 24) + " " + Math.round(q.top) + ".." + Math.round(q.bottom));
+      }
+      const j = document.querySelector(".jogo"); return { r, rolagem: j.scrollHeight - j.clientHeight };
+    });
+    const vistas = new Set(), ruins = [];
+    for (let i = 0; i < 160 && vistas.size < 6; i++) {
+      const t = await pg.evaluate(() => __jogo.estado().tela.t); if (t === "fim") break;
+      if (!vistas.has(t)) { vistas.add(t); const o = await presos(); o.r.forEach((x) => ruins.push(t + ": " + x)); if (h >= 553) assert.ok(o.rolagem <= 1, "em pé, com a barra do navegador, a tela inteira cabe sem rolar: sobram " + o.rolagem + " px em " + t); }
+      await avancar(pg, 1);
+    }
+    assert.ok(vistas.size >= 4, [...vistas].join()); assert.deepEqual(ruins, []); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});

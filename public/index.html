@@ -133,6 +133,8 @@ input { font: inherit; font-size: 16px; color: var(--tx); background: var(--c2);
 .toast { position: absolute; left: 14px; right: 14px; top: 14px; background: #F3F5F8; color: #10141B; border-radius: 12px; padding: 11px 14px; font-weight: 650; z-index: 40; animation: sobe .25s; font-size: 14px; }
 @media (max-height: 640px) { .pn { height: 304px; } .pn .tx { height: 60px; font-size: 14px; } .topo { height: 76px; } }
 @media (min-height: 860px) { .pn { height: 344px; } }
+/* Altura útil baixa (celular em pé com a barra do navegador, ou deitado): a linha do tempo cede espaço e, se ainda faltar, a tela rola em vez de cortar o rodapé. */
+@media (max-height: 599px) { .jogo { overflow-y: auto; } .tl { min-height: 46px; } }
 @media (min-width: 520px) { body { display: grid; place-items: center; } #app { width: 420px; height: min(100dvh, 860px); border-radius: 28px; box-shadow: 0 30px 80px #000; } }
 .ufs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .ufs button { height: 44px; border-radius: 11px; background: var(--c1); text-align: center; font-weight: 750; box-shadow: inset 0 0 0 1px var(--ln); } .ufs .on { background: var(--am); color: #1B1503; }
 .lista { background: var(--c1); border-radius: 14px; overflow: hidden; } .lista button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--ln); font-weight: 650; } .lista small { color: var(--t2); font-weight: 500; }
@@ -2679,6 +2681,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     clearTimeout(tempo); gaveta = null; if (S) C = M.mundo(S, C);
     app.innerHTML = '<main class="jogo"><div class="topo"><div class="cac" id="cac"></div><button class="quem" id="quem" data-a="gaveta"></button></div><div class="med" id="med">' + MED.map(function (m) { return '<div class="md ' + (m[0] === "opo" ? "ri" : "") + '" id="m-' + m[0] + '"><span>' + ic(m[2]) + m[1] + "</span><u><i></i></u><em></em></div>"; }).join("") + '</div><div class="tl" id="tl" tabindex="0" aria-label="Linha do tempo"></div><section class="pn" id="pn" aria-live="polite"></section><nav class="dock" id="dock" aria-label="Atalhos"></nav></main>';
     antes = null; pintar();
+    var j = app.querySelector(".jogo"); if (j) j.scrollTop = j.scrollHeight; // em tela baixa, com rolagem, começa pelo painel e pelo rodapé
   }
   function contar(el, a, b) { if (calmo || a === b) { el.textContent = b; return; } var t0 = performance.now(); (function q(t) { var k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(a + (b - a) * k); if (k < 1) requestAnimationFrame(q); })(t0); }
   function cabeca() {
@@ -2913,7 +2916,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "9e35f924054e", viu = 0;
+  var VERSAO = "f080dbebb2c0", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
