@@ -527,7 +527,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
         S.tela = telaMuda(S, C) || telaPara(S, C) || convitePartido(S, C) || destino(S, C); return;
       }
       if (p.k === "frente") { var tf = telaFrente(S, C); if (tf) { S.tela = tf; return; } continue; }
-      if (p.k === "mesa") { var me = S.cargo.id === "pres-partido" && telaMesa(S, C); if (me) { S.tela = me; return; } continue; }
+      if (p.k === "mesa") { var me = (S.cargo.id === "pres-partido" || S.dono) && telaMesa(S, C); if (me) { S.tela = me; return; } continue; }
       if (p.k === "reg") { var trg = telaReg(S, C); if (trg) { S.tela = trg; return; } continue; }
       if (p.k === "gr") { var tg = telaGr(S, C, p.id); if (tg) { S.tela = tg; return; } continue; }
       if (p.k === "nv") { var tn = telaNv(S, C, p.id); if (tn) { S.tela = tn; return; } continue; }
@@ -645,13 +645,14 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     f -= cansaco(S, d); if (d.exe) f -= 5 * Math.max(0, (S.eleitoEm[id] || 0) - 2); // desgaste de quem volta sempre à mesma cadeira (calibrar)
     if (d.v >= 6) f -= Math.max(0, S.ciclo - (id === "PRES" ? 13 : 14)) * (id === "PRES" ? 2.2 : 1); // rosto repetido: depois de 28 anos na praça, a disputa grande pesa mais (calibrar)
     if (S.bag) f += { PREF: -7, GOV: 11, PRES: 9 }[id] || 0; // quem estreia aos 65 tem nome de estado, não de bairro (calibrar)
-    f += S.rede * 0.045 + (S.rel.im || 0) * 0.5 - (semTV(S, C, S.partido) ? (d.prop ? 1 : 3) : 0) + (S.afi && !S.afi.fim && S.afi.le > 0 ? S.afi.nv * 1.1 : 0) + votoArq(S, C, d) + votoBct(S, d) + famVoto(S) + (S.impulso && S.ciclo <= S.impulso.ate ? S.impulso.f : 0);
+    f += S.rede * 0.045 + (S.rel.im || 0) * 0.5 - (semTV(S, C, S.partido) ? (d.prop ? 1 : 3) : 0) + (S.afi && !S.afi.fim && S.afi.le > 0 ? S.afi.nv * 1.1 : 0) + votoArq(S, C, d) + votoBct(S, d) + famVoto(S) + (S.cla ? CLAV[S.cla.k] : 0) + (S.impulso && S.ciclo <= S.impulso.ate ? S.impulso.f : 0);
     f += (prof(S, C).ch[id] || 0) + (S.palavra || 0) + (S.camp && S.camp.id === id ? S.camp.b : 0);
     f -= Math.max(0, x.opo - 15) * 0.16 + (S.aperto && S.ciclo <= S.aperto.ate ? S.aperto.f : 0); if (S.marcas.investigado) f -= 5; if (S.marcas.condenado) f -= 4; if (!S.bag) f -= Math.max(0, idade(S) - 70) * 0.5; // (calibrar)
     if (id === "PREF" && S.cargo.id !== "PREF" && (S.eleitoEm.GOV || S.marcas.assumiu && topoEleito(S) === "GOV")) f -= 7; // ex-governador explica por que voltou à cidade (calibrar)
     if ((id === "VER" || id === "PREF") && raiz(S) && id === "VER") return 1;
     var tam = Math.log10(Math.max(3000, S.cid.eleitorado) / 5000);
     var req = { VER: 41 + 5 * tam, PREF: 56 + 5.5 * tam, EST: 62, FED: 65, SEN: 76.7, GOV: 85, PRES: 80.5 }[id];
+    if (S.camp && S.camp.id === id && S.camp.o && S.camp.o.prot) return protP(1 / (1 + Math.exp(-(f - req) / 6.2)));
     return lim(1 / (1 + Math.exp(-(f - req) / 6.2)), id === "PREF" && raiz(S) ? 0.78 : 0.02, 0.9);
   }
   // Escada de cargos eletivos: posição de cada um e o que cada topo já alcançado permite disputar.
@@ -722,6 +723,13 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
 
   /* == DESTINO == */
+  // Candidatura de protesto: governo ou Presidência sem ter subido a escada. Quase sempre perde e deixa nome. (calibrar)
+  function protP(q) { return lim(q * 0.6, 0.02, 0.12); }
+  function protesto(S, C, ano, x) {
+    if (municipal(ano) || EXE.indexOf(x) >= 0 || x === "vic" || S.bag || S.lic || (S.proN || 0) >= 3 || (S.ineleg || 0) >= ano || idade(S) >= limite(S)) return null;
+    var l = ["PRES", "GOV"].filter(function (id) { return ano + 1 - S.nasc >= EL[id].id && !podeDisputar(S, C, id, ano); }); if (!l.length || podeDisputar(S, C, "GOV", ano) && topoEleito(S) !== "PREF" || rnd(S, "cartas") > (semTV(S, C, S.partido) ? 0.4 : 0.24)) return null;
+    S.proN = (S.proN || 0) + 1; var o = disputar(S, C, um(S, "cartas", l)); o.prot = 1; o.p = Math.round(protP(o.p / 100) * 100); return o;
+  }
   function disputar(S, C, id) { var d = EL[id], dc = def(S, C, S.cargo.id), p = chance(S, C, id), meio = S.cargo.fim > S.ano + 1 && EL[S.cargo.id]; return { k: "disputar", id: id, p: Math.round(p * 100), ic: d.ic, ree: S.cargo.id === id || (S.lic && S.lic.id === id) ? 1 : 0, custo: (dc.exe && S.cargo.id !== id) ? "renuncia" : NOM.indexOf(dc.c) >= 0 ? "deixa" : meio ? "seguro" : null }; }
   function serveA(S, p) { return !p.rq || (p.rq === "procurador" ? S.cargo.id === "procurador" : p.rq === S.origem); }
   // Supremo: mais de 35 e menos de 70 anos, notável saber jurídico (Constituição, art. 101; EC 122/2022). PGR: só quem é da carreira, com mais de 35 (art. 128, § 1º).
@@ -1179,12 +1187,18 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (podeAnular(S) && sorte(0.7)) return q("anula");
     if (d.vice && S.titular && sorte(S.cargo.id === "VPRES" ? 0.16 : 0.24)) return q("herda");
     if (d.vice && !S.acum && S.pasF !== S.cargo.fim && sorte(0.55)) return q("pasta");
+    if (S.origem === "herdeiro" && !S.cla && sorte(0.8)) return q("nomeF");
+    if (S.cla && !S.cla.b && S.cla.k !== "nega" && S.ciclo - S.cla.q >= 3 && sorte(0.3)) return q("bomba");
+    if (podeParente(S, C) && sorte(0.75)) return q("parente");
+    if (S.paren && S.paren.on && !S.paren.m && sorte(0.6)) return q("manda");
+    if (podeDono(S, C) && sorte(0.11)) return q("dono");
+    if (S.dono && S.cargo.id !== "PRES" && S.ciclo - (S.balU || -9) >= 2 && sorte(0.65)) { S.balU = S.ciclo; return sorte(0.35) ? { k: "mesa" } : q("balcao"); }
     if (podeFundar(S, C) && sorte(S.st.part < 32 ? 0.07 : 0.035)) return q("funda");
     return null;
   }
   function podeAnular(S) { var a = Math.max((S.marcas.condenado || {}).ano || 0, (S.marcas.preso || {}).ano || 0); return !!a && S.ano - a >= 2 && (S.ineleg || 0) > S.ano + 1 && !S.marcas.golpista && !S.reg && (S.anuN || 0) < 2; }
   function podeFundar(S, C) { return !S.marcas.fundador && (S.funN || 0) < 2 && S.ciclo >= 4 && S.cargo.id !== "PRES" && !S.trocou && cacife(S, C) >= 45 && (S.ineleg || 0) <= S.ano && Object.keys(S.forca.n).length > 0; }
-  var VIR = { anula: telaAnula, herda: telaHerda, pasta: telaPasta, funda: telaFunda };
+  var VIR = { anula: telaAnula, herda: telaHerda, pasta: telaPasta, funda: telaFunda, nomeF: telaNomeF, bomba: telaBomba, parente: telaParente, manda: telaManda, dono: telaDono, balcao: telaBalcao };
   function telaAnula(S, C) {
     if (!podeAnular(S)) return null; var a = Math.round(lim(26 + S.st.cx * 0.3 + S.ax.hon * 2 + (S.gov.f.al === 1 ? 6 : 0), 15, 68)), b = Math.round(lim(8 + S.st.pop * 0.35 + S.st.base * 0.25, 10, 60));
     return cen(S, C, "anula", "balanca", "Tribunal superior", S.anuN ? "O recurso do recurso" : "Seu processo tem um erro", S.anuN ? "Achou-se outra falha, agora na página 312. O advogado sorri e aumenta o preço." : "Um estagiário leu o processo inteiro e achou a falha: a vara que julgou você não era a certa.", [{ k: "erro", r: "Pedir a anulação", d: a + "%: volta à urna. Custa caixa", p: a }, { k: "rua", r: "Levar o caso à rua", d: b + "%: volta à urna com torcida", p: b }, { k: "pena", r: "Cumprir a pena", d: "Honra sobe. Segue fora da urna" }]);
@@ -1214,6 +1228,83 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     S.acum = { id: o.id, c: S.cargo.id, fim: S.cargo.fim }; S.func = "Vice e " + o.r.charAt(0).toLowerCase() + o.r.slice(1); l.func = S.func; if (l.ev.indexOf("func") < 0) l.ev.push("func"); S.marcas.acumulou = { ano: S.ano, r: o.r, t: T };
     return fimCen(S, C, T, "documento", o.r, true, "{nome} acumula a vice e a pasta, e perde o começo das duas reuniões", { obra: 1, nome: 6, base: 3, sau: -5 }, "Dois crachás");
   }
+  /* == CLÃ E PARTIDO == Sobrenome herdado, parente na urna de quem está inelegível, e presidência do partido junto com o mandato. Valores (calibrar). */
+  var CLAV = { usa: 3, meio: 1.5, nega: 0 }, PARENTE = ["Seu irmão", "Sua irmã", "Sua sobrinha", "Seu cunhado", "Sua prima", "Seu sobrinho"], CARGOP = { PREF: "a Prefeitura", FED: "a Câmara dos Deputados", SEN: "o Senado", GOV: "o Governo do estado", PRES: "a Presidência" };
+  function cicloCla(S, C) {
+    if (S.cla && S.cla.k !== "nega") aplicarNumeros(S, C, S.cla.k === "usa" ? { base: 2, nome: 1, opo: 3 } : { base: 1, opo: 1 });
+    if (S.dono) { if (S.dono.p !== S.partido || S.cargo.id === "PRES" || S.cargo.id === "pres-partido" || S.cargo.id === "stf" || S.marcas.preso && S.marcas.preso.ano >= S.dono.ano || !EL[S.cargo.id] && !S.lic && NOM.indexOf(ctx(S, C)) < 0) S.dono = null; else aplicarNumeros(S, C, { part: 4, cx: 2, opo: 1 }); }
+    if (S.paren && S.paren.on) { if (S.paren.fim <= S.ano + 1) S.paren = null; else aplicarNumeros(S, C, { base: 2, nome: 1, cx: 2, risco: 1 }); }
+  }
+  function telaNomeF(S, C) {
+    if (S.cla || S.origem !== "herdeiro") return null; var v = um(S, "mundo", [["Seu pai", "governou o estado por oito anos. Metade da cidade tem o retrato na sala. A outra metade tem o processo."], ["Sua mãe", "foi senadora. Tem uma ponte e um inquérito com o nome dela, e a ponte é a mais curta."], ["Seu avô", "mandou na região por trinta anos. Ainda recebe visita, bolo e intimação."]]);
+    return cen(S, C, "nomeF", "familia", "Clã político", "O tamanho do sobrenome", v[0] + " " + v[1], [{ k: "usa", r: "Letra grande no santinho", d: "Voto e base sempre. Oposição também" }, { k: "meio", r: "Só a foto no fundo", d: "Voto e oposição pela metade" }, { k: "nega", r: "Fazer o próprio nome", d: "Honra e povo sobem. Base cai" }], { par: v[0] });
+  }
+  function jogarNomeF(S, C, i) {
+    var o = S.tela.ops[i], v = { usa: ["{nome} imprime o sobrenome tão grande que o número vai para o verso", { nome: 9, base: 8, part: 5, opo: 6 }], meio: ["Santinho de {nome} traz a família ao fundo, em marca d'água", { nome: 4, base: 4, opo: 2 }], nega: ["{nome} tira o sobrenome do santinho, e a família tira {nome} do almoço", { hon: 1, pop: 6, base: -5 }] }[o.k]; S.cla = { par: S.tela.par, k: o.k, q: S.ciclo };
+    return fimCen(S, C, "Clã político", "familia", o.r, true, v[0], v[1], { usa: "Herdou votos e brigas", meio: "Herdou metade", nega: "Nome próprio" }[o.k]);
+  }
+  function telaBomba(S, C) {
+    if (!S.cla || S.cla.b) return null; var c = Math.round(lim(chanceDin(S, ["com", 50]), 15, 85));
+    return cen(S, C, "bomba", "lupa", "Clã político", "A herança chegou", S.cla.par + " voltou ao jornal: acharam a pasta de um contrato antigo, com o seu sobrenome na capa.", [{ k: "defende", r: "Defender a família", d: c + "% de virar o jogo", p: c }, { k: "rompe", r: "Romper em público", d: "Honra sobe. Perde o voto herdado" }, { k: "cala", r: "Esperar passar", d: "Povo cai. Sobrenome fica" }]);
+  }
+  function jogarBomba(S, C, i) {
+    var o = S.tela.ops[i], T = "Clã político", ok = o.p !== undefined && rnd(S, "cartas") * 100 < o.p; S.cla.b = 1;
+    if (o.k === "rompe") { S.cla.k = "nega"; return fimCen(S, C, T, "porta", o.r, true, "{nome} rompe com a família em rede nacional e muda o grupo do almoço para arquivado", { hon: 2, pop: 7, base: -9 }, "Sobrenome aposentado"); }
+    if (o.k === "cala") return fimCen(S, C, T, "relogio", o.r, true, "{nome} não comenta o contrato, e o contrato comenta {nome} a semana inteira", { pop: -7, opo: 5, im: -1 }, "Passou devagar");
+    return ok ? fimCen(S, C, T, "familia", o.r, true, "{nome} defende a família ao vivo, e a tia mais brava ganha um quadro no programa", { nome: 8, base: 8, opo: 3 }, "Família unida") : fimCen(S, C, T, "x", o.r, false, "{nome} defende a família e descobre, ao vivo, que havia uma segunda pasta", { pop: -9, risco: 6, opo: 5 }, "Havia mais papel");
+  }
+  // Parente só entra na urna quando você está fora dela e sem cadeira no Executivo (Constituição, art. 14, § 7º).
+  function cadeiraP(S) {
+    var e = S.eleitoEm, ano = S.ano + 1; if (municipal(ano)) return S.uf !== "DF" && e.PREF ? "PREF" : null; return ["PRES", "GOV", "SEN", "FED"].filter(function (k) { return e[k]; })[0] || (e.EST || e.PREF ? "FED" : null);
+  }
+  function podeParente(S, C) { return (S.ineleg || 0) > S.ano + 1 && !S.paren && (S.parN || 0) < 3 && EXE.indexOf(ctx(S, C)) < 0 && !!cadeiraP(S) && !S.reg && !S.dj; }
+  function telaParente(S, C) {
+    if (!podeParente(S, C)) return null; var id = cadeiraP(S), d = EL[id], q = { PRES: 26, GOV: 17, SEN: 12, PREF: 5, FED: 0 }[id], l = embaralha(S, PARENTE).slice(0, 2), fi = filhoIdade(S) >= d.id ? S.elenco.filho : null, b = lim(S.nm[d.es] * 0.25 - q - (S.rel.fa < 0 ? 4 : 0), -30, 25);
+    if (fi) l[0] = fi; var a1 = Math.round(lim(14 + S.st.pop * 0.5 + b, 5, 78)), a2 = Math.round(lim(14 + S.st.base * 0.5 + b, 5, 78));
+    return cen(S, C, "parente", "familia", "Clã político", "O sobrenome pode", "Você não pode disputar. A família pode. Em " + (S.ano + 1) + " tem vaga para " + CARGOP[id] + ".", [{ k: "rua", n: l[0], r: l[0] + " na rua", d: a1 + "%: vive do seu povo", p: a1 }, { k: "sala", n: l[1], r: l[1] + " na articulação", d: a2 + "%: vive da sua base", p: a2 }, { k: "nao", r: "Poupar a família", d: "Honra e saúde sobem" }], { id: id });
+  }
+  function jogarParente(S, C, i) {
+    var o = S.tela.ops[i], id = S.tela.id, T = "Clã político", ano = S.ano + 1; S.parN = (S.parN || 0) + 1;
+    if (o.k === "nao") { S.parN = 9; return fimCen(S, C, T, "casa", o.r, true, "{nome} poupa a família, e a família agradece com um churrasco sem discurso", { hon: 1, sau: 5, fa: 1 }, "Fora da urna, todos"); }
+    S.paren = { n: o.n, id: id, p: o.p, ano: ano }; return fimCen(S, C, T, "megafone", o.r, true, o.n + " entra na disputa por {nome}, e o sobrenome sai maior que o número", { base: 5, nome: 4, cx: -8, opo: 4 }, "Resultado em " + ano);
+  }
+  function apuraParente(S, C, ano) {
+    var q = S.paren; if (!q || q.on || q.ano !== ano) return; if (S.salto) { S.paren = null; return; }
+    var d = EL[q.id], es = d.es === "n" ? "f" : d.es, ok = rnd(S, "urna") * 100 < q.p, e = ok ? { base: 9, nome: 6, opo: 4 } : { base: -5, opo: 3 }; aplicarNumeros(S, C, e);
+    if (ok) { q.on = 1; q.fim = ano + d.anos; S.marcas.dinastia = { ano: ano, r: q.n, t: "Clã político" }; if (d.exe) S.gov[es] = { p: S.partido, al: 1, novo: 0 }; } else S.paren = null;
+    var m = texto(S, C, ok ? q.n + " vence a disputa para " + CARGOP[q.id] + " e agradece primeiro a {nome}" : q.n + " perde a disputa para " + CARGOP[q.id] + ", e o almoço de domingo acaba cedo"); S.historia.push({ ano: ano, t: "Clã político", r: q.n, m: m, ic: "familia" }); S.notas = S.notas || []; S.notas.push({ ok: ok, t: m, e: e, cmd: [], selo: ok ? "O sobrenome ficou" : "A família também perde" });
+  }
+  function telaManda(S, C) {
+    var q = S.paren; if (!q || !q.on || q.m) return null; q.m = 1; var c = Math.round(lim(chanceDin(S, ["base", 52]), 15, 85));
+    return cen(S, C, "manda", "telefone", "Clã político", "Quem manda na cadeira?", q.n + " assumiu, e o seu telefone toca menos do que você esperava.", [{ k: "liga", r: "Ligar todo dia", d: c + "%: governa junto", p: c }, { k: "solta", r: "Deixar voar", d: "Honra e povo sobem. Base cai" }, { k: "cargo", r: "Pedir vaga para aliados", d: "Base e caixa sobem. Deixa rastro" }]);
+  }
+  function jogarManda(S, C, i) {
+    var o = S.tela.ops[i], q = S.paren, T = "Clã político"; if (o.k === "solta") return fimCen(S, C, T, "estrela", o.r, true, q.n + " toma a primeira decisão sem consultar {nome}, e ela funciona", { hon: 1, pop: 6, base: -3 }, "Asas próprias");
+    if (o.k === "cargo") return fimCen(S, C, T, "aperto", o.r, true, "Gabinete de " + q.n + " tem seis assessores, e todos conhecem {nome} de infância", { base: 9, cx: 7, risco: 7 }, "Vaga em família");
+    if (rnd(S, "cartas") * 100 < o.p) return fimCen(S, C, T, "telefone", o.r, true, q.n + " atende no viva-voz, e a reunião inteira anota o que {nome} disse", { base: 7, nome: 5, opo: 4 }, "Governo a dois");
+    S.paren = null; return fimCen(S, C, T, "x", o.r, false, q.n + " troca o número do telefone e avisa pela imprensa", { base: -8, nome: 3, fa: -2 }, "Rompimento na família");
+  }
+  function podeDono(S, C) { var d = EL[S.cargo.id]; return !!d && !d.vice && d.v >= 4 && S.cargo.id !== "PRES" && !S.dono && !S.acum && (S.donN || 0) < 2 && S.ciclo - (S.donU || -9) >= 3 && S.st.part >= 45 && cacife(S, C) >= 52 && !S.marcas.reu; }
+  function telaDono(S, C) {
+    if (!podeDono(S, C)) return null; var f = forcaPart(S, S.partido, "n"), a = Math.round(lim(12 + S.st.part * 0.45 + S.st.base * 0.25 - f * 120, 12, 80)), b = Math.round(lim(a + 18, 25, 90)); S.donN = (S.donN || 0) + 1; S.donU = S.ciclo;
+    return cen(S, C, "dono", "coroa", "Convenção do " + sgl(S.partido), "Falta quem comande", "O partido vai trocar de presidente. Dá para comandar a sigla sem largar o mandato.", [{ k: "vai", r: "Disputar no voto", d: a + "%: o partido é seu", p: a }, { k: "paga", r: "Fechar com os estados", d: b + "%: o partido é seu. Custa caixa", p: b }, { k: "nao", r: "Apoiar outro nome", d: "Partido e base sobem" }]);
+  }
+  function jogarDono(S, C, i) {
+    var o = S.tela.ops[i], T = "Comando do partido"; if (o.k === "nao") return fimCen(S, C, T, "aperto", o.r, true, "{nome} apoia o vencedor antes da contagem e ganha a cadeira ao lado", { part: 8, base: 4 }, "Aliado do comando");
+    var e = o.k === "paga" ? { cx: -11 } : { sau: -3 }; if (rnd(S, "cartas") * 100 >= o.p) return fimCen(S, C, T, "x", o.r, false, "{nome} perde a convenção por nove votos, e três deles tinham almoçado com {nome}", Object.assign(e, { part: -9 }), "Seguiu no mandato");
+    S.dono = { p: S.partido, ano: S.ano }; S.marcas.dono = { ano: S.ano, r: S.partido, t: T }; return fimCen(S, C, T, "coroa", o.r, true, "{nome} assume o comando do {partido} e continua no mandato, com duas agendas e um motorista", Object.assign(e, { part: 14, nome: 5, base: 4 }), "Preside o " + sgl(S.partido));
+  }
+  function telaBalcao(S, C) {
+    if (!S.dono || S.cargo.id === "PRES") return null; var es = EXE.indexOf(ctx(S, C)) >= 0 ? "f" : esfera(S, C), c = Math.round(lim(chanceDin(S, ["part", 58]), 15, 80)), v = semRepetir(S, "balcao", ["O governo oferece três cargos. A oposição oferece a cabeça de chapa. Os dois ligaram às nove.", "Tem votação apertada, e a bancada do {partido} decide. Seu café nunca teve tanta visita.", "O governo mandou flores. A oposição mandou pesquisa. O {partido} espera a sua palavra."]);
+    return cen(S, C, "balcao", "balanca", "Presidência do " + sgl(S.partido), "Os dois lados ligaram", v, [{ k: "gov", r: "Fechar com o governo", d: "Caixa e base sobem. Povo cai" }, { k: "opo", r: "Ir para a oposição", d: "Povo e nome sobem. Caixa cai" }, { k: "dois", r: "Um pé em cada canoa", d: c + "%: leva dos dois lados", p: c }], { es: es });
+  }
+  function jogarBalcao(S, C, i) {
+    var o = S.tela.ops[i], g = S.gov[S.tela.es], T = "Comando do partido", meu = g.p === S.partido;
+    if (o.k === "gov") { g.al = 1; return fimCen(S, C, T, "aperto", o.r, true, semRepetir(S, "balG", ["{partido} entra no governo e pergunta onde fica a garagem", "{nome} leva o {partido} para o governo com três cargos e uma foto", "Governo ganha a bancada do {partido}, e a bancada ganha crachá"]), { cx: 8, base: 7, pop: -4 }, "Partido no governo"); }
+    if (o.k === "opo") { if (!meu) g.al = -1; return fimCen(S, C, T, "megafone", o.r, true, semRepetir(S, "balO", ["{nome} leva o {partido} para a oposição e devolve os crachás na portaria", "{partido} rompe com o governo em nota de duas linhas, uma delas de {nome}", "Bancada do {partido} troca de lado do plenário e leva as cadeiras"]), { pop: 5, nome: 6, cx: -5 }, "Partido na oposição"); }
+    return rnd(S, "cartas") * 100 < o.p ? fimCen(S, C, T, "balanca", o.r, true, semRepetir(S, "balD", ["{partido} apoia o governo de manhã, a oposição à tarde e janta com os dois", "{nome} promete o {partido} aos dois lados, e os dois agradecem", "{partido} é base e oposição no mesmo dia, com ata das duas reuniões"]), { cx: 8, base: 8, part: 5, hon: -1 }, "Dois telefones") : fimCen(S, C, T, "x", o.r, false, "Governo e oposição comparam as mensagens de {nome} e acham a mesma frase", { base: -8, pop: -5, opo: 5 }, "As canoas se afastaram");
+  }
+
   // Fundar partido: apoio de 0,5% dos votos válidos para a Câmara em ao menos um terço dos estados (Lei 9.096/1995, art. 7º, § 1º).
   function telaFunda(S, C) {
     if (!podeFundar(S, C)) return null; var a = Math.round(lim(14 + S.st.pop * 0.4 + S.st.base * 0.3, 15, 78));
@@ -1231,7 +1322,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function batizar(S, C, sigla, nome) {
     var q = S.funda, eu = part(C, S.partido), era = S.partido, n = 97; while (n > 10 && C.partidos.concat(C.antigos || []).some(function (p) { return +p.n === n; })) n--;
     S.mapa = (S.mapa || []).concat({ t: "novo", id: sigla, nome: nome, n: n, es: eu.es, cor: um(S, "cartas", ["#8E6BD8", "#1FA3A3", "#C2703A", "#B0508F"]) }); ["m", "e", "n"].forEach(function (k) { (S.forca[k] = S.forca[k] || {})[sigla] = q.f; });
-    S.funda = null; S.marcas.fundador = { ano: S.ano, r: sigla, t: "Partido novo" }; var W = mundo(S, C); filiar(S, W, sigla, 1); S.trocou = 1; rivaisFora(S, W); var x = ctx(S, W); if (x === "fora" || x === "bas") assumir(S, W, "pres-partido");
+    S.funda = null; S.marcas.fundador = { ano: S.ano, r: sigla, t: "Partido novo" }; var W = mundo(S, C); filiar(S, W, sigla, 1); S.trocou = 1; rivaisFora(S, W); var x = ctx(S, W); if (x === "fora" || x === "bas") assumir(S, W, "pres-partido"); else if (EL[S.cargo.id] && S.cargo.id !== "PRES") S.dono = { p: sigla, ano: S.ano };
     return fimCen(S, W, "Partido novo", "bandeira", q.r || "Fundar", true, "Nasce o " + sigla + ", com {nome} na foto e o " + sgl(era) + " procurando a chave da sede", Object.assign({ part: 22, opo: 3 }, q.e), "Número " + n + " na urna");
   }
 
@@ -1408,7 +1499,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     if (s >= 0) return fimCen(S, C, T, "porta", o[1], true, "{nome} sai da CPI como entrou: com um copo de água e sem opinião", soma({ nome: 3, risco: -4 }), "Saiu inteiro");
     S.marcas["cpi-mal"] = { ano: S.ano, r: o[1], t: T }; S.marcas.investigado = S.marcas.investigado || { ano: S.ano, r: o[1], t: T }; return fimCen(S, C, T, "x", o[1], false, "Depoimento de {nome} ganha legenda, remix e inquérito", soma({ pop: -7, nome: 6, risco: 8 }), "Vem inquérito");
   }
-  var ARC = { posta: jogarPosta, band: jogarBand, volta: jogarVolta, print: jogarPrint, bd1: jogarProj, bd2: jogarVerba, bd3: jogarReta, turma: jogarTurma, cpi: jogarCpi, anula: jogarAnula, herda: jogarHerda, pasta: jogarPasta, funda: jogarFunda, vem: jogarVem };
+  var ARC = { posta: jogarPosta, band: jogarBand, volta: jogarVolta, print: jogarPrint, bd1: jogarProj, bd2: jogarVerba, bd3: jogarReta, turma: jogarTurma, cpi: jogarCpi, anula: jogarAnula, herda: jogarHerda, pasta: jogarPasta, funda: jogarFunda, vem: jogarVem, nomeF: jogarNomeF, bomba: jogarBomba, parente: jogarParente, manda: jogarManda, dono: jogarDono, balcao: jogarBalcao };
 
   // O que o rival faz agora: ocupa um cargo, tenta ficar nele ou mira outro. São coisas diferentes.
   function rivalPode(S, id) { var v = S.rival; return !(EL[id].exe && v.cargo === id && v.ate && (v.man || 1) >= 2); } // nem o rival tem terceiro mandato seguido
@@ -1691,7 +1782,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var a = part(C, S.partido), b = part(C, outro), fa = forcaPart(S, a.id, "n"), fb = forcaPart(S, b.id, "n"), de = [a.id, b.id], inc = sigla === b.id, m = inc || fb > fa ? b : a, troca = function (x) { return de.indexOf(x) >= 0 ? sigla : x; };
     S.mapa = (S.mapa || []).concat({ t: "fus", de: de, id: sigla, nome: nome, n: m.n, es: Math.round((a.es * (fa + 0.001) + b.es * (fb + 0.001)) / (fa + fb + 0.002)), cor: m.cor });
     ["m", "e", "n"].forEach(function (k) { var f = S.forca[k] || {}, v = forcaPart(S, a.id, k) + forcaPart(S, b.id, k); delete f[a.id]; delete f[b.id]; f[sigla] = v; });
-    if (sigla !== a.id) S.pts = partidosVida(S).concat([[S.ano, sigla]]);
+    if (S.dono) S.dono.p = sigla; if (sigla !== a.id) S.pts = partidosVida(S).concat([[S.ano, sigla]]);
     S.partido = sigla; S.partidos.push(sigla); S.linha[S.linha.length - 1].partido = sigla; if (S.titP) S.titP = troca(S.titP); Object.keys(S.tits || {}).forEach(function (k) { S.tits[k].p = troca(S.tits[k].p); });
     ["m", "e", "f"].forEach(function (k) { if (de.indexOf(S.gov[k].p) >= 0) { S.gov[k].p = sigla; S.gov[k].al = 1; } var pd = (S.poder || {})[k]; if (pd) pd.p = troca(pd.p); }); var W = mundo(S, C); rivaisFora(S, W); return W;
   }
@@ -1700,7 +1791,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     return cen(S, C, "inc", "aperto", "Cláusula de desempenho", junto ? sgl(S.partido) + " e " + sgl(id) + " viram " + nv[0] : sgl(id) + " engole o " + sgl(S.partido), "O {partido} ficou abaixo do piso. O mandato segue seu. A sede, você divide com " + ex + ", de velhas brigas.", [{ k: "divide", r: "Dividir o diretório", d: "Partido cai pouco. Base sobe" }, { k: "disputa", r: "Disputar o comando", d: c + "%: a chave é sua", p: c }, { k: "cede", r: "Entregar a chave", d: "Caixa e base sobem. Partido cai" }], { o: id, nv: nv, ex: ex });
   }
   function jogarInc(S, C, i) {
-    var t = S.tela, o = t.ops[i], era = S.partido, ok = o.p === undefined || rnd(S, "cartas") * 100 < o.p, W = juntar(S, C, t.o, t.nv[0], t.nv[1]), T = "Cláusula de desempenho"; S.inter = { n: t.ex, q: S.ciclo + 1, v: [] }; S.marcas.engolido = { ano: S.ano, r: era, t: T };
+    var t = S.tela, o = t.ops[i], era = S.partido, ok = o.p === undefined || rnd(S, "cartas") * 100 < o.p, W = juntar(S, C, t.o, t.nv[0], t.nv[1]), T = "Cláusula de desempenho"; S.inter = { n: t.ex, q: S.ciclo + 1, v: [] }; S.marcas.engolido = { ano: S.ano, r: era, t: T }; if (o.k !== "disputa" || !ok) S.dono = null;
     if (o.k === "divide") return fimCen(S, W, T, "aperto", o.r, true, "Sede do {partido} tem duas recepções e uma cafeteira em disputa", { part: -5, base: 6 }, "Agora é " + sgl(t.nv[0]));
     if (o.k === "cede") return fimCen(S, W, T, "porta", o.r, true, "{nome} entrega a chave a " + t.ex + " e fica com o controle do ar", { part: -13, cx: 8, base: 5 }, "Agora é " + sgl(t.nv[0]));
     return ok ? fimCen(S, W, T, "coroa", o.r, true, "{nome} toma o comando do {partido} com trinta votos e um chaveiro", { part: 13, nome: 4, opo: 3 }, "Agora é " + sgl(t.nv[0])) : fimCen(S, W, T, "x", o.r, false, t.ex + " vence no {partido}, e {nome} ganha a sala sem janela", { part: -14, opo: 5 }, "Agora é " + sgl(t.nv[0]));
@@ -2194,6 +2285,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var ousados = outros.filter(function (o) { return o !== nat && DEG[o.id] > piso && o.p >= 4; }), resto = outros.filter(function (o) { return o !== nat && o.p >= 12; }).sort(function (a, b) { return b.p - a.p; });
     var vices = ["VPREF", "VGOV", "VPRES"].filter(function (id) { var e = EL[id]; return podeDisputar(S, C, id, ano) && (DEG[id] >= (DEG[topo] || 0) || id === "VPREF" && (topo === "EST" || topo === "FED") && rnd(S, "cartas") < 0.5) && e.v <= S.max + 2 && S.nm[e.es] > (e.es === "m" ? 28 : e.es === "e" ? 24 : 20) && !(d.exe && meio); });
     var ousar = function () { if (ousados.length) ops.push(pesado(S, "cartas", ousados, function (o) { return 5 + o.p; })); }, chamar = function () { if (!(d.exe && meio)) convites(S, C, 1).forEach(function (o) { ops.push(o); }); }, chapa = function () { if (vices.length) { var v = vices.indexOf(S.cargo.id) >= 0 ? S.cargo.id : vices[vices.length - 1]; if (v !== S.cargo.id || !(S.tits || {})[v] || !podeAliar(C, S.partido, S.tits[v].p, EL[v].es)) titular(S, C, v); ops.push(disputar(S, C, v)); } };
+    if (!pq && !eleito && !S.lic && topo && topo !== nid) { var vz = outros.filter(function (o) { return o.id === topo && o.p >= 12; })[0]; if (vz && rnd(S, "cartas") < 0.45) ops.push(vz); } // quem perdeu uma disputa maior pode pedir a cadeira antiga de volta (calibrar)
+    if (!pq) { var pt = protesto(S, C, ano, x); if (pt) ops.push(pt); }
     var sorte = rnd(S, "cartas"), ordem = sorte < 0.4 ? [ousar, chamar, chapa] : sorte < 0.6 ? [chapa, ousar, chamar] : [chamar, ousar, chapa];
     if (d.vice && vence && vices.indexOf(S.cargo.id) >= 0) chapa(); // vice pode tentar a reeleição (Constituição, art. 14, § 5º)
     ordem.forEach(function (f) { if (ops.length < 3) f(); });
@@ -2353,7 +2446,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     return fimCen(S, C, "Segundo turno", "aperto", "Apoio de " + x.n, ok, ok ? x.n + " esquece o que disse de {nome} no debate e pede voto" : x.n + " recebe {nome}, serve bolo e declara neutralidade", ok ? copia(PRECO[o.pr][1]) : { base: -2 }, ok ? "Apoio fechado" : "Ficou no bolo");
   }
   function finalizarCampanha(S, C) {
-    var c = S.camp; if (!c.t1 && !EL[c.id].prop && !EL[c.id].vice && c.adv && ISOLADOS.indexOf(S.partido) < 0 && temSegundo(S, c.id)) { c.u = rnd(S, "urna"); if (Math.abs(chance(S, C, c.id) - c.u) < 0.197) { S.tela = primeiroTurno(S, C); return; } }
+    var c = S.camp; if (!c.t1 && !EL[c.id].prop && !EL[c.id].vice && c.adv && ISOLADOS.indexOf(S.partido) < 0 && temSegundo(S, c.id)) { c.u = rnd(S, "urna"); if (Math.abs(chance(S, C, c.id) - c.u) < (c.o.prot ? 0.06 : 0.197)) { S.tela = primeiroTurno(S, C); return; } }
     escolherDestino(S, C, null, c.o); if (c.inu !== undefined && S.ult) S.marcas[S.ult.ok ? "venceu-inu" : "perdeu-inu"] = { ano: S.ano + 1, r: c.adv.n, t: "Eleição" }; S.palavra = 0; S.camp = null;
     if (c.prom && S.ult && S.ult.ok) S.prom = { k: c.prom.k, n: c.prom.n, meta: c.prom.meta, ic: c.prom.ic, cargo: c.id, ano: S.ano + 1, fim: S.ano + 1 + EL[c.id].anos, obra: S.obra, partido: S.partido };
   }
@@ -2367,6 +2460,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       r = apurar(S, C, o.id, chance(S, C, o.id)); S.st.cx = lim(S.st.cx - campanhaCusta(S, C, o.id), 0, 100); stevens(S, C, r, o.id);
       if (r.ok) { S.vit++; if (S.camp) derrotou(S, S.camp); S.perdas = 0; S.seq++; S.eleitoEm[o.id] = (S.eleitoEm[o.id] || 0) + 1; prox = { id: o.id, fim: ano + EL[o.id].anos, man: S.cargo.id === o.id ? S.cargo.man + 1 : 1 }; if (EL[o.id].vice) { S.titular = r.cands[0].n; S.titP = r.cands[0].p; } var g = { VER: [12, 3, 0], PREF: [20, 9, 1], VPREF: [10, 3, 0], EST: [8, 17, 1], FED: [6, 17, 5], SEN: [6, 22, 10], GOV: [8, 30, 14], VGOV: [4, 14, 3], VPRES: [4, 12, 22], PRES: [10, 20, 45] }[o.id]; ["m", "e", "n"].forEach(function (k, n) { S.nm[k] = lim(S.nm[k] + g[n] * (r.ree ? 0.4 : 1) * (1 - S.nm[k] / 130), 0, 100); }); S.st.pop = lim(S.st.pop + 3, 0, 100); if (semTV(S, C, S.partido) && !EL[o.id].vice) S.marcas.nanico = { ano: ano, r: S.partido, t: "Votação" }; if (EL[o.id].exe && semTV(S, C, S.partido)) { S.marcas.kombi = { ano: ano, r: S.partido, t: "Governo" }; S.nanicoGov = 1; } if (r.puxador) S.marcas.puxador = { ano: ano, r: r.votos + " votos", t: "Votação" }; }
       else { S.der++; S.perdas = (S.perdas || 0) + 1; S.seq = 0; S.st.base = lim(S.st.base - 5, 0, 100); S.st.sau = lim(S.st.sau - 2, 0, 100); if (r.margem !== undefined && r.margem < eleitorado(S, o.id) * 0.01) S.marcas["por-pouco"] = { ano: ano, r: r.margem + " votos", t: "Derrota" }; }
+      if (o.prot) { var gp = o.id === "PRES" ? [5, 10, 12] : [7, 16, 5]; ["m", "e", "n"].forEach(function (k, n) { S.nm[k] = lim(S.nm[k] + gp[n] * (r.ok ? 0 : 1) * (1 - S.nm[k] / 130), 0, 100); }); S.marcas.protesto = { ano: ano, r: nomeCargo(S, C, o.id), t: "Candidatura de protesto" }; if (!r.ok) { var ep = { base: 6, part: 6 }; aplicarNumeros(S, C, ep); S.notas = S.notas || []; S.notas.push({ ok: true, t: texto(S, C, um(S, "cartas", ["{nome} perde a eleição e passa a dar autógrafo na fila do banco", "{nome} fica longe da vaga e perto de todos os microfones", "Bordão de {nome} teve mais votos que {nome}, e os dois comemoram"])), e: ep, cmd: [], selo: "Perdeu e ficou na boca do povo" }); } }
     }
     if (o.k === "jov") { aplicarNumeros(S, C, JOV[o.id]); prox = copia(S.cargo); }
     if (o.k === "ficar" && FOCO[o.id]) aplicarNumeros(S, C, FOCO[o.id]);
@@ -2405,6 +2499,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     }
     var lob = Object.keys(S.marcas).filter(function (k) { return k.indexOf("lobby-") === 0; }).length; if (lob) x.cx = lim(x.cx + 2 + lob, 0, 100); // setor agradecido paga todo ciclo e cobra no debate
     if (S.acum) { if (S.acum.c === S.cargo.id && S.acum.fim === S.cargo.fim) aplicarNumeros(S, C, { obra: 1, nome: 2, cx: 2, risco: 1 }); else S.acum = null; }
+    cicloCla(S, C);
     passaGato(S, C); S.notas = S.notas || []; cicloReg(S, C);
     (S.ind || []).forEach(function (q) { if (S.ciclo < q.ate && (q.k !== "bc" || S.cargo.id === "PRES")) aplicarNumeros(S, C, VAGA[q.k].e[q.n]); }); // Banco Central, PGR e Supremo indicados por você
     if (S.arq) { aplicarNumeros(S, C, ARQ[S.arq.k].fx); if (S.arq.k === "fe" || S.arq.k === "vil") x.pop = Math.max(x.pop, 34); if (S.arq.k === "vil") x.base = Math.max(x.base, 30); }
@@ -2419,6 +2514,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     S.velho = copia(S.gov); var g = municipal(ano) ? ["m"] : ["e", "f"]; g.forEach(function (k) { novoGoverno(S, C, k); });
     var pp = S.perdiPara; S.perdiPara = null; if (pp) S.gov[pp.es] = { p: pp.p === S.partido ? S.gov[pp.es].p : pp.p, al: -1, novo: 1 }; // quem venceu você não o convida
     var suc = S.sucessor; S.sucessor = null; if (suc) { if (suc.ok) S.gov[suc.es] = { p: S.partido, al: 1, novo: 0 }; else S.gov[suc.es].al = -1; }
+    apuraParente(S, C, ano);
     var p = S.prox, motivo = null; S.prox = null;
     if (p) {
       var pd = def(S, C, p.id), mesmo = antes.id === p.id;
@@ -2519,6 +2615,9 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     ["diretas", "Diretas Já", "Derrubou o regime do Marechal", function (S) { return !!S.marcas.diretas; }],
     ["volta-urna", "De volta à urna", "Teve a condenação anulada e venceu de novo", function (S) { return !!S.marcas.anulada && S.linha.some(function (l) { return l.res === 1 && l.ano >= S.marcas.anulada.ano; }); }],
     ["dono-sigla", "Dono da sigla", "Fundou um partido do zero", function (S) { return !!S.marcas.fundador; }],
+    ["dinastia", "O sobrenome ficou", "Ficou inelegível e elegeu um parente", function (S) { return !!S.marcas.dinastia; }],
+    ["duas-agendas", "Duas agendas", "Presidiu o partido durante o mandato", function (S) { return !!S.marcas.dono; }],
+    ["bordao", "Bordão nacional", "Disputou por protesto e depois ganhou uma eleição", function (S) { return !!S.marcas.protesto && S.linha.some(function (l) { return l.res === 1 && l.ano >= S.marcas.protesto.ano; }); }],
     ["dois-crachas", "Dois crachás", "Foi vice e acumulou uma pasta", function (S) { return !!S.marcas.acumulou; }],
     ["anistiado", "Voltou de trio elétrico", "Fugiu do país e voltou anistiado", function (S) { return !!S.marcas.anistia; }],
     ["paraguai", "Bigode falso", "Terminou no Paraguai", function (S) { return S.fim === "paraguai"; }],
@@ -2617,7 +2716,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     else if (t === "recomeco") { var o = S.tela.ops[a.i]; if (S.tela.motivo === "toga" && o.id === "min-justica") S.gov.f.al = 1; assumir(S, C, o.id); S.linha[S.linha.length - 1].cac = cacife(S, C); montarRoteiro(S, C); proxima(S, C); }
     return { S: S, res: res };
   }
-  return { limite: limite, podeAnular: podeAnular, podeFundar: podeFundar, telaAnula: telaAnula, telaHerda: telaHerda, telaPasta: telaPasta, telaFunda: telaFunda, rivalFaz: rivalFaz, mexeMercado: mexeMercado, partidosVida: partidosVida, cidadesVida: cidadesVida, OVOS: OVOS, stevens: stevens, idadePosto: idadePosto, familia0: familia0, cabe: cabe, trabalhoso: trabalhoso, corrupto: corrupto, familiaCarta: familiaCarta, filhoIdade: filhoIdade, famSaude: famSaude, famVoto: famVoto, onu: onu, telaArc: telaArc, telaPosta: telaPosta, telaBand: telaBand, telaVolta: telaVolta, telaProj: telaProj, telaReta: telaReta, telaTurma: telaTurma, telaCpi: telaCpi, projetoPede: projetoPede, fase: fase, BAND: BAND, ladoBase: ladoBase, PROJ: PROJ, CPIS: CPIS, ondeT: ondeT, REG: REG, telaReg: telaReg, FALA_G: FALA_G, DIZ: DIZ, gato: gato, telaGr: telaGr, telaPara: telaPara, cacador: cacador, telaFrente: telaFrente, FARO: FARO, telaEsq: telaEsq, telaGato: telaGato, telaCaca: telaCaca, telaDado: telaDado, telaBarra: telaBarra, telaMala: telaMala, telaBusca: telaBusca, telaCerco: telaCerco, passaGato: passaGato, BCT: BCT, VAGA: VAGA, telaNv: telaNv, telaPara: telaPara, telaBct: telaBct, telaQuestao: telaQuestao, telaOrca: telaOrca, telaReforma: telaReforma, telaLista: telaLista, telaSaba: telaSaba, telaInc: telaInc, telaInter: telaInter, mundo: mundo, siglaOk: siglaOk, telaMesa: telaMesa, telaSigla: telaSigla, telaSorte: telaSorte, SORTE: SORTE, telaDuelo: telaDuelo, OVOS: OVOS, ovo: ovo, telaMuda: telaMuda, chance: chance, PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, podeAliar: podeAliar, renda: renda, fundo: fundo, campanhaCusta: campanhaCusta, vale: vale, virar: virar, GRAUS: GRAUS, filiar: filiar, barrado: barrado, parentes: parentes, posse: posse, HIGA: HIGA, titular: titular, telaFuga: telaFuga, telaExil: telaExil, casasExil: casasExil, telaDiretas: telaDiretas, jornal: jornal, JORNAIS: JORNAIS, podeFugir: podeFugir, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
+  return { protesto: protesto, podeParente: podeParente, podeDono: podeDono, cicloCla: cicloCla, telaNomeF: telaNomeF, telaBomba: telaBomba, telaParente: telaParente, telaManda: telaManda, telaDono: telaDono, telaBalcao: telaBalcao, limite: limite, podeAnular: podeAnular, podeFundar: podeFundar, telaAnula: telaAnula, telaHerda: telaHerda, telaPasta: telaPasta, telaFunda: telaFunda, rivalFaz: rivalFaz, mexeMercado: mexeMercado, partidosVida: partidosVida, cidadesVida: cidadesVida, OVOS: OVOS, stevens: stevens, idadePosto: idadePosto, familia0: familia0, cabe: cabe, trabalhoso: trabalhoso, corrupto: corrupto, familiaCarta: familiaCarta, filhoIdade: filhoIdade, famSaude: famSaude, famVoto: famVoto, onu: onu, telaArc: telaArc, telaPosta: telaPosta, telaBand: telaBand, telaVolta: telaVolta, telaProj: telaProj, telaReta: telaReta, telaTurma: telaTurma, telaCpi: telaCpi, projetoPede: projetoPede, fase: fase, BAND: BAND, ladoBase: ladoBase, PROJ: PROJ, CPIS: CPIS, ondeT: ondeT, REG: REG, telaReg: telaReg, FALA_G: FALA_G, DIZ: DIZ, gato: gato, telaGr: telaGr, telaPara: telaPara, cacador: cacador, telaFrente: telaFrente, FARO: FARO, telaEsq: telaEsq, telaGato: telaGato, telaCaca: telaCaca, telaDado: telaDado, telaBarra: telaBarra, telaMala: telaMala, telaBusca: telaBusca, telaCerco: telaCerco, passaGato: passaGato, BCT: BCT, VAGA: VAGA, telaNv: telaNv, telaPara: telaPara, telaBct: telaBct, telaQuestao: telaQuestao, telaOrca: telaOrca, telaReforma: telaReforma, telaLista: telaLista, telaSaba: telaSaba, telaInc: telaInc, telaInter: telaInter, mundo: mundo, siglaOk: siglaOk, telaMesa: telaMesa, telaSigla: telaSigla, telaSorte: telaSorte, SORTE: SORTE, telaDuelo: telaDuelo, OVOS: OVOS, ovo: ovo, telaMuda: telaMuda, chance: chance, PIADA_UF: PIADA_UF, AMIGOS: AMIGOS, amigos: amigos, pessoa: pessoa, ARQ: ARQ, AFIN: AFIN, INU: INU, DEBX: DEBX, NANICOS: NANICOS, GENTE: GENTE, QUER: QUER, chanceArq: chanceArq, chanceColig: chanceColig, telaTri: telaTri, observar: observar, papelPronto: papelPronto, largarPapel: largarPapel, telaCaso: telaCaso, telaJogo: telaJogo, telaColig: telaColig, telaInu: telaInu, telaPesq: telaPesq, telaDebx: telaDebx, telaOp6: telaOp6, podeAliar: podeAliar, renda: renda, fundo: fundo, campanhaCusta: campanhaCusta, vale: vale, virar: virar, GRAUS: GRAUS, filiar: filiar, barrado: barrado, parentes: parentes, posse: posse, HIGA: HIGA, titular: titular, telaFuga: telaFuga, telaExil: telaExil, casasExil: casasExil, telaDiretas: telaDiretas, jornal: jornal, JORNAIS: JORNAIS, podeFugir: podeFugir, familia: familia, primeiroTurno: primeiroTurno, telaApoio: telaApoio, telaDuas: telaDuas, convitePartido: convitePartido, RIQ: RIQ, ACORDO: ACORDO, telaTesouro: telaTesouro, telaToga: telaToga, podeDisputar: podeDisputar, destino: destino, FALAS: FALAS, montarRoteiro: montarRoteiro, proxima: proxima, assumir: assumir, PLANO: PLANO, FALA: FALA, JEGUE: JEGUE, ABS: ABS, telaAbs: telaAbs, telaFrente: telaFrente, criar: criar, agir: agir, semear: semear, FAIXA: FAIXA, faixaOk: faixaOk, JOV: JOV, menor: menor, CASA: CASA, DEGA: DEGA, TRACO: TRACO, semTV: semTV, clausula: clausula, sujo: sujo, onda: onda, chancePost: chancePost, seguidores: seguidores, andaProm: andaProm, jogada: jogada, prof: prof, OFERTA: OFERTA, DEG: DEG, topoEleito: topoEleito, FOCO: FOCO, EL: EL, TIT: TIT, cacife: cacife, fama: fama, chanceDin: chanceDin, chance: chance, texto: texto, nomeCargo: nomeCargo, def: def, ctx: ctx, esfera: esfera, idade: idade, podeTrocar: podeTrocar, sonhoCumprido: sonhoCumprido, municipal: municipal, NOMES: NOMES, SOBRE: SOBRE };
 })();
 </script>
 <script id="ui">
@@ -2808,7 +2907,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function infoDestino(o) {
     var d = o.k === "posto" || o.k === "disputar" ? M.def(S, C, o.id) : null, at = M.nomeCargo(S, C, S.cargo.id), fim = S.cargo.fim;
     var tq = M.topoEleito(S), dg = o.k === "disputar" ? M.DEG[o.id] - (M.DEG[tq] || 0) : 0;
-    if (o.k === "disputar") return { tp: o.ree ? "Reeleição" : M.EL[o.id].vice ? "Convite para vice" : !tq ? (dg > 1 ? "Salto ousado" : "Primeiro degrau") : dg > 2 ? "Salto ousado" : dg > 0 ? "Próximo degrau" : dg === 0 && o.id !== tq ? "Mudar de palco" : "Voltar", n: M.nomeCargo(S, C, o.id), ic: d.ic, p: o.p, ds: M.EL[o.id].vice && S.tits && S.tits[o.id] ? "Com " + S.tits[o.id].n + ", " + sig(S.tits[o.id].p) : o.custo === "renuncia" ? "Com renúncia" : o.custo === "deixa" ? "Deixa o posto" : o.custo === "seguro" ? "Sem renúncia" : M.prof(S, C).ch[o.id] ? "Ponto forte" : "", nv: nivel(o.id) };
+    if (o.k === "disputar") return { tp: o.prot ? "Protesto" : o.ree ? "Reeleição" : M.EL[o.id].vice ? "Convite para vice" : !tq ? (dg > 1 ? "Salto ousado" : "Primeiro degrau") : dg > 2 ? "Salto ousado" : dg > 0 ? "Próximo degrau" : dg === 0 && o.id !== tq ? "Mudar de palco" : "Voltar", n: M.nomeCargo(S, C, o.id), ic: d.ic, p: o.p, ds: M.EL[o.id].vice && S.tits && S.tits[o.id] ? "Com " + S.tits[o.id].n + ", " + sig(S.tits[o.id].p) : o.prot ? "Perder dá nome" : o.custo === "renuncia" ? "Com renúncia" : o.custo === "deixa" ? "Deixa o posto" : o.custo === "seguro" ? "Sem renúncia" : M.prof(S, C).ch[o.id] ? "Ponto forte" : "", nv: nivel(o.id) };
     if (o.k === "posto" && o.id === "stf") return { tp: "Indicação", n: M.nomeCargo(S, C, "stf"), ic: "balanca", ds: "Com sabatina", nv: "nf" };
     if (o.k === "posto") return { tp: d.c === "bas" ? "Partido" : d.c === "fora" ? "Fora do cargo" : "Convite", n: M.nomeCargo(S, C, o.id), ic: d.ic, fx: d.fx, ds: o.lic ? "Com licença" : o.ren ? "Renuncia ao mandato" : "", nv: nivel(o.id) };
     if (o.k === "regime") return { endurecer: { tp: "Regime", n: "Endurecer", ic: "cadeado", p: o.p, ds: "Ou cadeia", nv: "np" }, abrir: { tp: "Saída", n: "Convocar eleições", ic: "voto", p: o.p, ds: "Com anistia", nv: "nm" }, fugir: { tp: "Fim", n: "Fugir do país", ic: "mala", ds: "Encerra a carreira", nv: "n0" } }[o.id];
@@ -2989,7 +3088,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "1b7f5fdf3404", viu = 0;
+  var VERSAO = "6ec3a0e62845", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3115,6 +3214,11 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     return "";
   }
   function frenteFicha() { var f = S.fr; if (!f) return ""; return '<div class="pes"><span class="rt">' + ic("opo") + "</span><div><b>" + (f.k === "cabo" ? "Cabo de guerra: " + f.n + " de 10 com você" : esc(M.PLANO[f.pl].n)) + "</b><small>" + (f.k === "cabo" ? "Com três os feitos travam; se zerar, votam o mandato" : "Passo " + f.p + " de 3: " + M.PLANO[f.pl].ps[f.p - 1].toLowerCase()) + "</small></div></div>"; }
+  function claFicha() {
+    var l = [], q = S.paren, k = S.cla; if (k) l.push(["familia", "Clã: " + k.par.toLowerCase(), { usa: "Sobrenome em letra grande. Dá voto e oposição", meio: "Sobrenome discreto. Dá algum voto", nega: "Você fez o próprio nome" }[k.k]]);
+    if (q) l.push(["familia", q.n, q.on ? "Venceu pelo sobrenome. Mandato até " + q.fim : "Disputa em " + q.ano]); if (S.dono) l.push(["coroa", "Você preside o " + sig(S.partido), "Junto com o mandato. Soma partido e caixa"]);
+    return l.map(function (x) { return '<div class="pes"><span class="rt">' + ic(x[0]) + "</span><div><b>" + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></div></div>"; }).join("");
+  }
   function afilhadoFicha() {
     var a = S.afi; if (!a) return ""; var t = TRA[a.tr]; return '<div class="pes"><span class="rt">' + ic("familia") + "</span><div><b>" + esc(a.n) + "</b><small>" + (a.fim ? "Rompeu com você e agora disputa o seu espaço" : "Você apadrinhou. " + M.DEGA[a.nv] + (a.le > 0 && a.nv ? ". Soma voto para você" : a.le > 0 ? ". Ainda aprende" : ". Anda distante")) + "</small></div>" + rel(Math.round(a.le)) + "</div>";
   }
@@ -3131,7 +3235,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
         '<div class="num"><div><b>' + S.vit + "</b>vitórias</div><div><b>" + S.der + "</b>derrotas</div><div><b>" + S.obra + "</b>feitos</div><div><b>" + S.partidos.length + '</b>partidos</div></div><button class="bt s" data-a="trocar"' + (pt.pode ? "" : " disabled") + ">" + (pt.pode ? "Trocar de partido" : S.trocou ? "Troca de partido: uma por eleição" : "Troca de partido: volte na próxima carta") + "</button>";
     } else if (aba === "gente") {
       var rc = S.rival && S.rival.cargo ? M.EL[S.rival.cargo].n.split("|")[0].toLowerCase() : null;
-      h = '<div class="duelo"><div class="pes" style="border:0;padding:0 0 6px"><span class="rt">' + ic("opo") + "</span><div><b>" + esc(e.rival) + "</b><small style='color:var(--t2)'>Quem se opõe a você, " + esc(sig(S.rival.partido)) + "</small></div>" + rel(S.rel.ri) + "</div>" + (rc ? (M.rivalFaz(S) ? "Hoje " + M.rivalFaz(S) + ". " : "") : "Está sem cargo e com tempo livre. ") + "Venceu você " + (S.rival.ganhou || 0) + (S.rival.ganhou === 1 ? " vez" : " vezes") + " e perdeu " + (S.rival.perdeu || 0) + ". Já armou " + (S.rival.jogou || 0) + (S.rival.jogou === 1 ? " jogada." : " jogadas.") + "</div>" + frenteFicha() + afilhadoFicha() + (S.turma || []).filter(function (t) { return t.nv > 0; }).map(function (t) { return '<div class="pes"><span class="rt">' + ic(t.p === "j" ? "jornal" : "bandeira") + "</span><div><b>" + esc(t.n) + "</b><small>" + (t.p === "d" ? "Perdeu para você em " + t.ano + ". Hoje " : "Da sua geração. Hoje ") + M.ondeT(t) + "</small></div></div>"; }).join("") + [["aliado", "Começou com você", "al", "aperto"], ["padrinho", "Abriu a primeira porta", "pa", "porta"], ["doador", "Empresário e doador", "do", "caixa"], ["jornalista", S.rel.im < 0 ? "Imprensa: aumenta suas crises" : S.rel.im > 0 ? "Imprensa: abafa suas crises" : "Imprensa: observa", "im", "jornal"], S.fam && S.fam.ap ? ["filho", "Família, " + (S.ano - S.fam.nasc < 1 ? "bebê" : S.ano - S.fam.nasc + (S.ano - S.fam.nasc === 1 ? " ano" : " anos")) + (M.famSaude(S) > 0 ? ". Casa em paz: faz bem à saúde" : M.famSaude(S) < 0 ? ". Casa em guerra: custa saúde" : "") + (M.famVoto(S) > 0 ? " e rende voto" : M.famVoto(S) < 0 ? " e voto" : ""), "fa", "familia"] : null].filter(Boolean).map(function (x) { return '<div class="pes"><span class="rt">' + ic(x[3]) + "</span><div><b>" + esc(e[x[0]]) + "</b><small>" + x[1] + "</small></div>" + rel(S.rel[x[2]]) + "</div>"; }).join("") + "<div><h3 style='margin-top:12px'>Quem governa</h3><p style='color:var(--t2);font-size:14px'>" + [["m", "Prefeitura"], ["e", "Estado"], ["f", "Brasil"]].map(function (k) { var g = S.gov[k[0]]; return k[1] + ": " + sig(g.p) + " (" + { "1": "você apoia", "0": "neutro", "-1": "você se opõe" }[g.al] + ")"; }).join("<br>") + "</p></div>";
+      h = '<div class="duelo"><div class="pes" style="border:0;padding:0 0 6px"><span class="rt">' + ic("opo") + "</span><div><b>" + esc(e.rival) + "</b><small style='color:var(--t2)'>Quem se opõe a você, " + esc(sig(S.rival.partido)) + "</small></div>" + rel(S.rel.ri) + "</div>" + (rc ? (M.rivalFaz(S) ? "Hoje " + M.rivalFaz(S) + ". " : "") : "Está sem cargo e com tempo livre. ") + "Venceu você " + (S.rival.ganhou || 0) + (S.rival.ganhou === 1 ? " vez" : " vezes") + " e perdeu " + (S.rival.perdeu || 0) + ". Já armou " + (S.rival.jogou || 0) + (S.rival.jogou === 1 ? " jogada." : " jogadas.") + "</div>" + frenteFicha() + claFicha() + afilhadoFicha() + (S.turma || []).filter(function (t) { return t.nv > 0; }).map(function (t) { return '<div class="pes"><span class="rt">' + ic(t.p === "j" ? "jornal" : "bandeira") + "</span><div><b>" + esc(t.n) + "</b><small>" + (t.p === "d" ? "Perdeu para você em " + t.ano + ". Hoje " : "Da sua geração. Hoje ") + M.ondeT(t) + "</small></div></div>"; }).join("") + [["aliado", "Começou com você", "al", "aperto"], ["padrinho", "Abriu a primeira porta", "pa", "porta"], ["doador", "Empresário e doador", "do", "caixa"], ["jornalista", S.rel.im < 0 ? "Imprensa: aumenta suas crises" : S.rel.im > 0 ? "Imprensa: abafa suas crises" : "Imprensa: observa", "im", "jornal"], S.fam && S.fam.ap ? ["filho", "Família, " + (S.ano - S.fam.nasc < 1 ? "bebê" : S.ano - S.fam.nasc + (S.ano - S.fam.nasc === 1 ? " ano" : " anos")) + (M.famSaude(S) > 0 ? ". Casa em paz: faz bem à saúde" : M.famSaude(S) < 0 ? ". Casa em guerra: custa saúde" : "") + (M.famVoto(S) > 0 ? " e rende voto" : M.famVoto(S) < 0 ? " e voto" : ""), "fa", "familia"] : null].filter(Boolean).map(function (x) { return '<div class="pes"><span class="rt">' + ic(x[3]) + "</span><div><b>" + esc(e[x[0]]) + "</b><small>" + x[1] + "</small></div>" + rel(S.rel[x[2]]) + "</div>"; }).join("") + "<div><h3 style='margin-top:12px'>Quem governa</h3><p style='color:var(--t2);font-size:14px'>" + [["m", "Prefeitura"], ["e", "Estado"], ["f", "Brasil"]].map(function (k) { var g = S.gov[k[0]]; return k[1] + ": " + sig(g.p) + " (" + { "1": "você apoia", "0": "neutro", "-1": "você se opõe" }[g.al] + ")"; }).join("<br>") + "</p></div>";
     } else if (aba === "memoria") {
       h = boletos() + '<div class="hist">' + (S.historia.length ? S.historia.slice().reverse().slice(0, 60).map(function (x) { return "<time>" + x.ano + "</time><div><b>" + esc(x.r) + "</b>" + (x.s ? ' <span class="sm">pode voltar</span>' : "") + "<small>" + esc(x.t) + (x.m ? ". " + esc(x.m) : "") + "</small></div>"; }).join("") : "<time>" + S.ano + "</time><div>Nada feito ainda.</div>") + "</div>";
     } else h = '<button class="bt s" data-a="som">' + ic(perfil.som ? "som" : "mudo") + (perfil.som ? "Som ligado" : "Som desligado") + '</button><button class="bt s" data-a="visual">Visual: ' + (perfil.visual ? "Jornal" : "Clássico") + '</button><button class="bt s" data-a="exportar">Copiar código da partida</button><div class="lin"><input id="cod" placeholder="Colar código" aria-label="Código da partida"><button class="qd" data-a="importar" aria-label="Carregar código">' + ic("ok") + '</button></div><p style="font-size:13px;color:var(--t2)">Semente ' + esc(S.semente) + '. Limpar o navegador apaga a partida.</p><button class="bt s" data-a="capa">Voltar à capa</button><button class="bt vm" data-a="encerrar">Encerrar a carreira agora</button>';

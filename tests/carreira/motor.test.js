@@ -639,3 +639,29 @@ test("descer para voltar: ex-governador disputa prefeitura, e deputado pode ser 
   S.max = 5; S.linha[0].cargo = "FED"; assert.ok(M.podeDisputar(S, C, "VPREF", 2040));
 });
 test("conquistas: nenhum código nem nome repetido", () => { for (const k of [0, 1]) assert.equal(new Set(M.TIT.map((x) => x[k])).size, M.TIT.length); });
+
+test("clã: herdeiro escolhe o tamanho do sobrenome, e parente só entra na urna de quem está inelegível e fora do Executivo", () => {
+  let v = 0, p = 0; for (let i = 0; i < 40; i++) {
+    let S = base2(i, { faixa: "i35", origem: "herdeiro" }, "PSB"); S.tela = M.telaNomeF(S, C); S = M.agir(S, { i: i % 3 }, C).S; assert.equal(S.cla.k, ["usa", "meio", "nega"][i % 3]); assert.equal(M.telaNomeF(S, C), null); S.roteiro = [{ k: "destino" }];
+    S.ano = 2033; S.ciclo = 4; S.eleitoEm = { GOV: 1 }; assert.ok(!M.podeParente(S, C)); S.ineleg = 2043; S.st.pop = S.st.base = 70; S.nm = { m: 70, e: 70, n: 40 }; S.cargo = { id: "GOV", ini: 2033, fim: 2034, man: 1 }; assert.ok(!M.podeParente(S, C)); S.cargo = { id: "profissao", ini: 2033, fim: 0, man: 0 }; assert.ok(M.podeParente(S, C));
+    S.tela = M.telaParente(S, C); assert.equal(S.tela.id, "GOV"); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.paren.ano, 2034); assert.ok(!M.podeParente(S, C)); let g = 0; while (S.ano === 2033 && g++ < 60) S = M.agir(S, { i: S.tela.t === "destino" ? Math.max(0, S.tela.ops.findIndex((o) => o.k === "ficar" || o.k === "sair" || o.k === "posto")) : 0 }, C).S;
+    if (S.paren) { v++; assert.equal(S.paren.on, 1); assert.equal(S.paren.fim, 2038); assert.equal(S.gov.e.p, S.partido); assert.ok(S.marcas.dinastia); } else p++;
+  }
+  assert.ok(v > 3 && p > 3, v + " " + p);
+});
+test("dono do partido: comanda com o mandato, e perde o comando ao trocar de sigla ou ficar sem cargo", () => {
+  let fez = 0; for (let i = 0; i < 20; i++) {
+    let S = base2(i, { faixa: "i35" }, "PSB"); S.ano = 2033; S.ciclo = 4; S.max = 5; S.st.part = S.st.base = S.st.pop = 80; S.nm = { m: 90, e: 80, n: 60 }; S.cargo = { id: "FED", ini: 2031, fim: 2034, man: 1 }; S.linha[S.linha.length - 1].cargo = "FED"; assert.ok(M.podeDono(S, C));
+    S.tela = M.telaDono(S, C); S = M.agir(S, { i: 1 }, C).S; assert.equal(S.cargo.id, "FED"); if (!S.dono) continue; fez++;
+    for (const k of [0, 1, 2]) { const z = JSON.parse(JSON.stringify(S)); z.tela = M.telaBalcao(z, C); const w = M.agir(z, { i: k }, C).S; assert.equal(w.tela.t, "resultado"); }
+    M.cicloCla(S, C); assert.ok(S.dono); const a = JSON.parse(JSON.stringify(S)); a.partido = "PDT"; M.cicloCla(a, C); assert.equal(a.dono, null); S.cargo = { id: "profissao", ini: 2033, fim: 0, man: 0 }; M.cicloCla(S, C); assert.equal(S.dono, null);
+  }
+  assert.ok(fez > 5, String(fez));
+});
+test("protesto: só em eleição geral, para quem não tem degrau, com chance de até 12%, e a derrota dá nome", () => {
+  let of = 0, per = 0; for (let i = 0; i < 160; i++) {
+    let S = base2(i, { faixa: "i35" }, "PSB"); S.ano = 2033; S.ciclo = 4; S.cargo = { id: "profissao", ini: 2033, fim: 0, man: 0 }; assert.equal(M.protesto(S, C, 2036, "fora"), null); assert.equal(M.protesto(S, C, 2034, "ees"), null); const z = JSON.parse(JSON.stringify(S)); z.ineleg = 2040; assert.equal(M.protesto(z, C, 2034, "fora"), null);
+    S.tela = M.destino(S, C); const k = S.tela.ops.findIndex((o) => o.prot); if (k < 0) continue; of++; assert.ok(S.tela.ops[k].p <= 12); assert.equal(S.tela.ops.length, 3); const n = S.nm.e + S.nm.n, d = S.der; S = M.agir(S, { i: k }, C).S; let g = 0; while (S.tela.t !== "apuracao" && g++ < 20) S = M.agir(S, { i: 0 }, C).S; if (S.der > d) { per++; assert.ok(S.nm.e + S.nm.n > n); assert.ok(S.marcas.protesto); }
+  }
+  assert.ok(of > 15 && per > of * 0.6, of + " " + per);
+});

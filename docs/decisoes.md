@@ -784,3 +784,7 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 149. Vice: deputado pode disputar a vice-prefeitura, o titular sai no meio do mandato em parte das vezes e o vice pode acumular uma pasta, que rende feitos e nome e cansa. (calibrar)
 150. Partido novo: quem tem cacife 45 ou mais pode colher assinaturas (Lei 9.096/1995, art. 7º), escolher quem vem junto e batizar a sigla. Entra no mapa da carreira como a fusão, começa pequeno e sofre a cláusula. Sem perda de mandato: regra de jogo. (calibrar)
 151. Descer para voltar: ex-governador sem cadeira disputa a prefeitura, com desconto na urna, ou vira secretário de estado.
+152. Clã político: herdeiro escolhe o tamanho do sobrenome (voto e base contra oposição), e o passado da família volta uma vez. Quem está inelegível e sem cadeira no Executivo pode lançar um parente (Constituição, art. 14, § 7º), até três vezes. O resultado sai no ano da eleição. (calibrar)
+153. Dono do partido: quem tem mandato, menos vice e presidente da República, pode comandar a sigla sem deixar o cargo. Fundador com mandato já começa no comando. Rende a mesa do partido e a tela em que governo e oposição disputam a bancada. (calibrar)
+154. Candidatura de protesto: em eleição geral, quem não tem degrau para governo ou Presidência pode disputar mesmo assim, com chance de 2% a 12%. A derrota dá nome, base e partido. (calibrar)
+155. Quem perdeu uma disputa maior pode pedir a cadeira antiga de volta. Antes, essa opção quase nunca aparecia. (calibrar)
