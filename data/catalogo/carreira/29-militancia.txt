@@ -86,7 +86,7 @@ Camisa da seleção | É dia de jogo e de ato. Metade da multidão veio pelo gol
 @mil-grupo onde=fora,bas,man,nom tipo=mil ic=telefone se=partido:PL,REPUBLICANOS,PP
 Grupo da família | Seu grupo de apoio jura que o presidente do IBGE é um boneco de cera. Pedem que você leve um isqueiro.
 - Dizer que vai apurar :: base+7 tec-2 nome+4 :: {nome} abre apuração, e a cera pede direito de resposta
-- Sair do grupo :: hon+1 sau+4 base-6 :: {nome} sai do grupo e é readmitido três vezes
+- Sair do grupo :: hon+1 sau+4 base-6 :: {nome} sai do grupo e é readmitid{o|a} três vezes
 
 @mil-manifesto onde=fora,bas,man,nom tipo=mil ic=documento se=partido:UP,PSOL,PCO,PSTU,PCB
 Nota sobre a nota | Sua militância soltou uma nota de repúdio. A ala jovem repudiou a vírgula. A ala antiga repudiou os jovens.

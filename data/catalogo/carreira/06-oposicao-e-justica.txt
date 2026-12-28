@@ -7,21 +7,21 @@ Envelope pardo | {rival} entrega a {jornalista} um envelope com o seu nome. Meta
 - Soltar o seu dossiê :: com+2 opo+4 nome+5 base-3 ri-2 :: Guerra de dossiês toma o noticiário
 
 @o-cpi onde=exe tipo=opo ic=lupa se=risco>18
-Assinaturas para uma CPI | {rival} precisa de um terço da {casa} para investigar seu governo. Falta pouco.
+Assinaturas para uma CPI | {rival} precisa de um terço {da_casa} para investigar seu governo. Falta pouco.
 - Segurar com votos :: base~50 opo-6 base-3 :: CPI morre por falta de três assinaturas // opo+9 pop-6 risco+5 :: CPI é instalada com transmissão ao vivo
 - Abrir as contas :: hon+2 tec+1 risco-6 pop+2 :: Governo entrega documentos antes da CPI pedir
 - Criar outra CPI :: com+2 base-4 opo+3 nome+3 :: Duas CPIs se investigam mutuamente
 
 @o-impeachment onde=exe tipo=opo ic=porta se=pop<34,base<45
 Pedido de impeachment | {rival} tem os votos para abrir o processo. A votação é na quarta.
-- Comprar votos com cargos :: base~67 base+3 risco+8 hon-2 opo-5 :: Governo sobrevive e o Diário Oficial engorda // !perde opo+5 nome+5 :: {nome} é afastado do cargo por dois terços da {casa}
+- Comprar votos com cargos :: base~67 base+3 risco+8 hon-2 opo-5 :: Governo sobrevive e o Diário Oficial engorda // !perde opo+5 nome+5 :: {nome} é afastad{o|a} do cargo por dois terços {da_casa}
 - Falar ao povo :: pop~60 pop+9 opo-9 com+1 :: Praça lotada muda vinte votos // !perde nome+7 com+1 :: Praça vazia e {nome} afastado do cargo
 - Renunciar antes :: !perde hon-1 risco-5 :: Carta de renúncia tem quatro linhas
 
 @o-obstrucao onde=exe tipo=opo ic=relogio
 Pauta parada | {rival} comanda a obstrução e nada seu é votado há dois meses.
 - Chamar {rival} para conversar :: ri+2 opo-9 com-1 obra+1 part-3 :: Conversa de três horas destrava quatro projetos
-- Atropelar no voto :: base~50 obra+2 com+1 opo+3 :: Governo passa o trator e quatro projetos // base-6 opo+5 :: Trator do governo quebra na {casa}
+- Atropelar no voto :: base~50 obra+2 com+1 opo+3 :: Governo passa o trator e quatro projetos // base-6 opo+5 :: Trator do governo quebra {na_casa}
 - Governar por decreto :: com+2 obra+1 opo+8 risco+3 :: Decreto de {nome} vai parar no tribunal
 
 @o-fakenews onde=man,nom,fora,bas tipo=opo ic=telefone
@@ -105,7 +105,7 @@ Proposta do procurador | Conte o que sabe e responda por menos. {doador} e {padr
 
 @j-julgamento onde=tod tipo=jus ic=balanca se=tem:reu
 Dia da sentença | Três desembargadores e uma cadeira dura. O placar está em um a um.
-- Confiar na defesa :: hon~64 risco-22 pop+5 -reu -investigado :: {nome} é absolvido por dois a um // !perde !ineleg:8 pop-8 risco-15 -reu -investigado +condenado :: {nome} é condenado e fica oito anos fora das urnas
+- Confiar na defesa :: hon~64 risco-22 pop+5 -reu -investigado :: {nome} é absolvid{o|a} por dois a um // !perde !ineleg:8 pop-8 risco-15 -reu -investigado +condenado :: {nome} é condenad{o|a} e fica oito anos fora das urnas
 - Fechar um acordo :: cx-14 risco-20 pop-4 -reu -investigado :: Acordo prevê multa e nenhum discurso
 
 @j-prisao onde=tod tipo=jus ic=algema se=tem:reu,risco>70

@@ -116,7 +116,7 @@ Sem gravata | Você prometeu nunca usar gravata. O convite é formal, a foto é 
 
 @a-out-ficha onde=tod ic=lupa se=arq:out
 Vinte anos disso | {jornalista} fez as contas: você está na política há mais tempo do que muita gente que chama de velha política.
-- Dizer que é infiltração :: 55% rede+7 nome+4 :: {nome} está infiltrado há anos e segue sem relatório // rede-9 pop-4 :: Infiltração de {nome} tem direito a aposentadoria
+- Dizer que é infiltração :: 55% rede+7 nome+4 :: {nome} está infiltrad{o|a} há anos e segue sem relatório // rede-9 pop-4 :: Infiltração de {nome} tem direito a aposentadoria
 - Admitir e rir :: hon+1 im+1 pop+4 rede-3 :: {nome} assopra vinte velinhas de novidade
 
 @a-sal-estatua onde=tod ic=estrela se=arq:sal

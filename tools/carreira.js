@@ -8,6 +8,8 @@ GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].
 const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le rede".split(" ");
 const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe", "urna", "trai", "posto", "rompe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa"];
 const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
+// Marcador de gênero {o|a}: o limite vale para a forma mais longa, que é a que aparece na tela.
+const tam = (t) => t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => (a.length < b.length ? b : a)).length;
 
 function efeitos(txt, err) {
   const o = {}, sem = [], cmd = [], mais = [], menos = []; let p = null, din = null;
@@ -47,19 +49,19 @@ function compilar() {
       const onde = [...new Set(at.onde.split(",").flatMap((x) => GRUPOS[x] || [x]))];
       onde.forEach((x) => { if (x !== "dit" && x !== "jov" && !GRUPOS.tod.includes(x)) err("contexto desconhecido: " + x); });
       const [t, d] = ls[1].split(" | "); if (!d) return err("título | texto");
-      if (t.length > LIM.titulo) err("título longo " + t.length); if (d.length > LIM.texto) err("texto longo " + d.length);
+      if (tam(t) > LIM.titulo) err("título longo " + tam(t)); if (tam(d) > LIM.texto) err("texto longo " + tam(d));
       const fato = ls.filter((l) => l.slice(0, 2) === "* ").map((l) => l.slice(2))[0]; if (fato && fato.length > LIM.fato) err("fato longo " + fato.length);
       if (at.tipo && !TIPOS.includes(at.tipo)) err("tipo desconhecido: " + at.tipo);
       const ops = ls.slice(2).filter((l) => l.slice(0, 2) !== "* ").map((l) => {
         if (l.slice(0, 2) !== "- ") { err("linha inválida: " + l); return null; }
         const [lado1, lado2] = l.slice(2).split(" // "), pt = lado1.split(" :: ");
         if (pt.length !== 3) { err("opção incompleta: " + l); return null; }
-        if (pt[0].length > LIM.rotulo) err("rótulo longo " + pt[0].length + ": " + pt[0]);
+        if (tam(pt[0]) > LIM.rotulo) err("rótulo longo " + tam(pt[0]) + ": " + pt[0]);
         const a = efeitos(pt[1], err), o = { r: pt[0], a: Object.assign(a.r, { t: pt[2] }) };
         if (lado2) { const q = lado2.split(" :: "); if (q.length !== 2) err("lado ruim incompleto: " + l); const b = efeitos(q[0], err); o.b = Object.assign(b.r, { t: q[1] }); if (a.p === null && !a.din) err("aposta sem chance: " + pt[0]); }
         else if (a.p !== null || a.din) o.b = { e: {}, t: "Não deu em nada. Desta vez." };
         if (a.p !== null) o.p = a.p; if (a.din) o.d = a.din;
-        [o.a, o.b].forEach((x) => { if (x && (x.t || "").length > LIM.manchete) err("manchete longa " + x.t.length + ": " + x.t); });
+        [o.a, o.b].forEach((x) => { if (x && tam(x.t || "") > LIM.manchete) err("manchete longa " + tam(x.t) + ": " + x.t); });
         return o;
       }).filter(Boolean);
       if (ops.length < 2 || ops.length > 3) err("precisa de 2 ou 3 opções");

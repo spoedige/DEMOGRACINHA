@@ -19,7 +19,7 @@ Boleto vencido | Política sem cargo não paga aluguel. {doador} oferece um empr
 @f-abaixo-assinado onde=fora ic=documento
 Quatro mil assinaturas | Você juntou assinaturas pela reabertura do posto de saúde. Um vereador quer assinar a autoria.
 - Dividir o crédito :: base+7 com-1 :: Posto reabre com foto de muita gente
-- Entregar sozinho :: nome+6 pop+4 base-4 :: {nome} entrega caixa de assinaturas na porta da prefeitura
+- Entregar sozinh{o|a} :: nome+6 pop+4 base-4 :: {nome} entrega caixa de assinaturas na porta da prefeitura
 
 @f-debate-faculdade onde=fora ic=megafone
 Auditório lotado | A faculdade convida você e {rival} para um debate. Tem câmera de celular em toda fileira.
@@ -45,7 +45,7 @@ Vaga de confiança | Um cargo na prefeitura vizinha paga bem e exige pouco. Pouc
 @f-igreja-festa onde=fora ic=povo
 Barraca do milho | A festa da padroeira reúne a cidade. Dá para servir milho ou circular pelo camarote.
 - Servir milho a noite toda :: pop+6 sau-2 nome+2 :: Queimadura no braço rende a melhor foto do ano
-- Ir ao camarote :: base+6 part+3 pop-1 :: {nome} é visto entre três prefeitos
+- Ir ao camarote :: base+6 part+3 pop-1 :: {nome} é vist{o|a} entre três prefeitos
 
 @f-curso-gestao onde=fora ic=livro
 De volta à sala | Uma escola de governo abre turma de orçamento público. São dois anos de noites ocupadas.

@@ -26,6 +26,7 @@ Título | Situação em até 135 letras
 - A manchete conta a consequência que ninguém pediu, com uma virada. Sem moral da história.
 - Uma em cada três cartas deve plantar semente. A consequência volta ciclos depois e cita a escolha.
 - Cada baralho precisa de saída honesta, desonesta, conciliadora, brigona, populista e técnica. Nenhuma é a certa.
+- Concordância: a personagem pode ser mulher. Palavra que muda com o gênero leva `{o|a}` (masculino antes da barra: `afastad{o|a}`, `{o senador|a senadora}`, `mediador{|a}`). Artigo da casa legislativa vem pronto em `{da_casa}` e `{na_casa}`, porque Senado e Congresso são masculinos.
 - Sem pessoa real, sátira de partido só em `29-militancia.txt` (`tipo=mil`, `se=partido:`), nunca sobre fé, sem piada às custas de grupo, sem travessão, sem número oficial inventado.
 
 ## Conferir

@@ -53,7 +53,7 @@ A internet guardou | Voltou a circular aquele seu vídeo do banheiro da escola. 
 @j-parlamento onde=jov ic=congresso
 Deputado por uma semana | Um programa para estudantes simula o Congresso. Seu projeto precisa de votos até sexta.
 - Trocar apoio por apoio :: base+7 com-1 part+2 :: Projeto de {nome} passa, junto com outros nove
-- Defender sozinho no microfone :: tec~50 nome+7 tec+1 pop+2 :: Plenário de estudantes levanta para {nome} // nome+2 com+1 :: Projeto cai por três votos e uma soneca
+- Defender sozinh{o|a} no microfone :: tec~50 nome+7 tec+1 pop+2 :: Plenário de estudantes levanta para {nome} // nome+2 com+1 :: Projeto cai por três votos e uma soneca
 
 @j-boca onde=jov ic=mala
 Cinquenta reais o turno | Um cabo eleitoral paga para entregar santinho na porta da escola no dia da votação.

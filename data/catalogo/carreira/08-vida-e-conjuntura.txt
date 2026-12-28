@@ -59,7 +59,7 @@ Três exames pela metade | O médico pede repouso, dieta e menos telefone. Ri so
 @a-diploma onde=tod ic=livro se=idade<50
 O diploma que falta | Seu currículo diz "mestrado". Você cursou duas matérias e um congresso.
 - Corrigir :: hon+1 pop-1 tec+1 :: Currículo de {nome} encolhe uma linha
-- Deixar lá :: risco+4 hon-1 >diploma-falso@2:65 :: {nome} é apresentado como mestre em evento
+- Deixar lá :: risco+4 hon-1 >diploma-falso@2:65 :: {nome} é apresentad{o|a} como mestre em evento
 
 @diploma-falso onde=tod so ic=livro
 Nunca defendeu | A universidade informa que você não é mestre. {jornalista} perguntou por educação.

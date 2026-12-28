@@ -19,7 +19,7 @@ Capítulo sete | Um personagem do seu livro se reconheceu e entrou na Justiça.
 @rival-lembra onde=tod so ic=aperto
 {rival} não esqueceu | Aquela conversa rendeu. Num dia ruim para você, {rival} liga antes dos seus.
 - Aceitar a ajuda :: opo-12 ri+2 base+5 part-4 :: Dois adversários dividem um palanque
-- Agradecer e recusar :: hon+1 part+3 ri-1 :: {nome} agradece e segue sozinho no palanque
+- Agradecer e recusar :: hon+1 part+3 ri-1 :: {nome} agradece e segue sozinh{o|a} no palanque
 
 @vaga-vendida onde=tod so ic=mala
 Recibo da vaga | Quem comprou a vaga perdeu a eleição e quer o dinheiro de volta. Tem recibo.
@@ -164,7 +164,7 @@ Sorte grande | Um dos sorteados tem três imóveis e uma foto abraçado com voc�
 Em fogo baixo | Seu nome sai da agenda, da foto e da lista do jantar. Falta sair do cargo.
 - Pedir desculpa ao chefe :: base+5 com-1 pop-1 :: {nome} volta à foto, na ponta
 - Sair atirando :: !perde nome+10 com+2 opo+3 pop+4 :: {nome} pede demissão ao vivo
-- Esperar o dia passar :: 50% base+2 :: Crise maior salva {nome} da fritura // !perde base-3 :: {nome} é exonerado em edição extra
+- Esperar o dia passar :: 50% base+2 :: Crise maior salva {nome} da fritura // !perde base-3 :: {nome} é exonerad{o|a} em edição extra
 
 @emenda-sumiu onde=tod so ic=lupa
 A emenda que evaporou | O dinheiro chegou, a obra não. O prefeito diz que foi gasto "em ações".

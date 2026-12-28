@@ -19,7 +19,7 @@ Pedágio por minuto | A concessionária duplicou a tarifa e não duplicou a pist
 @e-presidencia-assembleia onde=les ic=coroa se=base>50
 Setenta gabinetes | O governador quer escolher quem preside a Assembleia. Você tem votos próprios.
 - Disputar contra o palácio :: base~42 !func:Presidente_da_Assembleia base+9 nome+9 opo+7 com+1 :: {nome} derrota o palácio na Assembleia // base-8 opo+6 nome+3 :: Palácio vence e {nome} muda de sala
-- Entrar na chapa oficial :: base+8 com-1 part+3 :: {nome} vira primeiro-secretário da mesa
+- Entrar na chapa oficial :: base+8 com-1 part+3 :: {nome} vira {primeiro-secretário|primeira-secretária} da mesa
 
 @e-policia-salario onde=les ic=policia
 Viaturas na porta | Policiais cercam a Assembleia por reajuste. O estado diz que não tem como pagar.

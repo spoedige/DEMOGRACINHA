@@ -603,3 +603,24 @@ test("mesma semente dá a mesma carreira com outro algoritmo de ordenação (out
   const M2 = vm.runInNewContext(outra + bloco("motor") + ";Motor"), fim = (X, i) => { const r = lances(i); let S = X.agir(X.criar(JSON.parse(JSON.stringify({ semente: "ordem-" + i, nome: "Fulana Teste", genero: "f", origem: C.origens[i % C.origens.length].id, uf: "SP", cid: { id: 1, nome: "Teste", eleitorado: 120000 }, eleUF: 34000000, forca: { m: FORCA, e: FORCA, n: FORCA } })), C), { t: "partido", id: C.partidos[r(29)].id }, C).S, g = 0; const telas = []; while (S.tela.t !== "fim") { assert.ok(g++ < 600); telas.push(S.tela.t + ":" + (S.tela.id || S.tela.k || "")); const n = S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1; S = X.agir(S, { i: r(n) }, C).S; } return JSON.stringify([telas, S.rng, S.linha]); };
   for (let i = 0; i < 30; i++) assert.equal(fim(M2, i), fim(M, i), "a semente ordem-" + i + " divergiu");
 });
+test("concordância: {o|a} segue o gênero da personagem e a casa leva o artigo certo", () => {
+  const de = (g, cargo) => { const S = filia(nova(0), "PSB"); S.genero = g; S.nome = "Dalva Siqueira"; S.cargo.id = cargo; return S; }, diz = (g, cargo, t) => M.texto(de(g, cargo), C, t);
+  assert.equal(diz("f", "VER", "{nome} é condenad{o|a} e segue sozinh{o|a}"), "Dalva Siqueira é condenada e segue sozinha"); assert.equal(diz("m", "VER", "{nome} é condenad{o|a} e segue sozinh{o|a}"), "Dalva Siqueira é condenado e segue sozinho");
+  assert.equal(diz("f", "SEN", "vira {o senador|a senadora}, mediador{|a}"), "vira a senadora, mediadora"); assert.equal(diz("m", "SEN", "vira {o senador|a senadora}, mediador{|a}"), "vira o senador, mediador");
+  assert.deepEqual(["VER", "PREF", "EST", "FED", "SEN", "GOV", "PRES"].map((c) => diz("f", c, "dois terços {da_casa}, {na_casa}")), ["dois terços da Câmara Municipal, na Câmara Municipal", "dois terços da Câmara Municipal, na Câmara Municipal", "dois terços da Assembleia Legislativa, na Assembleia Legislativa", "dois terços da Câmara dos Deputados, na Câmara dos Deputados", "dois terços do Senado, no Senado", "dois terços da Assembleia Legislativa, na Assembleia Legislativa", "dois terços do Congresso Nacional, no Congresso Nacional"]);
+  const S = de("f", "PRES"); S.nome = "Rita {o|a} Lins"; assert.equal(M.texto(S, C, "{nome} chegou"), "Rita {o|a} Lins chegou", "marcador digitado no nome não é resolvido");
+  // Nenhuma carta escreve artigo fixo antes de {casa}, e toda manchete, rótulo e texto sai sem marcador sobrando, nos dois gêneros.
+  const cru = JSON.stringify(C.cartas); assert.equal(/\b(da|na|do|no|pela|pelo) \{casa\}/.test(cru), false, "artigo fixo antes de {casa}");
+  for (const g of ["f", "m"]) { const X = de(g, "PRES"); C.cartas.forEach((c) => [c.t, c.d].concat(c.op.flatMap((o) => [o.r, o.a.t, o.b && o.b.t])).filter(Boolean).forEach((t) => assert.ok(!/[{}|]/.test(M.texto(X, C, t)), c.id + ": " + M.texto(X, C, t)))); }
+  // Os casos do relatório de revisão, com a personagem mulher na Presidência.
+  const P = de("f", "PRES"), op = (id, i, lado) => M.texto(P, C, C.cartas.find((c) => c.id === id).op[i][lado].t), rot = (id, i) => M.texto(P, C, C.cartas.find((c) => c.id === id).op[i].r);
+  const acha = (trecho) => { const l = []; C.cartas.forEach((c) => [c.d].concat(c.op.flatMap((o) => [o.r, o.a.t, o.b && o.b.t])).filter(Boolean).forEach((t) => { const x = M.texto(P, C, t); if (x.includes(trecho)) l.push(x); })); return l; };
+  assert.deepEqual(acha("da Congresso").concat(acha("na Congresso")), []); assert.equal(acha("é afastada do cargo por dois terços do Congresso Nacional").length, 1); assert.equal(acha("é condenada e fica oito anos fora das urnas").length, 1); assert.equal(acha("é absolvida por dois a um").length, 1);
+  assert.equal(acha("é exonerada em edição extra").length, 1); assert.equal(acha("segue sozinha no palanque").length, 1); assert.equal(acha("vira a senadora das pontes").length, 1); assert.equal(acha("vira primeira-secretária da mesa").length, 1);
+  for (const r of ["Entregar sozinha", "Bancar sozinha no cartão", "Defender sozinha no microfone"]) assert.equal(acha(r).length, 1, r);
+  assert.equal(M.texto(de("m", "PRES"), C, C.cartas.flatMap((c) => c.op).find((o) => /^Defender sozinh/.test(o.r)).r), "Defender sozinho no microfone");
+});
+test("ferramenta das cartas mede o rótulo com a forma mais longa do marcador de gênero", () => {
+  const { conteudo, erros } = require("../../tools/carreira.js").compilar();
+  assert.deepEqual(erros, []); assert.ok(conteudo.cartas.flatMap((c) => c.op).some((o) => o.r.length > 30 && /\{[^{}|]*\|[^{}|]*\}/.test(o.r)), "esperava um rótulo com marcador que só cabe depois de resolvido");
+});

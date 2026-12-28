@@ -13,7 +13,7 @@ O telefonema | O presidente que levou a sua tarifa ligou. Fala alto, elogia voc�
 @w-fronteira onde=efe tipo=ext ic=mundo
 Tropa na divisa | Um vizinho concentrou blindados a dez quilômetros da fronteira. Ele diz que é desfile.
 - Mandar tropa também :: com+2 pop+6 cx-9 opo-4 >w-fronteira-tiro@1:60 :: Dois desfiles se encaram por três semanas
-- Chamar os dois lados :: base~50 nome+8 pop+4 com-2 +diplomata :: Mapa volta para a gaveta e {nome} vira mediador // pop-6 opo+6 :: Reunião de paz termina antes do cafezinho
+- Chamar os dois lados :: base~50 nome+8 pop+4 com-2 +diplomata :: Mapa volta para a gaveta e {nome} vira mediador{|a} // pop-6 opo+6 :: Reunião de paz termina antes do cafezinho
 
 @w-fronteira-tiro onde=efe so ic=policia
 Um tiro na madrugada | Um soldado disparou na fronteira que você reforçou. Acertou uma vaca. A vaca era do outro lado.

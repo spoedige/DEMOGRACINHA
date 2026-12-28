@@ -93,7 +93,7 @@ A cadeira vazia | {rival} montou chapa com quem era seu. Um ex-aliado ligou: que
 @op-reduto onde=tod so ic=casa
 {rival} no seu portão | O escritório do rival na sua rua tem café, ar-condicionado e a foto da sua ex-chefe de campanha.
 - Abrir um maior em frente :: cx-9 base+7 pop+4 :: Rua ganha dois escritórios e perde a vaga de estacionamento
-- Ir lá tomar o café :: com~48 nome+9 opo-8 pop+4 :: {nome} toma o café, elogia e sai com três cabos eleitorais // nome+5 opo+5 :: {nome} é fotografado ao lado do cartaz de {rival}
+- Ir lá tomar o café :: com~48 nome+9 opo-8 pop+4 :: {nome} toma o café, elogia e sai com três cabos eleitorais // nome+5 opo+5 :: {nome} é fotografad{o|a} ao lado do cartaz de {rival}
 
 @op-dossie onde=tod so ic=documento
 A quinta parte | O dossiê fez tanto sucesso que {jornalista} vai lançar em livro. Pedem uma frase sua para a contracapa.

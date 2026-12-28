@@ -123,7 +123,7 @@ Luz cortada na véspera | Sem salário de cargo, a conta de luz venceu na véspe
 @l7-fora-curriculo onde=fora ic=documento
 Entrevista de emprego | O dono de uma loja grande oferece emprego fixo, mas exige que você pare de falar de política na cidade.
 - Aceitar o emprego :: cx+9 sau+2 nome-4 part-3 :: {nome} quita boletos e some das rodas da praça
-- Recusar e seguir nos bicos :: cx-4 base+5 nome+4 hon+1 :: {nome} segue apertado e com o microfone livre
+- Recusar e seguir nos bicos :: cx-4 base+5 nome+4 hon+1 :: {nome} segue apertad{o|a} e com o microfone livre
 
 @l7-fora-posto-fila onde=fora ic=saude
 Fila às quatro | O posto do bairro distribui só vinte senhas por manhã. Você chegou às quatro e há quarenta pessoas na calçada.
@@ -243,7 +243,7 @@ Encontro na padaria | Você dá de cara com {rival} na fila do pão no sábado c
 @l7-fora-doacao-pequena onde=fora ic=caixa
 Vaquinha do bairro | Apoiadores sugerem uma rifa de cesta básica para bancar impressão de material simples.
 - Fazer rifa com conta aberta :: cx+5 hon+2 pop+4 :: Planilha da rifa no mural rende confiança no bairro
-- Bancar sozinho no cartão :: cx-6 tec+1 :: Material sai rápido e a fatura chega em dobro
+- Bancar sozinh{o|a} no cartão :: cx-6 tec+1 :: Material sai rápido e a fatura chega em dobro
 
 @l7-fora-palestra-igreja onde=fora ic=povo
 Salão da comunidade | Um salão comunitário abre espaço para moradores ouvirem novos nomes antes do período eleitoral.
