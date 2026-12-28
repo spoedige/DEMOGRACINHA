@@ -471,3 +471,23 @@ test("cerco: cadeia derruba e deixa inelegível, delação evita a cadeia, e esq
   let S = cacado(2, "GOV", { fio: 6 }); S = joga(S, M.telaCerco(S, C), M.telaCerco(S, C).ops.length - 1); assert.ok(!S.marcas.preso && S.marcas.delator && S.cargo.id !== "GOV");
   S = cacado(4, "GOV", { on: 0, off: 1 }); S.ciclo = 4; S.marcas.reu = { ano: 1 }; S.notas = []; M.passaGato(S, C); assert.ok(S.marcas.prescrito && S.gr.fim && !S.marcas.reu);
 });
+test("esquema: nenhuma frase volta enquanto houver nova, e virar obra só vale uma vez", () => {
+  for (let i = 0; i < 40; i++) { const S = cacado(i, "GOV", { fio: 2 }), v = []; S.st.cx = 50; for (let k = 0; k < 4; k++) v.push(M.telaGato(S, C).tx || JSON.stringify(M.FALA_G[2][S.falou.g2[S.falou.g2.length - 1]])); assert.equal(new Set(S.falou.g2.slice(0, 4)).size, 4); }
+  let S = cacado(1, "GOV", { fio: 2 }); S.st.cx = 80; let t = M.telaGato(S, C), o = t.ops.findIndex((x) => x.k === "obra"); assert.ok(o >= 0); S = joga(S, t, o); assert.ok(!M.telaGato(S, C).ops.some((x) => x.k === "obra"));
+});
+test("esquema: a perseguição direta paga o esquema, nunca vem duas vezes seguidas e nunca com quatro provas", () => {
+  let d = 0; for (let i = 0; i < 80; i++) { const S = cacado(i, "GOV", { fio: 2 }); let ant = ""; for (let k = 0; k < 6; k++) { const id = M.gato(S, C, () => true).id; assert.ok(!(ant === "direto" && id === "direto")); if (id === "direto") d++; ant = id; } S.gr.fio = 4; S.gr.du = 0; assert.equal(M.gato(S, C, () => true).id, "gato"); } assert.ok(d > 80);
+  for (let i = 0; i < 20; i++) { let S = cacado(i, "GOV", { fio: 1 }); const luc = S.gr.luc; S.tela = M.telaGr(S, C, "direto"); let g = 0; while (S.tela.t !== "resultado") { assert.ok(g++ < 9); S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; } assert.ok(S.gr.luc > luc); assert.ok(!S.gr.dir); }
+});
+test("auditoria 3: informante não se contradiz, juiz de reserva tem o gênero certo, PGR sem esquema de estatal", () => {
+  for (let i = 0; i < 400; i++) { const S = cacado(i, "GOV", { q: i % 5 }), t = JSON.stringify(M.telaBusca(S, C)), m = t.match(/jura: \\"(.+?) com certeza, (.+?) não/); assert.ok(m, t.slice(0, 300)); assert.notEqual(m[1], m[2]); }
+  const S = cacado(3, "GOV"); S.amg = M.AMIGOS.slice(); for (let i = 0; i < 60; i++) assert.ok(!/^(Odete|Jandira|Cleonice|Tarcila)/.test(M.cacador(S)));
+  const P = sem(2, "pgr"); P.gr = null; assert.equal(M.gato(P, C, () => true), null);
+});
+test("auditoria 3: esquema para durante o regime, e o partido que incorpora mantém a federação", () => {
+  const S = cacado(2, "GOV", { fio: 3 }); S.dj = { p: [], d: [], q: 0, b: 0 }; M.passaGato(S, C); assert.equal(S.gr.on, 0); assert.ok(S.gr.fio <= 3);
+  const T = sem(2, "GOV"), a = C.partidos.find((p) => p.fed), b = C.partidos.find((p) => !p.fed); T.mapa = [{ t: "fus", de: [b.id, a.id], id: a.id, nome: a.nome, n: a.n, es: a.es, cor: a.cor }]; assert.equal(M.mundo(T, C).partidos.find((p) => p.id === a.id).fed, a.fed);
+});
+test("afilhado: a manchete diz o lugar conquistado, nunca a cadeira que já é sua", () => {
+  let v = 0; for (let i = 0; i < 200; i++) jogar(i, (S) => { const m = JSON.stringify([S.tela, S.notas || []]); assert.ok(!/ao cargo \(/.test(m)); if (/Quem você apadrinhou/.test(m) && /(vence|conquista|ganha) (a Prefeitura|o Governo) d/.test(m)) { v++; if (S.cargo.id === "GOV") assert.ok(!/(vence|conquista|ganha) o Governo do estado/.test(m)); if (/(vence|conquista|ganha) a Prefeitura d/.test(m)) assert.equal(S.ano % 4, 1, "prefeitura fora do ano municipal: " + S.ano); } }); assert.ok(v > 5, v);
+});
