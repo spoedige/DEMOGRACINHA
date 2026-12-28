@@ -2091,6 +2091,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var cac = cacife(S, C), id = cac >= 95 && S.obra >= 16 ? "onu-geral" : { medico: "onu-oms", agricultor: "onu-fao", professor: "onu-unesco", estudante: "onu-unesco", sindicalista: "onu-oit", clt: "onu-oit" }[S.origem] || "onu-refugiados", z = C.desfechos.filter(function (q) { return q[0] === id; })[0];
     return z && cac >= z[2] ? { k: "desfecho", id: id, ic: z[4] } : null;
   }
+  // Os focos são embaralhados com embaralha(): sort com comparador aleatório gasta um número de sorteios que depende do navegador, e a mesma semente dava carreiras diferentes.
   function destino(S, C) {
     if (menor(S)) return destinoJovem(S);
     if (S.cargo.id === "regime") return destinoRegime(S, C);
@@ -2098,7 +2099,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     ops.push = function (o) { return ops.some(function (q) { return q.k === o.k && q.id === o.id; }) ? ops.length : Array.prototype.push.call(ops, o); };
     var ids = Object.keys(EL).filter(function (id) { return !EL[id].vice && podeDisputar(S, C, id, ano); });
     var ree = ids.filter(function (id) { return id === S.cargo.id || (S.lic && S.lic.id === id && S.lic.fim <= ano); })[0], meio = eleito && !vence, topo = topoEleito(S), idd = idade(S);
-    var focos = Object.keys(FOCO).filter(function (k) { return (k !== "obras" || d.exe) && (k !== "projeto" || !d.exe && !d.vice); }).sort(function () { return rnd(S, "cartas") - 0.5; }), foco = function () { if (focos.length) ops.push({ k: "ficar", id: focos.shift(), ic: "relogio" }); };
+    var focos = embaralha(S, Object.keys(FOCO).filter(function (k) { return (k !== "obras" || d.exe) && (k !== "projeto" || !d.exe && !d.vice); })), foco = function () { if (focos.length) ops.push({ k: "ficar", id: focos.shift(), ic: "relogio" }); };
     if (idd >= limite(S)) ids = [], ree = null;
     var pq = S.para && S.para.q === S.ciclo; if (pq) { ids = ids.filter(function (id) { return id !== S.cargo.id; }); ree = null; } // cadeira antiga ficou no outro estado
     if (ree) ops.push(disputar(S, C, ree));
@@ -2910,7 +2911,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "81a5dd892bc5", viu = 0;
+  var VERSAO = "460b463ac3d8", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
