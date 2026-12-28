@@ -2147,7 +2147,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var c = S.camp, d = EL[c.id];
     if (S.abs && !S.abs.f && NA_CAMPANHA[S.abs.k] && S.ciclo >= S.abs.q && !c.n && c.inu === undefined) { c.meio = 1; c.cf = "abs"; c.deb = 0; S.tela = telaAbs(S, C); return; }
     if (!d.prop && !d.vice && !c.co) { c.co = 1; if (c.nx === "colig") { S.tela = telaColig(S, C); return; } }
-    if (c.adv && !c.ov) { c.ov = 1; if (c.cf !== "abs" && ovo(S, C)) { if (c.adv.n !== "José Augusto") { c.deb = 0; c.cf = "ovo"; } else c.cf = "deb"; return; } if (c.deb) c.cf = "deb"; }
+    if (c.adv && !c.ov) { c.ov = 1; if (c.cf !== "abs" && ovo(S, C)) { c.deb = 0; c.cf = "ovo"; return; } if (c.deb) c.cf = "deb"; }
     if (c.adv && c.adv.c === undefined) { c.adv.c = cacAdv(S, c.id); c.dif = cacife(S, C) - c.adv.c; }
     if (c.cf === "inu" && !c.inuF) { c.inuF = 1; S.tela = telaInu(S, C); return; }
     if (c.adv && !c.pq) { c.pq = 1; if (c.cf === "duas") { S.tela = telaDuas(S, C); return; } if (c.cf === "pesq") { S.tela = telaPesq(S, C); return; } }
@@ -2824,7 +2824,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "d95c2c5d7d44", viu = 0;
+  var VERSAO = "541e53b2e10c", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
