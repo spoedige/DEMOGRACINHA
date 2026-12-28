@@ -360,3 +360,18 @@ test("Desafio do dia avisa antes de entrar no lugar da carreira em andamento", {
     assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+test("importar código que não abre devolve a partida que estava e não toca no save", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); await avancar(pg, 20); const antes = await saveSalvo(pg);
+    const codigo = (muda) => pg.evaluate((m) => { const s = JSON.parse(JSON.stringify(__jogo.estado())); new Function("s", m)(s); return btoa(unescape(encodeURIComponent(JSON.stringify(s)))); }, muda);
+    const colar = async (c) => { await pg.click("#quem"); await pg.click("[data-a=aba][data-v=opcoes]"); await pg.fill("#cod", c); await pg.click("[data-a=importar]"); return pg.textContent(".toast:last-of-type"); };
+    for (const muda of ["delete s.st", "s.tela = { t: 'telaquenaoexiste' }", "s.linha = 5"]) {
+      assert.match(await colar(await codigo(muda)), /não é de uma partida/, muda); assert.deepEqual(await saveSalvo(pg), antes, "o save bom foi trocado: " + muda);
+      assert.equal(await pg.evaluate(() => __jogo.estado().semente), antes.semente); assert.ok(await pg.isVisible("#pn .op, #pn .seg, #pn button"), "a partida anterior não voltou à tela: " + muda);
+    }
+    assert.match(await colar("isto não é um código"), /não é de uma partida/); assert.deepEqual(await saveSalvo(pg), antes);
+    await pg.reload(); await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn .op, #pn .seg, #pn button"); assert.deepEqual(erros, []);
+    assert.match(await colar(await codigo("s.nome = 'Importada da Silva'")), /Partida carregada/); assert.equal((await saveSalvo(pg)).nome, "Importada da Silva"); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});

@@ -2910,7 +2910,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "3114e4c7e876", viu = 0;
+  var VERSAO = "054e7cf6e44c", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3177,7 +3177,8 @@ criar: function (v, b) {
     i: function (v) { escolher(+v); }, segue: function () { if (ocupado) return; SOM.papel(); if (S.tela.t === "apuracao") nLinhas = -1; agir({}); pintar(); },
     gaveta: abrirGaveta, fecharG: fecharGaveta, aba: function (v) { aba = v; pintarGaveta(); }, som: function () { perfil.som = perfil.som ? 0 : 1; gravar(CHAVE_P, perfil); pintarGaveta(); SOM.toque(); }, visual: function () { perfil.visual = perfil.visual ? 0 : 1; gravar(CHAVE_P, perfil); vestir(); SOM.papel(); pintarGaveta(); }, auto: function () { perfil.auto = perfil.auto ? 0 : 1; gravar(CHAVE_P, perfil); pintarGaveta(); },
     exportar: function () { var t = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); copiar(t, "Código copiado."); },
-    importar: function () { try { var s = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("cod").value.trim())))); if (s.v !== 1 || !s.tela || !s.cargo || !s.linha || !M.def(s, C, s.cargo.id)) throw new Error("formato"); S = s; C = M.mundo(S, C); salvar(); montar(); aviso("Partida carregada."); } catch (e) { aviso("Esse código não é de uma partida."); } },
+    // Só grava depois de a tela nova montar: código que não abre devolve a partida que estava, sem tocar no save.
+    importar: function () { var s0 = S, c0 = C; try { var s = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("cod").value.trim())))); if (s.v !== 1 || !s.tela || !s.cargo || !s.linha || !M.def(s, C, s.cargo.id)) throw new Error("formato"); S = s; C = M.mundo(S, C); montar(); salvar(); aviso("Partida carregada."); } catch (e) { if (S !== s0) { S = s0; C = c0; montar(); } aviso("Esse código não é de uma partida."); } },
     encerrar: function (v, b) { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Tocar de novo encerra de vez"; return; } agir({ t: "encerrar" }); pintar(); },
     compartilhar: function () {
       if (!imagem) { querImagem = true; return aviso("Fazendo a imagem. Ela sai em um instante."); }
