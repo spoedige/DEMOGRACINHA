@@ -765,3 +765,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 130. Uma cadeira, uma pessoa: quem assume o Executivo tira o rival do cargo. No Distrito Federal o rival disputa só cargo estadual, e nenhum rival tem terceiro mandato seguido.
 131. Projeto do segundo mandato seguido ajuda o sucessor indicado (8 pontos), e não a própria urna. (calibrar)
 132. Auditoria de design 1: corrigidos os defeitos sem mudar o visual. A troca de identidade (jornal, repartição ou urna) espera a escolha do autor.
+133. Visual "Jornal" é opcional, em Opções, guardado no aparelho. O padrão continua o Clássico. Só muda cor, letra, borda e fundo, sob a classe `impresso`: nada muda de lugar. Tela nova precisa ser conferida nos dois (`VISUAL=jornal node --test tests/carreira/tela.test.js`).
+134. Criação de carreira tem voltar em todos os passos, mantendo o que já foi escolhido. A partida anterior só é substituída quando o partido é confirmado.
+135. Sorteio de profissão (só as permitidas para a idade) na criação e de partido na urna. O sorteio só seleciona; o jogador confirma.

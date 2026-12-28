@@ -1,6 +1,9 @@
 // Testes de tela da carreira a 360 px, no Chromium. Rodar: node --test tests/carreira/*.test.js
 const test = require("node:test"), assert = require("node:assert"), path = require("path");
 let chromium; try { chromium = require("playwright").chromium; } catch (e) { chromium = null; }
+// VISUAL=jornal roda a mesma suíte no visual opcional.
+// Grava depois de abrir e recarrega: em file://, gravar por script na abertura pode apagar o resto do armazenamento.
+if (chromium && process.env.VISUAL === "jornal") { const abre = chromium.launch.bind(chromium); chromium = { launch: async () => { const n = await abre(), nova = n.newPage.bind(n); n.newPage = async (o) => { const p = await nova(o), vai = p.goto.bind(p); let ja = false; p.goto = async (u) => { const r = await vai(u); if (ja) return r; ja = true; await p.evaluate(() => localStorage.setItem("demogracinha.perfil.v1", JSON.stringify({ som: 1, auto: 1, visual: 1, titulos: {}, recentes: {}, carreiras: [] }))); return p.reload(); }; return p; }; return n; } }; }
 const URL_ = "file://" + path.join(__dirname, "..", "..", "public", "index.html");
 // Primeira partida: estado, depois cidade, depois partido.
 async function criar(pg, ver) { await pg.click("[data-a=criar]"); await pg.waitForSelector(".ufs"); if (ver) await ver(); await pg.click(".ufs button:nth-child(3)"); await pg.waitForSelector("#sug button"); if (ver) await ver(); await pg.click("#sug button"); if (ver) await ver(); await pg.click("[data-a=criar]"); }
@@ -53,7 +56,7 @@ test("avanço automático redesenha a tela e o toque atrasado não quebra", { sk
       if (t === "resultado") { await pg.clock.runFor(4500); autos++; const v = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"); return t === "resultado" || !seg; }); assert.ok(v, "a tela ficou parada depois do avanço automático"); continue; }
       else await pg.evaluate((k) => { const b = document.querySelector("#btA"); if (b) { b.disabled = false; b.click(); return; } const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); }, i);
       await pg.clock.runFor(4500);
-      const ok = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"), ap = !!document.querySelector("#btA"), op = document.querySelectorAll(".ops .op").length; return t === "fim" ? !!document.querySelector(".leg") : t === "resultado" ? seg : t === "apuracao" ? ap : op >= 2; });
+      const ok = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"), ap = !!document.querySelector("#btA"), op = document.querySelectorAll(".ops .op").length; return t === "fim" ? !!document.querySelector(".leg") : t === "resultado" ? seg : t === "apuracao" ? ap : t === "barra" || t === "dj" ? !!document.querySelector("#djA, .djb button") : op >= 2; });
       assert.ok(ok, "tela e estado diferentes no passo " + i); assert.deepEqual(erros, []);
     }
     assert.ok(autos > 5);
@@ -291,5 +294,38 @@ test("triturador: cabe a 360x640, três toques decidem e a partida segue", { ski
     for (let k = 0; k < 3; k++) await pg.evaluate(() => new Promise((ok) => { (function q() { const c = document.querySelector(".djr i"); if (c && Math.abs(parseFloat(c.style.left) - 50) < 3) { document.querySelector(".djb button").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); return setTimeout(ok, 60); } requestAnimationFrame(q); })(); }));
     await pg.waitForFunction(() => __jogo.estado().tela.t === "resultado", null, { timeout: 5000 }); assert.equal(await pg.evaluate(() => __jogo.estado().gr.fio), 1);
     await abre(); await pg.click("#pn .op"); await pg.waitForFunction(() => __jogo.estado().tela.t === "resultado", null, { timeout: 5000 }); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+
+test("criação: voltar em cada passo, sortear profissão e partido, e a carreira antiga só some ao confirmar", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    const cabe = () => pg.evaluate(() => { const r = []; document.querySelectorAll(".tela button").forEach((b) => { const q = b.getBoundingClientRect(); if (q.height < 43.5 || q.width < 43.5 || q.right > innerWidth + 1) r.push(b.textContent + b.ariaLabel); }); const t = document.querySelector(".tela"); if (t.scrollHeight > t.clientHeight + 1 && document.querySelector(".org")) r.push("rolagem"); return r; });
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); await pg.click("[data-a=capa]"); assert.ok(await pg.isVisible("[data-a=nova]")); await pg.click("[data-a=nova]");
+    for (const f of ["i15", "i18", "i35", "i65"]) { await pg.click("[data-v=" + f + "]"); const de = await pg.getAttribute(".org .on", "data-v"); await pg.click("[data-a=orgS]"); assert.notEqual(await pg.getAttribute(".org .on", "data-v"), de); assert.equal(await pg.$eval(".org .on", (e) => e.classList.contains("nao")), false); assert.deepEqual(await cabe(), [], f); }
+    await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=partS]"); const p1 = await pg.getAttribute(".grade .on", "data-v"); await pg.click("[data-a=partS]"); assert.notEqual(await pg.getAttribute(".grade .on", "data-v"), p1); assert.deepEqual(await cabe(), []);
+    await pg.click("[data-a=voltarP]"); await pg.click("[data-v=i35]"); await pg.click("[data-a=org][data-v=empresario], [data-a=org]:not(.on)"); const o = await pg.getAttribute(".org .on", "data-v"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=partS]"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    assert.equal(await pg.evaluate(() => __jogo.estado().origem), o); const s1 = await pg.evaluate(() => __jogo.estado().semente);
+    await pg.reload(); await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); await pg.click("[data-a=capa]"); await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn"); assert.equal(await pg.evaluate(() => __jogo.estado().semente), s1, "a carreira aberta sumiu");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+test("visual Jornal: opcional, guardado no aparelho, legível e sem mudar nada de lugar", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); if (!process.env.VISUAL) assert.equal(await pg.evaluate(() => document.documentElement.classList.contains("impresso")), false);
+    await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" });
+    const caixas = () => pg.evaluate(() => [...document.querySelectorAll(".cac, .quem, .md, .pn, .pn h2, .pn .tx, .op, .dock button")].map((e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.width, q.height].map(Math.round).join(); }));
+    const antes = await caixas(); await pg.click("#quem"); await pg.click("[data-v=opcoes]"); await pg.click("[data-a=visual]"); await pg.click(".qd[data-a=fecharG]"); assert.deepEqual(await caixas(), antes);
+    if (!process.env.VISUAL) { await pg.reload(); assert.ok(await pg.evaluate(() => document.documentElement.classList.contains("impresso"))); await pg.click("[data-a=continuar]"); }
+    await pg.evaluate(() => document.documentElement.classList.add("impresso")); await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" });
+    const ler = () => pg.evaluate(() => {
+      const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return cv.getImageData(0, 0, 1, 1).data; }, lum = (d) => [0, 1, 2].map((i) => { const x = d[i] / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0), r = {};
+      document.querySelectorAll("#app *").forEach((e) => { if (e.closest("svg") || e.closest("[disabled], .vaga, .apag, .nao, .hq") || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !e.getClientRects().length) return; let p = e, f = null; while (p) { const s = getComputedStyle(p); if (s.backgroundImage !== "none" && !p.id) return; const d = rgb(s.backgroundColor); if (d[3] > 240) { f = d; break; } p = p.parentElement; } if (!f) return; const a = lum(rgb(getComputedStyle(e).color)), b = lum(f), c = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (c < 4.5) r[(e.className || e.tagName) + " em " + (e.closest(".pn") ? e.closest(".pn").className : "") + " " + c.toFixed(1)] = e.textContent.slice(0, 30); }); return r;
+    }), ruins = {};
+    for (let i = 0; i < 300; i++) { Object.assign(ruins, await ler()); if (await pg.evaluate(() => __jogo.estado().tela.t === "fim")) break; await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"); if (b) { b.disabled = false; b.click(); } else { const o = document.querySelectorAll(".ops .op:not([disabled])"); o[k % o.length].click(); } }, i); await pg.waitForTimeout(8); }
+    await pg.evaluate(() => { const b = document.querySelector("[data-a=capa]"); if (b) b.click(); }); Object.assign(ruins, await ler()); await pg.click("[data-a=estante]"); Object.assign(ruins, await ler());
+    assert.deepEqual(ruins, {}); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
