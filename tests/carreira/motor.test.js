@@ -602,3 +602,40 @@ test("trajetória: troca de partido e de cidade fica registrada com o ano, e par
   S.marcas.mudou = { ano: 2033, r: "Bauru" }; assert.equal(JSON.stringify(M.cidadesVida(S)), JSON.stringify([[2027, "Bauru", "SP"], [2033, "Teste", "SP"]]));
   let mud = 0; for (let i = 0; i < 200; i++) { const f = jogar(i, null, { perto: [[2, "Vizinha", 5000]] }); const p = M.partidosVida(f), c = M.cidadesVida(f); assert.equal(p[p.length - 1][1], f.partido); assert.equal(c[c.length - 1][1], f.cid.nome); p.concat(c).forEach((q) => assert.ok(q[0] >= f.linha[0].ano && q[0] <= f.ano + 2)); if (f.marcas.mudou || f.marcas.paraquedista) { mud++; assert.ok(c.length > 1); } } assert.ok(mud > 0);
 });
+
+test("condenação anulada: volta à urna, no máximo dois recursos, e não vale para golpista", () => {
+  let ok = 0, nao = 0; for (let i = 0; i < 60; i++) {
+    let S = base2(i, { faixa: "i35" }, "PSB"); S.ano = 2035; S.ciclo = 5; S.ineleg = 2043; S.st.cx = 60; S.marcas.preso = S.marcas.condenado = { ano: 2033, r: "x", t: "y" }; assert.ok(M.podeAnular(S));
+    S.marcas.golpista = 1; assert.ok(!M.podeAnular(S)); assert.equal(M.telaAnula(S, C), null); delete S.marcas.golpista; S.anuN = 2; assert.ok(!M.podeAnular(S)); S.anuN = 0;
+    S.tela = M.telaAnula(S, C); const z = M.agir(S, { i: i % 2 }, C).S; if (z.marcas.anulada) { ok++; assert.equal(z.ineleg, 0); assert.ok(!z.marcas.condenado && z.marcas.preso); } else { nao++; assert.equal(z.ineleg, 2043); assert.equal(z.anuN, 1); }
+    const p = M.agir(S, { i: 2 }, C).S; assert.ok(!M.podeAnular(p)); assert.equal(p.ineleg, 2043);
+  }
+  assert.ok(ok > 5 && nao > 5, ok + " " + nao);
+});
+test("depois dos 70: ainda disputa até os 80, com menos chance; quem entra aos 65 para aos 70", () => {
+  const S = base2(1, { faixa: "i35" }, "PSB"); assert.equal(M.limite(S), 80); S.cargo = { id: "FED", ini: 2063, fim: 2066, man: 1 }; S.linha[0].cargo = "FED"; S.max = 5; S.ano = 2065; S.nasc = 1997; const a = M.chance(S, C, "SEN"); S.nasc = 1989; const b = M.chance(S, C, "SEN"); assert.ok(b < a || a <= 0.02 || b >= 0.9); assert.ok(M.destino(S, C).ops.some((o) => o.k === "disputar"));
+  S.bag = 26; assert.equal(M.limite(S), 70);
+});
+test("vice: assume a cadeira pelo resto do mandato, e a pasta acumulada some quando o cargo muda", () => {
+  for (const id of ["VPREF", "VGOV", "VPRES"]) for (let i = 0; i < 6; i++) {
+    let S = base2(i, { faixa: "i35" }, "PSB"); S.ano = 2033; S.titular = "Odete Teste"; S.cargo = { id, ini: 2033, fim: 2036, man: 1 }; S.linha[S.linha.length - 1].cargo = id;
+    S.tela = M.telaPasta(S, C); assert.equal(S.tela.ops.length, 3); const casa = { VPREF: "nmu", VGOV: "nes", VPRES: "nfe" }[id]; S.tela.ops.slice(0, 2).forEach((o) => assert.equal(M.def(S, C, o.id).c, casa));
+    S = M.agir(S, { i: 0 }, C).S; assert.ok(S.acum); assert.match(S.func, /^Vice e /); assert.equal(S.cargo.id, id);
+    S.tela = M.telaHerda(S, C); S = M.agir(S, { i: i % 3 }, C).S; assert.equal(S.cargo.id, { VPREF: "PREF", VGOV: "GOV", VPRES: "PRES" }[id]); assert.equal(S.cargo.fim, 2036); assert.equal(S.acum, null); assert.ok(!S.func); assert.ok(S.marcas.assumiu);
+  }
+});
+test("fundar partido: sigla nova convive com as outras, sem perder o mandato, e a partida segue até o fim", () => {
+  let fez = 0; for (let i = 0; i < 24; i++) {
+    let S = base2(i, { faixa: "i35" }, "PSB"); S.ciclo = 5; S.st.base = S.st.part = S.st.pop = 80; S.nm = { m: 90, e: 80, n: 60 }; S.max = 5; assert.ok(M.podeFundar(S, C)); if (i % 2) { S.cargo = { id: "FED", ini: 2027, fim: 2030, man: 1 }; S.linha[S.linha.length - 1].cargo = "FED"; }
+    S.tela = M.telaFunda(S, C); S = M.agir(S, { i: 1 }, C).S; if (S.tela.k !== "vem") { assert.equal(S.partido, "PSB"); continue; }
+    S = M.agir(S, { i: i % 3 }, C).S; assert.equal(S.tela.k, "sigla"); assert.equal(M.agir(S, { t: "sigla", sigla: "PT" }, C).res, null); S = M.agir(S, { t: "sigla", sigla: "pudim", nome: "Partido do Pudim" }, C).S;
+    const W = M.mundo(S, C); assert.equal(S.partido, "PUDIM"); assert.equal(W.partidos.length, C.partidos.length + 1); assert.equal(new Set(W.partidos.map((p) => p.n)).size, W.partidos.length); assert.ok(W.partidos.some((p) => p.id === "PSB")); assert.equal(S.cargo.id, i % 2 ? "FED" : "pres-partido"); fez++;
+    const r = lances(i); let g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 900); const n = S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1; let b = r(n); if (S.tela.ops && S.tela.ops[b] && S.tela.ops[b].off) b = S.tela.ops.findIndex((o) => !o.off); S = M.agir(S, { i: b }, C).S; assert.ok(M.mundo(S, C).partidos.some((p) => p.id === S.partido)); }
+  }
+  assert.ok(fez > 5, String(fez));
+});
+test("descer para voltar: ex-governador disputa prefeitura, e deputado pode ser vice-prefeito", () => {
+  const S = base2(1, { faixa: "i35" }, "PSB"); S.ano = 2039; S.max = 7; S.linha[0].cargo = "GOV"; S.cargo = { id: "profissao", ini: 2039, fim: 0, man: 0 }; assert.ok(M.podeDisputar(S, C, "PREF", 2040)); assert.ok(!M.podeDisputar(S, C, "VER", 2040));
+  S.max = 5; S.linha[0].cargo = "FED"; assert.ok(M.podeDisputar(S, C, "VPREF", 2040));
+});
+test("conquistas: nenhum código nem nome repetido", () => { for (const k of [0, 1]) assert.equal(new Set(M.TIT.map((x) => x[k])).size, M.TIT.length); });
