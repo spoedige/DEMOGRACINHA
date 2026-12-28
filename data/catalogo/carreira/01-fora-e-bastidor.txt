@@ -62,12 +62,12 @@ Bancada de estúdio | Um canal de notícias procura alguém para brigar com {riv
 - Assinar o contrato :: nome+9 cx+5 com+1 opo+3 +comentarista :: Dupla improvável lidera audiência das terças
 - Só entrevistas avulsas :: nome+3 tec+1 :: {nome} fala pouco e acerta a previsão
 
-@f-oposicao-chama onde=fora ic=aperto se=derrotas>0
-Ligação do outro lado | {rival} venceu e oferece um café. Diz que perder ensina.
+@f-oposicao-chama onde=fora ic=aperto se=perdeu
+Ligação do outro lado | {rival} viu a apuração e oferece um café. Diz que perder ensina.
 - Tomar o café :: ri+2 opo-8 com-1 part-4 +cafe-rival >rival-lembra@3:70 :: Foto de {nome} com {rival} irrita os dois partidos
 - Deixar tocando :: com+1 opo+3 part+3 :: {nome} avisa que oposição não toma café
 
-@f-depois-da-derrota onde=fora ic=porta se=derrotas>0
+@f-depois-da-derrota onde=fora ic=porta se=perdeu
 Comitê vazio | O dono do imóvel quer a chave do comitê. Sobraram três voluntários e uma dívida.
 - Pagar e agradecer :: cx-8 base+7 hon+1 :: {nome} quita a campanha e guarda os telefones
 - Empurrar a dívida :: cx+2 base-7 hon-1 risco+3 :: Gráfica cobra {nome} no jornal local

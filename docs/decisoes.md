@@ -745,3 +745,17 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 111. Afilhado político: a manchete diz o lugar ("a Prefeitura de São Paulo"), usa a cidade ou o estado vizinho se a cadeira já tem dono, e ele só vence no ano da eleição do cargo.
 112. Golpe do jogador: seis títulos para o regime (Ditador benevolente, Autocrata entreguista, Monarca absolutista, Grande profeta, Supremo líder, O Marechal). O título vira o nome do cargo, tem efeito por ciclo, muda a chance de prorrogar ou abrir e traz duas cartas próprias. O profeta prevê tempo e economia, sem tocar em fé.
 113. O resultado dos dados fica 2 s na tela (antes 0,85 a 1 s); tocar adianta.
+
+114. Uma polícia só: a Operação às seis virou a véspera do cerco no Gato e Rato, uma vez por carreira. Até uma caixa apreendida, o caso esfria; com mais, vai ao juiz e as caixas pesam na chance. O caso do banco e o esquema não correm juntos. Os esquemas seguem todos.
+115. Dado da sorte: no máximo um, em cerca de um terço das carreiras. Os momentos absurdos ficam.
+116. Arquétipo (LIM_PAPEL menor, sorteio de 75%) e cláusula de desempenho (60% para partido abaixo do piso) ficaram mais frequentes. Fuga, exílio e toga seguem raros. (calibrar)
+117. Teto de três cenas por campanha: uma negociação, uma disputa pública e, no segundo turno, a conversa com os derrotados. O debate conta como uma cena de três blocos. Coligação tem no máximo duas tentativas.
+118. Redes sociais entram na partida, depois da notícia, em uma tela com desenho de celular. O botão do rodapé só mostra seguidores e postagens antigas.
+119. Vídeo antigo: até três opiniões gravadas no começo, entre cinco temas; doze anos depois, em outro cargo, o tema volta. Mudar de lado abre a cobrança e vira pergunta de debate se der errado.
+120. Projeto do mandato (prefeito, governador, presidente): escolha, dinheiro e reta final. Pronto vale voto e legado; parado vira apelido.
+121. Gente da sua geração: colega, quem perdeu para você e jornalista sobem junto e voltam no máximo quatro vezes por carreira.
+122. CPI em três rodadas, uma por carreira, como relator ou convocado.
+123. Lua de mel (primeiro ciclo do primeiro mandato no Executivo): perda de povo e base pela metade e 8 pontos a mais nas apostas. Fadiga (do terceiro mandato seguido do partido em diante): perda em dobro e desconto na urna. (calibrar)
+124. Exigência de voto subiu um pouco para senador, governador e presidente, para compensar os bônus novos. (calibrar)
+125. Cartas de derrota só saem no ciclo seguinte a uma derrota (condição `perdeu`). Quem só terminou o mandato recebe outra versão da ligação do afilhado.
+126. O rival tem mandato com prazo: quem venceu ocupa o cargo até o fim, tenta ficar uma vez e só depois mira outro. Enquanto ocupa, não some nem troca de alvo.

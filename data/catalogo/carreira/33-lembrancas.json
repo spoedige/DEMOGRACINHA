@@ -1,6 +1,9 @@
 {
   "_nota": "Como a cidade lembra de você no fim. [nível 0 a 6, texto até 34 caracteres, condição opcional]. Nível: 0 Rodapé, 1 Nota de jornal, 2 Nome de rua, 3 Nome de escola, 4 Nome de avenida, 5 Capítulo de livro, 6 Estátua na praça. Condições iguais às das cartas, mais foi:CARGO (ocupou o cargo) e fim:MOTIVO.",
   "lembrancas": [
+    [2, "Rua do tapume eterno", "tem:inacabada"], [3, "Placa de obra tombada", "tem:inacabada"],
+    [3, "Obra que ficou pronta", "tem:bandeira"], [4, "Inauguração sem segunda fita", "tem:bandeira"],
+    [1, "Vídeo que envelheceu mal", "tem:contradicao"], [4, "Avenida de mão única", "tem:coerente"], [5, "Capítulo de 900 páginas", "tem:relator"],
     [0, "Aquele do santinho no bueiro", ""],
     [0, "Resposta errada de palavra cruzada", ""],
     [1, "Foto cortada na coluna social", ""],

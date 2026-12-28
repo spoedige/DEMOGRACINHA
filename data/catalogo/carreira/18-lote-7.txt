@@ -175,7 +175,7 @@ Curso de oratória | Um radialista aposentado cobra caro por seis aulas particul
 - Fazer as seis aulas :: cx-6 tec+2 nome+4 :: {nome} para de dizer "né" a cada quatro palavras
 - Treinar no espelho de graça :: cx+2 com+1 :: {nome} fala firme no espelho e tropeça no microfone real
 
-@l7-fora-desabafo-derrota onde=fora ic=porta
+@l7-fora-desabafo-derrota onde=fora ic=porta se=perdeu
 Segunda-feira pós-urna | No dia seguinte à derrota, a rua está cheia de papéis no chão e o grupo pergunta se o projeto acabou.
 - Varrer a rua com a equipe :: pop+7 hon+2 base+5 sau-3 :: Foto de {nome} varrendo a calçada roda a cidade inteira
 - Sumir por um mês :: sau+6 base-5 nome-3 :: Grupo esfria enquanto {nome} desliga o telefone
