@@ -1,0 +1,478 @@
+# Lote 9: 90 cartas de início de carreira (40 jov, 25 bas idade<30, 25 fora idade<30).
+# Metade sérias, metade engraçadas. 10 histórias em 2 capítulos e mais de 30 apostas.
+
+# ==========================================================
+# JOVEM (15 a 17 anos) - 40 cartas (3 na escola, 37 fora)
+# ==========================================================
+
+# --- História 1 (jov, 2 capítulos): ponto de ônibus sem cobertura ---
+@i9-jov-abrigo onde=jov ic=onibus
+Chuva no ponto | O ponto de ônibus do bairro perdeu o telhado no temporal. Toda manhã trinta moradores esperam o coletivo debaixo de guarda-chuva.
+- Filmar a fila na chuva :: 55% nome+7 pop+5 opo+2 >i9-jov-abrigo-volta@1:85 :: Vídeo da fila molhada de {nome} chega ao jornal da cidade // pop-2 opo+3 :: Choveu menos naquele dia e o vídeo ficou só com cinco garoas
+- Juntar assinaturas na fila :: base+6 pop+4 tec+1 >i9-jov-abrigo-volta@1:80 :: Caderno molhado de {nome} soma trezentos nomes até o fim da semana
+
+@i9-jov-abrigo-volta onde=jov so ic=onibus
+Lona no ponto | Depois da sua cobrança pelo ponto de ônibus, um comerciante ofereceu madeira e lona para um abrigo provisório no domingo.
+- Montar o abrigo no domingo :: pop+7 base+6 sau-3 :: Ponto ganha telhado improvisado e vira ponto de encontro do bairro
+- Esperar a obra oficial :: tec+1 hon+1 pop-3 :: Ofício ganha número de protocolo e o guarda-chuva segue na mochila
+
+# --- História 2 (jov, 2 capítulos): trabalho de aprendiz na oficina ---
+@i9-jov-aprendiz onde=jov ic=trator
+Turno de aprendiz | No programa de aprendiz da oficina, o encarregado mandou você ficar duas horas a mais sem registro porque chegou lote grande.
+- Explicar a regra do aprendiz :: 50% hon+2 tec+1 pop+4 >i9-jov-aprendiz-volta@1:80 :: Encarregado lê o contrato e libera a turma no horário certo // cx-4 base-3 hon+1 >i9-jov-aprendiz-volta@1:80 :: Encarregado fecha a cara e manda {nome} varrer o pátio
+- Ficar calado e cumprir :: cx+4 sau-4 hon-1 :: {nome} chega em casa de noite com graxa até o cotovelo
+
+@i9-jov-aprendiz-volta onde=jov so ic=documento
+Turma da oficina | Os outros quatro aprendizes da oficina procuraram você depois do episódio da hora extra. Querem pedir escala clara ao RH.
+- Redigir o pedido com a turma :: base+7 tec+1 hon+1 :: RH assina escala nova e cola o papel na parede do vestiário
+- Deixar cada um falar por si :: sau+2 base-4 :: Cada aprendiz fala uma coisa e a escala continua no boca a boca
+
+# --- História 3 (jov, 2 capítulos): rio do bairro na enchente ---
+@i9-jov-enchente onde=jov ic=chuva
+Água no joelho | O córrego transbordou e alagou a travessa da vila. A Defesa Civil ainda não chegou e três idosos precisam sair de casa.
+- Organizar fila de baldes :: pop+8 base+6 sau-4 >i9-jov-enchente-volta@1:85 :: Vizinhos tiram móveis do chão antes da água subir mais
+- Gravar pedido de socorro :: 55% nome+7 pop+4 im+1 >i9-jov-enchente-volta@1:80 :: Bombeiros chegam em vinte minutos depois do apelo de {nome} // pop-4 opo+3 :: Vizinhos reclamam que {nome} filmou enquanto o sofá boiava
+
+@i9-jov-enchente-volta onde=jov so ic=agua
+Bueiro entupido | A travessa da enchente continua no caminho da água. Tem lama na calçada e um monte de entulho tampando a boca de lobo da esquina.
+- Chamar mutirão de limpeza :: pop+7 base+5 sau-3 :: Rua limpa seis bueiros antes da próxima chuva de verão
+- Mandar fotos para a ouvidoria :: tec+1 nome+3 pop-2 :: Ouvidoria responde com prazo de noventa dias e número de protocolo
+
+# --- História 4 (jov, 2 capítulos): feira livre da praça ---
+@i9-jov-feira onde=jov ic=torta
+Banca da esquina | Na feira de domingo, querem tirar as bancas de frutas da frente da praça por reclamação de dois prédios novos.
+- Entrevistar os feirantes :: pop+6 base+5 im+1 >i9-jov-feira-volta@1:85 :: Relato dos feirantes comove o bairro e rende duas caixas de laranja
+- Propor horário mais curto :: 50% tec+1 base+4 pop+2 >i9-jov-feira-volta@1:80 :: Prédios e feirantes topam encerrar a montagem às duas da tarde // base-4 pop-3 :: Nenhum dos dois lados gosta e sobra abacaxi na calçada
+
+@i9-jov-feira-volta onde=jov so ic=torta
+Domingo de praça cheia | A feira que quase saiu da praça continua lá. Os feirantes colocaram uma faixa agradecendo a sua ajuda e chamaram você ao microfone.
+- Agradecer e dar voz a eles :: pop+7 hon+1 base+4 :: Feirantes aplaudem {nome} e o pastel sai com recheio em dobro
+- Fazer discurso de dez minutos :: nome+5 pop-4 com+1 :: Metade da feira volta para a fila do alface no terceiro minuto
+
+# --- Demais cartas jov fora da escola (29 cartas) ---
+@i9-jov-quadra onde=jov ic=trofeu
+Refletor queimado | Os quatro refletores da quadra do bairro queimaram há dois meses. O torneio noturno de futsal está parado.
+- Organizar torneio de manhã :: pop+5 base+5 sau-2 :: Torneio das sete da manhã tem torcida de chinelo e café quente
+- Cobrar a troca na rádio local :: 50% nome+6 pop+4 :: Eletricista aparece na quinta e a bola volta a rolar // opo+3 pop-2 :: Locutor promete cobrar de novo na semana que vem
+
+@i9-jov-banda onde=jov ic=microfone
+Ensaio na garagem | A banda de garagem da rua ensaia sábado à tarde e o vizinho da frente chamou a guarda por barulho. Pediram que você medie.
+- Combinar horário e colchão :: base+6 com-1 pop+4 :: Garagem ganha colchão velho na parede e o vizinho bate palma
+- Defender o ensaio na rua :: nome+5 com+1 pop-3 :: Banda toca mais alto e o bairro inteiro aprende o refrão
+
+@i9-jov-posto onde=jov ic=saude
+Fila das cinco | Sua avó acordou às cinco para pegar ficha no posto de saúde e voltou sem senha. O guichê abriu com vinte minutos de atraso.
+- Anotar horários por uma semana :: tec+2 hon+1 nome+4 :: Caderno de {nome} vira pauta na reunião do conselho de saúde
+- Reclamar alto no saguão :: 45% pop+5 com+1 :: Gerente abre mais dez senhas na hora // pop-4 com+1 opo+3 :: Segurança pede calma e a fila continua parada
+
+@i9-jov-praia onde=jov ic=sol
+Lixo na areia | Depois do feriado na praia, a faixa de areia amanheceu coberta de plástico e garrafa. Seu grupo quer agir antes da maré subir.
+- Puxar arrastão de limpeza :: pop+7 sau-3 nome+4 :: Trinta sacos cheios viram foto no jornal da manhã
+- Montar escultura com o lixo :: 55% nome+9 pop+4 :: Peixe de garrafa na areia rende entrevista na TV local // pop-3 tec-1 :: Vento derruba a escultura e o plástico volta para o calçadão
+
+@i9-jov-sitio onde=jov ic=trator
+Estrada de barro | Na vila rural onde seus tios moram, a chuva abriu vala na estrada e o caminhão do leite atolou duas vezes na semana.
+- Ajudar a jogar cascalho :: pop+6 base+6 sau-4 :: Caminhão passa buzinando e {nome} volta com barro até o joelho
+- Mapear cada ponto crítico :: tec+2 base+3 nome+3 :: Mapa feito a mão chega à reunião do distrito rural
+
+@i9-jov-podcast onde=jov ic=microfone
+Microfone de fone | Um colega convidou você para gravar um podcast sobre o bairro usando só o fone do celular dentro do guarda-roupa.
+- Gravar sobre o transporte :: 55% nome+7 tec+1 pop+3 :: Episódio do guarda-roupa passa de cinco mil ouvintes em {cidade} // nome-2 tec-1 :: Áudio sai abafado e só a tia de {nome} ouve até o fim
+- Entrevistar o padeiro da rua :: pop+6 base+4 :: Padeiro conta a história da rua e vira celebridade na praça
+
+@i9-jov-corte onde=jov ic=telefone
+Corte fora de contexto | Um perfil grande recortou seis segundos de uma fala sua na praça para fazer parecer que você elogiou o aumento da água.
+- Postar o vídeo inteiro :: hon+1 tec+1 nome+4 :: Metade vê o vídeo inteiro e pede desculpa nos comentários
+- Responder com ironia :: 50% nome+8 com+1 pop+4 :: Resposta de {nome} passa o corte original em duas horas // opo+5 pop-4 com+1 :: Briga nos comentários dobra o alcance do corte errado
+
+@i9-jov-carreto onde=jov ic=mala
+Mudança da vizinha | A vizinha vai se mudar e o caminhão não veio. Sobraram uma geladeira, uma escada estreita e a turma da rua.
+- Descer tudo na mão :: 55% pop+7 base+5 sau-2 :: Geladeira chega inteira, e {nome} vira referência em escada // sau-5 pop+3 :: Geladeira entala no segundo andar e vira ponto turístico
+- Ligar para dez carretos :: tec+1 base+3 :: Carreto aparece no fim da tarde, com desconto e sem pressa
+
+@i9-jov-bloco onde=jov ic=mascara
+Bloco sem caixa | O bloco de rua da vizinhança ficou sem dinheiro para o carro de som no sábado de festa. Sugeriram sair só no tambor.
+- Sair no tambor e no gogó :: pop+8 sau-3 nome+4 :: Bloco sem bateria vira o mais animado da avenida
+- Pedir apoio ao comércio local :: 60% cx+4 base+6 pop+3 :: Três lojas bancam a caixa de som e ganham grito de guerra // base-3 pop-2 :: Comércio recusa e o bloco sai com duas cornetas
+
+@i9-jov-biblioteca onde=jov ic=livro
+Livros na chuva | A biblioteca comunitária do bairro vai fechar porque o telhado cedeu e faltam voluntários para catalogar as caixas.
+- Passar o sábado catalogando :: tec+2 pop+5 sau-3 :: Biblioteca reabre na segunda com prateleira nova e café
+- Fazer campanha por doação :: 55% nome+6 base+5 cx+3 :: Bairro doa trezentos livros e duas estantes inteiras // nome-2 pop-2 :: Chegam doze enciclopédias antigas e nenhum telhado
+
+@i9-jov-bicicleta onde=jov ic=carro
+Ciclovia apagada | A tinta da ciclovia sumiu na descida da avenida e os carros passaram a estacionar em cima da faixa toda tarde.
+- Pedalar em grupo na avenida :: nome+7 com+1 opo+3 pop+3 :: Comboio de trinta bicicletas chama a atenção do trânsito inteiro
+- Levar fotos ao conselho viário :: tec+2 base+3 com-1 :: Conselho inclui a repintura na pauta do mês seguinte
+
+@i9-jov-entrega onde=jov ic=moto
+Sábado no mercado | Você é aprendiz no mercado do bairro e organiza as entregas de sábado. O gerente misturou produtos vencidos na promoção.
+- Avisar o gerente na hora :: 50% hon+2 pop+4 :: Gerente tira a prateleira e elogia o olho vivo de {nome} // cx-4 hon+1 pop+2 :: Gerente agradece e diz que não precisa voltar no próximo sábado
+- Deixar para lá e seguir :: cx+4 hon-2 risco+3 :: Promoção esgota em uma hora e o bairro passa o domingo reclamando
+
+@i9-jov-cachorro onde=jov ic=casa
+Cachorro na praça | Um cachorro manco adotou o coreto da praça e a vizinhança se dividiu entre quem quer ajudar e quem quer ligar para o canil.
+- Organizar vaquinha de bairro :: pop+8 base+4 sau-2 :: Cachorro ganha coleira, consulta e vira mascote da praça
+- Buscar abrigo parceiro :: tec+1 pop+4 base-2 :: Abrigo acolhe o cão e agradece a mediação de {nome}
+
+@i9-jov-festa-junina onde=jov ic=fogo
+Quadrilha sem som | Na festa de rua de junho, o microfone pifou na hora da quadrilha e a praça inteira começou a dispersar.
+- Puxar o grito no megafone :: 60% pop+8 nome+5 sau-2 :: Quadrilha de {nome} no megafone vira o assunto da semana // sau-4 pop-2 :: Voz de {nome} falha no segundo passo e a turma ri junto
+- Organizar as barraquinhas :: base+5 pop+3 com-1 :: Fila do milho anda rápido e ninguém lembra do microfone
+
+@i9-jov-pesca onde=jov ic=agua
+Rio com espuma | Na beira do rio do interior, amanheceu uma faixa de espuma branca perto da ponte. Os pescadores desconfiam de uma fábrica nova.
+- Colher amostra e fotografar :: tec+2 hon+1 nome+5 opo+3 :: Foto da espuma de {nome} faz fiscal ambiental visitar a ponte
+- Avisar só a associação local :: base+5 com-1 :: Pescadores agradecem e marcam reunião fechada na sexta
+
+@i9-jov-onibus-lotado onde=jov ic=onibus
+Catraca travada | No ônibus das sete da manhã, a catraca travou com cinquenta pessoas na fila. O motorista diz que só segue se alguém descer.
+- Ajudar a organizar a fila :: pop+6 com-1 base+3 :: Motorista libera a porta de trás e a turma chega no horário
+- Gravar reclamando da empresa :: nome+6 com+1 opo+3 pop-2 :: Vídeo viraliza, mas o ônibus fica parado mais vinte minutos
+
+@i9-jov-teatro onde=jov ic=mascara
+Palco na praça | Um grupo jovem de teatro quer apresentar uma peça gratuita no coreto, mas a associação de moradores exige taxa de limpeza.
+- Negociar limpeza pós-peça :: base+6 pop+5 tec+1 :: Elenco varre a praça ao fim e ganha aplauso da associação
+- Fazer a peça na calçada :: 50% nome+7 pop+4 :: Plateia lota a esquina e a associação volta atrás // opo+4 pop-3 :: Guarda encerra no segundo ato por falta de aviso prévio
+
+@i9-jov-cursinho onde=jov ic=livro
+Cursinho na garagem | Dois universitários abriram um cursinho gratuito na garagem da rua e pediram ajuda para divulgar e organizar a lista.
+- Cuidar da lista e das cadeiras :: base+7 pop+5 tec+1 :: Quarenta estudantes começam na segunda e {nome} conhece todos
+- Dar uma aula de atualidades :: 50% nome+6 tec+2 :: Turma aplaude e pede aula toda sexta // tec-1 pop-2 :: {nome} confunde dois mapas e a turma corrige em coro
+
+@i9-jov-celular onde=jov ic=telefone
+Sinal na pracinha | Na praça do distrito, o sinal de celular só pega em cima do banco de concreto. Todo mundo disputa o mesmo assento.
+- Fazer mapa dos pontos de sinal :: tec+2 nome+4 pop+4 :: Mapa engraçado de {nome} circula em toda {cidade}
+- Colher assinaturas na feira :: base+6 pop+3 :: Duzentos moradores assinam e levam o papel à operadora
+
+@i9-jov-feira-troca onde=jov ic=carta
+Feira de livros usados | Você sugeriu trocar livros didáticos usados na praça antes do ano letivo. Apareceram oitenta famílias com caixas cheias.
+- Organizar por série na mesa :: tec+2 pop+6 base+4 sau-3 :: Quase todo mundo sai com livro novo sem gastar nada
+- Deixar livre para cada um :: pop+3 sau+2 base-2 :: Troca vira bagunça animada e alguém leva um atlas por engano
+
+@i9-jov-horta onde=jov ic=trator
+Sofá na esquina | Um terreno vazio na esquina virou depósito de sofá velho. Moradores querem limpar tudo e plantar uma horta comunitária.
+- Puxar o mutirão da enxada :: pop+7 base+6 sau-3 :: Esquina ganha alface, cheiro-verde e placa pintada à mão
+- Procurar o dono no cartório :: tec+2 hon+1 base-2 :: Dono autoriza o uso por escrito e evita briga futura
+
+@i9-jov-skate onde=jov ic=trofeu
+Pista rachada | A pista de skate da praça tem uma rachadura no meio da rampa. Dois garotos caíram ontem e a turma quer interditar o local.
+- Sinalizar com cone e fita :: pop+5 hon+1 tec+1 :: Acidentes param e o bairro cobra o reparo com foto
+- Fazer campeonato de protesto :: 55% nome+7 pop+4 opo+2 :: Campeonato com cartaz chama repórter do portal local // sau-4 pop-2 :: Mais um skate entala na rachadura bem na hora da foto
+
+@i9-jov-chuva-telha onde=jov ic=casa
+Telha do vizinho | O vendaval destelhou a casa da costureira da rua. O caminhão de material só entrega na segunda e a previsão é de mais chuva.
+- Juntar telhas de sobra na rua :: pop+8 base+6 sau-3 :: Seis quintais doam telhas e o quarto seca antes da noite
+- Abrir campanha no grupo da rua :: 55% base+5 cx+2 pop+4 :: Vizinhos arrecadam para a lona em duas horas // pop-3 base-2 :: Grupo discute o preço da telha e ninguém aparece com escada
+
+@i9-jov-corrida onde=jov ic=trofeu
+Corrida de rua | A corrida anual de {cidade} aumentou a inscrição e deixou de fora a turma do bairro que treina na avenida todo domingo.
+- Fazer corrida paralela grátis :: pop+8 nome+5 opo+2 :: Corrida sem medalha reúne cem corredores e distribuição de banana
+- Pedir vagas grátis no evento :: 50% base+6 tec+1 pop+4 :: Organização libera trinta vagas gratuitas para o bairro // base-3 pop-2 :: Pedido fica sem resposta e a turma assiste da calçada
+
+@i9-jov-radio-com onde=jov ic=microfone
+Rádio comunitária | A rádio comunitária abriu quinze minutos aos sábados para jovens falarem de problemas do bairro. Ninguém quis estrear.
+- Assumir o microfone no sábado :: 60% nome+7 pop+5 im+1 :: {nome} estreia lendo reclamações da rua e ganha ouvintes fixos // nome-2 pop-3 :: Microfone dá microfonia e {nome} esquece o nome da avenida
+- Montar pauta para outro falar :: base+6 tec+1 im+1 :: Programa dá certo e o locutor cita {nome} nos bastidores
+
+@i9-jov-arvore onde=jov ic=sol
+Sombra da praça | Querem cortar a mangueira antiga da praça porque as raízes levantaram três pedras da calçada. Metade da rua cresceu ali.
+- Propor desvio na calçada :: tec+2 pop+6 base+4 :: Árvore fica de pé e a calçada ganha curva de pedra nova
+- Abraçar a árvore com cartaz :: 50% nome+7 pop+5 opo+2 :: Foto da turma na mangueira segura a motosserra // pop-3 opo+3 :: Poda acontece cedo e o cartaz vira meme no bairro
+
+@i9-jov-musica-onibus onde=jov ic=onibus
+Som no coletivo | Um grupo insiste em ouvir música no volume máximo no ônibus lotado da volta para casa. Dois passageiros começaram a discutir.
+- Pedir calma e baixar o clima :: base+4 com-1 pop+4 :: Volume cai e o ônibus segue em paz até o terminal
+- Entrar na discussão no fundo :: com+2 pop-4 nome+3 :: Motorista para o ônibus e todo mundo perde dez minutos
+
+@i9-jov-internet-loja onde=jov ic=telefone
+Golpe do perfil falso | Alguém criou um perfil falso vendendo ingressos da festa de {cidade} usando fotos da sua turma. Três conhecidos quase caíram.
+- Fazer vídeo de alerta rápido :: pop+6 hon+1 nome+5 :: Alerta circula nos grupos e derruba o perfil em uma tarde
+- Ir direto registrar boletim :: tec+1 hon+2 base+3 :: Registro ajuda a identificar a conta e rende elogio na delegacia
+
+@i9-jov-barco onde=jov ic=agua
+Balsa atrasada | Na travessia da ilha, a balsa quebrou e deixou estudantes e trabalhadores presos no cais sob sol forte por três horas.
+- Organizar fila com água :: pop+7 base+5 sau-3 :: Comerciante do cais doa água gelada e o clima esfria
+- Ouvir quem espera no cais :: 55% nome+7 im+1 opo+3 :: Entrevista de {nome} vai parar no portal da capital // pop-3 opo+2 :: Passageiro irritado manda {nome} guardar o celular
+
+# --- 3 cartas jov dentro da escola (máximo permitido: 5) ---
+@i9-jov-quadro onde=jov ic=escola
+Laboratório trancado | Os microscópios da escola estão guardados no armário há dois anos porque ninguém assinou o termo de uso do laboratório.
+- Pedir escala de uso à direção :: tec+2 pop+4 base+4 :: Laboratório reabre na quarta e a turma vê cebola na lente
+- Fazer campanha no corredor :: 55% nome+6 pop+4 :: Alunos lotam o corredor com cartaz e a sala destranca // opo+3 tec-1 :: Direção marca reunião só para o semestre seguinte
+
+@i9-jov-bandeira-esc onde=jov ic=livro
+Maquete do rio | Na feira de ciências, seu grupo fez maquete do rio de {cidade} mostrando onde falta esgoto. A direção pediu para suavizar.
+- Manter o mapa como está :: hon+2 nome+6 opo+3 pop+3 :: Maquete de {nome} vira o estande mais visitado da feira
+- Trocar por maquete de vulcão :: com-1 sau+2 hon-1 :: Vulcão de bicarbonato funciona bem e não incomoda ninguém
+
+@i9-jov-goteira onde=jov ic=chuva
+Sala alagada | A sala do terceiro ano tem uma goteira bem em cima do quadro. A turma trocou as carteiras de lado pela quarta semana seguida.
+- Fazer abaixo-assinado com pais :: base+6 pop+5 tec+1 :: Pais aparecem na escola e o telhado entra na fila de reparo
+- Gravar aula de guarda-chuva :: 50% nome+8 pop+4 opo+3 :: Foto da aula de guarda-chuva sai na página do jornal local // opo+4 pop-2 :: Direção chama os pais de {nome} para conversar na segunda
+
+# ==========================================================
+# BASTIDOR JOVEM (onde=bas se=idade<30) - 25 cartas (3 histórias em 2 capítulos)
+# ==========================================================
+
+# --- História 5 (bas, 2 capítulos): carona de cacique para o interior ---
+@i9-bas-carona onde=bas ic=carro se=idade<30
+Banco de trás do cacique | Um dirigente estadual ofereceu carona até três cidades do interior no sábado. A viagem dura seis horas e ele só fala de si.
+- Ouvir e anotar cada contato :: base+8 part+6 sau-3 >i9-bas-carona-volta@1:80 :: {nome} volta da viagem com quarenta nomes novos na agenda
+- Sugerir pautas da juventude :: 55% part+7 nome+4 tec+1 >i9-bas-carona-volta@1:80 :: Cacique gosta da ideia e entrega a fala final a {nome} // part-4 base-3 :: Cacique aumenta o rádio e muda de assunto até o pedágio
+
+@i9-bas-carona-volta onde=bas so ic=telefone se=idade<30
+Ligação do interior | Dois diretórios que você conheceu naquela carona ligaram pedindo que você ajude a montar o encontro regional da juventude.
+- Ir de ônibus no fim de semana :: base+8 part+6 cx-4 sau-3 :: Encontro lota o salão paroquial, e o nome de {nome} corre a região
+- Ajudar só por chamada de vídeo :: tec+1 sau+2 part-3 :: Diretórios agradecem, mas chamam outro para abrir a mesa
+
+# --- História 6 (bas, 2 capítulos): curso de formação do partido ---
+@i9-bas-formacao onde=bas ic=livro se=idade<30
+Apostila amarelada | O curso de formação do {partido} usa a mesma apostila há vinte anos. Pediram que você atualize o material para os novos filiados.
+- Reescrever com casos atuais :: tec+2 part+5 nome+3 >i9-bas-formacao-volta@1:80 :: Turma nova lê a apostila inteira pela primeira vez na década
+- Manter o texto dos fundadores :: part+6 tec-1 hon-1 :: Veteranos elogiam o respeito e ninguém passa da página quatro
+
+@i9-bas-formacao-volta onde=bas so ic=microfone se=idade<30
+Turma formada | Os vinte jovens da sua turma de formação no {partido} se organizaram e querem lançar uma moção na convenção estadual.
+- Assinar junto com a turma :: base+7 part+4 nome+4 opo+2 :: Moção da juventude entra na ata e surpreende a executiva
+- Pedir para segurar o texto :: part+6 base-5 com-1 :: Executiva agradece o freio e a turma esfria no grupo
+
+# --- História 7 (bas, 2 capítulos): caixa da juventude partidária ---
+@i9-bas-caixa-juv onde=bas ic=caixa se=idade<30
+Verba da juventude | A executiva liberou um pequeno fundo para a ala jovem do {partido}. Um veterano sugeriu usar metade para pagar o som do comício dele.
+- Bater o pé pela agenda jovem :: 55% part+5 base+6 hon+1 >i9-bas-caixa-volta@1:80 :: Fundo fica inteiro na ala jovem e paga oficina em cinco bairros // part-6 base+3 :: Veterano segura a assinatura e o dinheiro atrasa dois meses
+- Dividir para evitar briga :: part+5 cx+3 hon-1 >i9-bas-caixa-volta@1:80 :: Som do veterano toca alto e a ala jovem imprime cem panfletos
+
+@i9-bas-caixa-volta onde=bas so ic=documento se=idade<30
+Prestação de contas | Chegou a hora de prestar contas do fundo da ala jovem. Faltam dois recibos pequenos de lanche e o tesoureiro está de olho.
+- Cobrir do bolso e fechar :: cx-5 hon+2 part+4 :: Conta fecha no centavo e {nome} ganha fama de pontual
+- Pedir nota atrasada na padaria :: 50% tec+1 part+3 :: Padeiro acha o canhoto no fundo da gaveta // risco+5 part-4 :: Tesoureiro anota a pendência em caneta vermelha
+
+# --- Demais cartas bas (19 cartas) ---
+@i9-bas-convencao onde=bas ic=voto se=idade<30
+Credenciamento travado | Na porta da convenção do {partido}, a planilha de filiados travou com duzentos delegados esperando no sol.
+- Conferir no papel em filas :: base+7 tec+1 sau-3 :: Convenção começa com só dez minutos de atraso
+- Liberar e conferir depois :: 55% part+5 base+4 :: Salão enche animado e ninguém nota o improviso // risco+5 part-5 :: Aparecem doze votos a mais na contagem e o salão ferve
+
+@i9-bas-redes-crise onde=bas ic=telefone se=idade<30
+Vídeo no corte errado | Você edita vídeos da juventude do {partido}. O dirigente mandou discurso de vinte minutos e quer tudo em trinta segundos.
+- Cortar só a melhor frase :: nome+5 part+5 tec+1 :: Corte curto bate recorde na página e o dirigente se acha ator
+- Publicar em cinco partes :: base+4 hon+1 part-3 pop-2 :: Parte cinco tem sete visualizações, todas do diretório
+
+@i9-bas-ata-leitura onde=bas ic=documento se=idade<30
+Letra de ata | Pediram que você redija a ata da reunião do diretório. Dois grupos querem frases diferentes sobre a mesma votação empatada.
+- Escrever exatamente o placar :: hon+2 tec+1 part-3 :: Ata fica seca, verdadeira e ninguém consegue contestar
+- Usar fórmula diplomática :: base+5 part+4 com-1 :: Os dois grupos leem a ata e saem jurando que venceram
+
+@i9-bas-bandeira-chuva onde=bas ic=chuva se=idade<30
+Bandeiraço na garoa | Amanheceu chovendo no dia do bandeiraço do {partido} na avenida. Dos trinta confirmados no grupo, apareceram seis.
+- Ficar os seis na esquina :: pop+5 part+7 sau-4 :: Motoristas buzinam para os seis molhados e a foto rende bem
+- Trocar por café e estratégia :: base+5 tec+1 part-3 :: Seis pessoas organizam o calendário do mês em duas horas
+
+@i9-bas-microfone-falha onde=bas ic=microfone se=idade<30
+Pilha no comício | Faltam cinco minutos para o candidato do {partido} falar na praça e o microfone sem fio ficou sem pilha. A loja fechou.
+- Pedir pilha no bar da esquina :: 60% part+6 base+5 cx-2 :: Dono do bar empresta duas pilhas e ganha agradecimento no som // part-4 opo+3 :: Pilha dura dois minutos e o discurso termina no grito
+- Passar o megafone reserva :: pop+4 part+3 nome+2 :: Comício no megafone ganha cara de ato improvisado
+
+@i9-bas-filiacao-mutirao onde=bas ic=povo se=idade<30
+Mesa na praça | Você montou uma mesa de filiação jovem do {partido} na praça. A maioria só para para perguntar onde fica o ponto de ônibus.
+- Responder e puxar conversa :: pop+5 base+5 part+4 :: Três passageiros voltam depois para assinar a ficha
+- Mudar a mesa para a faculdade :: 55% part+7 nome+4 :: Fila de curiosos rende quinze fichas novas antes da aula // part-3 pop-2 :: Segurança da faculdade pede para tirar a mesa da calçada
+
+@i9-bas-palanque-altura onde=bas ic=megafone se=idade<30
+Ordem das faixas | Dois núcleos do {partido} brigam por onde pendurar a faixa no salão da convenção. A cerimônia começa em quinze minutos.
+- Sortear os lados na moeda :: hon+1 com-1 part+4 :: Moeda decide em dez segundos e as duas faixas sobem juntas
+- Dar o centro ao maior grupo :: base+6 part+3 com+1 :: Núcleo menor fecha a cara e senta no fundo do salão
+
+@i9-bas-interior-onibus onde=bas ic=onibus se=idade<30
+Fretado atrasado | O ônibus que trazia a juventude do interior para o congresso estadual furou o pneu na estrada. A votação da chapa é ao meio-dia.
+- Pedir adiamento da mesa :: 50% base+7 part+4 :: Mesa segura a abertura meia hora e o interior vota inteiro // part-4 base-3 :: Mesa abre no horário e o interior chega para o café
+- Mandar carro buscar os líderes :: cx-5 base+5 part+3 :: Três lideranças chegam a tempo de falar no plenário
+
+@i9-bas-imprensa-nota onde=bas ic=jornal se=idade<30
+Nota de repúdio | Um vereador adversário atacou a juventude do {partido} na rádio. A diretoria pediu uma nota sua em vinte minutos.
+- Escrever nota curta e técnica :: im+2 tec+1 nome+4 :: Rádio lê a nota inteira no ar e elogia a objetividade
+- Fazer texto duro e inflamado :: com+2 part+5 opo+4 im-1 :: Militância compartilha em peso e a briga dura a semana toda
+
+@i9-bas-cafe-reuniao onde=bas ic=torta se=idade<30
+Reunião sem fim | A reunião da executiva jovem já passou de quatro horas discutindo a cor do adesivo. O último ônibus sai em meia hora.
+- Propor voto rápido e encerrar :: tec+1 base+5 sau+2 :: Cor do adesivo sai em dois minutos e todo mundo pega o ônibus
+- Ficar até o fim pelo consenso :: part+6 sau-4 :: Reunião termina à meia-noite e ninguém lembra a cor escolhida
+
+@i9-bas-chapa-cota onde=bas ic=balanca se=idade<30
+Lista da chapa | Faltam dois nomes jovens para fechar a chapa proporcional do {partido}. Um dirigente sugeriu filiar dois primos dele só para constar.
+- Buscar lideranças de bairro :: base+7 hon+2 part-3 :: Dois nomes reais entram na chapa e trazem rua de verdade
+- Aceitar os primos na lista :: part+6 hon-2 risco+5 :: Primos assinam a ficha e perguntam que dia é a eleição
+
+@i9-bas-live-partido onde=bas ic=tv se=idade<30
+Transmissão travada | Você cuida da transmissão ao vivo do encontro estadual do {partido}. A internet do salão caiu bem na hora da fala principal.
+- Rotear do seu celular :: part+7 tec+1 cx-2 :: Transmissão volta em dez segundos, e a internet do celular de {nome} acaba na hora
+- Gravar tudo e subir depois :: tec+1 part-3 :: Vídeo sobe em alta definição e tem o dobro de cortes bons
+
+@i9-bas-santinho-caixa onde=bas ic=carta se=idade<30
+Caixas no corredor | Chegaram quarenta caixas de panfletos no diretório e não há espaço no depósito. O presidente pediu que você resolva hoje.
+- Dividir entre dez núcleos já :: base+7 part+5 sau-3 :: Panfleto sai para a rua no mesmo dia em vez de juntar poeira
+- Guardar no quarto da sua casa :: part+6 sau-3 cx-2 :: {nome} dorme no meio das caixas e sonha com número de legenda
+
+@i9-bas-evento-vazio onde=bas ic=predio se=idade<30
+Cadeiras sobrando | Você organizou uma roda de conversa do {partido} num auditório de cem lugares. Quinze minutos antes, há nove pessoas.
+- Fechar o círculo na frente :: pop+4 base+5 tec+1 :: Roda pequena rende conversa boa e foto bem enquadrada
+- Esperar mais meia hora :: nome+3 sau+3 part-3 pop-3 :: Auditório segue vazio, e {nome} treina o discurso para noventa cadeiras
+
+@i9-bas-palestra-chefe onde=bas ic=megafone se=idade<30
+Slide de última hora | O presidente estadual pediu uma apresentação de dez slides para a convenção, meia hora antes de subir ao palco.
+- Montar cinco slides limpos :: tec+2 part+6 sau-2 :: Apresentação passa sem travar, e a mesa pede o contato de {nome}
+- Reaproveitar slides antigos :: 45% part+3 sau+2 :: Ninguém repara na data antiga no rodapé // part-6 tec-1 :: Plateia ri quando aparece o mapa da eleição passada
+
+@i9-bas-conflito-ala onde=bas ic=aperto se=idade<30
+Duas alas no grupo | No grupo de mensagens da juventude do {partido}, duas correntes passaram a tarde trocando farpas. Pediram sua intervenção.
+- Chamar os dois para um café :: base+6 com-1 part+4 :: Café de uma hora esfria a briga e salva o encontro de sábado
+- Fechar o grupo por um dia :: tec+1 part-2 com+1 :: Silêncio de vinte e quatro horas acalma o celular de todos
+
+@i9-bas-planilha-doacao onde=bas ic=grafico se=idade<30
+Recibo do jantar | Você ajudou na portaria do jantar de arrecadação do {partido}. Na conta final, sobraram duzentos reais sem nome na lista.
+- Registrar como sobra de caixa :: hon+2 tec+1 part+3 :: Tesouraria elogia a conferência e fecha o livro sem susto
+- Perguntar mesa por mesa :: 55% hon+1 base+4 :: Um convidado lembra que pagou sem assinar // part-3 hon+1 :: Metade das mesas brinca dizendo que o troco é dela
+
+@i9-bas-caravana onde=bas ic=onibus se=idade<30
+Sábado na estrada | O {partido} marcou caravana para filiar jovens em quatro cidades vizinhas no sábado. Faltou quem coordene a lista e o lanche.
+- Assumir a coordenação toda :: part+8 base+6 sau-4 :: Caravana volta com sessenta fichas novas e zero perdido
+- Dividir com dois colegas :: base+6 part+4 tec+1 :: Equipe funciona bem e ninguém chega exausto em {cidade}
+
+@i9-bas-jornalista-corredor onde=bas ic=jornal se=idade<30
+Pergunta no corredor | {jornalista} abordou você na saída do diretório querendo saber se o {partido} vai lançar nome próprio na próxima urna.
+- Dizer que a executiva decide :: part+5 im+1 com-1 :: Resposta diplomática agrada à cúpula sem fechar porta na mídia
+- Dar uma pista em off :: 50% im+2 nome+4 part-2 :: Coluna publica a nota e {jornalista} passa a atender {nome} // part-6 im-1 risco+3 :: Todo mundo reconhece {nome} na nota, e a cúpula cobra explicação
+
+# ==========================================================
+# FORA DO CARGO JOVEM (onde=fora se=idade<30) - 25 cartas (3 histórias em 2 capítulos)
+# ==========================================================
+
+# --- História 8 (fora, 2 capítulos): primeiro emprego e escala de domingo ---
+@i9-fora-emprego onde=fora ic=relogio se=idade<30
+Escala de domingo | Você pegou uma vaga temporária numa loja. Ela mudou a escala sem aviso e cortou a folga de domingo de toda a equipe jovem.
+- Falar em grupo com o gerente :: 55% pop+6 base+5 hon+1 >i9-fora-emprego-volta@1:80 :: Gerente recua e volta com rodízio justo aos domingos // cx-5 base+4 hon+1 >i9-fora-emprego-volta@1:80 :: Gerente mantém a escala e coloca {nome} no turno mais pesado
+- Aceitar para não perder a vaga :: cx+5 sau-4 base-3 :: Salário cai em dia, mas a equipe perde o embalo
+
+@i9-fora-emprego-volta onde=fora so ic=povo se=idade<30
+Colegas da loja | Os colegas não esqueceram a conversa sobre a escala de domingo. Eles querem você na comissão interna de funcionários.
+- Aceitar a representação :: base+7 pop+5 tec+1 sau-2 :: Comissão conquista armário novo e descanso em dia
+- Passar o bastão a outro colega :: sau+3 base-3 hon+1 :: Colega assume com o caderno de {nome} e agradece o apoio
+
+# --- História 9 (fora, 2 capítulos): aluguel e água na república ---
+@i9-fora-aluguel onde=fora ic=casa se=idade<30
+Reajuste de susto | O dono da quitinete onde você mora pediu quarenta por cento de aumento no aluguel de uma vez, sem consertar a infiltração da sala.
+- Negociar com laudo e índice :: 55% cx+5 tec+2 hon+1 >i9-fora-aluguel-volta@1:80 :: Dono aceita reajuste pela inflação e chama o pedreiro // cx-5 tec+1 >i9-fora-aluguel-volta@1:80 :: Dono não cede e pede as chaves no fim do mês
+- Dividir casa com colegas :: cx+6 base+4 sau-2 :: República nova economiza metade e vira ponto de reunião
+
+@i9-fora-aluguel-volta onde=fora so ic=predio se=idade<30
+Prédio sem síndico | Os outros inquilinos do seu bloco souberam como você negociou o aluguel e querem que você ajude a cobrar a caixa d'água do prédio.
+- Montar a pauta dos moradores :: base+7 pop+5 tec+1 :: Caixa d'água é lavada na quinta e o prédio inteiro conhece {nome}
+- Sugerir só um aviso no mural :: sau+2 base-3 :: Aviso fica bonito no elevador e ninguém marca a limpeza
+
+# --- História 10 (fora, 2 capítulos): associação de moradores ---
+@i9-fora-associacao onde=fora ic=aperto se=idade<30
+Ata da associação | A associação do bairro está parada há três anos e perdeu o CNPJ ativo. Sem isso, a rua não pode pedir iluminação nova.
+- Regularizar tudo no cartório :: tec+2 base+7 cx-4 >i9-fora-associacao-volta@1:85 :: Associação volta a funcionar e elege diretoria nova no sábado
+- Montar movimento informal :: pop+5 base+4 tec-1 >i9-fora-associacao-volta@1:75 :: Movimento junta gente rápido, mas esbarra na burocracia
+
+@i9-fora-associacao-volta onde=fora so ic=estrela se=idade<30
+Lâmpada na travessa | Com a associação do bairro de pé de novo, chegou a resposta do pedido de iluminação: só há verba para metade da rua agora.
+- Priorizar a saída do ônibus :: pop+7 hon+1 tec+1 :: Ponto de ônibus fica claro e moradores agradecem à noite
+- Fazer assembleia para escolher :: base+7 pop+3 sau-2 :: Rua inteira vota o trecho e ninguém reclama depois
+
+# --- Demais cartas fora (19 cartas) ---
+@i9-fora-faculdade onde=fora ic=livro se=idade<24
+Centro acadêmico | O curso noturno sai às dez, sem ronda nem ônibus na porta. O centro acadêmico pediu a sua ajuda.
+- Fazer pesquisa com a turma :: tec+2 base+6 pop+4 :: Levantamento de trezentos alunos convence a reitoria a agir
+- Puxar ato na portaria às dez :: 55% nome+7 pop+5 com+1 :: Portaria lotada garante ronda fixa na semana seguinte // opo+4 pop-2 :: Portaria fecha cedo e o protesto dispersa na chuva
+
+@i9-fora-tcc onde=fora ic=escola se=idade<24
+Noite de TCC | Falta uma semana para entregar o trabalho final, e no domingo tem um encontro grande de lideranças.
+- Terminar o trabalho primeiro :: tec+2 sau+2 base-4 :: Diploma sai no prazo e a banca elogia a pesquisa de {nome}
+- Ir ao encontro e virar a noite :: 55% base+7 nome+4 sau-4 :: {nome} faz contatos no domingo e entrega o trabalho às oito // tec-2 sau-5 :: Trabalho sai com páginas trocadas e fica para a recuperação
+
+@i9-fora-campanha-pe onde=fora ic=povo se=idade<30
+Quarta rua | Numa caminhada de pré-campanha pelo bairro, o sapato abriu o bico na quarta rua e ainda faltam doze quadras.
+- Seguir de tênis emprestado :: pop+7 base+5 sau-3 :: Caminhada termina com risada e foto na oficina de sapato
+- Parar e reagendar para sábado :: sau+3 base-3 pop-2 :: Grupo descansa, mas a rua acha que faltou fôlego
+
+@i9-fora-panfleto-chuva onde=fora ic=chuva se=idade<30
+Panfleto molhado | Você imprimiu mil folhetos simples de campanha, mas uma chuva forte ensopou a caixa na porta do terminal.
+- Ir conversar sem papel na mão :: pop+7 nome+4 com+1 :: Conversa olho no olho rende mais que o papel molhado
+- Voltar para casa e secar tudo :: cx-3 pop-2 sau+2 :: Folhetos secam ondulados e parecem mapa antigo
+
+@i9-fora-primeira-derrota onde=fora ic=porta se=idade<30,perdeu
+Caixa zerado na derrota | A eleição terminou sem cadeira e com quase nada na conta. Um amigo de faculdade oferece vaga fixa num escritório.
+- Aceitar a vaga e atuar à noite :: cx+8 sau-3 base+4 :: {nome} paga as contas em dia e segue nas reuniões às oito
+- Ficar na rua preparando volta :: base+8 pop+5 cx-6 :: Rua lembra do rosto de {nome}, mas o bolso sente o inverno
+
+@i9-fora-derrota-obrigado onde=fora ic=aperto se=idade<30,perdeu
+Volta ao bairro | Depois da derrota, muita gente sumiu. Dois apoiadores perguntam se você vai à feira agradecer.
+- Ir à feira agradecer um por um :: pop+8 base+7 hon+2 :: Feira se surpreende de ver {nome} voltar depois da urna
+- Mandar vídeo curto no grupo :: sau+2 pop-3 base-2 :: Vídeo recebe dez curtidas e nenhum comentário na rua
+
+@i9-fora-entrevista-radio onde=fora ic=microfone se=idade<30
+Cinco minutos na rádio | Uma rádio pequena chamou nomes jovens de {cidade} para falar por cinco minutos. Você é o último da fila, às seis da manhã.
+- Chegar cedo e estudar a pauta :: 60% nome+7 tec+2 im+1 :: Locutor estica a conversa para vinte minutos no ar // nome+2 im+1 :: Programa atrasa e sobram só três minutos para {nome}
+- Improvisar falando do bairro :: pop+5 nome+4 tec-1 :: Ouvintes ligam elogiando o jeito simples de {nome}
+
+@i9-fora-aluguel-comite onde=fora ic=predio se=idade<30
+Sala de campanha | Para a campanha, ofereceram uma sala no centro por um valor alto ou a garagem do seu tio de graça, longe do ponto de ônibus.
+- Usar a garagem do tio :: cx+5 pop+4 base-3 :: Garagem ganha café coado e cadeira de plástico emprestada
+- Rachar a sala com dois amigos :: cx-6 base+6 nome+4 :: Sala no centro vira ponto de passagem de metade da cidade
+
+@i9-fora-curriculo onde=fora ic=documento se=idade<30
+O recrutador pesquisou | Numa entrevista de emprego, o recrutador pesquisou seu nome e perguntou se sua militância vai atrapalhar o expediente.
+- Garantir horário separado :: 60% cx+6 tec+1 hon+1 :: {nome} consegue a vaga e mantém a agenda fora do turno // cx-2 hon+1 :: Empresa escolhe outro e {nome} volta para a fila
+- Dizer que militância dá jogo :: 45% cx+7 nome+4 base+3 :: Recrutador ri e contrata {nome} na hora // cx-4 pop+2 :: Recrutador agradece e encerra a entrevista em cinco minutos
+
+@i9-fora-republica-conta onde=fora ic=caixa se=idade<24
+Conta de luz da república | A conta de luz da república veio o dobro do normal e ninguém assume quem deixou o aquecedor ligado. O vencimento é amanhã.
+- Fazer planilha e dividir justo :: tec+2 base+4 cx-3 :: República fecha a conta em paz e cola aviso no interruptor
+- Pagar a conta e cobrar depois :: cx-6 base+5 hon+1 :: Colegas agradecem o socorro e prometem acertar no dia cinco
+
+@i9-fora-mercado-bico onde=fora ic=torta se=idade<24
+Bico na feira de domingo | Para pagar a faculdade e os panfletos, um feirante ofereceu bico aos domingos montando barraca a partir das quatro da manhã.
+- Pegar o bico todo domingo :: cx+7 pop+6 sau-4 :: {nome} conhece a feira inteira pelo nome e enche o bolso
+- Pegar só um domingo por mês :: cx+3 sau+2 pop+2 :: Sobra fôlego para estudar e ainda dá para pagar o transporte
+
+@i9-fora-debates-facul onde=fora ic=megafone se=idade<24
+Auditório da faculdade | O diretório acadêmico marcou um debate de candidatos jovens. {rival} vai com torcida organizada.
+- Levar três propostas prontas :: 55% nome+8 tec+2 pop+4 :: Auditório aplaude a clareza de {nome} e vira o jogo // opo+5 nome+3 pop-2 :: Torcida rival faz barulho e corta a fala final de {nome}
+- Conversar fora do auditório :: base+6 pop+3 nome-2 :: {nome} ganha trinta apoiadores no pátio sem levar vaia
+
+@i9-fora-app-entrega onde=fora ic=moto se=idade<30
+Noite de entregas | O aluguel apertou, e você faz entregas à noite. No shopping, os entregadores esperam na chuva.
+- Colher assinaturas na espera :: pop+7 base+6 nome+4 :: Shopping libera área coberta para a espera na semana seguinte
+- Focar nas corridas da noite :: cx+7 sau-3 pop-2 :: {nome} bate a meta do aluguel antes da meia-noite
+
+@i9-fora-foto-campanha onde=fora ic=telefone se=idade<30
+Foto de apresentação | Você precisa de uma foto decente para a campanha. Um fotógrafo cobra caro; um colega faz de graça com o celular na praça.
+- Fazer com o colega na praça :: pop+6 cx+4 nome+2 :: Foto natural na praça ganha elogio pela cara de gente real
+- Pagar o estúdio profissional :: cx-6 nome+6 pop-2 :: Foto de estúdio fica séria demais e amigos fazem piada
+
+@i9-fora-transporte-noite onde=fora ic=onibus se=idade<24
+Último ônibus da aula | A linha que passa na faculdade cortou o horário das dez e meia da noite. Cinquenta alunos ficam a pé toda quinta-feira.
+- Organizar carona solidária :: pop+7 base+6 sau-2 :: Rede de carona resolve a semana e junta gente de cinco cursos
+- Levar a lista à viação :: 50% tec+2 pop+5 nome+4 :: Empresa devolve o último ônibus em fase de teste // pop-2 opo+3 :: Empresa alega falta de passageiro e mantém o corte
+
+@i9-fora-curso-orcamento onde=fora ic=grafico se=idade<30
+Curso de orçamento público | Uma universidade abriu curso gratuito de finanças municipais aos sábados. São seis semanas seguidas sem folga.
+- Fazer o curso até o diploma :: tec+3 hon+1 sau-4 :: {nome} aprende a ler balanço e intimida veterano em audiência
+- Assistir só às duas primeiras :: tec+1 sau+2 :: {nome} pega o básico e guarda o sábado para o bairro
+
+@i9-fora-audiencia-publica onde=fora ic=balanca se=idade<30
+Cadeira na audiência | A Câmara marcou audiência sobre transporte de {cidade} na terça às duas da tarde. Quase ninguém do bairro pode faltar ao turno.
+- Trocar o turno e ir falar :: pop+7 nome+6 tec+1 sau-3 :: Fala de três minutos de {nome} sai no resumo da rádio
+- Mandar texto por escrito :: tec+1 pop+2 :: Texto entra na ata oficial, lá pela página quarenta
+
+@i9-fora-apoio-padaria onde=fora ic=torta se=idade<30
+Cartaz na vitrine | O dono da padaria gostou das suas ideias e liberou cartaz na vitrine, mas pediu para não criticar o trânsito da rua.
+- Aceitar e focar na saúde :: base+6 nome+4 com-1 :: Vitrine da padaria rende conversa toda manhã na fila do pão
+- Recusar para falar livre :: hon+2 pop+3 base-4 :: {nome} mantém a pauta do trânsito e compra pão sem cartaz
+
+@i9-fora-grupo-estudo onde=fora ic=livro se=idade<30
+Círculo de leitura | Amigos da faculdade convidaram você para um grupo semanal sobre história política do Brasil. O encontro é sexta à noite.
+- Participar toda sexta :: tec+2 base+5 hon+1 sau-2 :: Grupo vira núcleo fiel que ajuda a escrever as propostas de {nome}
+- Ir só quando sobrar tempo :: sau+2 base-2 :: {nome} aparece uma vez por mês e perde o fio da conversa

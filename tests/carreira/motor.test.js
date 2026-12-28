@@ -554,10 +554,17 @@ test("Stevens José: perde e abre jornal, vence e nomeia quatro primeiros-damos,
   assert.ok(j > 85 && j < 125 && d > 85 && d < 125, j + " " + d);
 });
 test("família: ninguém é citado antes de ser apresentado, a idade bate com a carta e a relação pesa", () => {
-  let ap = 0, sem = 0; const n = 240, viu = {};
+  let ap = 0, sem = 0; const n = 480, viu = {};
   for (let i = 0; i < n; i++) { let ja = false; const S = jogar(i, (S) => { const t = S.tela; if (t.t !== "evento") return; const c = C.cartas.find((x) => x.id === t.id); if (/^fam-/.test(c.id)) viu[c.id] = (viu[c.id] || 0) + 1; if (/^fam-(chegou|casa)/.test(c.id)) { assert.ok(!ja, "duas apresentações"); ja = true; } if (/\{(anos)?filho\}/.test(JSON.stringify(c))) { assert.ok(S.fam, c.id + " sem filho"); assert.ok(ja, c.id + " antes da apresentação"); } }, { faixa: ["i15", "i18", "i24", "i35", "i50", "i65"][i % 6] }); if (S.fam && S.fam.ap) ap++; else sem++; }
-  assert.ok(ap > n * 0.5 && sem > 5, ap + " " + sem); for (const c of C.cartas.filter((x) => /^fam-/.test(x.id))) assert.ok(viu[c.id], c.id + " nunca saiu");
+  assert.ok(ap > n * 0.05 && ap < n * 0.6, ap + " " + sem);
+  // Toda carta de família cabe em alguma situação (várias são raras demais para depender do sorteio).
+  for (const c of C.cartas.filter((x) => /^fam-/.test(x.id) && x.se)) { let ok = false; for (let i = 5; i < 45 && !ok; i++) for (const fa of [-3, 3]) { const S = base2(3); S.nasc = S.ano - 62; S.fam = { nasc: S.ano - i, ap: 1 }; S.rel.fa = fa; if (M.cabe(S, C, c)) ok = true; } assert.ok(ok, c.id + " nunca cabe"); }
   const S = base2(3); S.fam = { nasc: S.ano - 20, ap: 1 }; S.rel.fa = 3; assert.equal(M.famSaude(S), 2); assert.equal(M.famVoto(S), 1.5); S.rel.fa = -2; assert.equal(M.famSaude(S), -2); assert.equal(M.famVoto(S), -1.5); S.fam = null; assert.equal(M.famSaude(S) + M.famVoto(S), 0);
+});
+test("filho é raro, vai a metade no esquema e quase sempre dá trabalho", () => {
+  const n = 3000, c = { limpo: 0, sujo: 0, trab: 0 };
+  for (let i = 0; i < n; i++) for (const k of ["limpo", "sujo"]) { const S = { semente: "f" + i, ano: 2040, nasc: 1990, marcas: {}, ax: { hon: k === "sujo" ? -5 : 0 }, st: { risco: 0 }, origem: "medico" }; M.familia0(S); if (S.fam) { c[k]++; if (k === "sujo" && M.trabalhoso(S)) c.trab++; if (k === "limpo") assert.ok(!M.trabalhoso(S)); } }
+  assert.ok(Math.abs(c.limpo / n - 0.05) < 0.02, "limpo " + c.limpo / n); assert.ok(Math.abs(c.sujo / n - 0.5) < 0.04, "sujo " + c.sujo / n); assert.ok(Math.abs(c.trab / c.sujo - 0.8) < 0.04, "trabalho " + c.trab / c.sujo);
 });
 test("idade mínima dos postos, e jovem tem trabalho no partido", () => {
   let bas = 0; for (let i = 0; i < 300; i++) jogar(i, (S) => { const t = S.tela; if (t.t !== "destino" && t.t !== "recomeco") return; t.ops.forEach((o) => { if (o.k !== "posto" || ["movimento", "sabatico", "profissao", "stf"].includes(o.id)) return; const p = C.postos.find((x) => x.id === o.id); assert.ok(M.idade(S) + 1 >= M.idadePosto(p), p.id + " aos " + M.idade(S)); if (p.c === "bas" && M.idade(S) < 28) bas++; }); }, { faixa: i % 2 ? "i18" : "i15" });

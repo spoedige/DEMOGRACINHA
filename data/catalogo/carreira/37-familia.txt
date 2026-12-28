@@ -64,3 +64,52 @@ O currículo de {filho} | {filho} procura emprego. O partido tem uma vaga e já 
 Mais gente no almoço | {filho} avisa que você vai ter um bebê para mimar. A mesa de domingo precisa de outra ponta.
 - Comprar uma mesa maior :: fa+3 sau+4 cx-3 :: {nome} estreia no colo e perde o microfone
 - Contar no palanque :: pop+5 nome+3 fa-1 :: Bebê ganha jingle antes do nome
+
+# Dor de cabeça (fam-p-*): só para quem entrou em esquema ou tem ficha suja, e só em parte dessas famílias. trabalhoso() no motor.
+
+@fam-p-escola onde=tod tipo=fixa ic=escola se=filho>5,filho<13
+Redação: a minha casa | {filho} escreveu que a sua casa tem um piso que abre e um tio que só chega à noite. Tirou dez.
+- Falar com a professora :: fa+1 risco+4 hon-1 :: Redação de {filho} some do mural da escola
+- Dizer que é ficção :: 55% nome+3 pop+2 :: {filho} ganha concurso de contos com o piso que abre // risco+7 pop-3 :: Segunda redação de {filho} traz a planta da casa
+- Trocar o piso :: cx-6 risco-3 :: {nome} reforma a sala com pressa e sem nota
+
+@fam-p-cofrinho onde=tod tipo=fixa ic=caixa se=filho>5,filho<16
+Cofrinho de {filho} | {filho} achou uma caixa de sapato cheia de notas e montou uma banca de empréstimo no recreio.
+- Recolher o dinheiro :: fa-2 cx+4 risco+3 :: Recreio de {filho} entra em recessão
+- Dizer que era do bingo :: 50% risco-1 pop+2 :: Bingo da família de {nome} convence a diretora // risco+8 im-1 :: Diretora pergunta que bingo paga em nota de duzentos
+
+@fam-p-rede onde=tod tipo=fixa ic=telefone se=filho>14,filho<36
+{filho} posta tudo | Relógio, lancha e a legenda: "trabalho duro". O seu salário é público, e a conta não fecha.
+- Mandar apagar :: fa-2 risco+3 opo+3 :: Foto apagada de {filho} já tinha noventa mil cópias
+- Dizer que é alugado :: 45% pop-2 :: Dono da lancha confirma e pede a boia de volta // risco+9 pop-6 im-1 :: Lancha de {filho} tem nome, e o nome é {nome}
+- Vender a lancha :: cx+7 fa-3 hon+1 :: {filho} posta a despedida com música triste
+
+@fam-p-socio onde=tod tipo=fixa ic=documento se=filho>18,filho<50
+Empresa de {filho} | {filho} abriu uma consultoria há nove dias. Já ganhou três contratos e ainda não sabe consultoria de quê.
+- Fechar a empresa :: fa-3 cx-5 risco-5 hon+1 :: Consultoria de {filho} encerra com mais contratos que cartões
+- Deixar render :: cx+13 risco+10 fa+2 hon-2 :: Empresa de {filho} cresce mais que a economia
+- Chamar um contador :: 55% cx+5 risco+2 :: Contador acha um ramo para {filho}: palestras // risco+9 im-1 :: Contador de {filho} pede demissão por escrito
+
+@fam-p-namoro onde=tod tipo=fixa ic=familia se=filho>18,filho<45
+Visita para o jantar | {filho} trouxe alguém para o jantar. A pessoa é simpática, adora a sobremesa e trabalha na Receita.
+- Servir mais sobremesa :: 50% fa+3 risco-2 :: Jantar de {nome} termina em receita de pudim // fa+1 risco+8 :: Visita elogia o quadro da sala e pergunta quanto custou
+- Cancelar o jantar :: fa-3 risco-1 :: {filho} janta fora e conta por que
+- Esconder os quadros :: fa-1 sau-2 risco+2 :: Parede de {nome} exibe seis pregos
+
+@fam-p-viva-voz onde=tod tipo=fixa ic=telefone se=filho>14
+Viva-voz no almoço | {filho} atendeu o seu telefone no viva-voz. O operador disse o valor, o lugar e o apelido da mala.
+- Rir como se fosse trote :: 50% sau-2 fa+1 :: Mesa ri do trote, menos {nome} // risco+8 fa-1 :: Tia de {nome} anota o apelido da mala
+- Contar a verdade em casa :: fa+2 hon+1 risco+4 :: Família de {nome} faz silêncio até a sobremesa
+- Trocar de telefone :: cx-3 risco-2 :: {nome} troca de número pela quarta vez no ano
+
+@fam-p-delata onde=tod tipo=fixa ic=policia se=filho>18,fa<1
+{filho} quer mesada | Vieram um valor, um prazo e uma frase: "eu sei onde fica a planilha". A educação foi sua.
+- Pagar a mesada :: cx-9 fa+1 risco+1 :: {filho} passa a emitir recibo
+- Recusar :: fa-3 risco+8 hon+1 :: {filho} almoça com {jornalista} e pede a conta separada
+- Oferecer sociedade :: cx+5 risco+7 hon-2 :: {filho} entra na sociedade e pede para mudar a logo
+
+@fam-p-carro onde=tod tipo=fixa ic=carro se=filho>18,filho<40
+Carro na vaga do juiz | {filho} parou o carro novo na vaga do fórum. O juiz perguntou de quem era e, depois, com que dinheiro.
+- Mostrar a nota do carro :: 50% risco-3 hon+1 :: Nota do carro existe e surpreende a família // risco+9 pop-3 :: Nota do carro está no nome de um cavalo
+- Devolver o carro :: cx+5 fa-3 pop+2 :: {filho} vai de ônibus e posta cada parada
+- Pagar a multa e sumir :: cx-4 risco+3 :: Multa de {filho} é quitada em dinheiro vivo
