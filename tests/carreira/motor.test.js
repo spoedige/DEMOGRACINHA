@@ -420,7 +420,7 @@ test("mesa do partido: pequeno é mais fácil que grande, PCO fica fora, e a cha
   const F = Object.fromEntries(C.partidos.map((p, i) => [p.id, i % 3 ? 0.004 : 0.09])); let n = 0; for (let i = 0; i < 80; i++) { const S = base2(i, { faixa: "i50", forca: { m: F, e: F, n: { ...F, MDB: 0.04 } } }, "MDB"); S.mesaN = 1; const t = M.telaMesa(S, C); if (Math.abs(1) && t.ops[0].k === "fus") { n++; assert.ok(t.ops[0].a <= t.ops[2].a + 3); } t.ops.forEach((o) => assert.notEqual(o.id, "PCO")); } assert.equal(n, 80); assert.equal(M.telaMesa(base2(1, { faixa: "i50" }, "PCO"), C), null);
 });
 test("dados: a sorte vai do desastre ao ótimo, e cacife alto do rival derruba a chance no debate", () => {
-  const v = {}; for (let i = 0; i < 300; i++) { const S = base2(i, { faixa: "i24" }); S.st.cx = 50; S.tela = M.telaSorte(S, C); const r = M.agir(S, { i: 0 }, C).res; assert.ok(r.dados.a.every((x) => x >= 1 && x <= 6)); v[r.selo.split(": ")[1]] = 1; } assert.equal(Object.keys(v).length, 4);
+  const v = {}; for (let i = 0; i < 300; i++) { const S = base2(i, { faixa: "i24" }); S.st.cx = 50; S.tela = M.telaSorte(S, C); assert.notEqual(S.tela.q, 3, "mercado sem cargo que mexa com ele"); const r = M.agir(S, { i: 0 }, C).res; assert.ok(r.dados.a.every((x) => x >= 1 && x <= 6)); v[r.selo.split(": ")[1]] = 1; } assert.equal(Object.keys(v).length, 4);
   const S = base2(2, { faixa: "i24" }), q = C.debate[0], p = (d) => { S.camp = { id: "GOV", n: 0, pl: [], usou: [], dif: d, adv: { n: "X Y", p: "MDB" } }; return M.telaDuelo(S, C, q).ops[0].p; }; assert.ok(p(40) > p(0) && p(0) > p(-40), [p(40), p(0), p(-40)].join());
 });
 test("regime do Marechal: dois decretos antes de cada ato, vinte anos ao todo, sem repetir", () => {
@@ -503,8 +503,8 @@ test("regime do jogador: o golpe pede um título entre seis, e ele muda o cargo,
 });
 /* == Auditoria 4: ritmo, arcos e memória == */
 test("campanha: no máximo três cenas antes da urna, contando a conversa do segundo turno", () => {
-  const nome = (t) => t.t === "promessa" || t.t === "porfora" ? "neg" : t.k === "colig" ? "neg" : t.t === "debate" || t.k === "duelo" || t.k === "debx" ? "deb" : t.k === "duas" || t.k === "duas2" ? "duas" : t.k === "pesq" ? "pesq" : t.k === "inu" ? "inu" : t.t === "abs" ? "abs" : t.k === "apoio" ? "apoio" : null;
-  const tipos = {}; let max = 0; for (let i = 0; i < 200; i++) { let v = {}; jogar(i, (S) => { if (!S.camp) { v = {}; return; } const k = nome(S.tela); if (!k) return; v[k] = 1; tipos[k] = 1; max = Math.max(max, Object.keys(v).length); assert.ok(Object.keys(v).length <= 3, Object.keys(v).join()); }); } assert.equal(max, 3); assert.equal(Object.keys(tipos).length, 7, Object.keys(tipos).join());
+  const nome = (t) => t.t === "promessa" || t.t === "porfora" ? "neg" : t.k === "colig" ? "neg" : t.t === "debate" || t.k === "duelo" || t.k === "debx" ? "deb" : t.k === "duas" || t.k === "duas2" ? "duas" : t.k === "pesq" ? "pesq" : t.k === "inu" ? "inu" : t.t === "abs" ? "abs" : t.k === "sorte" ? "merc" : t.k === "apoio" ? "apoio" : null;
+  const tipos = {}; let max = 0; for (let i = 0; i < 200; i++) { let v = {}; jogar(i, (S) => { if (!S.camp) { v = {}; return; } const k = nome(S.tela); if (!k) return; v[k] = 1; tipos[k] = 1; max = Math.max(max, Object.keys(v).length); assert.ok(Object.keys(v).length <= 3, Object.keys(v).join()); }); } assert.equal(max, 3); assert.equal(Object.keys(tipos).filter((k) => k !== "merc").length, 7, Object.keys(tipos).join());
 });
 test("dado da sorte: no máximo um por carreira, em cerca de um terço delas", () => { let n = 0; const T = 260; for (let i = 0; i < T; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k === "sorte") v++; }); assert.ok(v <= 1); n += v; } assert.ok(n / T > 0.18 && n / T < 0.45, n / T); });
 test("vídeo antigo: volta doze anos depois, em outro cargo, e mudar de lado tem preço", () => {
@@ -571,4 +571,22 @@ test("ONU: só depois de uma Presidência boa e limpa, com cargo ligado à orige
 test("antes dos 18: muitos caminhos, sem repetir na mesma carreira", () => {
   const n = {}; for (let i = 0; i < 200; i++) { const ja = {}; let q = 0; jogar(i, (S) => { const t = S.tela; if (t.t !== "destino" || !t.jov || q === S.ciclo + 1) return; q = S.ciclo + 1; assert.equal(new Set(t.ops.map((o) => o.id)).size, 3); t.ops.forEach((o) => { ja[o.id] = (ja[o.id] || 0) + 1; n[o.id] = (n[o.id] || 0) + 1; }); }, { faixa: "i15" }); assert.ok(Object.values(ja).every((x) => x === 1), JSON.stringify(ja)); }
   assert.equal(Object.keys(n).length, 18);
+});
+
+/* == Mercado e trajetória == */
+test("mercado só reage a ministro, banco público, Presidência e quem disputa o Planalto", () => {
+  const S = base2(3), sai = (id, camp) => { S.cargo = { id, ini: S.ano, fim: S.ano + 3, man: 1 }; S.camp = camp ? { id: camp } : null; S.sorJa = []; return !!M.telaSorte(S, C, "mercado"); };
+  for (const id of ["PRES", "VPRES", "min-fazenda", "min-agro", "bndes", "caixa", "banco-brasil", "bnb"]) assert.ok(sai(id), id);
+  for (const id of ["profissao", "VER", "PREF", "GOV", "SEN", "agu", "sec-executivo", "pres-partido"]) assert.ok(!sai(id), id);
+  assert.ok(sai("GOV", "PRES") && sai("SEN", "VPRES") && !sai("SEN", "GOV"));
+  // candidato: a cena passa, mexe na urna e a campanha termina
+  const v = {}; for (let i = 0; i < 80; i++) { const Q = base2(3, { faixa: "i50" }); Q.semente = "mc" + i; Q.rng.cartas = M.semear("mc" + i); Q.rng.urna = M.semear("mu" + i); Q.ciclo = 3; Q.sorJa = []; Q.nm = { m: 80, e: 80, n: 80 }; Q.tela = { t: "destino", ops: [{ k: "disputar", id: i % 2 ? "PRES" : "VPRES" }], ano: Q.ano + 1 }; let q = M.agir(Q, { i: 0 }, C).S, g = 0, c0 = q.ciclo, viu = 0; while (q.tela.t !== "fim" && (q.camp || !g) && g++ < 25) { if (q.tela.k === "sorte") { viu = 1; assert.equal(q.tela.q, 3); } q = M.agir(q, { i: 0 }, C).S; } assert.ok(!q.camp, "campanha presa"); if (viu) v[i % 2 ? "PRES" : "VPRES"] = 1; }
+  assert.deepEqual(Object.keys(v).sort(), ["PRES", "VPRES"]);
+});
+test("trajetória: troca de partido e de cidade fica registrada com o ano, e partida antiga recupera o que der", () => {
+  const S = base2(3, null, "PT"), a = S.linha[0].ano; assert.equal(JSON.stringify(M.partidosVida(S)), JSON.stringify([[a, "PT"]])); assert.equal(M.cidadesVida(S).length, 1);
+  M.filiar(S, C, "PSB"); S.ano += 4; M.filiar(S, C, "PT"); assert.equal(JSON.stringify(M.partidosVida(S)), JSON.stringify([[a, "PT"], [a, "PSB"], [a + 4, "PT"]]));
+  delete S.pts; S.linha = [{ ano: 2027, partido: "PT" }, { ano: 2029, partido: "PT" }, { ano: 2031, partido: "PSB" }]; assert.equal(JSON.stringify(M.partidosVida(S)), JSON.stringify([[2027, "PT"], [2031, "PSB"]]));
+  S.marcas.mudou = { ano: 2033, r: "Bauru" }; assert.equal(JSON.stringify(M.cidadesVida(S)), JSON.stringify([[2027, "Bauru", "SP"], [2033, "Teste", "SP"]]));
+  let mud = 0; for (let i = 0; i < 200; i++) { const f = jogar(i, null, { perto: [[2, "Vizinha", 5000]] }); const p = M.partidosVida(f), c = M.cidadesVida(f); assert.equal(p[p.length - 1][1], f.partido); assert.equal(c[c.length - 1][1], f.cid.nome); p.concat(c).forEach((q) => assert.ok(q[0] >= f.linha[0].ano && q[0] <= f.ano + 2)); if (f.marcas.mudou || f.marcas.paraquedista) { mud++; assert.ok(c.length > 1); } } assert.ok(mud > 0);
 });

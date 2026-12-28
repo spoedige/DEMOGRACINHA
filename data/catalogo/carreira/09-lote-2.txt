@@ -44,7 +44,7 @@ O garçom gravou | Um áudio seu falando de colegas num jantar está com {rival}
 
 @o-uniao-das-oposicoes onde=exe tipo=opo ic=aperto se=opo>40
 Todos contra você | Três partidos que se odeiam descobriram o que têm em comum. {rival} coordena.
-- Rachar o grupo :: base~52 opo-15 risco+3 :: Oposição unida dura onze dias // opo+6 base-3 :: Oposição posa unida, de mãos dadas
+- Rachar o grupo :: base~52 opo-15 risco+3 :: Oposição unida dura seis dias // opo+6 base-3 :: Oposição posa unida, de mãos dadas
 - Entregar resultado :: obra+2 cx-6 opo-5 tec+1 :: Governo responde com entrega e agenda cheia
 
 @o-rival-hospital onde=man,nom,fora tipo=opo ic=saude
@@ -97,7 +97,7 @@ Barracas na praça | Cem pessoas dormem na praça central. Lojistas pedem remoç
 @p-prefeita-vizinha onde=emu ic=aperto
 Hospital de quem? | A cidade vizinha manda doentes para {cidade} e não paga nada. São 200 por semana.
 - Fechar a porta :: com+1 pop+2 base-5 opo+3 :: Ambulância vizinha dá meia-volta e a foto circula
-- Montar um consórcio :: tec+2 obra+2 base+6 cx-3 :: Onze prefeitos dividem um hospital
+- Montar um consórcio :: tec+2 obra+2 base+6 cx-3 :: Nove prefeitos dividem um hospital
 
 @p-ponto-facultativo onde=emu ic=relogio
 Jogo às quatro | O time da cidade joga a final da vida na quarta-feira às 16h.
@@ -162,7 +162,7 @@ Trinta segundos | Seu melhor discurso teve doze visualizações. O tropeço na e
 @s-embaixador-voto onde=sen ic=mala
 Embaixada para o filho | O governo indica o filho de alguém importante para uma embaixada. Ele fala "um pouco" de inglês.
 - Aprovar :: base+8 hon-1 pop-4 :: Indicado agradece em três idiomas, todos português
-- Perguntar em inglês :: nome+9 com+1 pop+5 base-4 :: Sabatina de {nome} dura onze palavras
+- Perguntar em inglês :: nome+9 com+1 pop+5 base-4 :: {nome} faz a sabatina em inglês, e metade da comissão sorri sem entender
 
 @s-cpi-relator onde=sen ic=lupa
 Relatoria da CPI | Querem você na relatoria. São 180 dias, 400 depoimentos e um advogado por cadeira.

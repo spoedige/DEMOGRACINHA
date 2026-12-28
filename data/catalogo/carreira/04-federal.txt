@@ -49,7 +49,7 @@ Apartamento funcional | Terça a quinta em Brasília, sexta a segunda na base. {
 - Seguir o ritmo :: base+5 nome+3 sau-6 fa-3 :: {nome} completa 200 voos no ano
 
 @d-obstrucao onde=lfe ic=relogio
-Kit obstrução | A oposição vai falar por onze horas para derrubar uma votação. Você tem inscrição para as 4h.
+Kit obstrução | A oposição vai falar por dez horas para derrubar uma votação. Você tem inscrição para as 4h.
 - Falar às quatro :: com+1 nome+4 part+5 sau-3 :: {nome} recita o regimento até o sol nascer
 - Costurar um acordo :: base+7 com-1 tec+1 :: Acordo encerra obstrução antes do jantar
 

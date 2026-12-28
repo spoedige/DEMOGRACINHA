@@ -7,7 +7,7 @@ Microfone aberto | A rádio de {cidade} oferece um programa semanal. Não paga n
 
 @f-enchente-bairro onde=fora ic=chuva
 A água subiu | Três ruas alagaram em {cidade} e a prefeitura ainda não apareceu.
-- Abrir a garagem de casa :: pop+7 cx-3 sau-3 +solidario :: Garagem de {nome} abriga onze famílias
+- Abrir a garagem de casa :: pop+7 cx-3 sau-3 +solidario :: Garagem de {nome} abriga nove famílias
 - Filmar e cobrar :: nome+6 com+1 opo+3 :: Vídeo da enchente passa de cem mil visualizações
 - Organizar doações :: base+5 pop+3 :: Mutirão recolhe duas toneladas de alimento
 
@@ -73,7 +73,7 @@ Comitê vazio | O dono do imóvel quer a chave do comitê. Sobraram três volunt
 - Empurrar a dívida :: cx+2 base-7 hon-1 risco+3 :: Gráfica cobra {nome} no jornal local
 
 @b-lista-chapa onde=bas ic=documento
-Quem entra na chapa | Faltam duas vagas na lista de candidatos e onze pessoas dizem que já foram prometidas.
+Quem entra na chapa | Faltam duas vagas na lista de candidatos e catorze pessoas dizem que já foram prometidas.
 - Pôr quem tem voto :: part+6 base-4 tec+1 :: Partido monta chapa competitiva e enche a sala de mágoa
 - Pôr quem é leal :: base+7 part-3 :: Leais de {nome} ocupam a lista
 - Vender uma vaga :: cx+10 risco+9 hon-2 >vaga-vendida@2:70 :: Empresário desconhecido surge na chapa

@@ -16,7 +16,7 @@ Conversa na cozinha | Em casa, o assunto é aumentar a família. A agenda sugere
 @fam-casa onde=tod tipo=fixa ic=familia
 Quem fica em casa | {filho} mora com você, sabe a sua agenda de cor e perguntou qual dia da semana é o da família.
 - Domingo é da família :: fa+3 sau+3 base-3 :: {nome} desliga o telefone aos domingos
-- Levar junto na agenda :: fa+1 nome+3 sau-1 :: {filho} conhece onze prefeitos e nenhum parque
+- Levar junto na agenda :: fa+1 nome+3 sau-1 :: {filho} conhece seis prefeitos e nenhum parque
 - Pedir paciência :: fa-2 base+5 :: {filho} anota a promessa e a data
 
 @fam-casa-grande onde=tod tipo=fixa ic=familia

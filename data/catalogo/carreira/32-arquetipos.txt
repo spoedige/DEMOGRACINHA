@@ -80,7 +80,7 @@ Conta da traição | O panfleto antigo voltou, plastificado. Quem acreditou em v
 
 @z-forcas onde=exe tipo=fixa ic=documento
 Forças ocultas | Apareceu um bilhete na sua mesa, com a sua letra: "renuncie, culpe as forças ocultas e espere o povo chamar".
-- Renunciar e esperar :: 22% pop+22 nome+15 opo-25 rede+15 +forcas :: Povo vai ao aeroporto e traz {nome} de volta nos ombros // !perde nome+10 pop-12 +forcas :: Plenário aceita a renúncia em onze minutos e passa ao item seguinte
+- Renunciar e esperar :: 22% pop+22 nome+15 opo-25 rede+15 +forcas :: Povo vai ao aeroporto e traz {nome} de volta nos ombros // !perde nome+10 pop-12 +forcas :: Plenário aceita a renúncia em quatro minutos e passa ao item seguinte
 - Culpar as forças e ficar :: nome+8 rede+6 opo+5 tec-1 :: Forças ocultas negam envolvimento em nota sem assinatura
 - Queimar o bilhete :: base+5 sau+3 com-1 :: Bilhete queima, e o alarme do palácio também acha estranho
 * Em 25 de agosto de 1961, um presidente renunciou. A carta falava em "forças terríveis". O Congresso aceitou no mesmo dia.
@@ -99,7 +99,7 @@ Quem você formou ligou | {afilhado} soube da derrota. Agora tem mandato e sofá
 
 @z-afi-palanque onde=tod tipo=fixa ic=megafone
 Pasta de volta | {afilhado} cresceu e deve um favor a você. Está na hora de cobrar, ou de deixar crescer mais.
-- Cobrar em voto :: !urna:8 le-1 :: {afilhado} pede voto para {nome} em onze bairros e erra o número em um
+- Cobrar em voto :: !urna:8 le-1 :: {afilhado} pede voto para {nome} em doze bairros e erra o número em um
 - Cobrar em caixa :: cx+15 risco+4 le-2 :: {afilhado} faz um jantar para {nome}, e o prato custa um carro
 - Deixar crescer :: le+2 base+5 :: {afilhado} cita {nome} no discurso duas vezes, uma delas certa
 

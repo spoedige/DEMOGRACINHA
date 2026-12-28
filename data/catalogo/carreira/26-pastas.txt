@@ -11,7 +11,7 @@ Lista da creche | A lista de espera da creche tem seiscentos nomes. Doze passara
 
 @y-ginasio onde=nmu ic=trofeu se=pasta:esporte
 Goteira no garrafão | A final dos jogos escolares é sábado. Chove dentro do ginásio, exatamente em cima da linha de três pontos.
-- Consertar o telhado :: cx-5 obra+1 pop+4 :: Ginásio seca na sexta, às onze da noite
+- Consertar o telhado :: cx-5 obra+1 pop+4 :: Ginásio seca na sexta, de madrugada
 - Mudar para a praça :: pop+3 com+1 :: Final na praça tem mais gente que o ginásio inteiro
 
 @y-carne onde=nmu ic=caixa se=pasta:fazenda
@@ -130,7 +130,7 @@ Exercício de terça | Um general marcou manobra com blindados na porta do Congr
 Nota do clube militar | Oficiais da reserva publicaram um manifesto contra o Supremo. Pedem que você assine embaixo.
 - Assinar :: base+8 risco+12 opo+8 hon-2 +quartel :: Assinatura de {nome} sai torta e em papel timbrado
 - Punir quem assinou :: com+1 hon+2 nome+7 base-7 +legalista :: Reserva reclama, a ativa finge que não viu
-- Devolver com correções :: tec+1 nome+4 :: {nome} devolve o manifesto com onze crases a menos
+- Devolver com correções :: tec+1 nome+4 :: {nome} devolve o manifesto com seis crases a menos
 
 @y-def-compra onde=nfe ic=caixa se=pasta:defesa
 Compra da tropa | A lista de compras do quartel tem salmão, uísque e leite condensado para uma década. Pedem urgência.

@@ -18,7 +18,7 @@ Seis da manhã | A campainha toca. É a polícia. Há dinheiro vivo na sua gavet
 @r-cadeira onde=emu,ees,lfe,lmu,fora,bas tipo=rara so ic=tv
 Debate ao vivo | {rival} repete a provocação pela terceira vez. Ao seu lado, uma cadeira. Leve.
 - Usar a cadeira :: nome+22 pop-9 com+3 sau-3 base+4 >r-parafuso@1:100 :: {nome} encerra o debate com mobília
-- Respirar fundo :: com-1 pop+5 hon+1 :: {nome} bebe água por onze segundos e vence o bloco
+- Respirar fundo :: com-1 pop+5 hon+1 :: {nome} bebe água por oito segundos e vence o bloco
 - Sentar nela :: pop+7 nome+6 opo-4 :: {nome} senta, cruza as pernas e pede a tréplica
 * Em 2024, um candidato a prefeito de São Paulo acertou outro com uma cadeira, ao vivo na TV.
 

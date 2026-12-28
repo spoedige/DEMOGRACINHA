@@ -103,7 +103,7 @@ A obra da sua vida | O metrô até a periferia custa dois mandatos. Quem vai cor
 
 @n-facao-prisao onde=nes ic=policia se=pasta:seguranca
 Mapa das facções | A inteligência mostra quem compra a polícia de uma cidade. Um dos nomes é financiador do governador.
-- Prender todos :: hon+3 nome+10 base-10 opo+6 com+1 :: Operação prende onze, um deles de terno
+- Prender todos :: hon+3 nome+10 base-10 opo+6 com+1 :: Operação prende dezessete, um deles de terno
 - Prender os outros dez :: base+6 hon-2 risco+6 nome+4 :: Operação prende dez e um viaja
 - Pedir demissão :: hon+2 nome+5 !perde :: Secretário sai e não explica o motivo
 

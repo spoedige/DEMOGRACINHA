@@ -2,9 +2,9 @@
 
 @r-emenda onde=leg tipo=rara ic=documento
 A emenda é sua | Sua emenda vai a voto e a bancada adversária acaba de anunciar apoio. Seu grupo olha para você.
-- Votar contra a própria emenda :: base+8 nome+9 pop-7 hon-1 >r-emenda-volta@2:80 :: {nome} derrota {nome} em votação histórica
+- Votar contra a própria emenda :: base+8 nome+9 pop-7 hon-1 >r-emenda-volta@2:80 :: {nome} vota contra a própria emenda e ganha
 - Agradecer o apoio :: hon+1 obra+1 base-7 :: Emenda de {nome} passa com aplauso de quem não devia
-- Pedir vista de si :: tec+1 pop+3 base-2 :: {nome} pede prazo para entender o que {nome} escreveu
+- Pedir vista de si :: tec+1 pop+3 base-2 :: {nome} pede prazo para entender a própria emenda
 * Em 2025, um vereador de Curitiba se posicionou contra a própria emenda ao ver que a bancada adversária a apoiava.
 
 @r-emenda-volta onde=tod so ic=documento

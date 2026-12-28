@@ -45,7 +45,7 @@ Quarenta tratores | Sobrou uma cota de quarenta máquinas para prefeitos amigos.
 @c-gps-volta onde=tod so ic=mundo
 O trator tem GPS | A auditoria cruzou os mapas. Nove tratores nunca saíram da mesma fazenda, e ela tem piscina e heliponto.
 - Mandar buscar as máquinas :: risco-4 base-6 pop+3 :: Nove tratores voltam com cheiro de cloro
-- Culpar o satélite :: 30% risco-2 :: Satélite erra por onze metros, e {nome} comemora // risco+9 pop-6 im-1 :: Satélite manda foto do churrasco
+- Culpar o satélite :: 30% risco-2 :: Satélite erra por trinta metros, e {nome} comemora // risco+9 pop-6 im-1 :: Satélite manda foto do churrasco
 
 @c-cache onde=emu ic=microfone
 Show de aniversário | O posto está sem médico, e o empresário traz pacote fechado: cantor famoso, palco e "retorno para a campanha".

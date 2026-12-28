@@ -76,7 +76,7 @@ A cadeira ao lado | O titular recebeu proposta para disputar outro cargo. Precis
 Agenda em branco | Você tem carro, gabinete, três seguranças e nenhuma função.
 - Inventar uma missão :: tec+1 obra+1 nome+5 base+1 :: Vice assume programa que ninguém tocava
 - Rodar o interior :: base+7 nome+5 sau-3 :: Vice toma café em sessenta cidades
-- Aproveitar o descanso :: sau+6 nome-3 :: Vice lê onze livros no mandato
+- Aproveitar o descanso :: sau+6 nome-3 :: Vice lê trinta livros no mandato
 
 @x-conspiracao onde=vic ic=faca se=opo>25
 Jantar para quarenta | A oposição tem votos para derrubar o titular e pergunta se você já escolheu o terno.

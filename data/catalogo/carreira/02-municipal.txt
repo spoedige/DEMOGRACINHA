@@ -30,7 +30,7 @@ Merenda no lixo | Mães mostram fotos de carne vencida na escola. O contrato é 
 
 @v-aumento-proprio onde=lmu ic=caixa
 Aumento de 40% | O projeto que sobe o salário dos vereadores entra na pauta às 23h50.
-- Votar a favor :: cx+6 base+6 pop-10 :: Aumento passa em onze minutos
+- Votar a favor :: cx+6 base+6 pop-10 :: Vereadores aprovam o próprio aumento em sete minutos
 - Votar contra e receber :: pop-2 hon-1 cx+4 :: Extrato mostra que {nome} votou contra e recebeu
 - Doar a diferença :: pop+7 hon+1 cx-3 base-5 :: Diferença do salário vira reforma de creche
 

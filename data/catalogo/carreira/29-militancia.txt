@@ -90,7 +90,7 @@ Grupo da família | Seu grupo de apoio jura que o presidente do IBGE é um bonec
 
 @mil-manifesto onde=fora,bas,man,nom tipo=mil ic=documento se=partido:UP,PSOL,PCO,PSTU,PCB
 Nota sobre a nota | Sua militância soltou uma nota de repúdio. A ala jovem repudiou a vírgula. A ala antiga repudiou os jovens.
-- Repudiar os dois :: com+1 nome+6 base-5 :: Nota de {nome} une as alas contra {nome}
+- Repudiar os dois :: com+1 nome+6 base-5 :: {nome} repudia os dois manifestos, e as duas alas repudiam a nota
 - Corrigir a vírgula :: tec+1 base+6 :: Vírgula passa por dois turnos e fica onde estava
 
 @mil-ocupa onde=fora,bas,man,nom tipo=mil ic=porta se=partido:UP,PSOL

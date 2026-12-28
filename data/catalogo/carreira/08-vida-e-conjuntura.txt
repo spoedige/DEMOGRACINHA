@@ -8,7 +8,7 @@
 @aliado-cobra onde=tod so ic=estrela
 {aliado} cresceu | Quem carregava sua pasta agora tem gabinete, votos e opinião própria.
 - Dividir o palanque :: al+2 base+8 nome+2 :: Dupla lota ginásio e divide o microfone
-- Lembrar quem mandava :: com+1 al-4 base-6 opo+4 +aliado-rompido :: {aliado} deixa o grupo e leva onze prefeitos
+- Lembrar quem mandava :: com+1 al-4 base-6 opo+4 +aliado-rompido :: {aliado} deixa o grupo e leva oito prefeitos
 
 @aliado-sai onde=tod so ic=porta
 Mesa vazia | {aliado} saiu ontem. Hoje aparece ao lado de {rival}, com a sua agenda de contatos.
@@ -188,7 +188,7 @@ Dois lados da mesa | No almoço de domingo já não se fala de política. Nem se
 
 @c-enchente onde=tod ic=chuva se=clima:enchente
 Estado debaixo d'água | Cidades inteiras sumiram no mapa. Todo mundo pergunta como ajudar e onde você está.
-- Ir para o abrigo :: pop+9 sau-5 nome+4 :: {nome} passa onze dias num ginásio
+- Ir para o abrigo :: pop+9 sau-5 nome+4 :: {nome} passa dez dias num ginásio com desabrigados
 - Organizar os caminhões :: tec+1 base+7 pop+4 :: Comboio de {nome} chega antes da ajuda oficial
 - Sobrevoar :: nome+4 pop-5 :: Foto na janela do helicóptero sai mal
 

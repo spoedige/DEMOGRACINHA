@@ -773,3 +773,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 138. Idade mínima por nível do posto, em IDP e IDPX: regra de jogo, não de lei. Oito postos novos de partido, com peso maior nos convites até os 30 anos. (calibrar)
 139. ONU: convite que encerra a carreira, só para quem sai da Presidência com povo 65 ou mais, rastro abaixo de 25, honra e obra, sem pena nem golpe. O órgão depende da origem. (calibrar)
 140. Antes dos 18, são 18 caminhos entre um ciclo e outro, sem repetir na mesma carreira e com peso menor para os que saíram nas últimas.
+141. Discurso para o mercado: só para Presidência, vice, ministro (menos AGU e secretário-executivo), presidente de banco público e candidato a presidente ou a vice. Na campanha ao Planalto, conta como uma das três cenas e mexe na urna. (calibrar)
+142. Cartão de compartilhar mostra partidos e cidades com o ano da mudança, só quando houve troca. Partida antiga recupera o que der pela linha do tempo.
+143. Manchete precisa fazer sentido fora da carta, porque reaparece no celular. No celular ela tem até três linhas, sem corte. O número onze, usado em excesso, foi variado.

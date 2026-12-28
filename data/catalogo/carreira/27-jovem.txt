@@ -2,7 +2,7 @@
 
 @j-gremio onde=jov ic=voto
 Chapa do grêmio | Duas chapas, uma urna de papelão e a escola inteira escolhendo lado. Querem você na cabeça.
-- Encabeçar a chapa :: pop~55 nome+7 base+5 opo+2 :: Chapa de {nome} vence por onze votos // nome+3 pop-2 :: {nome} perde o grêmio para a chapa do futsal
+- Encabeçar a chapa :: pop~55 nome+7 base+5 opo+2 :: Chapa de {nome} vence por cinco votos // nome+3 pop-2 :: {nome} perde o grêmio para a chapa do futsal
 - Montar a chapa e ficar fora :: base+8 com-1 part+2 :: Todo mundo no grêmio deve um favor a {nome}
 
 @j-passe onde=jov ic=onibus

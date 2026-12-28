@@ -2,8 +2,8 @@
 
 @x-mpf onde=fora,bas,leg tipo=fixa ic=balanca se=origem:advogado
 Edital do MPF | Abriu concurso para procurador da República. São quatro fases, e só quem é da carreira pode chegar a PGR um dia.
-- Virar noites e tentar :: tec~42 nome+5 sau-5 tec+2 +procurador :: {nome} passa em 14º e decora o próprio discurso de posse // sau-6 tec+1 :: {nome} cai na prova oral, na pergunta sobre horário
-- Vender o cursinho :: cx+9 hon-1 nome+2 :: Curso de {nome} aprova onze, nenhum deles {nome}
+- Virar noites e tentar :: tec~42 nome+5 sau-5 tec+2 +procurador :: {nome} passa em 14º lugar no concurso do Ministério Público // sau-6 tec+1 :: {nome} perde a vaga do Ministério Público na prova oral, ao errar uma pergunta sobre prazo
+- Abrir um cursinho :: cx+9 hon-1 nome+2 :: {nome} desiste do concurso, abre um cursinho e aprova sete alunos
 
 @x-rio onde=ees tipo=fixa ic=algema se=uf:RJ
 O palácio e a chave | No Palácio Guanabara, o mordomo mostra quarto, gabinete e a mala pronta que todo governador do Rio herda.
@@ -15,7 +15,7 @@ O palácio e a chave | No Palácio Guanabara, o mordomo mostra quarto, gabinete 
 @x-rio-volta onde=tod so ic=algema
 Campainha às seis | Tocaram a campainha às seis da manhã. Quem governou o Rio sabe: ou é a polícia, ou é a polícia.
 - Abrir de terno :: hon~50 pop+7 nome+8 risco-8 :: Era o entregador. {nome} dá gorjeta e senta no chão // risco+12 pop-8 +investigado :: Agentes elogiam o terno e levam o computador
-- Fingir que não está :: risco+6 nome+5 hon-1 :: {nome} imita secretária eletrônica por onze minutos
+- Fingir que não está :: risco+6 nome+5 hon-1 :: {nome} imita secretária eletrônica por vinte minutos
 
 @g-assembleia onde=efe tipo=fixa ic=documento se=partido:PCO,PSTU
 Todo poder à assembleia | Seu partido chegou ao Planalto com a militância de uma van. A pauta tem um item: fechar o Congresso. Falta assinar.
@@ -82,7 +82,7 @@ A mina do senador | Um pedido de mineração pula a fila de quatro mil. O dono �
 
 @op-cpi onde=tod so ic=lupa
 O relatório circula | Aquela CPI acabou, mas o relatório virou apostila. {rival} distribui de graça, com o seu nome grifado.
-- Responder página por página :: hon~50 pop+8 nome+5 opo-6 :: {nome} acha onze erros no relatório e um elogio // sau-4 opo+5 pop-3 :: Resposta de {nome} tem mais páginas que o relatório
+- Responder página por página :: hon~50 pop+8 nome+5 opo-6 :: {nome} acha nove erros e um elogio no relatório da CPI // sau-4 opo+5 pop-3 :: Resposta de {nome} tem mais páginas que o relatório
 - Mudar de assunto :: hon-1 pop-4 base+3 :: {nome} fala do tempo, e o tempo fecha
 
 @op-base onde=tod so ic=base

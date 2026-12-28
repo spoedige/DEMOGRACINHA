@@ -10,7 +10,7 @@ A minuta | Um assessor trouxe um decreto que fecha o Congresso. Falta a sua assi
 @g-gaveta onde=tod so ic=lupa
 A gaveta falou | A polícia achou a minuta que você guardou. O papel tem data, digital e marca de café.
 - Dizer que era rascunho :: 30% risco+5 pop-4 :: Rascunho de {nome} tem firma reconhecida, mas passa // !ineleg:8 risco+20 pop-10 +reu :: Marca de café bate com a caneca de {nome}
-- Entregar quem escreveu :: hon+1 base-14 risco-10 nome+6 +delator :: {nome} entrega o autor e o autor entrega {nome}
+- Entregar quem escreveu :: hon+1 base-14 risco-10 nome+6 +delator :: {nome} entrega o autor do plano, e o autor devolve a gentileza
 
 @g-convite onde=sen,lfe,nfe tipo=rara ic=porta
 Reunião sem ata | Um general da reserva, dois ministros e um mapa. Querem saber se você "ajuda o país" na terça.

@@ -7,7 +7,7 @@ Tarifa de madrugada | Uma potência taxou o seu aço às três da manhã, por re
 
 @w-tarifa-volta onde=efe so ic=mundo
 O telefonema | O presidente que levou a sua tarifa ligou. Fala alto, elogia você e quer uma foto. Oferece trégua.
-- Fazer a foto :: cx+8 pop-3 com-1 +diplomata :: Aperto de mão dura onze segundos e um país comenta
+- Fazer a foto :: cx+8 pop-3 com-1 +diplomata :: Aperto de mão dura treze segundos e um país comenta
 - Deixar tocando :: pop+5 cx-6 com+1 :: Telefone vermelho cai na caixa postal
 
 @w-fronteira onde=efe tipo=ext ic=mundo
@@ -56,7 +56,7 @@ Seu celular fala | Uma potência amiga ouviu suas ligações por oito meses. Sab
 @w-refugiados onde=efe,ees,nfe tipo=ext ic=povo se=pasta:exterior,justica,defesa,saude
 Ponte cheia | Quatro mil pessoas cruzaram a ponte da fronteira nesta semana, com criança no colo. A cidade tem um abrigo.
 - Abrir mais abrigos :: hon+1 pop-3 obra+1 cx-6 nome+4 >w-refugiado-medico@2:70 :: Quadra vira abrigo e a cidade aprende outra língua
-- Dividir entre estados :: base~50 base+4 obra+1 :: Onze governadores aceitam, dois com foto // base-5 opo+5 :: Governadores descobrem que estão sem sinal
+- Dividir entre estados :: base~50 base+4 obra+1 :: Dezesseis governadores aceitam, dois com foto // base-5 opo+5 :: Governadores descobrem que estão sem sinal
 - Fechar a ponte :: com+2 pop+4 hon-1 opo+3 :: Ponte fecha e o rio enche de canoa
 
 @w-refugiado-medico onde=tod so ic=saude
