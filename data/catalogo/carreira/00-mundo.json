@@ -25,6 +25,14 @@
 ["instituto","Presidente de instituto","fora",0,"m",48,"predio","","base+3 cx+3 tec+1"],
 ["assessor","Assessor parlamentar|Assessora parlamentar","bas",1,"m",0,"documento","","base+4 part+3 cx+2"],
 ["chefe-gabinete","Chefe de gabinete","bas",1,"m",12,"documento","","base+5 tec+1 cx+3"],
+["juventude","Coordenador da juventude do partido|Coordenadora da juventude do partido","bas",1,"m",0,"megafone","","base+3 part+5 nome+2"],
+["redes-partido","Responsável pelas redes do partido","bas",1,"m",0,"telefone","","nome+4 part+4"],
+["mobilizacao","Coordenador de rua do partido|Coordenadora de rua do partido","bas",1,"m",6,"povo","","base+5 part+3 sau-1"],
+["formacao","Secretário de formação política|Secretária de formação política","bas",1,"m",12,"livro","","tec+1 part+4 base+1"],
+["organizacao","Secretário de organização do diretório|Secretária de organização do diretório","bas",1,"m",16,"documento","","base+4 part+5"],
+["interior","Articulador do partido no interior|Articuladora do partido no interior","bas",2,"e",22,"mala","","base+7 part+3 cx-2"],
+["com-partido","Secretário de comunicação do partido|Secretária de comunicação do partido","bas",2,"e",26,"tv","","nome+5 part+4"],
+["tes-estadual","Tesoureiro estadual do partido|Tesoureira estadual do partido","bas",3,"e",34,"caixa","","cx+7 part+5 risco+3"],
 ["tesoureiro","Tesoureiro do partido|Tesoureira do partido","bas",1,"m",18,"caixa","","cx+6 part+4 risco+3"],
 ["diretorio-mun","Presidente do diretório municipal","bas",2,"m",24,"coroa","","base+5 part+6"],
 ["coord-campanha","Coordenador de campanha|Coordenadora de campanha","bas",2,"e",28,"grafico","","base+5 cx+4 nome+1"],
@@ -107,7 +115,13 @@
 "desfechos":[
 ["tce","Conselheiro do Tribunal de Contas do Estado|Conselheira do Tribunal de Contas do Estado",46,"e","balanca","Cargo vitalício, salário alto e nenhum eleitor na porta."],
 ["tcu","Ministro do Tribunal de Contas da União|Ministra do Tribunal de Contas da União",62,"f","balanca","Vitalício. Quem você fiscalizava agora manda cesta de Natal."],
-["embaixada","Embaixador do Brasil|Embaixadora do Brasil",58,"f","mala","Longe da política, perto do café bom."]
+["embaixada","Embaixador do Brasil|Embaixadora do Brasil",58,"f","mala","Longe da política, perto do café bom."],
+["onu-geral","Secretário-geral da ONU|Secretária-geral da ONU",85,"o","mundo","Uma mesa para 193 países, e todos querem a cadeira da ponta."],
+["onu-oms","Diretor-geral da OMS|Diretora-geral da OMS",70,"o","saude","O planeta inteiro na sala de espera."],
+["onu-fao","Diretor-geral da FAO|Diretora-geral da FAO",70,"o","trator","Comida no prato do mundo, com escritório em Roma."],
+["onu-unesco","Diretor-geral da Unesco|Diretora-geral da Unesco",70,"o","livro","Escola, cultura e patrimônio, com vista para Paris."],
+["onu-oit","Diretor-geral da OIT|Diretora-geral da OIT",70,"o","aperto","Patrão e empregado na mesma mesa, em Genebra."],
+["onu-refugiados","Alto-comissário da ONU para Refugiados|Alta-comissária da ONU para Refugiados",70,"o","povo","Quem perdeu tudo passa a ter o seu telefone."]
 ],
 "origens":[
 ["professor","Professor|Professora","escola",{"pop":6,"tec":2,"cx":-6},"Metade da cidade já foi sua turma.","Ex-alunos votam em você e o povo não esquece.","pop+2",{"VER":5,"EST":3},"educacao",[["Dar uma aula","pop+7 tec+1 opo-4","{nome} explica com giz e o assunto acaba"],["Chamar os ex-alunos","base+9 pop+3","Turma de 2004 aparece inteira por {nome}"]], [24, 65]],

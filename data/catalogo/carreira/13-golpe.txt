@@ -59,7 +59,7 @@ A música proibida | O samba proibido fala de um rei que tinha medo de galo. O p
 - Proibir o assobio :: opo+7 pop-6 nome+3 :: Assobio vai para a clandestinidade e afina
 - Cantar junto :: pop+7 opo-5 base-4 :: {nome} canta o refrão e erra de propósito
 
-@g-herdeiro onde=dit ic=coroa
+@g-herdeiro onde=dit ic=coroa se=filho>17
 O sucessor | {filho} usa o seu gabinete quando você viaja. Já mandou fazer papel timbrado.
 - Preparar a sucessão :: fa+2 opo+8 base-4 hon-1 :: Papel timbrado de {filho} tem brasão
 - Tirar a chave :: fa-2 hon+1 base+3 :: {filho} devolve a chave e guarda a cópia

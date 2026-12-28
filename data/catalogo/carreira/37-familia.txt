@@ -1,0 +1,66 @@
+# Família em capítulos: primeiro você conhece, depois a vida anda com a idade de {filho}. Uma por vez, escolhidas em familia() no motor.
+# Quem não tem filho nunca vê carta com {filho}. A condição filho>N usa a idade de {filho} e só vale depois da apresentação.
+
+@fam-cozinha onde=tod tipo=fixa ic=familia
+Conversa na cozinha | Em casa, o assunto é aumentar a família. A agenda sugere depois da eleição. Sempre tem uma eleição.
+- Aumentar a família :: fa+2 sau+3 base-3 +familia :: {nome} troca a reunião das sete por fralda
+- Entrar na fila da adoção :: fa+3 sau+2 hon+1 cx-3 +familia :: {nome} desmarca três prefeitos para uma visita
+- Deixar para depois :: base+4 nome+2 sau-2 :: {nome} promete conversar depois da eleição
+
+@fam-chegou onde=tod tipo=fixa ic=familia
+{filho} chegou | Dois quilos de gente mandam mais que o partido inteiro. O nome é {filho}, e o choro tem alcance estadual.
+- Tirar um mês :: fa+3 sau+4 base-4 :: {nome} some por um mês e volta com olheira
+- Posar para a foto :: nome+5 pop+3 hon-1 fa-1 :: Foto de {filho} rende mais que o programa de governo
+- Dividir as madrugadas :: fa+2 sau-3 pop+2 :: {nome} cochila em audiência e ganha solidariedade
+
+@fam-casa onde=tod tipo=fixa ic=familia
+Quem fica em casa | {filho} mora com você, sabe a sua agenda de cor e perguntou qual dia da semana é o da família.
+- Domingo é da família :: fa+3 sau+3 base-3 :: {nome} desliga o telefone aos domingos
+- Levar junto na agenda :: fa+1 nome+3 sau-1 :: {filho} conhece onze prefeitos e nenhum parque
+- Pedir paciência :: fa-2 base+5 :: {filho} anota a promessa e a data
+
+@fam-casa-grande onde=tod tipo=fixa ic=familia
+Gente crescida em casa | {filho} já tem {anosfilho} anos, vota, opina e corrige o seu discurso no almoço.
+- Ouvir a correção :: fa+2 tec+1 com-1 :: Discurso de {nome} perde quatro adjetivos
+- Chamar para ajudar :: fa+1 base+4 nome+2 :: {filho} organiza a agenda e corta metade
+- Mudar de assunto :: fa-2 sau+2 :: Almoço de {nome} termina na previsão do tempo
+
+@fam-peca onde=tod tipo=fixa ic=mascara se=filho>5,filho<12
+Uma árvore no palco | {filho} vai ser a segunda árvore da peça da escola. É na mesma hora da reunião do partido.
+- Ver a árvore :: fa+3 sau+2 part-4 :: {nome} aplaude a segunda árvore de pé
+- Chegar no fim :: 45% fa+1 part+2 :: {nome} chega na hora da reverência // fa-3 part+2 :: {nome} chega com o palco já varrido
+- Ir à reunião :: fa-3 part+6 :: Partido aprova a ata, e {filho} aprova nada
+
+@fam-parodia onde=tod tipo=fixa ic=telefone se=filho>12,filho<18
+{filho} abriu uma conta | O perfil imita o seu jeito de falar. Já tem mais seguidores que você em {cidade}.
+- Gravar um vídeo junto :: fa+2 rede+7 nome+3 :: {nome} perde a batalha de imitação de si
+- Pedir para apagar :: fa-3 opo-2 :: Perfil some e volta com outro nome
+- Aprender a editar :: fa+1 rede+3 tec+1 :: {nome} descobre o corte seco aos domingos
+
+@fam-titulo onde=tod tipo=fixa ic=documento se=filho>15,filho<22
+O primeiro título | {filho} tirou o título de eleitor e avisou que o voto é secreto. Olhou para você ao dizer isso.
+- Respeitar o segredo :: fa+3 hon+1 :: {nome} jura que não perguntou
+- Pedir o voto :: 50% fa+1 pop+3 :: {filho} promete pensar, e {nome} comemora // fa-2 pop-2 :: {filho} pede para ver o plano de governo
+- Oferecer carona até a urna :: fa+1 nome+2 :: {nome} espera no carro e disfarça mal
+
+@fam-curriculo onde=tod tipo=fixa ic=documento se=filho>19,filho<33
+O currículo de {filho} | {filho} procura emprego. O partido tem uma vaga e já escreveu o sobrenome na porta.
+- Ligar pedindo a vaga :: fa+2 cx+3 hon-2 risco+5 pop-3 :: Vaga aberta às nove é preenchida às nove e um
+- Mandar fazer entrevista :: 55% fa+1 hon+1 pop+3 :: {filho} passa na entrevista sem usar o sobrenome // fa-1 hon+1 :: {filho} fica em terceiro e culpa o sobrenome
+- Dizer que não :: fa-2 hon+2 pop+2 :: {filho} arruma emprego longe da política
+
+@fam-panfleto onde=tod tipo=fixa ic=megafone se=filho>17,fa>1
+{filho} no portão | {filho} quer pedir voto por você de casa em casa. Ensaiou três respostas e uma piada.
+- Entregar os santinhos :: fa+2 base+6 pop+4 :: {filho} volta sem santinho e com dois bolos
+- Deixar a política fora disso :: fa+1 hon+1 sau+2 :: {nome} guarda a família longe da rua
+
+@fam-entrevista onde=tod tipo=fixa ic=jornal se=filho>15,fa<0
+{filho} deu entrevista | Uma página inteira: quantos aniversários você perdeu, com data e desculpa de cada um.
+- Pedir desculpa sem câmera :: fa+4 sau-2 base-3 :: {nome} aparece sem assessor e fica até tarde
+- Responder na imprensa :: fa-2 nome+5 pop-6 :: {nome} contesta duas datas e confirma o resto
+- Não comentar :: pop-3 fa-1 :: Silêncio de {nome} rende mais uma página
+
+@fam-neto onde=tod tipo=fixa ic=familia se=filho>26,idade>54
+Mais gente no almoço | {filho} avisa que você vai ter um bebê para mimar. A mesa de domingo precisa de outra ponta.
+- Comprar uma mesa maior :: fa+3 sau+4 cx-3 :: {nome} estreia no colo e perde o microfone
+- Contar no palanque :: pop+5 nome+3 fa-1 :: Bebê ganha jingle antes do nome

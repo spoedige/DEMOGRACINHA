@@ -75,6 +75,7 @@ function compilar() {
   cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
+  cartas.filter((c) => !c.so && !/^fam-(chegou|casa)/.test(c.id) && /\{(anos)?filho\}/.test(JSON.stringify(c)) && !(c.se || []).some((s) => s[0] === "filho" && s[1] === ">")).forEach((c) => erros.push("cita {filho} sem se=filho>N: " + c.id));
   const LEX = /\b(plenário|tribuna|minha bancada|seu mandato|seu gabinete|sua secretaria|seu ministério|seu governo|decreto|CPI)\b/i;
   cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (LEX.test(x)) erros.push("carta geral supõe cargo (" + x.match(LEX)[0] + "): " + c.id); });
   // Portão de pasta: quem ocupa secretaria, ministério ou estatal só decide o que é da própria pasta.
