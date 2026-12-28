@@ -2554,7 +2554,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
 /* == UI == */
 (function () {
   "use strict";
-  var C = JSON.parse(document.getElementById("conteudo").textContent), app = document.getElementById("app"), M = Motor, S = null, ocupado = false, gaveta = null, aba = "ficha";
+  var C = JSON.parse(document.getElementById("conteudo").textContent), app = document.getElementById("app"), M = Motor, S = null, ocupado = false, contando = false, gaveta = null, aba = "ficha";
   var CHAVE = "demogracinha.carreira.v1", CHAVE_P = "demogracinha.perfil.v1";
   var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function esc(t) { return String(t === undefined || t === null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -2682,7 +2682,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
 
   /* == JOGO == */
   var MED = [["pop", "Povo", "povo"], ["base", "Base", "base"], ["cx", "Caixa", "caixa"], ["sau", "Saúde", "saude"], ["opo", "Oposição", "opo"]], antes = null;
-  function montar() {
+  function montar() { if (contando) contando = ocupado = false; /* saiu com os dados na tela */
     gaveta = null; if (S) C = M.mundo(S, C);
     app.innerHTML = '<main class="jogo"><div class="topo"><div class="cac" id="cac"></div><button class="quem" id="quem" data-a="gaveta"></button></div><div class="med" id="med">' + MED.map(function (m) { return '<div class="md ' + (m[0] === "opo" ? "ri" : "") + '" id="m-' + m[0] + '"><span>' + ic(m[2]) + m[1] + "</span><u><i></i></u><em></em></div>"; }).join("") + '</div><div class="tl" id="tl" tabindex="0" aria-label="Linha do tempo"></div><section class="pn" id="pn" aria-live="polite"></section><nav class="dock" id="dock" aria-label="Atalhos"></nav></main>';
     antes = null; pintar();
@@ -2786,7 +2786,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     var d = r.dados, p = document.getElementById("pn"), v = document.createElement("div"), k = 0, sn = function (m) { return m ? (m > 0 ? " + " : " - ") + Math.abs(m) : ""; }, tot = function (a, m) { return a[0] + a[1] + (m || 0); }; if (!p) return ir(); v.className = "dados"; v.setAttribute("role", "status"); p.appendChild(v);
     var lado = function (a, m, n, c, gira) { return "<div>" + (n ? "<small>" + esc(n) + "</small>" : "") + "<p>" + a.map(function (x) { return face(gira ? 1 + sorteio(6) : x, c); }).join("") + "</p>" + (gira ? "<b>&nbsp;</b>" : "<b>" + a.join(" + ") + sn(m) + " = " + tot(a, m) + "</b>") + (gira || !m ? "" : '<small class="bn">' + (m > 0 ? "+" : "-") + Math.abs(m) + " de bônus</small>") + "</div>"; };
     var des = function (g) { v.innerHTML = lado(d.a, d.m, d.b ? "Você" : "", "", g) + (d.b ? lado(d.b, 0, d.n.split(" ")[0], "ad", g) : "") + (g || !d.alvo ? "" : "<em>Precisava de " + d.alvo + "</em>"); };
-    (function q() { if (k++ < 7) { des(1); bip(200 + k * 25, 0.03, "triangle"); return setTimeout(q, 45 + k * 9); } des(0); (r.ok ? SOM.bom : SOM.ruim)(); var foi = 0, sai = function () { if (foi) return; foi = 1; v.remove(); ir(); }; v.onclick = function (e) { e.stopPropagation(); sai(); }; setTimeout(sai, 2000 * Math.max(0.7, vel())); })(); // dá tempo de ler a conta; tocar adianta
+    (function q() { if (k++ < 7) { des(1); bip(200 + k * 25, 0.03, "triangle"); return setTimeout(q, 45 + k * 9); } des(0); (r.ok ? SOM.bom : SOM.ruim)(); var foi = 0, sai = function () { if (foi) return; foi = 1; contando = false; v.remove(); ir(); }; contando = true; v.insertAdjacentHTML("beforeend", '<button class="seg">Toque para seguir</button>'); v.onclick = function (e) { e.stopPropagation(); sai(); }; v.lastChild.focus({ preventScroll: true }); })(); // a conta espera o toque
   }
   function reagir(i, r, ir) {
     var bs = app.querySelectorAll(".ops .op"), tx = document.querySelector("#pn .tx"), pl = document.querySelectorAll("#pn .plc i"), n = document.querySelectorAll("#pn .plc .v, #pn .plc .d").length;
@@ -2919,7 +2919,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "907fff453b87", viu = 0;
+  var VERSAO = "2f4de8b2e63a", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {

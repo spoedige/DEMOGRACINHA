@@ -55,11 +55,24 @@ test("a notícia espera o toque, e o toque atrasado não quebra", { skip: !chrom
       const t = await pg.evaluate(() => __jogo.estado().tela.t); if (t === "fim") break;
       if (t === "resultado") { await pg.clock.runFor(30000); autos++; assert.equal(await pg.evaluate(() => __jogo.estado().tela.t + !!document.querySelector(".seg")), "resultadotrue", "a notícia saiu sem toque"); await pg.evaluate(() => document.querySelector(".seg").click()); await pg.clock.runFor(500); continue; }
       else await pg.evaluate((k) => { const b = document.querySelector("#btA"); if (b) { b.disabled = false; b.click(); return; } const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); }, i);
-      await pg.clock.runFor(4500);
+      await pg.clock.runFor(4500); if (await pg.locator(".dados .seg").count()) { await pg.evaluate(() => document.querySelector(".dados .seg").click()); await pg.clock.runFor(4500); }
       const ok = await pg.evaluate(() => { const t = __jogo.estado().tela.t, seg = !!document.querySelector(".seg"), ap = !!document.querySelector("#btA"), op = document.querySelectorAll(".ops .op").length; return t === "fim" ? !!document.querySelector(".leg") : t === "resultado" ? seg : t === "apuracao" ? ap : t === "barra" || t === "dj" ? !!document.querySelector("#djA, .djb button") : op >= 2; });
       assert.ok(ok, "tela e estado diferentes no passo " + i); assert.deepEqual(erros, []);
     }
     assert.ok(autos > 5);
+  } finally { await nav.close(); }
+});
+test("dados: a conta espera o toque, cabe na tela, e sair no meio não trava a partida", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 } }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.clock.install(); await pg.goto(URL_); await pg.click("[data-a=desafio]"); await pg.clock.runFor(500); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); const base = await pg.evaluate(() => JSON.stringify(__jogo.estado()));
+    const rola = async () => { await pg.evaluate((b) => { const s = JSON.parse(b), C = __jogo.conteudo; s.camp = { o: { k: "disputar", id: "GOV" }, id: "GOV", b: 0, pl: [], q: [], n: 0, usou: [], dm: 1, xq: -1, adv: { n: "Epaminondas Barbalho Pinto", p: "MDB" }, u: 0.5 }; s.tela = Motor.telaDuelo(s, C, C.debate[0]); __jogo.por(s); document.querySelector("#pn .op").click(); }, base); await pg.clock.runFor(30000); };
+    await rola(); assert.equal(await pg.locator(".dados .seg").count(), 1, "os dados saíram sem toque");
+    if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "dados.png" });
+    assert.ok(await pg.evaluate(() => { const v = document.querySelector(".dados"), a = v.getBoundingClientRect(), q = v.querySelector(".seg").getBoundingClientRect(); return v.scrollHeight <= v.clientHeight + 1 && q.bottom <= a.bottom && q.height + 18 >= 44; }));
+    await pg.evaluate(() => document.querySelector(".dados .seg").click()); await pg.clock.runFor(5000); assert.equal(await pg.locator(".dados").count(), 0);
+    await rola(); await pg.evaluate(() => { document.querySelector("#quem").click(); document.querySelector("[data-v=opcoes]").click(); document.querySelector(".gav [data-a=capa]").click(); }); await pg.clock.runFor(1000); await pg.click("[data-a=continuar]"); await pg.clock.runFor(1000);
+    const antes = await pg.evaluate(() => JSON.stringify(__jogo.estado())); await pg.evaluate(() => (document.querySelector("#pn .seg") || document.querySelector("#pn .op")).click()); await pg.clock.runFor(3000); assert.notEqual(await pg.evaluate(() => JSON.stringify(__jogo.estado())), antes, "partida travada"); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
 test("voltar à capa no meio de uma animação não gera erro", { skip: !chromium, timeout: 60000 }, async () => {
