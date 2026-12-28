@@ -83,7 +83,7 @@ Mesa do Senado | Oitenta colegas, voto secreto. Todo mundo prometeu a todo mundo
 Uma causa para oito anos | Oito anos dão tempo de mudar uma coisa. Só uma.
 - Primeira infância :: tec+1 pop+5 obra+3 >lei-funciona@3:80 :: Lei da creche de {nome} é sancionada
 - Segurança pública :: com+1 pop+6 obra+2 nome+4 >lei-discutida@3:60 :: Pena mais dura leva assinatura de {nome}
-- O próprio estado :: base+8 obra+2 :: {nome} vira o senador das pontes
+- O próprio estado :: base+8 obra+2 :: {nome} vira {o senador|a senadora} das pontes
 
 @m-cadeira-quente onde=nfe ic=coroa
 Coluna de domingo | {jornalista} escreve que você cai na terça. Ninguém no palácio desmente.

@@ -127,7 +127,7 @@ test("telas novas cabem a 360x640: apadrinhar, chapa, por fora, cláusula, rolet
     await pg.evaluate(() => { const s = __jogo.estado(); s.camp = null; s.cargo.id = "profissao"; s.tela = { t: "evento", id: __jogo.conteudo.cartas.find((c) => c.o.length >= 14 && !c.k && !c.so).id, k: "", ops: [0, 1] }; s.postou = null; __jogo.por(s); });
     await pg.click("[data-a=redes]"); await foto("redes"); assert.match(await pg.locator(".gav").innerText(), /seguidores/); assert.equal(await pg.locator(".posts button").count(), 0); await pg.click(".gav .qd"); assert.ok(await pg.isVisible(".op"));
     assert.equal(await pg.locator(".dock [data-a=ritmo]").count(), 0); assert.equal(await pg.evaluate(() => __jogo.estado().ritmo), 2); await pg.click(".dock [data-a=trocar]"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); assert.ok(await pg.isVisible(".dock")); assert.deepEqual(erros, []);
-    await pg.evaluate(() => { const s = __jogo.estado(); s.linha.push(s.linha[0]); }); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.match(await pg.evaluate(() => __jogo.estado().semente), /^dia-/); assert.deepEqual(erros, []);
+    await pg.evaluate(() => { const s = __jogo.estado(); s.linha.push(s.linha[0]); }); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.match(await pg.evaluate(() => __jogo.estado().semente), /^dia-/); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
 test("frentes da oposição e momentos absurdos cabem a 360x640 e a jogada animada chega ao resultado", { skip: !chromium, timeout: 170000 }, async () => {
@@ -327,5 +327,97 @@ test("visual Jornal: opcional, guardado no aparelho, legível e sem mudar nada d
     for (let i = 0; i < 300; i++) { Object.assign(ruins, await ler()); if (await pg.evaluate(() => __jogo.estado().tela.t === "fim")) break; await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"); if (b) { b.disabled = false; b.click(); } else { const o = document.querySelectorAll(".ops .op:not([disabled])"); o[k % o.length].click(); } }, i); await pg.waitForTimeout(8); }
     await pg.evaluate(() => { const b = document.querySelector("[data-a=capa]"); if (b) b.click(); }); Object.assign(ruins, await ler()); await pg.click("[data-a=estante]"); Object.assign(ruins, await ler());
     assert.deepEqual(ruins, {}); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+// Ajudas dos testes de save: carreira já filiada, alguns toques e o perfil guardado no aparelho.
+async function comecar(pg) { await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); }
+async function avancar(pg, n) { for (let i = 0; i < n; i++) { await pg.evaluate((k) => { const b = document.querySelector("#pn [data-a=segue]"); if (b) b.click(); else { const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); } }, i); await pg.waitForTimeout(12); } }
+const perfilSalvo = (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem("demogracinha.perfil.v1")));
+const saveSalvo = (pg) => pg.evaluate(() => { const k = Object.keys(localStorage).filter((x) => /^demogracinha\.carreira/.test(x))[0]; return k ? JSON.parse(localStorage.getItem(k)) : null; });
+async function encerrar(pg) { await pg.click("#quem"); await pg.click("[data-a=aba][data-v=opcoes]"); await pg.click("[data-a=encerrar]"); await pg.click("[data-a=encerrar]"); await pg.waitForSelector(".leg"); }
+test("abrir o Desafio do dia ou a Nova carreira e desistir não tira a carreira em andamento da Estante", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch();
+  try {
+    for (const desvio of ["desafio", "nova"]) {
+      const pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+      await comecar(pg); await avancar(pg, 40); assert.notEqual(await pg.evaluate(() => __jogo.estado().tela.t), "fim"); await pg.reload();
+      if (desvio === "desafio") { await pg.click("[data-a=desafio]"); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); }
+      else { await pg.click("[data-a=nova]"); await pg.click("[data-a=criar]"); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=voltarP]"); await pg.click("[data-a=capa]"); }
+      await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn"); await encerrar(pg);
+      const p = await perfilSalvo(pg); assert.equal(p.carreiras.length, 1, "a carreira encerrada não entrou na Estante depois de " + desvio); assert.deepEqual(erros, []); await pg.close();
+    }
+  } finally { await nav.close(); }
+});
+test("Desafio do dia avisa antes de entrar no lugar da carreira em andamento", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); await avancar(pg, 30); const antes = await saveSalvo(pg); await pg.reload();
+    await pg.click("[data-a=desafio]"); assert.ok(await pg.isVisible(".capa"), "o primeiro toque só avisa"); assert.ok((await pg.textContent(".toast")).includes(antes.nome)); assert.equal(await pg.evaluate(() => document.documentElement.scrollWidth), 360);
+    const b = await pg.$eval("[data-a=desafio]", (e) => { const q = e.getBoundingClientRect(); return { h: q.height, cabe: e.scrollWidth <= e.clientWidth + 1 }; }); assert.ok(b.h >= 43.5 && b.cabe, "o botão de confirmar não coube");
+    assert.deepEqual(await saveSalvo(pg), antes, "a carreira mudou antes da confirmação");
+    await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); assert.deepEqual(await saveSalvo(pg), antes, "a carreira só é trocada na urna (decisão 134)");
+    await pg.click("[data-a=voltarP]"); await pg.evaluate(() => localStorage.removeItem("demogracinha.carreira.v1")); await pg.reload(); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); // sem carreira em andamento, um toque basta
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+test("importar código que não abre devolve a partida que estava e não toca no save", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); await avancar(pg, 20); const antes = await saveSalvo(pg);
+    const codigo = (muda) => pg.evaluate((m) => { const s = JSON.parse(JSON.stringify(__jogo.estado())); new Function("s", m)(s); return btoa(unescape(encodeURIComponent(JSON.stringify(s)))); }, muda);
+    const colar = async (c) => { await pg.click("#quem"); await pg.click("[data-a=aba][data-v=opcoes]"); await pg.fill("#cod", c); await pg.click("[data-a=importar]"); return pg.textContent(".toast:last-of-type"); };
+    for (const muda of ["delete s.st", "s.tela = { t: 'telaquenaoexiste' }", "s.linha = 5"]) {
+      assert.match(await colar(await codigo(muda)), /não é de uma partida/, muda); assert.deepEqual(await saveSalvo(pg), antes, "o save bom foi trocado: " + muda);
+      assert.equal(await pg.evaluate(() => __jogo.estado().semente), antes.semente); assert.ok(await pg.isVisible("#pn .op, #pn .seg, #pn button"), "a partida anterior não voltou à tela: " + muda);
+    }
+    assert.match(await colar("isto não é um código"), /não é de uma partida/); assert.deepEqual(await saveSalvo(pg), antes);
+    await pg.reload(); await pg.click("[data-a=continuar]"); await pg.waitForSelector("#pn .op, #pn .seg, #pn button"); assert.deepEqual(erros, []);
+    assert.match(await colar(await codigo("s.nome = 'Importada da Silva'")), /Partida carregada/); assert.equal((await saveSalvo(pg)).nome, "Importada da Silva"); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+test("toque duplo em Toque para seguir não decide a carta seguinte", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await comecar(pg); let duplos = 0;
+    const tela = () => pg.evaluate(() => { const s = __jogo.estado(); return JSON.stringify([s.tela, s.ciclo, s.ano, s.rng]); });
+    for (let i = 0; i < 200 && duplos < 12; i++) {
+      if ((await pg.evaluate(() => __jogo.estado().tela.t)) === "fim") break;
+      const seg = await pg.$("#pn [data-a=segue]"); if (!seg) { await avancar(pg, 1); continue; }
+      const q = await seg.boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2;
+      await pg.mouse.click(x, y); const depois = await tela(), opcoes = await pg.locator(".ops .op").count(); await pg.waitForTimeout(200); await pg.mouse.click(x, y); await pg.waitForTimeout(80);
+      if (!opcoes) continue; duplos++; assert.equal(await tela(), depois, "o segundo toque decidiu a tela seguinte");
+    }
+    assert.ok(duplos >= 6, "poucos toques duplos sobre opções: " + duplos);
+    // Passado o instante, o toque vale; e teclado não espera.
+    for (let i = 0; i < 40 && !(await pg.locator(".ops .op:not([disabled])").count()); i++) await avancar(pg, 1);
+    let a = await tela(); await pg.waitForTimeout(450); await pg.click(".ops .op:not([disabled])"); await pg.waitForTimeout(80); assert.notEqual(await tela(), a, "o toque normal deixou de valer");
+    for (let i = 0; i < 40 && !(await pg.locator(".ops .op:not([disabled])").count()); i++) await avancar(pg, 1);
+    a = await tela(); await pg.focus(".ops .op:not([disabled])"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(80); assert.notEqual(await tela(), a, "o teclado ficou preso na espera");
+    assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
+// Altura útil baixa: em pé com a barra do navegador (375x553 é o iPhone SE no Safari) e deitado. Nada pode ficar cortado sem rolagem.
+for (const [w, h] of [[375, 553], [360, 560], [320, 480], [640, 360], [844, 390]]) test("painel e rodapé alcançáveis a " + w + "x" + h, { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); for (const s of ["[data-a=criar]", ".ufs button:nth-child(3)", "#sug button", "[data-a=criar]", ".grade button:nth-child(9)", "[data-a=confirma]"]) { await pg.waitForSelector(s); await pg.evaluate((q) => document.querySelector(q).click(), s); } await pg.waitForSelector(".op");
+    // Alcançável: dentro da tela e por cima de tudo, depois de rolar só o que o dedo consegue rolar (overflow auto), nunca o que está cortado.
+    const presos = () => pg.evaluate(async () => {
+      const r = [], rola = (e) => { for (let p = e.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 1) return p; } return null; };
+      for (const b of document.querySelectorAll("#pn button, #dock button, #quem")) {
+        if (!b.getBoundingClientRect().width) continue;
+        for (let p = rola(b), n = 0; p && n < 4; p = rola(p), n++) { const q = b.getBoundingClientRect(), a = p.getBoundingClientRect(); if (q.top < a.top) p.scrollTop -= a.top - q.top + 4; else if (q.bottom > a.bottom) p.scrollTop += q.bottom - a.bottom + 4; }
+        await new Promise((f) => requestAnimationFrame(f)); const q = b.getBoundingClientRect(), alvo = (y) => { const e = document.elementFromPoint(q.left + q.width / 2, y); return e && (e === b || b.contains(e)); };
+        if (q.top < -1 || q.bottom > innerHeight + 1 || !alvo(q.top + q.height * 0.2) || !alvo(q.bottom - q.height * 0.2)) r.push(b.textContent.trim().slice(0, 24) + " " + Math.round(q.top) + ".." + Math.round(q.bottom));
+      }
+      const j = document.querySelector(".jogo"); return { r, rolagem: j.scrollHeight - j.clientHeight };
+    });
+    const vistas = new Set(), ruins = [];
+    for (let i = 0; i < 160 && vistas.size < 6; i++) {
+      const t = await pg.evaluate(() => __jogo.estado().tela.t); if (t === "fim") break;
+      if (!vistas.has(t)) { vistas.add(t); const o = await presos(); o.r.forEach((x) => ruins.push(t + ": " + x)); if (h >= 553) assert.ok(o.rolagem <= 1, "em pé, com a barra do navegador, a tela inteira cabe sem rolar: sobram " + o.rolagem + " px em " + t); }
+      await avancar(pg, 1);
+    }
+    assert.ok(vistas.size >= 4, [...vistas].join()); assert.deepEqual(ruins, []); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });

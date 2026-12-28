@@ -30,7 +30,7 @@ Pedido de socorro | Uma cidade governada pelo grupo de {rival} pede ajuda de eme
 Pauta-bomba | {rival} pôs em votação um gasto popular que o caixa não aguenta. Ninguém quer votar contra.
 - Vetar :: tec+1 cx+2 pop-7 com+1 opo+4 :: Veto de {nome} é lido em voz alta na praça
 - Sancionar :: pop+6 cx-13 :: Lei generosa entra em vigor sem dinheiro
-- Desarmar no voto :: base~48 base+3 opo-8 :: Pauta-bomba é desarmada na {casa} // cx-10 opo+5 base-4 :: Pauta-bomba passa por ampla maioria
+- Desarmar no voto :: base~48 base+3 opo-8 :: Pauta-bomba é desarmada {na_casa} // cx-10 opo+5 base-4 :: Pauta-bomba passa por ampla maioria
 
 @o-pesquisa-encomendada onde=leg,bas,fora tipo=opo ic=grafico
 Pesquisa de um cliente só | Uma pesquisa paga pelo grupo de {rival} põe você em último lugar.
