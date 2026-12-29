@@ -812,4 +812,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 177. Ex-governador pode voltar como deputado federal e puxar votos para a chapa. Exceção à regra de não descer de cargo, aprovada pelo autor.
 178. Suplente de deputado: quem perde por pouco para deputado estadual ou federal pode ficar na fila e assumir quando o titular vira secretário. Trocar de partido perde o lugar. (calibrar)
 179. Conselho de ética: com pouca força no partido, a sigla pode tentar expulsar. O expulso escolhe outro partido ou funda um, e mantém o mandato (a confirmar na jurisprudência do TSE).
-180. Banco Mundial: convite final para quem acertou o plano econômico ou ficou dois períodos na Fazenda ou no Banco Central, com ficha limpa. (calibrar)
+180. Banco Mundial: convite final para quem acertou o plano econômico ou passou pela Fazenda ou pelo Banco Central, com ficha limpa. (calibrar)
