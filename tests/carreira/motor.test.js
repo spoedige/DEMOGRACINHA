@@ -115,8 +115,8 @@ test("idade de entrada troca fama por saúde", () => {
   const f = (x) => nova(4, { faixa: x }), j = f("i18"), a = f("i35"), v = f("i50"); assert.equal(M.idade(j), 18); assert.equal(M.idade(v), 50); assert.ok(j.st.sau > v.st.sau + 20 && v.nm.m > a.nm.m && a.nm.m > j.nm.m);
 });
 test("estudante se forma", () => { const S = nova(14, { origem: "estudante", faixa: "i18" }); assert.equal(M.nomeCargo(S, C, "profissao"), "Estudante"); assert.match(M.nomeCargo(S, C, "profissao", 27), /Recém-formad/); assert.match(M.nomeCargo(S, C, "profissao", 40), /Bachare/); });
-test("redes: a postagem entra na partida, uma por ciclo, com quatro estilos e resultado", () => {
-  let n = 0; for (let i = 0; i < 40; i++) { let u = -1; jogar(i, (S) => { if (S.tela.k !== "posta") return; n++; assert.notEqual(S.ciclo, u); u = S.ciclo; assert.equal(S.tela.ops.length, C.posts.length); const r = M.agir(S, { i: 0 }, C); assert.equal(r.S.tela.t, "resultado"); assert.ok(r.res.t && r.res.post); assert.equal(r.S.postou, S.ciclo); }); } assert.ok(n > 40, n);
+test("redes: três saídas por vez, situação não se repete na carreira e no máximo quatro telas", () => {
+  let n = 0; const sit = {}; for (let i = 0; i < 160; i++) { const ja = {}; let u = -9, q = 0; jogar(i, (S) => { const t = S.tela; if (t.k !== "posta") return; n++; q++; assert.ok(S.ciclo - u >= 3 || u === -9); u = S.ciclo; assert.equal(t.ops.length, 3); if (t.q) { assert.ok(!ja[t.q], t.q); ja[t.q] = sit[t.q] = 1; } for (const o of [0, 1, 2]) { const r = M.agir(S, { i: o }, C); assert.equal(r.S.tela.t, "resultado"); assert.ok(r.res.t && r.res.post && !/[{}]|undefined/.test(r.res.t)); assert.equal(r.S.postou, S.ciclo); } }); assert.ok(q <= 4); } assert.ok(n > 100, n); assert.deepEqual(Object.keys(sit).sort(), Object.keys(M.SIT).sort());
 });
 test("cláusula: partido pequeno fica sem TV, e a federação soma", () => {
   const S = nova(1, { forca: { m: {}, e: {}, n: { PSOL: 0.02, REDE: 0.01, PCO: 0.01, PL: 0.96 } } }); assert.ok(M.semTV(S, C, "PCO")); assert.ok(!M.semTV(S, C, "PSOL")); assert.ok(!M.semTV(S, C, "REDE")); S.ano = 2031; assert.ok(!M.semTV(S, C, "PSOL"));
@@ -329,7 +329,7 @@ test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espec
     S = M.agir(S, { i: r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1) }, C).S; } } assert.ok(vices > 20 && col > 60, vices + " " + col);
 });
 test("quem perde o mandato mantém a linha do cargo até o ano da queda, e isso é raro", () => {
-  let n = 0, cai = 0; const T = 260; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && S.cargo.id !== "regime") { foi = 1; n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
+  let n = 0, cai = 0; const T = 450; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && S.cargo.id !== "regime") { foi = 1; n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
 });
 /* == Auditoria antes da publicação == */
 test("condenado e preso: sem nomeação por dois ciclos, sem volta à cadeira antiga, e Justiça só depois da pena", () => {
@@ -816,4 +816,21 @@ test("auditoria de cargo: no DF não sai carta de prefeito do interior, e conseq
   const fora = C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "nuf")); assert.ok(fora.length >= 13); const ids = new Set(fora.map((c) => c.id));
   for (let i = 0; i < 40; i++) jogar(i, (S) => { if (S.tela.t === "evento") assert.ok(!ids.has(S.tela.id), S.tela.id); }, { uf: "DF" });
   for (const id of ["i-pedido", "hospital-vazio", "lei-funciona", "creche-rachadura", "agua-publica", "am-bio-volta", "doador-cobra"]) assert.ok(C.cartas.find((c) => c.id === id).o.includes("fora"), id);
+});
+test("cena combina com o cargo: microfone, exoneração e ocupação", () => {
+  let ex = 0; for (let i = 0; i < 240; i++) { let an = null; jogar(i, (S) => {
+    const t = S.tela, x = M.ctx(S, C);
+    if (t.k === "band") { assert.ok(M.temaCabe(S, C, t.q), S.cargo.id + " " + t.q); if (t.q === "salario") assert.equal(/câmera quer/.test(t.tx), ["lmu", "les", "lfe", "sen"].includes(x)); }
+    if (t.k === "volta") assert.ok(M.temaCabe(S, C, t.q), S.cargo.id + " " + t.q);
+    if (t.k === "conselho" && !["lmu", "les", "lfe", "sen"].includes(x)) assert.ok(!/votou contra/.test(t.tx));
+    if (t.t === "recomeco" && t.motivo === "exonerado") { ex++; assert.ok(t.de && t.de !== M.nomeCargo(S, C, S.cargo.id), t.de); }
+    if (t.t === "recomeco" || t.t === "destino") t.ops.forEach((o) => { if (o.k === "posto") assert.ok(!M.pequeno(S, { id: o.id }), S.max + " " + o.id); }); an = S;
+  }); } assert.ok(ex > 5, ex);
+  const S = base2(3, { origem: "empresario" }); S.max = 0; assert.ok(M.pequeno(S, { id: "feira" })); S.origem = "clt"; assert.ok(!M.pequeno(S, { id: "feira" })); S.max = 9; assert.ok(M.pequeno(S, { id: "sindico" }) && !M.pequeno(S, { id: "palestras" }));
+});
+test("troca de partido: abre na maior parte das telas, sempre funciona quando abre e explica quando não", () => {
+  let n = 0, p = 0; for (let i = 0; i < 60; i++) jogar(i, (S) => {
+    const t = S.tela; if (!S.partido || ["resultado", "fim", "apuracao", "partidos"].includes(t.t)) return; const q = M.podeTrocar(S, C); n++; assert.equal(q.pode, !q.porque); if (!q.pode) return; p++;
+    if (n % 3) return; const W = M.mundo(S, C), id = W.partidos.find((x) => x.id !== S.partido).id, r = M.agir(S, { t: "partido", id }, C).S; assert.equal(r.partido, id); assert.equal(r.trocou, 1); assert.ok(r.tela); if (r.tela.ops && r.tela.ops.length && r.tela.t === t.t) M.agir(r, { i: 0 }, C);
+  }); assert.ok(p / n > 0.55, p + " de " + n);
 });

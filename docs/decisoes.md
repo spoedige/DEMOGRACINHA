@@ -815,3 +815,6 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 180. Banco Mundial: convite final para quem acertou o plano econômico ou passou pela Fazenda ou pelo Banco Central, com ficha limpa. (calibrar)
 181. Lote 10 (`41-pos-cargo-2.txt`): 84 cartas de pós-cargo. Carta que cita {uf} ou {cidade} do mandato antigo não sai para quem trocou de estado ou de cidade.
 182. Auditoria de cargo: condição nova `nuf:DF` tira do Distrito Federal as cartas de prefeito e interior. Segundo capítulo que exigia caneta ganhou texto que serve a quem já saiu, porque restringir o cargo apagaria a consequência.
+183. Troca de partido: vale em toda tela que não depende da sigla. Quando não vale, o botão diz o motivo em vez de abrir a lista.
+184. Redes sociais: no máximo quatro telas por carreira, com três ciclos de intervalo, três saídas por vez e dez situações próprias que não se repetem na carreira.
+185. Cena combina com o cargo: nomeado só opina no microfone sobre a própria pasta; exoneração diz qual cargo acabou; Banco Central e agências não caem no primeiro ciclo de governo novo; bico de começo de carreira não é oferecido a quem já foi grande.
