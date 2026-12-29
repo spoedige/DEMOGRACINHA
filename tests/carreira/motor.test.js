@@ -796,3 +796,19 @@ test("toga: na ativa ninguém disputa; largar abre a urna, e processo aberto pod
     if (i % 2) { S.cargo = { id: "FED", ini: 2035, fim: 2038, man: 1 }; S.ano = 2035; S.tela = M.telaRegis(S, C); S = M.agir(S, { i: 0 }, C).S; if (S.cargo.id === "FED") fica++; else { cai++; assert.ok(S.ineleg > 2040); } assert.equal(M.telaRegis(S, C), null); } else assert.ok(!S.vara.reg);
   } assert.ok(cai && fica);
 });
+
+test("caminhos: cidade maior só depois de dois mandatos, e a conta recomeça lá", () => {
+  let n = 0, dest = 0; for (let i = 0; i < 60; i++) { const S = base2(i, { faixa: "i35" }); S.ano = 2039; S.ciclo = 6; S.st.pop = 85; S.st.base = 75; S.st.cx = 70; S.nm.m = 80; S.max = 4; S.cid.eleitorado = 20000; S.longe = [[2, "Média", 45000], [3, "Grande", 90000], [4, "Menor", 9000], [5, "Capital", 9e6]]; S.linha[0].cargo = "PREF"; S.linha[0].ano = 2029; S.cargo = { id: "profissao", ini: 2037 };
+    S.eleitoEm.PREF = 1; assert.equal(M.telaCresce(S, C), null); S.eleitoEm.PREF = 2; const t = M.telaCresce(S, C); if (!t) continue; n++; t.ops.slice(0, -1).forEach((o) => assert.ok(o.c[2] > 20000 && o.c[2] <= 300000)); S.tela = t; const r = M.agir(S, { i: 0 }, C).S; assert.equal(r.cid.id, t.ops[0].c[0]); assert.equal(M.prefAqui(r), 0); const d = M.agir(r, {}, C).S.tela; if (d.t === "destino") { dest++; assert.ok(d.ops.some((o) => o.id === "PREF"), JSON.stringify(d.ops)); } }
+  assert.ok(n > 10 && dest > 5, n + " " + dest);
+});
+test("caminhos: suplente de deputado assume, e quem troca de partido perde a fila", () => {
+  for (let i = 0; i < 20; i++) { const S = base2(i, { faixa: "i35" }); S.ciclo = 5; S.cargo = { id: "profissao", ini: S.ano }; S.supD = { id: i % 2 ? "FED" : "EST", fim: S.ano + 4, q: 3, p: S.partido, n: "Fulano Reis" }; assert.ok(M.podeSupD(S, C)); S.tela = M.telaFila(S, C); const r = M.agir(S, { i: 0 }, C).S; assert.equal(r.cargo.id, S.supD.id); assert.equal(r.cargo.fim, S.supD.fim); S.supD.p = "OUTRO"; assert.ok(!M.podeSupD(S, C)); }
+});
+test("caminhos: expulsão tira a sigla, nunca o mandato", () => {
+  for (let i = 0; i < 40; i++) { let S = base2(i, { faixa: "i35" }); S.ciclo = 6; S.max = 5; S.st.part = 12; S.cargo = { id: "FED", ini: S.ano, fim: S.ano + 3, man: 1 }; S.tela = M.telaConselho(S, C); assert.equal(S.tela.k, "conselho"); const de = S.partido; S = M.agir(S, { i: 2 }, C).S; S = M.agir(S, {}, C).S; assert.equal(S.tela.k, "semsigla"); assert.ok(S.tela.ops.length >= 2); S = M.agir(S, { i: 0 }, C).S; assert.notEqual(S.partido, de); assert.equal(S.cargo.id, "FED"); }
+});
+test("caminhos: ex-governador puxa votos e Banco Mundial encerra a carreira", () => {
+  const S = base2(3, { faixa: "i35" }); S.linha[0].cargo = "GOV"; let n = 0; for (let i = 0; i < 40; i++) { S.pxN = 0; if (M.puxaVotos(S, C, [{ k: "disputar", id: "FED", p: 60 }], 2034)) n++; } assert.ok(n > 8); assert.equal(M.puxaVotos(S, C, [{ id: "FED", p: 60 }], 2032), null);
+  Object.assign(S.st, { pop: 90, base: 90, cx: 90, part: 90, risco: 0 }); S.nm = { m: 90, e: 90, n: 90 }; S.max = 6; S.ano = 2051; S.ax.hon = 3; S.cargo = { id: "profissao", ini: 2049 }; assert.equal(M.bancoMundial(S, C), null); S.marcas.planoeco = { ano: 2040, r: "", t: "" }; let o = null; for (let i = 0; i < 20 && !o; i++) { S.bmN = 0; o = M.bancoMundial(S, C); } assert.equal(o.id, "bird"); S.tela = { t: "destino", ops: [o] }; const f = M.agir(S, { i: 0 }, C).S; assert.equal(f.fim, "banco"); assert.equal(f.tela.t, "fim"); assert.ok(f.tela.titulos.includes("banco"));
+});
