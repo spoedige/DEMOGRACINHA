@@ -77,7 +77,7 @@ test("convite de partido não tira mandato nem base", () => {
 });
 test("toda profissão tem duas cartas próprias na carreira e muda o resultado", () => {
   const cx = {}; for (let i = 0; i < 320; i++) { const S = jogar(i), o = S.origem; if (S.linha.length >= 9 && !S.marcas.golpista && !S.marcas.marechal) assert.equal(C.cartas.filter((c) => c.k === "orig" && S.vistos[c.id] !== undefined).length, 2, o); (cx[o] = cx[o] || []).push(S.vit); }
-  assert.equal(Object.keys(cx).length, 18);
+  assert.equal(Object.keys(cx).length, C.origens.length);
 });
 test("golpe: a tentativa quase sempre dá errado e o regime sempre acaba", () => {
   let ok = 0, n = 0; const fins = {};
@@ -664,4 +664,32 @@ test("protesto: só em eleição geral, para quem não tem degrau, com chance de
     S.tela = M.destino(S, C); const k = S.tela.ops.findIndex((o) => o.prot); if (k < 0) continue; of++; assert.ok(S.tela.ops[k].p <= 12); assert.equal(S.tela.ops.length, 3); const n = S.nm.e + S.nm.n, d = S.der; S = M.agir(S, { i: k }, C).S; let g = 0; while (S.tela.t !== "apuracao" && g++ < 20) S = M.agir(S, { i: 0 }, C).S; if (S.der > d) { per++; assert.ok(S.nm.e + S.nm.n > n); assert.ok(S.marcas.protesto); }
   }
   assert.ok(of > 15 && per > of * 0.6, of + " " + per);
+});
+
+const cl3 = (S) => JSON.parse(JSON.stringify(S)), forte = (S, cargo, fim) => { S.ano = 2033; S.ciclo = 4; S.max = 5; Object.assign(S.st, { part: 80, base: 80, pop: 80, cx: 60 }); S.nm = { m: 90, e: 85, n: 70 }; S.cargo = { id: cargo, ini: 2031, fim: fim || 0, man: fim ? 1 : 0 }; S.linha[S.linha.length - 1].cargo = cargo; S.linha[S.linha.length - 1].ano = 2033; return S; };
+test("prévias: quem vence vai à urna, quem perde ou desiste volta à escolha sem aquela disputa", () => {
+  let v = 0, p = 0; for (let i = 0; i < 24; i++) {
+    const B = forte(base2(i, { faixa: "i35" }, "MDB"), "FED", 2034); B.roteiro = []; const o = M.disputar(B, C, "GOV");
+    for (const k of [0, 1, 2]) { let S = cl3(B); S.tela = M.telaPrevias(S, C, o); S = M.agir(S, { i: k }, C).S; assert.equal(S.tela.t, "resultado"); const ganhou = !!S.marcas.previas; assert.ok(!(k === 2 && ganhou)); let g = 0; do S = M.agir(S, { i: 0 }, C).S; while (S.tela.t === "resultado" && g++ < 9);
+      if (ganhou) { v++; assert.equal(S.camp && S.camp.id, "GOV"); } else { p++; assert.equal(S.tela.t, "destino"); assert.ok(!S.tela.ops.some((x) => x.id === "GOV")); assert.equal(M.podeDisputar(S, C, "GOV", 2034), false); } }
+  }
+  assert.ok(v > 10 && p > 24, v + " " + p);
+});
+test("plano B: uma vez, em eleição geral, para quem não ocupa Executivo nem ministério, e leva direto à campanha", () => {
+  for (let i = 0; i < 12; i++) {
+    const B = forte(base2(i, { faixa: "i35" }, "PT"), "FED", 2034); B.forca = { m: { PT: 0.1 }, e: { PT: 0.1 }, n: { PT: 0.1 } }; assert.ok(M.podePlanoB(B, C)); for (const c of ["PREF", "GOV", "min-saude"]) { const z = cl3(B); z.cargo.id = c; assert.ok(!M.podePlanoB(z, C), c); } const m = cl3(B); m.ano = 2035; assert.ok(!M.podePlanoB(m, C)); const n = cl3(B); n.ineleg = 2040; assert.ok(!M.podePlanoB(n, C));
+    let S = cl3(B); S.roteiro = [{ k: "destino" }]; S.tela = M.telaPlanoB(S, C); const id = S.tela.id; assert.ok(["PRES", "GOV"].includes(id)); assert.ok(!M.podePlanoB(S, C)); S = M.agir(S, { i: i % 2 }, C).S; const t0 = S.vit + S.der; let g = 0; while (S.vit + S.der === t0 && g++ < 30) { assert.notEqual(S.tela.t, "destino"); S = M.agir(S, { i: 0 }, C).S; } assert.equal(S.tela.t, "apuracao"); assert.equal(S.tela.cargo, id);
+  }
+});
+test("suplente: só em eleição geral, e a cadeira herdada vale até o fim do mandato do titular", () => {
+  let n = 0; for (let i = 0; i < 90; i++) {
+    let S = forte(base2(i, { faixa: "i35" }, "MDB"), "profissao"); assert.equal(M.vagaSuplente(cl3(S), C, 2036, "fora"), null); assert.equal(M.vagaSuplente(cl3(S), C, 2034, "emu"), null); const o = M.vagaSuplente(S, C, 2034, "fora"); if (!o) continue;
+    S.tela = { t: "destino", ops: [o] }; S.roteiro = []; S = M.agir(S, { i: 0 }, C).S; assert.equal(S.ano, 2035); assert.equal(S.cargo.id, "profissao"); if (!S.sup) continue; n++; assert.equal(S.sup.fim, 2042); assert.ok(M.podeSubir(S, C)); const p = cl3(S); p.cargo.id = "PREF"; assert.ok(!M.podeSubir(p, C));
+    S.tela = M.telaChama(S, C); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.cargo.id, "SEN"); assert.equal(S.cargo.fim, 2042); assert.equal(S.sup, null); assert.ok(S.marcas.suplente);
+  }
+  assert.ok(n > 5, String(n));
+});
+test("cargos novos: Banco Central recebe só carta da própria pasta ou geral, e veterano aceita sala menor", () => {
+  const S = forte(base2(2, { faixa: "i50" }, "MDB"), "banco-central"); const cb = C.cartas.filter((c) => M.cabe(S, C, c) && c.o.length < 14); assert.ok(cb.length >= 5); cb.forEach((c) => assert.ok(c.se.some((q) => q[0] === "pasta" && q.includes("moeda")), c.id));
+  S.cargo.id = "profissao"; S.max = 6; S.ano = 2040; const smu = C.postos.find((p) => p.id === "smu-saude"); assert.ok(M.veterano(S, C, smu)); S.cargo.id = "SEN"; assert.ok(!M.veterano(S, C, smu)); S.cargo.id = "profissao"; S.max = 4; assert.ok(!M.veterano(S, C, smu));
 });

@@ -788,3 +788,8 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 153. Dono do partido: quem tem mandato, menos vice e presidente da República, pode comandar a sigla sem deixar o cargo. Fundador com mandato já começa no comando. Rende a mesa do partido e a tela em que governo e oposição disputam a bancada. (calibrar)
 154. Candidatura de protesto: em eleição geral, quem não tem degrau para governo ou Presidência pode disputar mesmo assim, com chance de 2% a 12%. A derrota dá nome, base e partido. (calibrar)
 155. Quem perdeu uma disputa maior pode pedir a cadeira antiga de volta. Antes, essa opção quase nunca aparecia. (calibrar)
+156. Prévias: quem não é dono do partido pode ter de disputar a vaga ao governo ou à Presidência, no máximo uma vez a cada quatro ciclos. Dá para ir ao voto, fechar com os diretórios ou desistir e negociar. Quem perde ou desiste escolhe outro caminho no mesmo ano. (calibrar)
+157. Plano B: o tribunal barra o candidato do partido e você pode entrar no lugar, uma vez por carreira. Só para quem não ocupa Executivo, ministério ou secretaria (Lei 9.504/1997, art. 13, § 3º). Parte do voto é herdada. (calibrar)
+158. Suplente de senador: vaga na chapa em eleição geral, até duas vezes. Se o titular sair, você assume até o fim do mandato dele. (calibrar)
+159. Cargos novos: Banco Central, Ministério dos Transportes e Ministério da Ciência e Tecnologia, com cartas próprias em `39-cargos-novos.txt`. Origens novas: ex-militar e engenheiro. São 20 profissões, em cinco linhas de quatro.
+160. Volta de veterano: a partir dos 48 anos, quem já teve cadeira grande e está sem mandato aceita secretaria ou estatal menor. Ex-senador pode ser candidato a vice-prefeito. (calibrar)

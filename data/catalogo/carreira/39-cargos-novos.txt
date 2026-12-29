@@ -1,0 +1,79 @@
+# Banco Central, Transportes, Ciência e as origens ex-militar e engenheiro. Pessoas, empresas e casos inventados.
+
+@n-bc-juro onde=est ic=grafico se=pasta:moeda
+A reunião do juro | O governo quer juro menor. O mercado quer juro maior. Os dois mandaram a mesma cesta de frutas.
+- Baixar o juro :: pop+7 obra+1 tec-1 al+1 :: Juro cai, e a prestação da geladeira volta a caber
+- Subir o juro :: tec+1 pop-7 nome+5 al-1 :: Juro sobe, e {nome} vira assunto na fila do crediário
+- Deixar como está :: hon+1 base-3 opo-2 :: {nome} mantém o juro e desagrada a todos por igual
+
+@n-bc-ata onde=est ic=documento se=pasta:moeda
+A vírgula da ata | A ata da reunião saiu com uma vírgula a mais. O mercado passou a manhã interpretando.
+- Explicar a vírgula :: tec+1 im+1 nome+3 :: {nome} explica a vírgula, e o dólar respira
+- Fingir que era de propósito :: 50% nome+8 tec+1 :: Analistas elogiam a vírgula ousada de {nome} // im-2 opo+4 :: Errata sai com duas vírgulas a mais
+
+@n-bc-nota onde=est ic=caixa se=pasta:moeda
+Cédula nova | A nova nota de trinta reais precisa de um bicho. O país inteiro tem opinião.
+- Votação popular :: pop+9 nome+6 tec-1 :: Capivara vence com folga e pede recontagem
+- Comissão técnica :: tec+1 pop-3 hon+1 :: Comissão escolhe um besouro raro e corretíssimo
+
+@n-bc-jantar onde=est ic=aperto se=pasta:moeda
+Jantar com banqueiros | Vinte banqueiros convidam você para jantar na véspera da reunião do juro. A sobremesa é a previsão.
+- Recusar o convite :: hon+1 pop+3 base-3 :: {nome} janta sopa em casa na véspera do juro
+- Ir e falar do tempo :: 55% base+8 cx+4 :: {nome} fala de chuva por duas horas // risco+7 im-2 :: Mercado entende que chuva é código
+- Ir e contar tudo :: cx+13 risco+13 hon-2 :: Banqueiro acerta o juro com três casas
+
+@n-bc-golpe onde=est ic=telefone se=pasta:moeda
+Golpe do Pix agendado | Um golpe novo engana quem vende pela internet. Entre as vítimas está um diretor seu.
+- Travar por uma noite :: tec+1 pop-4 hon+1 :: Transferência trava por uma noite, e o golpista também
+- Campanha de aviso :: pop+6 nome+4 cx-3 :: Aviso de {nome} chega ao grupo da família antes do golpe
+
+@n-tra-pedagio onde=nfe ic=onibus se=pasta:transporte
+Pedágio na serra | A concessionária quer mais um pedágio na estrada da serra. Já há dois, e um deles vende pastel.
+- Autorizar com obra :: obra+2 pop-6 cx+4 :: Serra ganha terceira pista e terceiro pedágio
+- Negar :: pop+8 base-3 :: Pedágio é negado, e o do pastel continua lotado
+
+@n-tra-ferrovia onde=nfe ic=trator se=pasta:transporte
+O trem que não chega | A ferrovia tem 700 quilômetros prontos. Faltam doze, bem no meio.
+- Terminar os doze :: obra+2 cx-8 nome+6 :: Trem atravessa o meio que faltava e apita por uma hora
+- Inaugurar as pontas :: nome+7 hon-1 opo+4 :: {nome} inaugura duas pontas e um ônibus entre elas
+- Rever o contrato :: tec+1 risco-4 base-3 :: Contrato da ferrovia tinha doze quilômetros de aditivo
+
+@n-tra-aeroporto onde=nfe ic=foguete se=pasta:transporte
+Pista curta | Um aliado quer aeroporto na cidade dele. A pista cabe. O avião, não.
+- Alongar a pista :: base+9 cx-7 obra+1 :: Aeroporto recebe o primeiro avião e nenhum táxi
+- Propor uma rodoviária :: tec+1 pop+5 base-4 :: Rodoviária nova sai mais barata e tem passageiro
+
+@n-cie-bolsa onde=nfe ic=lupa se=pasta:ciencia
+Bolsa atrasada | Nove mil pesquisadores estão sem bolsa há dois meses. Um deles fez o gráfico do atraso.
+- Pagar tudo já :: pop+7 tec+1 cx-7 :: Bolsa cai, e a pesquisa volta do estacionamento
+- Pagar em três vezes :: cx-2 pop-4 opo+3 :: Primeira parcela cobre o ônibus até o laboratório
+
+@n-cie-foguete onde=nfe ic=foguete se=pasta:ciencia
+Lançamento adiado | O foguete nacional está pronto. A previsão do tempo diz que sim, o engenheiro diz que talvez.
+- Lançar com transmissão :: 55% nome+12 pop+6 :: Foguete sobe, e o ministério inteiro chora de óculos // pop-6 opo+5 :: Foguete sobe quarenta metros e volta para buscar algo
+- Esperar mais um mês :: tec+1 hon+1 nome-2 :: Foguete espera, e o engenheiro dorme
+
+@n-cie-polo onde=nfe ic=predio se=pasta:ciencia
+Polo de tecnologia | Dois governadores querem o polo de tecnologia. Um oferece terreno. O outro, internet que funciona.
+- Escolher o terreno :: base+8 obra+1 tec-1 :: Polo ganha placa, terreno e nenhum sinal
+- Escolher a internet :: tec+1 obra+1 base-3 :: Polo abre em sala alugada e com fila de empresas
+
+@p-mil-farda onde=tod tipo=orig se=origem:militar ic=medalha
+A farda no armário | Pediram foto sua de farda para o cartaz. Ela ainda está no armário. O botão, nem tanto.
+- Usar a foto antiga :: nome+7 com+1 im-1 :: Cartaz de {nome} usa foto de vinte quilos atrás
+- Deixar no armário :: hon+1 pop+4 :: {nome} aparece de camisa simples, e a farda descansa
+
+@p-mil-ordem onde=tod tipo=orig se=origem:militar ic=relogio
+Reunião às seis | Você marcou reunião às seis da manhã. Só um aliado veio, e ele não tinha dormido.
+- Manter o horário :: tec+1 base-4 nome+4 :: Reunião de {nome} acaba às seis e quarenta, com ata
+- Passar para as nove :: base+7 sau+3 :: Às nove aparece gente que nem foi chamada
+
+@p-eng-calculo onde=tod tipo=orig se=origem:engenheiro ic=capacete
+A conta do vizinho | O vizinho vai derrubar uma parede. Você olhou e viu que ela segura o prédio.
+- Avisar o prédio :: hon+1 pop+6 opo+2 :: Parede fica, prédio fica, e o vizinho muda de assunto
+- Fazer o projeto de graça :: base+7 cx-4 nome+4 :: {nome} desenha a reforma e ganha doze eleitores por andar
+
+@p-eng-maquete onde=tod tipo=orig se=origem:engenheiro ic=predio
+A maquete antiga | Acharam a maquete do seu projeto de faculdade. Era uma ponte. Faltava o rio.
+- Rir junto :: pop+7 hon+1 :: Maquete de {nome} viraliza com peixes de papel
+- Defender o cálculo :: tec+1 nome+5 pop-3 :: {nome} prova em nove páginas que a ponte ficaria de pé
