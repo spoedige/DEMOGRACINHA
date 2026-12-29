@@ -20,7 +20,7 @@ Fundada na quinta | O Instituto Amanhã Melhor pede verba para capacitar mil jov
 @c-ong-padaria onde=tod so ic=torta
 Sede própria | {jornalista} foi à sede do Instituto Amanhã Melhor. É uma padaria. O padeiro é o presidente e não sabia.
 - Dizer que é padaria-escola :: 35% pop+4 risco-2 >c-ong-conta@1:70 :: Padaria-escola forma a primeira turma de pão na chapa // pop-7 risco+8 im-1 >c-ong-conta@1:90 :: Padeiro diz na TV que nunca viu jovem capacitado
-- Suspender o convênio :: risco-3 cx-5 hon+1 :: {nome} suspende o convênio e leva seis pães
+- Pedir o fim do convênio :: risco-3 cx-5 hon+1 :: {nome} pede o fim do convênio e leva seis pães
 
 @c-ong-conta onde=tod so ic=balanca
 A conta do pão | O tribunal de contas quer a verba de volta, com juros. O padeiro contratou advogado e está muito falante.
@@ -35,7 +35,7 @@ Clube da obra | Três empreiteiras chegam com os lotes divididos num guardanapo.
 @c-guardanapo-volta onde=tod so ic=documento
 O guardanapo fala | Um sócio brigou com os outros dois e guardou o guardanapo. Tem os lotes, os valores e uma mancha de molho.
 - Dizer que era o cardápio :: 35% risco-2 nome+3 :: Perícia confirma o molho e fica em dúvida quanto ao resto // risco+12 pop-8 +investigado :: Cardápio de {nome} tinha três pontes e um viaduto
-- Romper com o clube :: risco+4 cx-7 hon+1 pop+3 :: {nome} cancela os lotes e almoça sem guardanapo
+- Romper com o clube :: risco+4 cx-7 hon+1 pop+3 :: {nome} rompe com o clube e almoça sem guardanapo
 
 @c-gps-trator onde=lfe,sen ic=trator
 Quarenta tratores | Sobrou uma cota de quarenta máquinas para prefeitos amigos. O sistema não pergunta quem indicou.
@@ -83,7 +83,7 @@ Aluguel de legenda | Um diretório deve oito meses de aluguel. Quem pagar vira d
 - Pagar e cobrar pela vaga :: part+9 base+5 cx+4 hon-2 risco+4 :: Vaga na chapa ganha preço, boleto e desconto para grupo
 - Pagar sem pedir nada :: cx-6 part+6 hon+1 :: {nome} paga o aluguel, e o diretório procura a pegadinha
 
-@c-emprestimo onde=fora ic=caixa se=cx<40
+@c-emprestimo onde=fora ic=caixa se=cx<40,auge<4
 Sem data para pagar | Um empresário oferece quitar os seus boletos. Sem juros e sem data. Só pede que você "não esqueça".
 - Aceitar o empréstimo :: cx+13 sau+3 risco+3 hon-1 >c-emprestimo-volta@2:60 :: Boletos de {nome} somem, e ganham um dono só
 - Vender o carro :: cx+6 hon+1 pop+2 :: {nome} vende o carro e descobre o horário do ônibus
@@ -124,7 +124,7 @@ Golpe patrocinado | O projeto faz as plataformas pagarem por anúncio de golpe. 
 - Travar o projeto :: cx+8 rede+11 im-2 hon-1 +lobby-redes :: Projeto trava, e os vídeos de {nome} dobram de alcance
 - Pôr para votar :: pop+5 im+2 rede-7 hon+1 :: Projeto anda, e o último vídeo de {nome} tem nove visualizações
 
-@c-apps onde=lmu,lfe ic=carro
+@c-apps onde=lfe,sen ic=carro
 Piso do entregador | O aplicativo quer enterrar o piso mínimo dos entregadores. Oferece apoio e um cupom de dez reais.
 - Enterrar o piso :: cx+10 nome+3 pop-6 opo+3 hon-1 +lobby-apps :: Buzinaço na porta de {nome} dura o tempo de três entregas
 - Aprovar o piso :: pop+7 base+3 cx-4 :: Entregadores comemoram o piso e trazem a pizza ainda quente
@@ -145,7 +145,7 @@ Imposto do pecado | A lista do imposto mais alto tem refrigerante e cigarro elet
 - Manter na lista :: tec+1 im+2 pop+3 base-4 :: Médicos elogiam {nome}, e o setor suspende a cesta
 
 # === ESTATAIS ===
-@c-fundo-pensao onde=est ic=predio
+@c-fundo-pensao onde=est ic=predio se=pasta:petroleo,credito,correios,itaipu
 O resort do fundo | O fundo de pensão da casa quer comprar um resort de {doador}. O laudo diz "vista para o mar". Fica no cerrado.
 - Dar o aval :: cx+11 base+5 risco+6 hon-2 >c-fundo-volta@3:55 :: Fundo compra o resort, e o mar fica para a segunda fase
 - Pedir outro laudo :: tec+1 hon+1 base-4 :: Novo laudo acha o mar a novecentos quilômetros
@@ -155,9 +155,9 @@ O mar não veio | Os aposentados da estatal foram conhecer o resort que é deles
 - Dizer que você já tinha saído :: 50% opo+2 :: Aval de {nome} se perde numa mudança de prédio // pop-7 risco+8 :: Aval aparece, com a assinatura de {nome} e areia
 - Explicar aos aposentados :: pop+4 hon+1 sau-3 :: {nome} ouve os aposentados por quatro horas, na piscina
 
-@c-patrocinio onde=est ic=estrela
-Logomarca na festa | Uma produtora ligada ao partido quer patrocínio da estatal para um festival. O orçamento tem dois cachês por cantor.
-- Aprovar o patrocínio :: cx+7 part+7 nome+4 risco+5 hon-1 :: Logomarca da estatal aparece maior que o palco
+@c-patrocinio onde=est ic=estrela se=pasta:petroleo,credito,correios,itaipu,turismo
+Logomarca na festa | Uma produtora ligada ao partido quer patrocínio da casa para um festival. O orçamento tem dois cachês por cantor.
+- Aprovar o patrocínio :: cx+7 part+7 nome+4 risco+5 hon-1 :: Logomarca da casa aparece maior que o palco
 - Aprovar metade :: 60% part+3 nome+3 tec+1 :: Festival acontece com um cachê por cantor // part-5 base-2 :: Produtora cancela e culpa a chuva da semana que vem
 - Recusar :: hon+1 part-6 tec+1 :: Partido de {nome} assiste ao festival pela televisão
 

@@ -37,8 +37,8 @@ Elogio suspeito | {rival} elogia você na tribuna. Seu partido quer saber o que 
 
 @o-aliado-comprado onde=man tipo=opo ic=faca se=base<55
 Três a menos | {rival} levou três dos seus com promessa de cargo. Eles avisaram por mensagem.
-- Buscar de volta :: cx-6 base+5 com-1 :: Trio volta para casa com gabinete maior
-- Expor os três :: pop+3 com+1 base-5 nome+3 :: {nome} lê as mensagens na tribuna
+- Buscar de volta :: cx-6 base+5 com-1 :: Trio volta para casa com sala maior
+- Expor os três :: pop+3 com+1 base-5 nome+3 :: {nome} lê as mensagens em voz alta, com os erros
 - Trazer três de lá :: base~50 base+6 opo-6 com+1 :: Oposição perde três e a conta empata // base-4 opo+3 :: Convite de {nome} vaza e ninguém vem
 
 @o-protesto onde=exe tipo=opo ic=megafone se=pop<50

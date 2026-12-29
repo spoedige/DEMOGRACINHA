@@ -367,7 +367,7 @@ test("vice disputa a reeleição uma vez, nunca um terceiro mandato seguido", ()
 });
 test("cadeira vitalícia, estatal e convite respeitam pena, idade e mandato", () => {
   let vit = 0, est = 0; for (let i = 0; i < 300; i++) jogar(i, (S) => { const t = S.tela, d = M.def(S, C, S.cargo.id), el = M.EL[S.cargo.id]; if (t.t !== "destino") return; t.ops.forEach((o) => {
-    if (o.k === "desfecho") { vit++; assert.ok(!S.marcas.condenado && !S.marcas.preso); assert.ok(/^onu|^embaixada/.test(o.id) || M.idade(S) < 69); assert.ok(!(d.exe && S.cargo.fim > S.ano + 1)); }
+    if (o.k === "desfecho") { vit++; assert.ok(!S.marcas.condenado && !S.marcas.preso); assert.ok(/^onu|^embaixada|^bird/.test(o.id) || M.idade(S) < 69); assert.ok(!(d.exe && S.cargo.fim > S.ano + 1)); }
     if (o.k === "posto") { const p = C.postos.find((x) => x.id === o.id); if (p.c === "est") { assert.ok(!o.lic); if (el && !el.exe && !el.vice && S.cargo.fim > S.ano + 1) { est++; assert.equal(o.ren, 1); } } if (p.c === "bas" && d.c !== "fora") assert.ok(p.v >= d.v, S.cargo.id + " desce para " + p.id); } }); }, { faixa: "i24" });
   assert.ok(vit > 10 && est > 3, vit + " " + est);
 });
@@ -564,7 +564,7 @@ test("família: ninguém é citado antes de ser apresentado, a idade bate com a 
   for (let i = 0; i < n; i++) { let ja = false; const S = jogar(i, (S) => { const t = S.tela; if (t.t !== "evento") return; const c = C.cartas.find((x) => x.id === t.id); if (/^fam-/.test(c.id)) viu[c.id] = (viu[c.id] || 0) + 1; if (/^fam-(chegou|casa)/.test(c.id)) { assert.ok(!ja, "duas apresentações"); ja = true; } if (/\{(anos)?filho\}/.test(JSON.stringify(c))) { assert.ok(S.fam, c.id + " sem filho"); assert.ok(ja, c.id + " antes da apresentação"); } }, { faixa: ["i15", "i18", "i24", "i35", "i50", "i65"][i % 6] }); if (S.fam && S.fam.ap) ap++; else sem++; }
   assert.ok(ap > n * 0.05 && ap < n * 0.6, ap + " " + sem);
   // Toda carta de família cabe em alguma situação (várias são raras demais para depender do sorteio).
-  for (const c of C.cartas.filter((x) => /^fam-/.test(x.id) && x.se)) { let ok = false; for (let i = 5; i < 45 && !ok; i++) for (const fa of [-3, 3]) { const S = base2(3); S.nasc = S.ano - 62; S.fam = { nasc: S.ano - i, ap: 1 }; S.rel.fa = fa; if (M.cabe(S, C, c)) ok = true; } assert.ok(ok, c.id + " nunca cabe"); }
+  for (const c of C.cartas.filter((x) => /^fam-/.test(x.id) && x.se)) { let ok = false; for (let i = 5; i < 45 && !ok; i++) for (const fa of [-3, 3]) { const S = base2(3); S.nasc = S.ano - 62; S.fam = { nasc: S.ano - i, ap: 1 }; S.rel.fa = fa; if (M.cabe(S, C, c)) ok = true; S.cargo = { id: "FED", ini: S.ano, fim: S.ano + 3, man: 1 }; if (M.cabe(S, C, c)) ok = true; } assert.ok(ok, c.id + " nunca cabe"); }
   const S = base2(3); S.fam = { nasc: S.ano - 20, ap: 1 }; S.rel.fa = 3; assert.equal(M.famSaude(S), 2); assert.equal(M.famVoto(S), 1.5); S.rel.fa = -2; assert.equal(M.famSaude(S), -2); assert.equal(M.famVoto(S), -1.5); S.fam = null; assert.equal(M.famSaude(S) + M.famVoto(S), 0);
 });
 test("filho é raro, vai a metade no esquema e quase sempre dá trabalho", () => {
@@ -745,8 +745,8 @@ test("fusão: quem não pesa no partido recebe a notícia, e quem pesa decide", 
 });
 test("pós-cargo: quem já foi grande não recebe carta de iniciante e recebe as suas", () => {
   const ini = new Set(C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "auge" && q[1] === "<")).map((c) => c.id)); assert.ok(ini.size > 50); let px = 0, tot = 0;
-  for (let i = 0; i < 40; i++) for (const id of ["PRES", "GOV", "PREF"]) { const S = forte(base2(i, { faixa: "i35" }, "PSD"), "profissao", 2039); S.max = M.EL[id].v; S.linha.unshift({ ...S.linha[0], cargo: id, ano: 2031, fechada: 1 }); S.vistos = {}; const c = M.sortearCarta(S, C, "cargo"); assert.ok(c); assert.ok(!ini.has(c.id), c.id); tot++; if (c.id.startsWith("px-")) px++; }
-  assert.ok(px / tot > 0.6, px + " de " + tot); const n = forte(base2(3, { faixa: "i18" }, "PSD"), "profissao", 2029); n.max = 0; for (let k = 0; k < 40; k++) { const c = M.sortearCarta(n, C, "cargo"); assert.ok(!c.id.startsWith("px-"), c.id); }
+  for (let i = 0; i < 40; i++) for (const id of ["PRES", "GOV", "PREF"]) { const S = forte(base2(i, { faixa: "i35" }, "PSD"), "profissao", 2039); S.max = M.EL[id].v; S.linha.unshift({ ...S.linha[0], cargo: id, ano: 2031, fechada: 1 }); S.vistos = {}; const c = M.sortearCarta(S, C, "cargo"); assert.ok(c); assert.ok(!ini.has(c.id), c.id); tot++; if (/^(px|p10)-/.test(c.id)) px++; }
+  assert.ok(px / tot > 0.6, px + " de " + tot); const n = forte(base2(3, { faixa: "i18" }, "PSD"), "profissao", 2029); n.max = 0; for (let k = 0; k < 40; k++) { const c = M.sortearCarta(n, C, "cargo"); assert.ok(!/^(px|p10)-/.test(c.id), c.id); }
 });
 test("fusão em números: filiados do TSE somam, dissidentes saem e ninguém some da conta", () => {
   const F = Object.fromEntries(C.partidos.map((p, i) => [p.id, i % 3 ? 0.012 : 0.08])), so = (o) => Object.values(o).reduce((a, b) => a + b, 0); assert.ok(C.partidos.every((p) => p.fil > 5000)); let inc = 0, dan = 0;
@@ -811,4 +811,9 @@ test("caminhos: expulsão tira a sigla, nunca o mandato", () => {
 test("caminhos: ex-governador puxa votos e Banco Mundial encerra a carreira", () => {
   const S = base2(3, { faixa: "i35" }); S.linha[0].cargo = "GOV"; let n = 0; for (let i = 0; i < 40; i++) { S.pxN = 0; if (M.puxaVotos(S, C, [{ k: "disputar", id: "FED", p: 60 }], 2034)) n++; } assert.ok(n > 8); assert.equal(M.puxaVotos(S, C, [{ id: "FED", p: 60 }], 2032), null);
   Object.assign(S.st, { pop: 90, base: 90, cx: 90, part: 90, risco: 0 }); S.nm = { m: 90, e: 90, n: 90 }; S.max = 6; S.ano = 2051; S.ax.hon = 3; S.cargo = { id: "profissao", ini: 2049 }; assert.equal(M.bancoMundial(S, C), null); S.marcas.planoeco = { ano: 2040, r: "", t: "" }; let o = null; for (let i = 0; i < 20 && !o; i++) { S.bmN = 0; o = M.bancoMundial(S, C); } assert.equal(o.id, "bird"); S.tela = { t: "destino", ops: [o] }; const f = M.agir(S, { i: 0 }, C).S; assert.equal(f.fim, "banco"); assert.equal(f.tela.t, "fim"); assert.ok(f.tela.titulos.includes("banco"));
+});
+test("auditoria de cargo: no DF não sai carta de prefeito do interior, e consequência não depende de caneta perdida", () => {
+  const fora = C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "nuf")); assert.ok(fora.length >= 13); const ids = new Set(fora.map((c) => c.id));
+  for (let i = 0; i < 40; i++) jogar(i, (S) => { if (S.tela.t === "evento") assert.ok(!ids.has(S.tela.id), S.tela.id); }, { uf: "DF" });
+  for (const id of ["i-pedido", "hospital-vazio", "lei-funciona", "creche-rachadura", "agua-publica", "am-bio-volta", "doador-cobra"]) assert.ok(C.cartas.find((c) => c.id === id).o.includes("fora"), id);
 });

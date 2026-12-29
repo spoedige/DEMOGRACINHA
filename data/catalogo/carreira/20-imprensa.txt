@@ -32,8 +32,8 @@ O dono da rádio | A rádio mais ouvida da região oferece um quadro diário seu
 - Ir como convidado :: nome+4 hon+1 :: {nome} fala dez minutos e não deve nada
 
 @i-pedido onde=tod so ic=microfone
-O primeiro pedido | O dono da rádio, aquele do seu quadro, precisa de um alvará para ontem. O programa vai ao ar às sete.
-- Resolver o alvará :: risco+8 im+1 nome+4 hon-1 :: Alvará sai antes do café
+O primeiro pedido | O dono da rádio, aquele do seu quadro, quer um alvará para ontem. Pede que você ligue para quem assina.
+- Fazer a ligação :: risco+8 im+1 nome+4 hon-1 :: Alvará sai antes do café
 - Largar o quadro :: hon+1 nome-4 im-1 :: Rádio troca {nome} por um horóscopo
 
 @i-checagem onde=tod tipo=imp ic=lupa
@@ -43,7 +43,7 @@ Falso, mas nem tanto | Uma agência de checagem deu selo de "exagerado" ao seu m
 
 @i-documentario onde=man,nom tipo=imp ic=tv se=nome>45
 Câmera no corredor | Uma equipe quer filmar seu gabinete por seis meses. Promete imparcialidade. Já escolheu a trilha triste.
-- Abrir as portas :: hon~50 nome+10 im+2 pop+4 :: Documentário mostra {nome} almoçando em pé // nome+6 pop-7 :: Documentário mostra {nome} dormindo na comissão
+- Abrir as portas :: hon~50 nome+10 im+2 pop+4 :: Documentário mostra {nome} almoçando em pé // nome+6 pop-7 :: Documentário mostra {nome} dormindo na reunião
 - Fechar as portas :: im-1 base+3 :: Documentário sobre a porta de {nome} ganha festival
 
 @i-paraquedas onde=tod tipo=imp ic=jornal se=tem:paraquedista

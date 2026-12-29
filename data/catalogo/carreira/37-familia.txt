@@ -4,7 +4,7 @@
 @fam-cozinha onde=tod tipo=fixa ic=familia
 Conversa na cozinha | Em casa, o assunto é aumentar a família. A agenda sugere depois da eleição. Sempre tem uma eleição.
 - Aumentar a família :: fa+2 sau+3 base-3 +familia :: {nome} troca a reunião das sete por fralda
-- Entrar na fila da adoção :: fa+3 sau+2 hon+1 cx-3 +familia :: {nome} desmarca três prefeitos para uma visita
+- Entrar na fila da adoção :: fa+3 sau+2 hon+1 cx-3 +familia :: {nome} desmarca três reuniões para uma visita
 - Deixar para depois :: base+4 nome+2 sau-2 :: {nome} promete conversar depois da eleição
 
 @fam-chegou onde=tod tipo=fixa ic=familia
@@ -16,7 +16,7 @@ Conversa na cozinha | Em casa, o assunto é aumentar a família. A agenda sugere
 @fam-casa onde=tod tipo=fixa ic=familia
 Quem fica em casa | {filho} mora com você, sabe a sua agenda de cor e perguntou qual dia da semana é o da família.
 - Domingo é da família :: fa+3 sau+3 base-3 :: {nome} desliga o telefone aos domingos
-- Levar junto na agenda :: fa+1 nome+3 sau-1 :: {filho} conhece seis prefeitos e nenhum parque
+- Levar junto na agenda :: fa+1 nome+3 sau-1 :: {filho} conhece seis dirigentes e nenhum parque
 - Pedir paciência :: fa-2 base+5 :: {filho} anota a promessa e a data
 
 @fam-casa-grande onde=tod tipo=fixa ic=familia
@@ -78,7 +78,7 @@ Cofrinho de {filho} | {filho} achou uma caixa de sapato cheia de notas e montou 
 - Recolher o dinheiro :: fa-2 cx+4 risco+3 :: Recreio de {filho} entra em recessão
 - Dizer que era do bingo :: 50% risco-1 pop+2 :: Bingo da família de {nome} convence a diretora // risco+8 im-1 :: Diretora pergunta que bingo paga em nota de duzentos
 
-@fam-p-rede onde=tod tipo=fixa ic=telefone se=filho>14,filho<36
+@fam-p-rede onde=man,nom tipo=fixa ic=telefone se=filho>14,filho<36
 {filho} posta tudo | Relógio, lancha e a legenda: "trabalho duro". O seu salário é público, e a conta não fecha.
 - Mandar apagar :: fa-2 risco+3 opo+3 :: Foto apagada de {filho} já tinha noventa mil cópias
 - Dizer que é alugado :: 45% pop-2 :: Dono da lancha confirma e pede a boia de volta // risco+9 pop-6 im-1 :: Lancha de {filho} tem nome, e o nome é {nome}

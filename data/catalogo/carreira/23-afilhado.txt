@@ -23,7 +23,7 @@ Sem citar a fonte | {afilhado} lançou como ideia própria um projeto que você 
 @d-convite-rival onde=tod tipo=afi ic=faca se=afi>0
 Jantar com o outro lado | Viram {afilhado} jantando com {rival}. Dividiram a sobremesa.
 - Perguntar o que houve :: 60% le+2 opo-6 :: {afilhado} conta tudo, inclusive a sobremesa // le-3 opo+4 :: {afilhado} diz que era sósia
-- Cortar as verbas :: cx+6 le-3 base+2 :: {afilhado} descobre quanto custa a própria gasolina
+- Cortar a ajuda :: cx+6 le-3 base+2 :: {afilhado} descobre quanto custa a própria gasolina
 
 @d-escandalo-dele onde=tod tipo=afi ic=lupa se=afi>1
 O rolo não é seu, quase | Acharam {afilhado} numa nota fiscal de 400 marmitas para uma equipe de três. O recibo cita o seu nome.

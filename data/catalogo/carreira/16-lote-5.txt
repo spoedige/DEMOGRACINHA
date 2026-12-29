@@ -114,7 +114,7 @@ Churrasco na esquina | Você marcou reunião no salão comunitário às 19h. {ri
 - Manter a pauta no salão :: hon+1 tec+1 pop-2 base+3 :: Reunião tem trinta cadeiras cheias e cheiro de brasa
 - Passar lá e cumprimentar :: com~50 pop+6 nome+5 opo-6 :: {nome} entra no churrasco de {rival} e rouba a conversa // pop-5 opo+5 :: Turma de {rival} vaia {nome} na porta da churrasqueira
 
-@l5-opo-processo-fala onde=fora tipo=opo ic=balanca
+@l5-opo-processo-fala onde=fora tipo=opo ic=balanca se=auge<6
 Notificação na porta | {rival} protocolou ação pedindo multa e direito de resposta por uma crítica sua na rádio do bairro.
 - Manter a fala no processo :: com+1 nome+5 cx-4 >l5-acao-sentenca@2:75 :: Processo de {rival} dá segunda vida à entrevista na rádio
 - Soltar nota de esclarecimento :: opo-5 com-1 nome-2 :: Nota seca encerra a briga antes da primeira audiência

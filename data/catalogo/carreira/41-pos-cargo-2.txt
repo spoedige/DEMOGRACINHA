@@ -1,0 +1,503 @@
+# Pós-cargo 2 (Lote 10): a vida de quem já ocupou cadeira grande. Valores (calibrar).
+
+# === EX-PRESIDENTE, SEM CARGO (16 principais + 4 extras) ===
+
+@p10-pres-faixa onde=fora ic=bandeira se=foi:PRES
+A faixa no cabide | Um museu escolar pediu emprestada a réplica da sua faixa presidencial. Ela está no fundo do armário, cheirando a naftalina.
+- Emprestar com bilhete :: pop+6 hon+1 :: Réplica da faixa de {nome} vira a peça mais fotografada do museu
+- Levar pessoalmente :: 55% pop+9 nome+4 sau-3 :: {nome} conta a história da faixa, e a turma pede autógrafo no caderno // pop-3 sau-3 :: Visita de {nome} à escola atrasa o recreio e vira reclamação
+- Guardar na caixa :: sau+2 nome-2 :: {nome} tranca a réplica da faixa e diz que o tecido pede descanso
+
+@p10-pres-aeroporto onde=fora ic=mala se=foi:PRES
+Portão trocado duas vezes | Sem avião oficial, você pega voo comercial e o portão muda de ponta a ponta. A fila inteira abre espaço para você passar.
+- Ficar no fim da fila :: hon+1 pop+7 sau-2 :: {nome} espera na fila do embarque e ganha café de um passageiro
+- Aceitar a passagem :: base+4 pop-4 :: Vídeo de {nome} furando a fila do portão divide os comentários
+- Conversar com o saguão :: 50% pop+8 nome+4 :: Bate-papo de {nome} no saguão vira quase um comício de embarque // sau-4 pop-2 :: {nome} perde a chamada do voo conversando perto do portão
+
+@p10-pres-passaporte onde=fora ic=mundo se=foi:PRES
+Visto na fila comum | Seu passaporte diplomático venceu sem renovação. Um fórum fora do país convidou você, mas o visto precisa sair em dez dias.
+- Enfrentar a fila normal :: hon+1 pop+6 sau-3 :: {nome} tira visto na fila comum e vira assunto no consulado
+- Pedir favor ao Itamaraty :: 50% base+5 nome+3 :: Chancelaria agiliza o papel de {nome} sem alarde // pop-5 im-1 :: Pedido especial de {nome} para visto vaza na coluna do dia
+- Participar por vídeo :: tec+1 sau+2 nome-3 :: {nome} fala ao fórum pela tela de casa, com cachorro latindo ao fundo
+
+@p10-pres-reforma-palacio onde=fora ic=obra se=foi:PRES
+Concreto no jardim | O novo governo arrancou o jardim que você plantou no palácio para abrir mais vagas de carro. A imprensa pede uma frase.
+- Lamentar em nota curta :: nome+5 hon+1 >p10-pres-reforma-volta@1:75 :: Nota breve de {nome} sobre o jardim do palácio corre os jornais
+- Fazer piada com o asfalto :: 55% pop+8 opo+3 >p10-pres-reforma-volta@1:80 :: Frase irônica de {nome} sobre concreto no palácio vira manchete // pop-4 opo+4 :: Piada de {nome} sobre o palácio soa como mágoa de quem saiu
+- Não comentar obra alheia :: sau+3 base-3 :: {nome} ignora o concreto no palácio e manda podar a própria varanda
+
+@p10-pres-reforma-volta onde=tod so ic=chuva
+O concreto rachou | Anos depois da troca do jardim do palácio por estacionamento, uma chuva forte alagou a garagem. Lembram da sua fala.
+- Lembrar das árvores :: nome+7 pop+4 :: {nome} diz que árvore antiga segurava a água e ganha aplauso tardio
+- Oferecer mudas novas :: hon+1 pop+6 cx-3 :: {nome} manda dez mudas ao palácio, que agradece em nota seca
+
+@p10-pres-instituto onde=fora ic=predio se=foi:PRES
+Aluguel do instituto | Três empresários oferecem pagar a sede do seu instituto por cinco anos, mas querem cadeira fixa no conselho.
+- Aceitar com teto claro :: cx+10 tec+1 risco+3 >p10-pres-instituto-volta@1:80 :: Instituto de {nome} abre sede nova com regra escrita no estatuto
+- Abrir sala modesta :: hon+1 cx-6 pop+5 :: Instituto de {nome} funciona em sala pequena e sem dívida de favor
+- Recusar o dinheiro :: hon+2 base-4 cx-4 :: {nome} recusa patrocínio e mantém o acervo em caixas na garagem
+
+@p10-pres-instituto-volta onde=tod so ic=documento
+Pedido do conselho | Os empresários que ajudaram a manter seu instituto pedem que você assine um estudo favorável ao setor deles.
+- Recusar a assinatura :: hon+2 pop+5 cx-6 :: {nome} veta parecer sob encomenda e perde doadores do instituto
+- Publicar com ressalvas :: 50% tec+1 cx+6 :: Estudo do instituto de {nome} sai equilibrado e agrada aos dois lados // risco+6 pop-5 im-1 :: Nota de rodapé do instituto de {nome} vira suspeita de lobby
+
+@p10-pres-ex-ministros onde=fora ic=torta se=foi:PRES
+Mesa da antiga equipe | Doze ex-ministros marcaram jantar para lembrar o seu governo. Três não se falam e dois disputam a mesma candidatura.
+- Sentar no meio da briga :: base+7 sau-4 :: Jantar de {nome} termina sem prato quebrado e com acordo provisório
+- Fazer brinde e sair cedo :: sau+3 base-3 :: {nome} sai antes da sobremesa, e a conta sobra para os dois rivais
+- Chamar {jornalista} :: 45% nome+8 im+1 base-4 :: Foto de {nome} com a antiga equipe domina o noticiário da manhã // base-7 pop-3 :: Ex-ministros de {nome} descobrem o fotógrafo e deixam a mesa
+
+@p10-pres-embaixador onde=fora ic=bandeira se=foi:PRES
+Observação sem aval | Um país vizinho em crise pede que você observe a eleição local. O governo brasileiro avisa que não vai endossar a viagem.
+- Ir por conta própria :: 55% nome+9 hon+1 sau-4 :: Relatório de {nome} no país vizinho ganha peso internacional // opo+6 base-4 :: Viagem de {nome} ao país vizinho gera atrito com a chancelaria
+- Só ir com carta oficial :: tec+1 base+3 nome-3 :: {nome} espera aval oficial que não chega e acompanha pela TV
+- Mandar nota de apoio :: pop+3 sau+2 base-2 :: Nota diplomática de {nome} agrada aos diplomatas e não move a urna
+
+@p10-pres-discurso-livro onde=fora ic=livro se=foi:PRES
+O capítulo que vende | Uma editora paga bem pelas suas memórias, mas exige um capítulo inteiro contando o rompimento com {aliado}.
+- Contar tudo sem filtro :: cx+12 nome+7 base-7 >p10-pres-discurso-volta@1:85 :: Livro de {nome} já nasce esgotado na pré-venda com bastidor quente
+- Falar só da política :: hon+1 cx+5 tec+1 >p10-pres-discurso-volta@1:70 :: Memórias de {nome} ganham elogio sério e fila menor na livraria
+- Adiar o livro :: sau+4 cx-4 :: {nome} guarda o rascunho na gaveta e poupa meia dúzia de amizades
+
+@p10-pres-discurso-volta onde=tod so ic=jornal
+Resposta em livro | Anos depois das suas memórias, {aliado} lançou outro livro só para contestar a sua versão do rompimento.
+- Comprar e elogiar :: hon+1 pop+6 base+4 :: {nome} posa com o livro de {aliado} e encerra a briga nas livrarias
+- Rebater página a página :: 45% nome+7 im+1 :: Duelo de livros entre {nome} e {aliado} dobra a venda dos dois // pop-4 sau-3 :: Briga de memórias de {nome} cansa até os leitores mais fiéis
+
+@p10-pres-selo onde=fora ic=carta se=foi:PRES
+Selo sem convite | Os Correios lançam selo sobre o plano econômico do seu governo, mas esqueceram de convidar você para a cerimônia.
+- Comprar uma cartela :: pop+8 hon+1 :: {nome} compra os selos na agência da esquina e manda carta ao diretor
+- Cobrar na imprensa :: nome+5 opo+3 im+1 :: Esquecimento do convite a {nome} vira o principal assunto do selo
+- Deixar passar quieto :: sau+3 nome-2 :: Cerimônia do selo termina sem {nome} e com três discursos apressados
+
+@p10-pres-desfile onde=fora ic=relogio se=foi:PRES
+Atrás do mastro | No feriado nacional, o cerimonial mandou seu convite para a arquibancada lateral, bem atrás do mastro da bandeira.
+- Ir e acenar do canto :: pop+8 hon+1 :: Plateia vira de costas para a tribuna para acenar a {nome}
+- Trocar para a primeira fila :: 45% nome+7 base+3 :: Cerimonial cede e leva {nome} à tribuna na hora do hino // pop-5 im-1 :: Discussão de {nome} por cadeira no desfile ganha vídeo na rede
+- Ver o desfile em casa :: sau+4 nome-3 :: {nome} assiste ao feriado de chinelo e elogia a banda pela janela
+
+@p10-pres-conselho-crise onde=fora ic=grafico se=foi:PRES
+Recado antes da abertura | Com o dólar disparando, o presidente do Senado liga pedindo uma nota sua para acalmar o mercado antes das nove.
+- Escrever nota técnica :: 60% tec+2 nome+7 >p10-pres-conselho-volta@1:75 :: Nota sóbria de {nome} ajuda a segurar o dólar na abertura // pop-3 tec+1 :: Mercado ignora a nota de {nome} e o câmbio sobe do mesmo jeito
+- Cobrar o governo na nota :: nome+6 opo+5 base-4 >p10-pres-conselho-volta@1:80 :: Recado duro de {nome} agrada à oposição e agita o pregão
+- Dizer que já saiu do cargo :: hon+1 sau+3 base-3 :: {nome} recusa opinar sobre câmbio e lembra quem tem a caneta hoje
+
+@p10-pres-conselho-volta onde=tod so ic=tv
+O recado voltou | Anos depois daquela manhã de dólar alto, economistas citam a sua nota como exemplo em um novo susto do mercado.
+- Reafirmar cada linha :: tec+1 nome+6 :: Frase antiga de {nome} sobre câmbio volta às telas da TV
+- Dizer que o mundo mudou :: hon+1 pop+4 tec+1 :: {nome} recusa receita pronta e ganha respeito no debate econômico
+
+@p10-pres-biografia-nao onde=fora ic=lupa se=foi:PRES
+Biografia sem licença | Um repórter terminou sua biografia sem ouvir você e mandou três páginas cheias de bastidores do seu antigo gabinete.
+- Dar entrevista para o fim :: 55% im+2 nome+6 :: Versão de {nome} entra no posfácio e muda o tom do livro // pop-4 im-1 :: Repórter usa a entrevista de {nome} para confirmar os piores trechos
+- Não ler nem comentar :: sau+4 pop-2 :: {nome} ignora a biografia, que vende bem só na primeira semana
+- Apontar erros de data :: tec+1 im+1 nome+3 :: Lista de datas erradas enviada por {nome} força errata na capa
+
+@p10-pres-moto onde=fora ic=moto se=foi:PRES
+Cadê os batedores | No trânsito parado de sexta, um motociclista bate no vidro do seu carro e pergunta onde ficaram os batedores de antigamente.
+- Rir e abrir o vidro :: pop+7 sau+1 :: Conversa de {nome} no engarrafamento rende vídeo leve na internet
+- Reclamar do trânsito :: pop-3 nome+3 :: {nome} critica o trânsito da avenida e ouve que a obra era sua
+- Acenar e seguir mudo :: sau+2 pop-2 :: Motociclista conta no semáforo seguinte que {nome} pareceu com pressa
+
+@p10-pres-arquivo-audio onde=fora ic=microfone se=foi:PRES
+Fitas no porão | Um ex-assessor avisa que guardou trinta horas de reuniões gravadas do seu mandato e pergunta o que fazer com o material.
+- Doar ao arquivo público :: hon+2 pop+5 risco-4 :: Fitas de {nome} vão ao arquivo público com prazo legal de sigilo
+- Ouvir tudo antes :: sau-5 tec+1 risco-3 :: {nome} passa três domingos ouvindo a própria voz e acha duas gafes
+- Mandar apagar tudo :: 40% risco-6 :: Ninguém mais fala nas fitas de {nome} // risco+8 im-2 pop-4 :: Notícia de que {nome} mandou apagar fitas vira suspeita no jornal
+
+@p10-pres-jantar-exterior onde=fora ic=mundo se=foi:PRES
+Crachá na mesa errada | Numa cúpula fora do país, erraram seu nome no crachá e puseram você na mesa de uma delegação que não fala português.
+- Ficar e fazer amigos :: 55% nome+6 base+4 :: {nome} conquista a mesa vizinha com mímica e mapa no guardanapo // sau-3 pop-2 :: Jantar de {nome} dura três horas só em sorrisos educados
+- Corrigir o cerimonial :: nome+4 com+1 base-3 :: Organização troca a placa de {nome} e pede desculpas no microfone
+- Trocar de mesa sem aviso :: pop+3 base-4 :: {nome} puxa cadeira na mesa brasileira e aperta todo mundo
+
+@p10-pres-homenagem-cidade onde=fora ic=medalha se=foi:PRES
+Chave da cidade natal | {cidade} quer entregar a chave da cidade a você no aniversário do município, mas {rival} comanda a festa.
+- Ir e receber sorrindo :: hon+1 pop+7 opo-3 :: Aperto de mão de {nome} e {rival} rouba a cena da festa
+- Mandar representante :: base-3 sau+2 opo+2 :: {nome} manda carta educada, e {rival} lê só o primeiro parágrafo
+- Transformar em comício :: 45% nome+8 base+5 opo+5 :: Discurso de {nome} na festa de {cidade} ofusca o anfitrião // pop-5 im-1 :: Plateia vaia {nome} por levar briga política ao aniversário
+
+# === EX-GOVERNADOR, SEM CARGO (14 principais + 3 extras) ===
+
+@p10-gov-marca-apagada onde=fora ic=obra se=foi:GOV,sem:paraquedista
+Tinta sobre a cor antiga | O governo de {uf} trocou a cor das viaturas e das escolas para apagar a marca da sua gestão.
+- Ironizar o gasto de tinta :: pop+6 opo+4 :: {nome} calcula o preço da tinta nova e o comentário corre {uf}
+- Elogiar a conservação :: hon+1 pop+4 opo-3 :: {nome} diz que o importante é a escola aberta e desarma rivais
+- Postar foto do antes :: 50% nome+6 base+4 :: Foto antiga de {nome} ganha milhares de curtidas saudosas // pop-3 nome+2 :: Internautas acham defeito na foto antiga postada por {nome}
+
+@p10-gov-secretario-sumiu onde=fora ic=telefone se=foi:GOV,sem:paraquedista
+Três ligações sem retorno | Um ex-secretário que você lançou na política agora manda no novo governo de {uf} e não retorna suas ligações.
+- Aparecer na sala dele :: 45% base+7 com+1 :: Visita surpresa de {nome} constrange o ex-secretário e reabre a porta // pop-4 base-4 :: Recepção deixa {nome} meia hora esperando quem já foi seu subordinado
+- Mandar recado por {aliado} :: base+4 tec+1 :: Recado via {aliado} traz desculpa formal e nenhum convite
+- Apagar o contato :: hon+1 sau+3 base-3 :: {nome} tira o antigo auxiliar da agenda e ganha paz no telefone
+
+@p10-gov-divida-estado onde=fora ic=tv se=foi:GOV,sem:paraquedista,nuf:DF
+Herança na televisão | O atual governo de {uf} fez pronunciamento na TV culpando seu último orçamento pelas contas apertadas.
+- Rebater com balanço :: 55% tec+2 nome+6 >p10-gov-divida-volta@1:80 :: Números mostrados por {nome} desmontam parte da fala oficial // pop-4 tec+1 :: Gráfico exibido por {nome} confunde até o apresentador da TV
+- Ir às rádios do interior :: base+7 pop+4 sau-4 >p10-gov-divida-volta@1:75 :: Maratona de {nome} nas rádios de {uf} muda o clima nas cidades
+- Deixar o tribunal julgar :: hon+1 sau+3 nome-3 :: {nome} espera o parecer técnico enquanto o governo domina a semana
+
+@p10-gov-divida-volta onde=tod so ic=balanca se=sem:paraquedista
+Contas aprovadas com nota | Anos depois do pronunciamento na TV, o tribunal fechou a análise do seu último orçamento em {uf} com ressalvas leves.
+- Comemorar na imprensa :: nome+7 im+1 opo+3 :: {nome} exibe o parecer das contas de {uf} e cobra retratação
+- Publicar só o resumo :: hon+1 tec+1 pop+4 :: Resumo sóbrio de {nome} encerra a disputa velha sobre o caixa
+
+@p10-gov-pedagio onde=fora ic=carro se=foi:GOV,sem:paraquedista,nuf:DF
+Tarifa na sua conta | A concessionária da estrada que você concedeu aumentou o pedágio e citou o contrato assinado na sua gestão.
+- Defender a estrada boa :: tec+1 pop-5 base+5 :: {nome} lembra como a estrada era antes, mas motorista só vê o preço
+- Cobrar revisão do contrato :: pop+6 opo+3 hon-1 :: {nome} critica o pedágio que assinou, e {jornalista} acha o vídeo
+- Propor encontro técnico :: 50% tec+2 pop+4 :: Sugestão de {nome} sobre faixa de isenção entra no debate de {uf} // pop-3 nome-2 :: Concessionária ignora a nota de {nome} e mantém a cancela
+
+@p10-gov-sindicato onde=fora ic=megafone se=foi:GOV,sem:paraquedista
+Convite na frente do palácio | Servidores de {uf} em greve chamam você para o ato em frente ao palácio para lembrar que no seu tempo havia mesa aberta.
+- Ir ao ato e falar :: 50% pop+8 base+5 opo+5 :: Servidores aplaudem {nome} na praça onde já ouviu vaia // pop-5 opo+4 :: Cartaz antigo reaparece na praça lembrando greve do tempo de {nome}
+- Receber a comissão em casa :: base+6 tec+1 pop+2 :: Café com líderes sindicais dá a {nome} fama de ponte de diálogo
+- Recusar para não acirrar :: hon+1 sau+2 base-5 :: {nome} fica fora do ato e ouve que esqueceu o funcionalismo
+
+@p10-gov-feira-agro onde=fora ic=trator se=foi:GOV,sem:paraquedista,nuf:DF
+Café sentado na feira | Na maior feira do interior de {uf}, antes você parava o pavilhão inteiro. Hoje, sobrou tempo até para tomar café sentado.
+- Visitar estande por estande :: pop+7 base+5 sau-3 :: {nome} passa a tarde nos estandes menores e sai com três convites
+- Aproveitar o café tranquilo :: sau+5 nome-3 :: {nome} toma café sem pressa e conversa uma hora com o tratador
+- Dar entrevista na entrada :: 50% nome+6 im+1 :: Rádio da feira entrevista {nome} por meia hora sobre a safra // pop-3 nome+2 :: Poucos param perto da cabine enquanto {nome} fala no microfone
+
+@p10-gov-processo-obra onde=fora ic=balanca se=foi:GOV,sem:paraquedista
+Perícia na ponte antiga | Reabriram uma ação antiga sobre um aditivo da sua gestão em {uf}. O engenheiro que assinou o laudo pede conversa antes de depor.
+- Só falar nos autos :: hon+2 risco-4 cx-4 >p10-gov-processo-volta@1:80 :: {nome} recusa encontro fora do processo e manda a defesa técnica
+- Ouvir com advogado na sala :: 55% tec+1 risco-7 cx-5 >p10-gov-processo-volta@1:80 :: Reunião formal acha erro na perícia antiga sobre obra de {nome} // risco+5 im-1 :: Encontro de {nome} com testemunha vaza antes do depoimento
+- Pedir nova perícia :: cx-8 tec+1 risco-6 :: Defesa de {nome} trava o caso por meses à espera de novo laudo
+
+@p10-gov-processo-volta onde=tod so ic=documento se=sem:paraquedista
+A sentença da ponte | Saiu enfim a decisão sobre aquele aditivo antigo em {uf}. O juiz arquivou a parte principal, mas manteve multa administrativa.
+- Pagar e virar a página :: hon+1 cx-6 risco-6 :: {nome} quita a multa antiga e fecha o processo de vez
+- Recorrer até o fim :: 45% risco-8 pop+4 :: Recurso de {nome} derruba a multa e rende nota curta no jornal // cx-5 pop-3 :: Recurso de {nome} mantém o caso no noticiário por mais um ano
+
+@p10-gov-sucessor-copia onde=fora ic=documento se=foi:GOV,sem:paraquedista
+Cartilha com nome novo | O governo de {uf} lançou com festa um programa social igual ao seu, mudando só o nome e a cor da cartilha.
+- Comemorar que continuou :: hon+2 pop+6 opo-3 :: {nome} diz que boa política não tem dono e surpreende o palácio
+- Mostrar as duas cartilhas :: 55% nome+7 pop+4 opo+3 :: Comparação feita por {nome} vira meme nas redes de {uf} // pop-3 opo+3 :: Palácio responde a {nome} apontando falhas da cartilha antiga
+- Cobrar os ex-técnicos :: base-4 tec+1 :: Técnicos explicam a {nome} que aproveitaram a planilha para não atrasar
+
+@p10-gov-chapa-estado onde=fora ic=voto se=foi:GOV,sem:paraquedista
+Dois nomes, uma chapa | Duas alas de {partido} em {uf} querem que você escolha o nome para o governo. A ala preterida ameaça sair do partido.
+- Escolher o mais forte :: part+6 base+4 opo+4 >p10-gov-chapa-volta@1:80 :: Decisão de {nome} fecha a chapa de {partido} e abre saída de dissidentes
+- Propor prévia interna :: hon+1 tec+1 part-3 >p10-gov-chapa-volta@1:75 :: Prévia defendida por {nome} acalma o diretório, mas atrasa a campanha
+- Compor as duas alas :: 45% part+9 base+6 :: Acordo costurado por {nome} coloca os dois rivais na mesma foto // part-6 base-5 :: Chapa dupla desenhada por {nome} desagrada às duas alas
+
+@p10-gov-chapa-volta onde=tod so ic=aperto se=sem:paraquedista
+O peso da escolha | O arranjo que você montou para a chapa de {partido} em {uf} chegou à hora da verdade, e os dois lados cobram sua presença.
+- Assumir a frente da chapa :: nome+7 part+6 sau-4 :: {nome} entra de cabeça na campanha de {uf} e assume o risco
+- Atuar só nos bastidores :: base+5 sau+2 part-3 :: {nome} evita o palanque principal e segura a base por telefone
+
+@p10-gov-clube onde=fora ic=trofeu se=foi:GOV,sem:paraquedista
+Cadeira na arquibancada | No clássico estadual, a diretoria esqueceu seu lugar de sempre na tribuna de honra e ofereceu cadeira na arquibancada.
+- Ir para a arquibancada :: pop+8 sau-2 :: {nome} vê o jogo no meio da torcida e sai com camisa molhada de chuva
+- Comprar camarote :: cx-6 nome+3 :: {nome} assiste ao clássico do vidro fechado e acena para três conhecidos
+- Ver o jogo no bar :: 55% pop+9 base+3 :: Foto de {nome} vendo o clássico no bar da esquina viraliza em {uf} // pop-3 sau-2 :: Torcida rival reconhece {nome} no bar e transforma o intervalo em debate
+
+@p10-gov-seca onde=fora ic=agua se=foi:GOV,sem:paraquedista,nuf:DF
+Barragem no chão | A barragem que você inaugurou em {uf} atingiu o menor nível da história, e rádios do interior cobram explicações de você.
+- Ir ver a barragem :: 55% pop+8 tec+1 sau-4 :: Visita técnica de {nome} à barragem vira pauta séria nas rádios // pop-4 opo+4 :: Moradores cobram {nome} na beira da barragem vazia
+- Mandar o estudo antigo :: tec+2 nome+3 pop-2 :: {nome} divulga projeto de dez anos atrás que previa segunda etapa
+- Apontar falta de manutenção :: opo+5 nome+4 base-3 :: Crítica de {nome} sobre manutenção abre troca de farpas com o governo
+
+@p10-gov-corredor-palacio onde=fora ic=porta se=foi:GOV
+Senha do wi-fi trocada | Você foi ao palácio estadual resolver um papel antigo e descobriu que até a senha do wi-fi da copa mudou.
+- Pedir a senha rindo :: pop+5 base+3 :: Copa do palácio ri com {nome} e serve o café mais forte do dia
+- Resolver rápido e sair :: sau+3 nome-2 :: {nome} assina o protocolo em cinco minutos e não olha para trás
+- Passar na antiga sala :: 45% base+6 nome+3 :: Novo ocupante recebe {nome} para café e foto cordial // pop-4 base-3 :: Porta fechada na antiga sala rende nota maldosa sobre {nome}
+
+@p10-gov-entrevista-domingo onde=fora ic=jornal se=foi:GOV,sem:paraquedista
+Duas páginas no domingo | O maior jornal de {uf} oferece entrevista de domingo se você comentar sem rodeios as crises do governo atual.
+- Bater forte no sucessor :: nome+8 opo+6 im+1 :: Entrevista de {nome} incendeia o domingo político de {uf}
+- Fazer crítica elegante :: tec+1 im+2 nome+5 :: Análise equilibrada de {nome} vira referência nas rodas de {uf}
+- Falar só de projetos :: hon+1 pop+3 im-1 :: Jornal reduz a entrevista de {nome} para meia página no caderno B
+
+@p10-gov-museu-estado onde=fora ic=caixa se=foi:GOV,sem:paraquedista,nuf:DF
+Dezenove chapéus no depósito | O almoxarifado de {uf} avisa que ainda guarda dezenove chapéus, três violas e um retrato a óleo recebidos no seu mandato.
+- Doar tudo a escolas :: hon+1 pop+6 :: Violas do mandato de {nome} vão parar na aula de música do interior
+- Buscar os chapéus :: nome+6 cx-2 :: {nome} volta para casa com dezenove chapéus no porta-malas
+- Fazer leilão beneficente :: 55% pop+8 hon+1 :: Leilão dos presentes de {nome} banca biblioteca no bairro // pop-3 im-1 :: Retrato a óleo de {nome} fica sem lance até o último minuto
+
+# === EX-SENADOR, SEM CARGO (10 principais + 2 extras) ===
+
+@p10-sen-vaga-garagem onde=fora ic=carro se=foi:SEN
+Estacionamento cheio | Você foi almoçar perto do Congresso e o guardador cobrou a tarifa cheia, sem reconhecer quem passou oito anos ali.
+- Pagar e puxar papo :: hon+1 pop+6 cx-2 :: Guardador descobre quem é {nome} só na saída e devolve o troco em risada
+- Lembrar do mandato :: pop-4 nome+2 :: Guardador responde a {nome} que vaga ali não tem foro privilegiado
+- Ir a pé na próxima :: sau+4 cx+2 :: {nome} redescobre a caminhada na Esplanada sem placa oficial
+
+@p10-sen-suplente onde=fora ic=aperto se=foi:SEN
+A conversa do suplente | Quem foi seu suplente no Senado agora lidera a bancada e pede reunião fechada para buscar seu aval numa reforma impopular.
+- Ajudar a melhorar o texto :: tec+2 base+6 >p10-sen-suplente-volta@1:80 :: Emenda sugerida por {nome} reduz desgaste da reforma no Senado
+- Recusar o aval :: hon+1 pop+5 base-5 >p10-sen-suplente-volta@1:75 :: {nome} diz não ao antigo suplente e preserva a própria fama
+- Trocar aval por espaço :: base+8 hon-1 risco+3 :: Antigo suplente abre espaço para aliados de {nome} na comissão
+
+@p10-sen-suplente-volta onde=tod so ic=congresso
+Retorno do antigo suplente | Anos depois daquela conversa fechada, seu antigo suplente disputa espaço na mesa do Senado e cita você no discurso.
+- Retribuir com elogio :: base+6 part+4 :: Sintonia entre {nome} e o antigo suplente chama atenção em Brasília
+- Manter distância polida :: hon+1 tec+1 base-3 :: {nome} agradece a lembrança sem assinar cheque em branco
+
+@p10-sen-relatoria-velha onde=fora ic=documento se=foi:SEN
+Emenda no seu projeto | Uma lei que você relatou há anos voltou à pauta com mudanças que distorcem o texto original. Pedem seu parecer.
+- Escrever artigo técnico :: tec+2 im+1 nome+5 :: Artigo de {nome} sobre a lei antiga trava a votação na comissão
+- Ligar para ex-colegas :: 55% base+7 tec+1 :: Três senadores retomam o texto original de {nome} no plenário // base-3 nome-2 :: Ex-colegas ouvem {nome} com carinho e votam o texto novo
+- Deixar a nova legislatura :: sau+3 tec-1 :: {nome} diz que cada plenário responde pelo texto que aprova
+
+@p10-sen-cafe-azul onde=fora ic=torta se=foi:SEN
+Café sem fila de pedidos | No café tradicional perto do Congresso, o garçom trouxe seu pedido de sempre, mas ninguém veio pedir foto ou emenda.
+- Aproveitar para ler o jornal :: sau+5 hon+1 :: {nome} lê o jornal inteiro no café pela primeira vez em dez anos
+- Puxar conversa com novatos :: base+6 pop+3 :: Mesa de {nome} vira aula informal para três parlamentares novatos
+- Pagar o café da mesa ao lado :: pop+4 cx-3 base+3 :: Gentileza de {nome} rende convite para almoço na semana seguinte
+
+@p10-sen-comissao-convite onde=fora ic=congresso se=foi:SEN
+Cadeira de especialista | Uma comissão do Senado quer ouvir você como especialista. {rival} preside a mesa e controla o microfone.
+- Ir e encarar o debate :: 55% nome+9 tec+1 >p10-sen-comissao-volta@1:80 :: Fala firme de {nome} na comissão rouba o protagonismo de {rival} // opo+5 pop-4 :: {rival} corta o microfone de {nome} e encerra a sessão por cima
+- Mandar parecer por escrito :: tec+2 sau+2 nome-2 >p10-sen-comissao-volta@1:70 :: Texto enviado por {nome} entra na ata sem dar palco a {rival}
+- Recusar o convite :: sau+3 opo+3 :: {rival} anuncia a cadeira vazia de {nome} na abertura da comissão
+
+@p10-sen-comissao-volta onde=tod so ic=tv
+O trecho que voltou | Anos depois da audiência no Senado, um corte da sua fala naquela comissão voltou a circular no meio de uma nova crise.
+- Comentar o vídeo novo :: nome+7 pop+4 :: {nome} aproveita o vídeo antigo para atualizar a proposta
+- Deixar o arquivo falar :: hon+1 tec+1 pop+3 :: Silêncio de {nome} reforça o peso da gravação antiga
+
+@p10-sen-gabinete-vazio onde=fora ic=livro se=foi:SEN,sem:paraquedista
+Seis caixas de discursos | A gráfica entregou seis caixas com seus discursos em capa dura que sobraram do fim do mandato. Não cabem na estante.
+- Doar a bibliotecas de {uf} :: hon+1 pop+5 :: Bibliotecas de {uf} recebem os discursos de {nome} em capa dura
+- Dar de presente a aliados :: base+5 pop+2 :: Aliados de {nome} ganham livro pesado e prometem ler no feriado
+- Usar como apoio de tela :: pop+4 sau+2 :: Foto de {nome} usando os próprios discursos sob o monitor diverte a rede
+
+@p10-sen-federacao onde=fora ic=telefone se=foi:SEN,sem:paraquedista
+Acordo por telefone | Senadores de {uf} travaram na escolha de uma indicação federal e pedem que você destrave o impasse por telefone.
+- Costurar um terceiro nome :: 55% base+9 tec+1 :: Nome de consenso sugerido por {nome} destrava a bancada de {uf} // base-5 opo+3 :: Terceiro nome de {nome} desagrada aos dois lados da bancada
+- Apoiar o nome de {partido} :: part+6 base-3 :: {partido} elogia a lealdade de {nome}, mas a disputa segue travada
+- Ficar de fora da briga :: sau+3 base-4 :: {nome} desliga o telefone e deixa a bancada resolver em {uf}
+
+@p10-sen-palestra-direito onde=fora ic=escola se=foi:SEN
+Bastidores no auditório | Uma faculdade de direito convida você para abrir a semana acadêmica falando sobre como se constrói maioria no Senado.
+- Contar casos reais sem nome :: tec+2 pop+6 :: Aula de {nome} sobre acordos no Senado lota o auditório de perguntas
+- Falar só da Constituição :: hon+1 tec+1 pop-2 :: Palestra formal de {nome} rende aplauso educado e sala meio vazia
+- Aceitar perguntas livres :: 50% nome+7 im+1 :: {nome} encara pergunta difícil de calouro e ganha respeito da turma // pop-4 im-1 :: Vídeo de {nome} se enrolando numa pergunta vira corte na rede
+
+@p10-sen-voto-esquecido onde=fora ic=povo se=foi:SEN
+Cobrança no açougue | Na fila do açougue em {cidade}, um eleitor cobra um voto seu de décadas atrás e troca o número e o tema do projeto.
+- Explicar com paciência :: hon+1 pop+6 sau-2 :: Conversa no açougue termina com {nome} levando receita de costela
+- Corrigir na hora :: tec+1 pop-3 :: {nome} recita o número certo da lei, e a fila inteira fica quieta
+- Brincar com a memória :: pop+5 hon-1 :: Piada de {nome} no açougue desarma o eleitor e diverte o balcão
+
+@p10-sen-clube-ex onde=fora ic=estrela se=foi:SEN
+Diretoria dos ex | Convidaram você para a diretoria da associação de ex-senadores. A pauta da semana é o convênio com uma livraria.
+- Aceitar e modernizar a pauta :: base+6 tec+1 sau-2 :: Associação ganha debates públicos com a entrada de {nome}
+- Ir só ao almoço mensal :: base+4 sau+3 :: {nome} garante boa conversa mensal sem assumir ata nem boletim
+- Recusar com bom humor :: pop+4 base-3 :: {nome} diz que ainda não quer crachá de ex-parlamentar
+
+# === EX-PREFEITO, SEM CARGO (8 principais + 2 extras) ===
+
+@p10-pref-placa-escola onde=fora ic=escola se=foi:PREF,sem:mudou,sem:paraquedista
+Placa trocada na creche | A prefeitura reformou a creche que você construiu em {cidade} e trocou a placa de inauguração por uma nova, sem seu nome.
+- Elogiar a reforma :: hon+2 pop+6 opo-3 :: {nome} parabeniza a reforma da creche e deixa o sucessor sem resposta
+- Publicar foto da obra :: nome+6 opo+4 :: Foto antiga de {nome} na fundação da creche reacende debate em {cidade}
+- Levar flores às professoras :: base+6 pop+4 cx-2 :: Visita de {nome} à creche emociona a equipe e ignora a placa nova
+
+@p10-pref-padaria onde=fora ic=torta se=foi:PREF,sem:mudou,sem:paraquedista
+Chefe na fila do pão | Na padaria de {cidade}, o dono ainda chama você de chefe, mas o vizinho da mesa ao lado cobra o atraso do caminhão de lixo.
+- Anotar e repassar à Câmara :: base+5 pop+5 :: {nome} encaminha a queixa a um vereador aliado e resolve a esquina
+- Lembrar que não manda mais :: pop-3 sau+2 :: Vizinho ouve a explicação de {nome} e continua reclamando do lixo
+- Pagar o café do vizinho :: pop+6 cx-2 :: Café pago por {nome} transforma cobrança de lixo em conversa de futebol
+
+@p10-pref-desfile-cidade onde=fora ic=bandeira se=foi:PREF,sem:mudou,sem:paraquedista
+Banquinho na calçada | No desfile de {cidade}, esqueceram de chamar você para o palanque. Um lojista oferece um banquinho.
+- Sentar na calçada :: pop+9 hon+1 :: Foto de {nome} assistindo ao desfile da calçada emociona {cidade}
+- Subir no palanque mesmo assim :: 40% nome+6 com+1 :: Cerimonial abre espaço apressado para {nome} no palanque // pop-5 im-1 :: Climão na escada do palanque vira o assunto do desfile em {cidade}
+- Aplaudir de pé no meio do povo :: base+6 pop+4 :: {nome} tira mais fotos na calçada do que a fila inteira do palanque
+
+@p10-pref-licitacao-antiga onde=fora ic=onibus se=foi:PREF,sem:mudou,sem:paraquedista
+Contrato de dez anos | A viação cujo contrato você assinou em {cidade} entrou em greve. A prefeitura diz que a multa antiga amarra a cidade.
+- Mostrar as cláusulas na rádio :: 55% tec+2 pop+5 >p10-pref-licitacao-volta@1:80 :: Leitura de {nome} na rádio mostra que a prefeitura pode intervir // pop-4 opo+4 :: Explicação jurídica de {nome} não convence quem ficou no ponto
+- Admitir falhas do contrato :: hon+2 pop+4 tec+1 >p10-pref-licitacao-volta@1:75 :: Autocrítica de {nome} sobre o transporte surpreende {cidade}
+- Culpar a fiscalização atual :: opo+5 nome+4 base-2 :: Troca de acusações de {nome} com o paço domina a semana
+
+@p10-pref-licitacao-volta onde=tod so ic=onibus se=sem:mudou,sem:paraquedista
+Nova licitação na praça | Anos depois da greve dos ônibus em {cidade}, abriu nova licitação e o edital cita duas ideias que você defendeu.
+- Elogiar o novo edital :: hon+1 pop+5 tec+1 :: {nome} aprova as regras novas do transporte de {cidade}
+- Cobrar garantia de tarifa :: nome+6 pop+4 opo+2 :: Alerta de {nome} sobre a tarifa vira manchete antes do leilão
+
+@p10-pref-ex-secretarios onde=fora ic=povo se=foi:PREF,sem:mudou,sem:paraquedista
+Três herdeiros na sala | Três ex-secretários da sua gestão querem disputar a prefeitura de {cidade} e pedem sua bênção na mesma semana.
+- Reunir os três na mesa :: 50% base+9 part+4 :: Reunião na casa de {nome} fecha chapa única com dois desistindo // base-5 opo+4 :: Encontro na casa de {nome} termina com três candidaturas brigadas
+- Apoiar quem cuidava das obras :: base+6 pop+4 opo+3 :: Escolha de {nome} fortalece um ex-auxiliar e magoa outros dois
+- Deixar a cidade escolher :: hon+1 sau+3 base-4 :: {nome} declara neutralidade e assiste aos ex-auxiliares disputando seu legado
+
+@p10-pref-arvore-praca onde=fora ic=sol se=foi:PREF,sem:mudou,sem:paraquedista
+A árvore torta da avenida | A muda que você plantou na inauguração da avenida cresceu torta e virou ponto de pombos e piadas em {cidade}.
+- Rir e batizar a árvore :: pop+7 :: {nome} brinca que a árvore puxou sua teimosia e ganha carinho na rua
+- Chamar um jardineiro :: hon+1 pop+4 cx-3 :: Poda técnica salva a árvore plantada por {nome}
+- Dizer que foi o vento :: pop-2 sau+2 :: Explicação meteorológica de {nome} vira piada leve na feira
+
+@p10-pref-radio-local onde=fora ic=microfone se=foi:PREF,sem:mudou,sem:paraquedista
+Cinco minutos toda sexta | A rádio mais ouvida de {cidade} oferece cinco minutos toda sexta para você comentar os rumos do município.
+- Aceitar com foco em soluções :: tec+1 pop+6 im+1 >p10-pref-radio-volta@1:80 :: Coluna semanal de {nome} na rádio vira hábito das manhãs em {cidade}
+- Fazer oposição dura no ar :: nome+7 opo+5 im+1 >p10-pref-radio-volta@1:80 :: Sexta-feira na rádio de {nome} tira o sono da prefeitura
+- Ir só uma vez por mês :: sau+3 nome+3 :: Participação mensal de {nome} mantém o nome vivo sem desgaste
+
+@p10-pref-radio-volta onde=tod so ic=jornal se=sem:mudou,sem:paraquedista
+Audiência da sexta-feira | O quadro que você abriu na rádio de {cidade} cresceu tanto que virou vitrine disputada por candidatos e anunciantes.
+- Abrir espaço a moradores :: pop+7 base+5 hon+1 :: Quadro de {nome} vira microfone do bairro e dobra a audiência
+- Encerrar no auge :: hon+1 sau+4 nome+3 :: {nome} deixa o microfone com elogios e sem virar alvo diário
+
+@p10-pref-conta-agua onde=fora ic=relogio se=foi:PREF,sem:mudou
+Senha no guichê | Você foi resolver um papel simples na prefeitura que já comandou e pegou senha comum de quarenta minutos no atendimento.
+- Esperar sentado na fila :: hon+1 pop+7 sau-2 :: {nome} espera a própria senha no saguão e ouve dez sugestões de obra
+- Conversar com o atendente :: base+5 pop+3 :: Servidores do balcão contam a {nome} tudo que mudou no sistema
+- Sair e mandar procurador :: sau+2 pop-4 :: Fila nota que {nome} desistiu da espera no minuto quinze
+
+# === QUALQUER CADEIRA GRANDE, SEM CARGO (10 principais + 2 extras) ===
+
+@p10-auge-telefone-mudo onde=fora ic=telefone se=auge>5
+Oitenta por cento de bateria | Pela primeira vez em décadas, o celular chega às nove da noite com bateria quase cheia e nenhuma ligação urgente.
+- Aproveitar para ler um romance :: sau+7 nome-2 :: {nome} termina um livro inteiro sem interromper por crise nenhuma
+- Ligar para velhos amigos :: base+6 sau+2 :: Três telefonemas sem interesse político surpreendem aliados de {nome}
+- Postar opinião sobre o dia :: nome+5 pop+3 sau-2 :: Texto noturno de {nome} faz o telefone voltar a apitar em dez minutos
+
+@p10-auge-motorista onde=fora ic=carro se=auge>5
+Rua sem saída | Sem motorista oficial, você confiou no mapa do celular e acabou dentro de uma rua sem saída na hora do almoço.
+- Fazer a manobra com calma :: sau+2 pop+4 :: Vizinhos aplaudem a baliza de {nome} no fim da rua estreita
+- Pedir direção na janela :: pop+6 hon+1 :: Morador reconhece {nome} e vira copiloto até a avenida principal
+- Culpar o aplicativo :: nome+5 tec-1 :: {nome} brinca com o mapa errado e chega quinze minutos depois
+
+@p10-auge-documentario onde=fora ic=tv se=auge>5
+Um dia fora do poder | Um cineasta quer filmar um dia comum da sua rotina longe do cargo para mostrar o contraste com os anos de palácio.
+- Abrir a casa sem roteiro :: 55% pop+9 im+1 >p10-auge-doc-volta@1:80 :: Cena de {nome} passando café na cozinha vira o coração do filme // pop-4 sau-2 :: Câmera pega {nome} impaciente na fila do mercado
+- Combinar só entrevista :: tec+1 nome+5 im+1 >p10-auge-doc-volta@1:75 :: Depoimento firme de {nome} dá peso histórico ao documentário
+- Recusar as câmeras :: sau+4 nome-3 :: {nome} preserva a rotina em casa e deixa o cineasta sem protagonista
+
+@p10-auge-doc-volta onde=tod so ic=estrela
+Estreia na tela grande | O documentário sobre sua vida fora do poder estreou em festival e entrou no catálogo de casa. O telefone voltou a tocar.
+- Ir à sessão de debate :: pop+7 nome+6 sau-2 :: Plateia aplaude {nome} na saída do cinema e pede autógrafo no ingresso
+- Assistir em casa no sofá :: sau+4 hon+1 pop+3 :: {nome} vê a própria história no sofá e comenta que falava rápido demais
+
+@p10-auge-aliado-sumiu onde=fora ic=mascara se=auge>5
+Sorriso de volta | Um antigo aliado que sumiu quando você deixou o cargo reapareceu com café, elogios e um pedido de apoio para a eleição.
+- Receber e cobrar memória :: hon+1 com+1 base+3 :: {nome} lembra os anos de silêncio e deixa o visitante sem graça
+- Perdoar e fazer acordo :: base+8 hon-1 :: Aliança retomada por {nome} soma votos, mas espanta quem ficou fiel
+- Servir café frio :: pop+4 base-4 :: Visita dura oito minutos, e o antigo aliado entende o recado de {nome}
+
+@p10-auge-tedio-quarta onde=fora ic=jornal se=auge>5
+Recortes da estante | Numa quarta chuvosa sem agenda, você arrumou recortes antigos de jornal e achou fotos de três rivais que hoje são aliados.
+- Mandar foto antiga a eles :: base+7 pop+3 :: Foto de arquivo enviada por {nome} arranca risada no grupo político
+- Organizar o acervo todo :: tec+1 sau+3 :: {nome} coloca vinte anos de política em quatro pastas etiquetadas
+- Jogar os recortes fora :: sau+4 nome-2 :: {nome} esvazia a estante e avisa que prefere o jornal de amanhã
+
+@p10-auge-conselho-empresa onde=fora ic=caixa se=auge>5
+Cadeira no conselho | Uma grande empresa de infraestrutura oferece assento no conselho consultivo. O salário é alto, mas há contratos com o governo.
+- Aceitar com quarentena :: cx+14 risco+5 hon-1 :: {nome} entra no conselho com contrato público e divide opiniões
+- Recusar pelo conflito :: hon+2 pop+5 cx-4 :: Recusa de {nome} ao conselho ganha elogio em coluna de ética
+- Dar consultoria pontual :: 50% cx+9 tec+1 :: Parecer técnico de {nome} rende bem sem criar vínculo fixo // risco+6 pop-4 :: Nota de consultoria de {nome} vira suspeita de acesso privilegiado
+
+@p10-auge-saude-rotina onde=fora ic=saude se=auge>5
+Pressão sob controle | Sem madrugadas de crise, o médico elogiou sua saúde e pediu rotina calma. No mesmo dia, {partido} propôs viagem por três estados.
+- Seguir a ordem do médico :: sau+9 part-4 :: {nome} recusa a maratona de voos e ganha meses de fôlego novo
+- Fazer só uma capital :: sau+2 part+5 nome+3 :: Viagem curta de {nome} agrada a {partido} sem derrubar a saúde
+- Encarar os três estados :: part+8 nome+6 sau-8 :: Giro de {nome} anima diretórios, mas termina com voz rouca
+
+@p10-auge-arquivo-cartas onde=fora ic=carta se=auge>5
+Duas caixas sem resposta | Arrumando o escritório, você encontrou duas caixas de cartas de eleitores da sua época de ouro que nunca tiveram resposta.
+- Responder algumas à mão :: pop+8 hon+1 sau-3 :: Morador recebe carta escrita à mão por {nome} anos depois e se emociona
+- Guardar como lembrança :: sau+2 pop-2 :: {nome} passa a tarde lendo pedidos antigos que hoje já viraram história
+- Doar para pesquisa escolar :: tec+1 pop+4 :: Estudantes analisam cartas do acervo de {nome} em projeto de história
+
+@p10-auge-volta-urna onde=fora ic=voto se=auge>5
+Jantar de sondagem | Dirigentes de {partido} jantaram na sua casa para testar se você aceita voltar à urna numa disputa bem mais dura que as antigas.
+- Deixar a porta aberta :: nome+7 part+6 sau-3 >p10-auge-volta-urna-volta@1:80 :: Jantar na casa de {nome} recoloca o nome nas bolsas de apostas
+- Pedir pesquisa antes :: tec+1 part+4 cx-4 >p10-auge-volta-urna-volta@1:75 :: {nome} exige números na mesa antes de prometer qualquer palanque
+- Indicar um nome novo :: hon+1 base+6 part-3 :: {nome} recusa a candidatura e tenta emplacar renovação em {partido}
+
+@p10-auge-volta-urna-volta onde=tod so ic=megafone
+A conversa vazou | Detalhes do jantar sobre sua volta às urnas vazaram, e {rival} já ataca seu passado na rádio.
+- Entrar no debate com força :: 55% nome+8 pop+5 :: Resposta afiada de {nome} mostra que o reflexo político segue inteiro // pop-4 opo+4 :: Bate-boca com {rival} ressuscita desgaste antigo de {nome}
+- Tratar como boato velho :: sau+3 opo-2 nome-2 :: {nome} ri do vazamento e tira combustível do ataque de {rival}
+
+@p10-auge-convite-casamento onde=fora ic=vela se=auge>5
+Ao lado da caixa de som | Num casamento cheio de autoridades, antes você sentava na mesa principal. Hoje, ficou perto da caixa de som no fundo.
+- Dançar e aproveitar a festa :: pop+7 sau+3 :: {nome} vira a sensação da pista de dança e ganha aplauso dos noivos
+- Cumprimentar a mesa central :: base+5 nome+3 :: Passada rápida de {nome} na mesa principal rouba a conversa por dez minutos
+- Ir embora depois do jantar :: sau+4 base-3 :: {nome} sai antes do bolo e dorme cedo pela primeira vez numa festa
+
+# === DE VOLTA EM CARGO MENOR (12 principais + 1 extra) ===
+
+@p10-leg-tempo-fala onde=les,lfe,sen ic=microfone se=auge>6
+Três minutos no relógio | Depois de anos falando em rede aberta sem limite, agora você disputa três minutos no pequeno expediente e o som corta no fim.
+- Encaixar tudo em dois minutos :: tec+2 nome+6 :: Discurso enxuto de {nome} chama atenção pelo ritmo no plenário
+- Pedir mais tempo à mesa :: 45% nome+5 base+3 :: Mesa concede mais um minuto por respeito a {nome} // pop-4 com+1 :: Presidente da sessão corta o microfone de {nome} no meio da frase
+- Deixar o texto nos anais :: sau+2 tec+1 nome-3 :: Fala longa de {nome} vai para o registro sem ninguém ouvir
+
+@p10-leg-comissao-menor onde=les,lfe,sen ic=documento se=auge>6
+Comissão sem holofote | {partido} indicou você para uma comissão técnica discreta. Colegas dizem que é rebaixamento, mas a pauta afeta muita gente.
+- Trabalhar firme na comissão :: hon+1 tec+2 pop+5 :: Comissão antes vazia vira vitrine sob o ritmo de {nome}
+- Pedir vaga mais visível :: part-4 nome+4 :: Pedido de {nome} por comissão maior gera ruído na bancada
+- Chamar imprensa para a pauta :: 55% im+2 nome+6 :: {nome} transforma sessão esquecida em manchete do dia // pop-3 part-3 :: Câmeras vão embora cedo da sessão convocada por {nome}
+
+@p10-leg-gabinete-pequeno onde=les,lfe,sen ic=predio se=auge>6
+Quadros grandes demais | Seu gabinete novo tem metade da antiga sala de espera. Os quadros de posse que você trouxe não cabem na parede.
+- Pendurar só uma foto pequena :: hon+1 pop+5 :: Gabinete simples de {nome} vira elogio entre visitantes do corredor
+- Deixar a porta sempre aberta :: base+7 sau-3 :: Fila de conversa no corredor compensa o gabinete apertado de {nome}
+- Reformar a sala por conta :: cx-6 nome+3 pop-3 :: Reforma particular no gabinete de {nome} rende nota curiosa no jornal
+
+@p10-leg-lider-novato onde=les,lfe,sen ic=voto se=auge>6
+Ordem do líder jovem | O líder da bancada, vinte anos mais novo, pede que você siga o voto fechado do partido numa pauta que você sempre combateu.
+- Votar contra por coerência :: hon+2 pop+6 part-6 >p10-leg-lider-volta@1:80 :: Voto solitário de {nome} ganha respeito fora e cobrança no partido
+- Seguir a bancada quieto :: part+7 base+3 hon-2 >p10-leg-lider-volta@1:75 :: {nome} vota com o líder jovem e evita crise em {partido}
+- Negociar uma emenda :: 55% tec+2 part+4 base+4 :: Emenda de {nome} salva a coerência e mantém a bancada unida // part-4 tec-1 :: Bancada recusa a emenda de {nome} e fecha a questão mesmo assim
+
+@p10-leg-lider-volta onde=tod so ic=aperto
+O líder cresceu | Aquele líder jovem da bancada agora disputa posto maior em {partido} e procura você para relembrar a votação daquela noite.
+- Apoiar a renovação :: part+6 base+5 hon+1 :: Aliança entre {nome} e a nova geração fortalece {partido}
+- Cobrar espaço na mesa :: base+6 com+1 part-3 :: {nome} lembra o peso da própria história antes de fechar apoio
+
+@p10-nom-caneta-curta onde=nes,nfe,est ic=carta se=auge>6
+Aval da casa civil | Você preparou uma medida urgente na pasta, mas agora precisa esperar o carimbo da chefia antes de anunciar qualquer linha.
+- Esperar o carimbo oficial :: hon+1 tec+1 base+5 :: Disciplina de {nome} ganha confiança do governo e libera verba
+- Anunciar antes do aval :: 45% nome+8 pop+5 :: Anúncio rápido de {nome} obriga o governo a aprovar a medida // base-7 part-5 :: Governo desautoriza {nome} em nota duas horas depois do anúncio
+- Negociar ajuste no texto :: tec+2 base+4 sau-2 :: Texto revisado por {nome} sai dois dias depois sem atrito interno
+
+@p10-nom-sombra-titular onde=nes,nfe,est ic=estrela se=auge>6
+Dois passos para o lado | Na entrega de um programa da sua pasta, o cerimonial pediu que você recuasse dois passos na foto para não ofuscar o titular.
+- Recuar sorrindo :: hon+1 base+6 pop+3 :: Discrição de {nome} na foto agrada ao governo e ganha elogio interno
+- Ficar firme ao lado :: nome+6 base-5 com+1 :: Foto oficial sai com disputa silenciosa de ombro envolvendo {nome}
+- Puxar a equipe técnica :: pop+7 tec+1 base+3 :: {nome} chama servidores para a foto e divide o brilho com a equipe
+
+@p10-nom-auditoria-equipe onde=nes,nfe,est ic=relogio se=auge>6
+Ritmo de antigo chefe | Servidores da pasta cochicham que você dá ordens como se ainda comandasse o Executivo inteiro e atropela a fila interna.
+- Ouvir a equipe numa roda :: hon+1 tec+2 base+5 :: Conversa franca de {nome} acalma o corredor e destrava processos
+- Manter o ritmo acelerado :: 55% tec+1 pop+6 sau-3 :: Entregas da pasta de {nome} dobram, mas o desgaste interno cresce // base-6 sau-4 :: Dois coordenadores pedem saída reclamando do ritmo de {nome}
+- Delegar a rotina ao adjunto :: sau+4 base+3 tec-1 :: Adjunto segura a rotina enquanto {nome} cuida da articulação
+
+@p10-nom-cracha-reuniao onde=nes,nfe,est ic=porta se=auge>6
+Quarenta minutos na espera | Você esperou quarenta minutos na antessala do chefe do governo. Antigamente, era você quem deixava a fila esperando.
+- Ler relatórios na espera :: tec+2 sau+2 base+3 :: {nome} usa o atraso para revisar números e domina a reunião
+- Levantar e remarcar :: nome+5 base-6 com+1 :: Saída de {nome} da antessala vira recado comentado no palácio
+- Brincar com a recepção :: pop+5 base+4 :: Bom humor de {nome} na antessala conquista toda a equipe da porta
+
+@p10-bas-cadeira-canto onde=bas ic=cadeado se=auge>6
+Cadeira perto da parede | Na reunião da executiva de {partido}, a mesa principal lotou de nomes novos e sobrou para você uma cadeira na parede.
+- Falar do canto mesmo :: hon+1 part+6 base+4 :: Fala calma de {nome} vira o silêncio da sala inteira para o canto
+- Puxar cadeira na ponta :: nome+5 part-3 com+1 :: {nome} abre espaço na ponta da mesa sem pedir licença
+- Só ouvir e anotar :: tec+1 sau+2 part+3 :: Caderno de anotações de {nome} deixa metade da mesa curiosa
+
+@p10-bas-ata-diretorio onde=bas ic=documento se=auge>6
+Aliança sem telefonema | A direção de {partido} fechou um acordo em {uf} sem consultar você antes. Agora pedem que você defenda a chapa na imprensa.
+- Defender pela unidade :: part+8 base-4 hon-1 :: {nome} engole o orgulho e segura o discurso oficial de {partido}
+- Recusar o microfone :: hon+1 part-5 pop+4 :: Silêncio de {nome} sobre a chapa em {uf} fala mais alto que nota
+- Propor adendo no acordo :: 55% tec+1 part+5 base+5 :: Direção aceita ajuste de {nome} e salva a face dos dois lados // part-5 base-3 :: Direção rejeita o ajuste e divulga a chapa sem citar {nome}
+
+@p10-bas-formacao-jovens onde=bas ic=escola se=auge>6
+Aula sobre a derrota | A ala jovem de {partido} convida você para contar como perdeu sua primeira disputa grande e o que aprendeu depois.
+- Contar os erros reais :: hon+2 pop+6 part+5 :: Relato sincero de {nome} sobre derrota antiga vira sucesso na ala jovem
+- Focar só nas vitórias :: nome+4 part-2 :: Jovens de {partido} aplaudem {nome}, mas saem sem a história prometida
+- Montar simulação de debate :: tec+2 base+6 sau-3 :: Oficina conduzida por {nome} revela dois novos nomes em {partido}
+
+@p10-bas-cafe-corredor onde=bas ic=aperto se=auge>6
+Conselho no corredor | Ninguém chama você para assinar a ata de {partido}, mas sempre que estoura uma briga interna, três dirigentes correm ao seu encontro.
+- Ajudar a apagar o incêndio :: base+8 part+6 sau-3 :: Mediação de corredor de {nome} evita racha no diretório
+- Cobrar voz na reunião :: part+4 nome+5 base-3 :: {nome} diz que conselho de corredor agora só com cadeira na mesa
+- Ouvir os três sem escolher :: hon+1 sau+3 base+4 :: Os três saem achando que {nome} concordou com eles

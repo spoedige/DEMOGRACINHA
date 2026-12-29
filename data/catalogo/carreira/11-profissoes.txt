@@ -133,7 +133,7 @@ Entrega sem remetente | Pediram que você levasse um envelope grosso, como nos v
 
 @p-crime-cobranca onde=tod tipo=orig se=origem:crime ic=faca
 A dívida de sempre | O pessoal de antes mandou lembrança. E uma lista de três favores.
-- Cumprir a lista :: cx+15 base+6 risco+20 hon-3 :: Três nomeações estranhas passam sem pergunta
+- Cumprir a lista :: cx+15 base+6 risco+20 hon-3 :: Três favores estranhos passam sem pergunta
 - Entregar a lista à polícia :: hon+3 sau-14 risco-8 nome+8 pop+5 :: {nome} passa a dormir em três endereços
 - Pagar para esquecer :: cx-16 risco+6 :: {nome} paga pelo silêncio dos antigos conhecidos e fica sem recibo
 
@@ -186,7 +186,7 @@ Feirão de emprego | Duas mil pessoas na fila para cento e vinte vagas. Você j�
 @p-atl-pelada onde=tod tipo=orig se=origem:atleta ic=trofeu
 Jogo de despedida | O time da cidade quer você em campo no domingo. São noventa minutos, e você treinou no buffet.
 - Jogar o tempo todo :: 45% pop+12 nome+8 sau-3 :: {nome} faz um gol e comemora deitado por necessidade // sau-9 pop+6 nome+5 :: {nome} sai de maca e acena para a arquibancada
-- Dar o pontapé inicial :: pop+5 nome+3 :: Pontapé de {nome} acerta o prefeito e ganha replay
+- Dar o pontapé inicial :: pop+5 nome+3 :: Pontapé de {nome} acerta o árbitro e ganha replay
 
 @p-atl-publi onde=tod tipo=orig se=origem:atleta ic=tv
 Contrato vencido | Seu rosto ainda aparece numa propaganda antiga de aposta. O dinheiro cai todo mês e o eleitor viu ontem.

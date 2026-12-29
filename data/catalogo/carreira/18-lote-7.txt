@@ -110,7 +110,7 @@ Eleição do bairro | A associação de moradores vai eleger nova diretoria no d
 - Disputar a presidência :: 55% base+8 nome+5 pop+4 :: {nome} vence a associação por dezessete votos // base-3 nome+2 :: Chapa rival vence e oferece a tesouraria a {nome}
 - Ficar na fiscalização :: tec+2 hon+1 base+4 :: Relatório de {nome} encontra recibos sumidos da gestão antiga
 
-@l7-fora-lombada onde=fora ic=onibus se=auge<4
+@l7-fora-lombada onde=fora ic=onibus se=auge<4,nuf:DF
 Esquina sem sinal | Dois carros bateram de novo na esquina da escola do bairro. Vizinhos querem fechar a rua no horário de pico.
 - Puxar abaixo-assinado técnico :: tec+2 pop+5 base+4 :: Protocolo com fotos faz a prefeitura instalar faixa elevada
 - Fechar a esquina com cones :: 50% nome+7 pop+5 opo+4 :: Trânsito para por uma hora e a TV chega antes do fiscal // pop-4 opo+4 :: Motoristas brigam com os vizinhos e culpam {nome}
@@ -150,7 +150,7 @@ Bingo da quermesse | Chamaram você para cantar as pedras do bingo da quermesse.
 - Cantar sem pedir voto :: pop+7 base+4 hon+1 :: Quermesse lota e ninguém reclama de discurso fora de hora
 - Pôr recado entre as pedras :: nome+5 pop-4 com+1 :: Plateia grita "canta a pedra" no meio da fala de {nome}
 
-@l7-fora-buraco-bolo onde=fora ic=carro se=auge<4
+@l7-fora-buraco-bolo onde=fora ic=carro se=auge<4,nuf:DF
 Aniversário do buraco | Um buraco na avenida do bairro completou um ano. Vizinhos querem cantar parabéns com bolo de verdade.
 - Levar bolo e chamar a rádio :: 60% nome+8 pop+6 im+1 :: Prefeitura tapa o buraco no dia seguinte ao parabéns // pop-3 nome+2 :: Bolo cai na poça e vira piada nos grupos do bairro
 - Protocolar pedido formal :: tec+1 base+3 pop+1 :: Protocolo ganha número de doze dígitos e nenhum asfalto
@@ -250,7 +250,7 @@ Salão da comunidade | Um salão comunitário abre espaço para moradores ouvire
 - Falar só de problemas locais :: pop+6 tec+1 base+4 :: Moradores aplaudem quem conhece o nome das ruas
 - Fazer discurso de grande palco :: nome+4 pop-4 com+1 :: Salão cochicha que {nome} já acha que está em Brasília
 
-@l7-fora-velho-cabo onde=fora ic=mascara
+@l7-fora-velho-cabo onde=fora ic=mascara se=auge<4
 Cabo eleitoral caro | Um cabo eleitoral famoso no bairro oferece "garantir mil votos" em troca de pagamento adiantado em dinheiro.
 - Montar equipe própria :: hon+2 base+5 cx+2 :: Equipe própria trabalha de graça e rende voto real
 - Pagar metade adiantado :: 35% base+7 cx-6 risco+5 :: Cabo entrega rua cheia na caminhada // cx-7 base-3 risco+6 :: Cabo some com o adiantamento antes do primeiro panfleto

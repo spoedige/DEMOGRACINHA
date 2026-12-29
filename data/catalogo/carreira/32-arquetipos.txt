@@ -60,7 +60,7 @@ O milagre atrasou | Você prometeu resolver em cem dias. Passaram quatrocentos. 
 - Atender um por um :: pop+10 sau-8 rede+8 :: {nome} atende até a madrugada e resolve um chuveiro
 - Prometer mais cem dias :: 55% rede+6 pop+3 :: Fila bate palma e renova a senha // pop-9 rede-10 :: Fila faz as contas com {nome} dentro
 
-@z-est-fe onde=man tipo=fixa ic=familia se=arq:fe
+@z-est-fe onde=leg tipo=fixa ic=familia se=arq:fe
 A torcida cobrou | Sua torcida quer o que você prometeu no palanque. O partido oferece caixa para você votar o contrário.
 - Votar o contrário :: !trai cx+18 part+14 pop-10 base-10 hon-2 >z-est-conta@2:85 :: Torcida de {nome} recolhe a bandeira e pede o lanche de volta
 - Ficar com a torcida :: base+10 rede+10 part-10 cx-4 :: Torcida de {nome} canta até o segurança decorar

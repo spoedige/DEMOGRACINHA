@@ -161,7 +161,7 @@ Farda no pátio | Projeto do governo transforma vinte escolas estaduais em colé
 - Votar contra :: pop-3 base-4 hon+1 com+1 :: Professores aplaudem {nome} e base do governo anota o nome
 - Propor consulta por escola :: tec+2 pop+3 base-2 :: Emenda da consulta escolar irrita os dois lados da galeria
 
-@e-emenda-asfalto onde=les ic=trator
+@e-emenda-asfalto onde=les ic=trator se=nuf:DF
 Estrada de um dono só | Um prefeito aliado pede sua emenda estadual para asfaltar seis quilômetros que terminam na porteira do irmão dele.
 - Liberar a emenda :: base+8 cx+4 risco+8 hon-2 >estrada-fazenda@2:70 :: Asfalto novo brilha até a porteira da fazenda
 - Redirecionar para hospital :: hon+1 pop+4 base-7 obra+1 :: Prefeito aliado tira sua placa da entrada da cidade

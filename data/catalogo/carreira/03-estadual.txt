@@ -1,6 +1,6 @@
 # Deputado estadual (les), governador (ees), secretário e autarquia estadual (nes)
 
-@e-emenda-hospital onde=les ic=saude
+@e-emenda-hospital onde=les ic=saude se=nuf:DF
 Ambulância com seu nome | Sua emenda compra dez ambulâncias. Há dez prefeitos aliados e trinta cidades sem nenhuma.
 - Só para os aliados :: base+9 part+4 hon-1 :: Dez prefeitos posam ao lado de dez ambulâncias
 - Para quem não tem :: tec+1 pop+5 obra+2 base-4 :: Ambulância chega a cidade que nunca votou em {nome}
@@ -31,12 +31,12 @@ Medalha de mérito | {doador} pede a maior medalha do estado. A festa seria paga
 - Dar a medalha :: do+2 cx+6 pop-3 risco+2 >medalha-preso@2:55 :: {doador} recebe medalha com orquestra
 - Dar à merendeira :: pop+6 do-1 nome+3 :: Medalha vai para merendeira com 38 anos de escola
 
-@e-divisao-municipio onde=les ic=documento
+@e-divisao-municipio onde=les ic=documento se=nuf:DF
 Um distrito quer virar cidade | O distrito cresce e quer se separar. A cidade-mãe perderia metade da receita.
 - Defender a criação :: pop+3 nome+4 base-3 obra+1 com+1 :: Distrito faz carreata com o rosto de {nome}
 - Defender a união :: base+5 tec+1 pop-1 :: Distrito fica, com subprefeitura prometida
 
-@e-base-regional onde=les ic=onibus
+@e-base-regional onde=les ic=onibus se=nuf:DF
 Quarenta prefeituras | Para se reeleger você precisa rodar o interior. O aniversário na sua casa também é na sexta.
 - Rodar o interior :: base+8 nome+5 sau-5 fa-2 :: {nome} visita 23 cidades em 19 dias
 - Voltar na sexta :: fa+2 sau+4 base-2 :: Prefeito espera {nome} e recebe uma ligação
@@ -62,7 +62,7 @@ Leilão da rodovia | O edital está pronto. Ganha quem cobrar menos ou quem paga
 - Maior pagamento :: cx+14 pop-6 opo+3 obra+1 :: Estado arrecada bilhões e o motorista paga
 - Empresa amiga :: cx+16 risco+14 hon-3 do+2 >operacao-policial@2:75 :: Um único consórcio aparece no leilão
 
-@g-prefeitos-fila onde=ees ic=aperto
+@g-prefeitos-fila onde=ees ic=aperto se=nuf:DF
 Duzentos prefeitos | Eles lotam o palácio atrás de convênio. Metade apoiou {rival}.
 - Atender só aliados :: base+9 opo+7 hon-1 :: Prefeito de oposição sai do palácio sem café
 - Atender por critério :: tec+2 obra+2 base-3 opo-4 :: Convênio sai por índice de pobreza

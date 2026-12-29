@@ -813,3 +813,5 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 178. Suplente de deputado: quem perde por pouco para deputado estadual ou federal pode ficar na fila e assumir quando o titular vira secretário. Trocar de partido perde o lugar. (calibrar)
 179. Conselho de ética: com pouca força no partido, a sigla pode tentar expulsar. O expulso escolhe outro partido ou funda um, e mantém o mandato (a confirmar na jurisprudência do TSE).
 180. Banco Mundial: convite final para quem acertou o plano econômico ou passou pela Fazenda ou pelo Banco Central, com ficha limpa. (calibrar)
+181. Lote 10 (`41-pos-cargo-2.txt`): 84 cartas de pós-cargo. Carta que cita {uf} ou {cidade} do mandato antigo não sai para quem trocou de estado ou de cidade.
+182. Auditoria de cargo: condição nova `nuf:DF` tira do Distrito Federal as cartas de prefeito e interior. Segundo capítulo que exigia caneta ganhou texto que serve a quem já saiu, porque restringir o cargo apagaria a consequência.

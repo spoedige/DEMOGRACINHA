@@ -36,8 +36,8 @@ Remédio na casca | Uma universidade da Amazônia achou numa casca de árvore um
 
 @am-bio-volta onde=tod so ic=saude
 Bula em outra língua | O remédio daquela casca brasileira voltou. Custa 40 vezes mais e tem foto da floresta na caixa.
-- Quebrar a patente :: com+1 pop+9 cx-4 do-1 :: Genérico de {nome} usa a mesma foto
-- Pagar o preço :: cx-9 pop-4 :: Brasil importa a própria árvore em cápsulas
+- Pedir quebra da patente :: com+1 pop+9 cx-4 do-1 :: Genérico pedido por {nome} usa a mesma foto
+- Aceitar o preço :: do+2 base+3 pop-6 :: Brasil importa a própria árvore em cápsulas
 
 @am-licenca onde=lfe,sen ic=documento
 Licença por formulário | O projeto troca o estudo ambiental por uma declaração na internet. Tem uma caixinha: "li e concordo".

@@ -2,7 +2,7 @@
 
 # --- HISTÓRIA 1 (fora): A cooperativa da feira orgânica ---
 
-@k-coop onde=fora ic=trator se=auge<4
+@k-coop onde=fora ic=trator se=auge<4,nuf:DF
 Galpão da estação | Quarenta produtores da estrada velha querem abrir cooperativa no galpão da estação. O aluguel vence sexta.
 - Assinar como fiador :: base+6 pop+3 risco+4 >k-coop-aluguel@2:80 :: {nome} assina o contrato do galpão e ganha caixa de verduras
 - Montar barracas na praça :: pop+5 com+1 cx-3 >k-coop-praca@2:80 :: Feira de sexta abre na praça sem pedir bênção à prefeitura

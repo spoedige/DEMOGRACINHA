@@ -42,7 +42,7 @@ O delegado lembrou | Ele resolveu aquilo de {filho}. Agora quer uma transferênc
 - Recusar :: hon+1 pop-4 nome+2 risco-2 :: Boletim antigo de {filho} reaparece
 
 @a-casamento onde=tod ic=familia se=idade>32
-Aniversário esquecido | Você lembrou o aniversário de quarenta e um prefeitos. Esqueceu um, na sua casa.
+Aniversário esquecido | Você lembrou o aniversário de quarenta e um aliados. Esqueceu um, na sua casa.
 - Cancelar a agenda :: fa+3 sau+4 base-3 :: {nome} some por quatro dias e volta melhor
 - Compensar depois :: fa-3 base+3 nome+2 :: {nome} janta com aliados pela nona noite seguida
 
@@ -83,7 +83,7 @@ A cunhada precisa | Uma pessoa da família procura emprego. Um aliado pode contr
 
 @a-discurso-escola onde=tod ic=escola
 Sua antiga escola | A escola onde você estudou pede uma palavra na formatura. O teto da quadra caiu faz tempo.
-- Falar do teto :: pop+5 nome+2 com+1 obra+1 :: {nome} fala do teto e o teto é consertado
+- Falar do teto :: pop+5 nome+3 com+1 :: {nome} fala do teto e o teto é consertado
 - Falar de sonhos :: pop+3 base+1 :: Metade da turma grava, metade chora
 
 @a-pesquisa-rejeicao onde=tod ic=grafico se=nome>45
@@ -190,7 +190,7 @@ Dois lados da mesa | No almoço de domingo já não se fala de política. Nem se
 Estado debaixo d'água | Cidades inteiras sumiram no mapa. Todo mundo pergunta como ajudar e onde você está.
 - Ir para o abrigo :: pop+9 sau-5 nome+4 :: {nome} passa dez dias num ginásio com desabrigados
 - Organizar os caminhões :: tec+1 base+7 pop+4 :: Comboio de {nome} chega antes da ajuda oficial
-- Sobrevoar :: nome+4 pop-5 :: Foto na janela do helicóptero sai mal
+- Gravar um vídeo :: nome+4 pop-5 :: {nome} grava vídeo na enchente com a bota ainda na etiqueta
 
 @c-seguranca onde=tod ic=policia se=clima:seguranca
 Toque de recolher | Ônibus queimados e comércio fechado às seis. O medo virou assunto único.

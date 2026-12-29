@@ -101,7 +101,7 @@ Homenagem em vida | Querem dar o seu nome à rodovia que você fez. A lei não d
 - Aceitar um apelido :: 45% nome+9 pop+3 :: Placa sai com o apelido de {nome}, e a lei não acha o dono // risco+4 pop-5 :: Promotor descobre o apelido no santinho de {nome}
 - Recusar e agradecer :: hon+1 base-3 pop+3 :: Rodovia segue com número, e todo mundo erra o número
 
-@px-prefeitos onde=fora ic=aperto se=foi:GOV
+@px-prefeitos onde=fora ic=aperto se=foi:GOV,nuf:DF
 Doze ofícios e um queijo | Doze prefeitos do interior querem que você fale com o governo atual. Um trouxe queijo. Os outros, ofícios.
 - Levar os doze ao palácio :: 55% base+12 nome+5 :: Governo recebe os doze e guarda o queijo // base-3 pop-2 :: Portaria do palácio pede agendamento a {nome}
 - Ensinar o caminho :: tec+1 base+5 :: Prefeitos aprendem a pedir, e {nome} vira tutorial
@@ -119,7 +119,7 @@ Novecentas páginas | O tribunal de contas quer saber de uma ponte do seu govern
 - Contratar um bom advogado :: cx-10 risco-10 :: Defesa de {nome} tem mais páginas que a pasta
 - Culpar o empreiteiro :: 45% risco-6 :: Empreiteiro assume e pede para sair na foto // risco+8 pop-4 :: Empreiteiro guardou todos os bilhetes de {nome}
 
-@px-interior onde=fora ic=onibus se=foi:GOV
+@px-interior onde=fora ic=onibus se=foi:GOV,nuf:DF
 Quarenta cidades | Pedem que você percorra o interior para medir a saudade. São quarenta cidades e o mesmo almoço em todas.
 - Fazer as quarenta :: nome+10 base+8 sau-9 cx-5 :: {nome} volta do interior com apoio, tosse e nove potes de doce
 - Fazer as cinco maiores :: nome+5 base+3 sau-3 :: Trinta e cinco cidades mandam nota de saudade ofendida

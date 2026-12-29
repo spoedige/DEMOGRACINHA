@@ -12,10 +12,10 @@ Projeto número 1 | A família de um comerciante pede uma rua com o nome dele. S
 - Brigar pelo asfalto :: pop+6 base-2 obra+1 com+1 :: Máquinas chegam à rua sem nome
 
 @v-tarifa-onibus onde=lmu ic=onibus
-Votação da tarifa | A empresa de ônibus pede aumento. A galeria está cheia e o presidente da casa quer votar hoje.
+Subsídio do ônibus | A empresa quer mais subsídio para não subir a tarifa. A galeria está cheia e o presidente da casa quer votar hoje.
 - Votar contra :: pop+7 cx-3 base-3 com+1 :: Galeria aplaude voto de {nome} de pé
-- Votar a favor :: cx+7 base+4 pop-8 do+1 :: Tarifa sobe e a galeria decora o nome de {nome}
-- Pedir a planilha :: tec~48 tec+2 pop+4 nome+4 :: Planilha da tarifa tinha pneu contado duas vezes // tec+1 base-4 :: Empresa entrega planilha de 900 páginas
+- Votar a favor :: cx+7 base+4 pop-8 do+1 :: Subsídio passa e a galeria decora o nome de {nome}
+- Pedir a planilha :: tec~48 tec+2 pop+4 nome+4 :: Planilha do subsídio tinha pneu contado duas vezes // tec+1 base-4 :: Empresa entrega planilha de 900 páginas
 
 @v-presidencia-camara onde=lmu ic=coroa se=base>42
 Eleição da mesa | A presidência da câmara municipal vaga em dezembro. Faltam quatro votos.

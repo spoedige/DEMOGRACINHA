@@ -41,7 +41,7 @@ Aniversário da cidade | O cantor cobra dois milhões. O empresário dele cobra 
 - Chamar a banda local :: pop+3 cx+3 hon+1 :: Banda local toca seis horas e pede desculpa
 
 @s-rachadinha onde=leg se=sujo ic=povo
-Contribuição voluntária | Seus onze assessores devolvem parte do salário todo dia cinco. O mais novo perguntou se pode ser no cartão.
+Contribuição voluntária | Seus assessores devolvem parte do salário todo dia cinco. O mais novo perguntou se pode ser no cartão.
 - Aceitar no cartão :: cx+11 risco+15 hon-2 >s-extrato@2:70 :: Maquininha do gabinete registra "bolo de pote"
 - Acabar com o costume :: hon+2 cx-6 base-3 :: Assessores recebem o salário inteiro e desconfiam
 

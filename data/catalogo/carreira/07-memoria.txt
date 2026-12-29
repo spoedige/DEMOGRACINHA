@@ -2,7 +2,7 @@
 
 @doador-cobra onde=tod so ic=caixa
 {doador} quer o troco | O empréstimo sem data ganhou data. Ele prefere receber em favor.
-- Pagar em favor :: risco+12 hon-3 do+2 cx+4 :: {doador} ganha a reunião que a cidade inteira espera na fila
+- Pagar em favor :: risco+12 hon-3 do+2 cx+4 :: {doador} fura a fila da cidade inteira com um bilhete de {nome}
 - Pagar em dinheiro :: cx-14 hon+1 do-1 :: {nome} vende o que tem e quita {doador}
 - Dizer que não lembra :: do-4 opo+7 com+1 risco+3 :: {doador} troca de candidato e conta por quê
 
@@ -92,8 +92,8 @@ Operação com nome de música | A polícia prendeu quem assinou aquele contrato
 
 @creche-rachadura onde=tod so ic=predio
 A parede abriu | A creche barata rachou de ponta a ponta. Era domingo. Não tinha ninguém.
-- Bancar a reforma :: cx-9 pop-3 hon+1 risco-4 obra-1 :: Creche é refeita com cimento de verdade
-- Mandar rebocar :: risco+10 hon-3 :: Reboco novo cobre rachadura antiga
+- Ajudar na reforma :: cx-9 pop-3 hon+1 risco-4 obra-1 :: Creche é refeita com cimento de verdade
+- Abafar com reboco :: risco+10 hon-3 :: Reboco novo cobre rachadura antiga
 
 @vice-rompe onde=exe so ic=faca
 Nota oficial | O vice rompe com você em nota e leva quatro secretários. A nota tem três elogios e uma facada.
@@ -137,12 +137,12 @@ Conta de água | A companhia vendida dobrou a tarifa e universalizou o esgoto. O
 
 @agua-publica onde=tod so ic=agua
 Cano de 1962 | A companhia que você não vendeu precisa de obra e não tem dinheiro. Estourou a adutora.
-- Buscar financiamento :: tec+1 cx-6 obra+2 pop+3 :: Companhia troca 200 quilômetros de cano
+- Ajudar no financiamento :: tec+1 cx-6 base+4 pop+5 :: Companhia troca 200 quilômetros de cano
 - Admitir a venda agora :: com-1 pop-5 cx+8 hon-1 :: {nome} muda de ideia sobre a venda da água
 
 @hospital-vazio onde=tod so ic=saude
 Fita cortada, porta fechada | Um paciente filmou os corredores vazios do hospital que você inaugurou.
-- Correr atrás de médico :: cx-10 pop+2 obra+1 :: Hospital recebe médicos dois anos após a fita
+- Correr atrás de médico :: cx-10 pop+4 hon+1 :: Médicos chegam ao hospital dois anos depois da fita
 - Dizer que é boicote :: pop-8 opo+4 com+1 :: Vídeo do hospital vazio chega a dez milhões
 
 @metro-pronto onde=tod so ic=onibus
@@ -184,7 +184,7 @@ Foto na praia | A foto da família no mar tem data. A passagem oficial também.
 @lei-funciona onde=tod so ic=estrela
 A lei que pegou | A lei da creche completou anos. Uma professora manda a foto da turma: "são seus".
 - Ir conhecer a turma :: pop+9 sau+4 hon+1 nome+3 :: {nome} senta na cadeira pequena
-- Ampliar a lei :: obra+2 tec+1 pop+5 :: Lei da creche passa a valer até os seis anos
+- Pedir a ampliação :: tec+2 base+4 pop+4 :: Ideia de {nome} de ampliar a lei da creche volta à pauta
 
 @lei-discutida onde=tod so ic=balanca
 Dez anos por um celular | Sua lei prendeu um jovem por muito tempo por pouca coisa. O caso corre o país.
