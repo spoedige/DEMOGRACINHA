@@ -1842,6 +1842,19 @@
    "proveniencia": "integridade_pendente",
    "evidencia": "Coletado em 2026-11-19T20:58:14Z. Total do FEFC por partido somado em data/consolidado/fefc.json; sem confronto independente com a portaria de distribuição (a confirmar). Não alimenta o motor: referência para calibração.",
    "observacoes": "Valor do partido em VR_PARTIDO_FEFC de fefc_genero_ANO.csv, um por sigla; convertido em centavos."
+  },
+  {
+   "id": "tse_filiacao_202611",
+   "orgao": "TSE",
+   "arquivo": "data/raw/tse/grandes/perfil_filiacao_partidaria_202611.zip",
+   "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/filiacao_partidaria/perfil_filiacao_partidaria.zip",
+   "sha256": "1dfd2290cca0fd380d27d9db9969eb124db8876c2c1c7b5a0135a9de965abc59",
+   "referencia": "filiados por partido, novembro de 2026",
+   "data_fenomeno": "2026-11-30",
+   "temporalidade": "historico_compativel",
+   "proveniencia": "integridade_pendente",
+   "evidencia": "Coletado em 2026-12-29. Zip de 230 MB não versionado; soma de QT_FILIADO em 12.651.136 linhas, total 16.095.341, em data/consolidado/filiados.json.",
+   "observacoes": "sha256 é do zip original. MISSAO e PSC ficam fora do jogo."
   }
  ]
 }

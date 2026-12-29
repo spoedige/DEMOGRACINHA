@@ -1,0 +1,42 @@
+{
+ "_fonte": "TSE, perfil de filiação partidária, soma de QT_FILIADO por partido, referência 11/2026, gerado pelo TSE em 01/12/2026.",
+ "_url": "https://cdn.tse.jus.br/estatistica/sead/odsele/filiacao_partidaria/perfil_filiacao_partidaria.zip",
+ "_sha256": "1dfd2290cca0fd380d27d9db9969eb124db8876c2c1c7b5a0135a9de965abc59",
+ "_nota": "PMB aparece no arquivo como DEMOCRATA (número 35). MISSÃO (número 14) e PSC (97, residual) não estão no jogo e ficam em foraDoJogo.",
+ "total": 16095341,
+ "partidos": {
+  "REPUBLICANOS": 564217,
+  "PP": 1277384,
+  "PDT": 1065142,
+  "PT": 1658918,
+  "MDB": 2005317,
+  "PSTU": 14710,
+  "REDE": 55502,
+  "PODE": 793407,
+  "PCB": 11693,
+  "PL": 966170,
+  "CIDADANIA": 411224,
+  "PRD": 1272186,
+  "DC": 181913,
+  "PRTB": 142060,
+  "PCO": 7286,
+  "NOVO": 93101,
+  "MOBILIZA": 205890,
+  "PMB": 55337,
+  "AGIR": 193316,
+  "PSB": 635909,
+  "PV": 338939,
+  "UNIAO": 1060556,
+  "PSDB": 1252700,
+  "PSOL": 293688,
+  "PSD": 464589,
+  "PCDOB": 383526,
+  "AVANTE": 242595,
+  "SOLIDARIEDADE": 372576,
+  "UP": 18315
+ },
+ "foraDoJogo": {
+  "PSC": 443,
+  "MISSAO": 56732
+ }
+}

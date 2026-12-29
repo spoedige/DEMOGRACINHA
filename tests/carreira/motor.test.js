@@ -445,7 +445,7 @@ test("orçamento, reforma e indicações: efeito certo, sem caixa ainda há saí
   for (let i = 0, n = 0; i < 40 && !n; i++) { S = sem(i, "PRES"); S = joga(S, M.telaLista(S, C), 2); if (S.ind) { n = 1; assert.equal(S.ind[0].ate, S.ciclo + 2); } assert.ok(i < 39); }
 });
 test("incorporação pela cláusula: mandato fica, sigla muda e a disputa interna vem depois", () => {
-  let n = 0; for (let i = 0; i < 30; i++) { const F = Object.fromEntries(C.partidos.map((p) => [p.id, p.id === "PSB" ? 0.001 : 0.04])); let S = sem(i, "FED", { ano: 2033 }); S.cargo.fim = 2034; S.forca.n = F; const t = M.telaNv(S, C, "inc"); if (!t) continue; n++; S = joga(S, t, i % 3); const W = M.mundo(S, C); assert.equal(S.cargo.id, "FED"); assert.equal(S.partido, t.nv[0]); assert.ok(!W.partidos.some((p) => p.id === "PSB")); assert.equal(W.partidos.filter((p) => p.id === S.partido).length, 1); assert.ok(S.forca.n[S.partido] >= 0.04); assert.ok(S.inter); } assert.ok(n > 20);
+  let n = 0; for (let i = 0; i < 30; i++) { const F = Object.fromEntries(C.partidos.map((p) => [p.id, p.id === "PSB" ? 0.001 : 0.04])); let S = sem(i, "FED", { ano: 2033 }); S.cargo.fim = 2034; S.forca.n = F; const t = M.telaNv(S, C, "inc"); if (!t) continue; n++; S = joga(S, t, i % 3); const W = M.mundo(S, C); assert.equal(S.cargo.id, "FED"); assert.equal(S.partido, t.nv[0]); assert.ok(!W.partidos.some((p) => p.id === "PSB")); assert.equal(W.partidos.filter((p) => p.id === S.partido).length, 1); assert.ok(S.forca.n[S.partido] >= 0.04 * 0.55 && S.tela.res.fus.pct > 0, "dissidentes levam parte dos votos"); assert.ok(S.inter); } assert.ok(n > 20);
   const S = sem(1, "FED"); S.partido = "PCO"; S.forca.n.PCO = 0; assert.equal(M.telaNv(S, C, "inc"), null);
 });
 test("paraquedista: só com nome nacional; muda o estado e abre Senado ou governo lá", () => {
@@ -746,4 +746,15 @@ test("pós-cargo: quem já foi grande não recebe carta de iniciante e recebe as
   const ini = new Set(C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "auge" && q[1] === "<")).map((c) => c.id)); assert.ok(ini.size > 50); let px = 0, tot = 0;
   for (let i = 0; i < 40; i++) for (const id of ["PRES", "GOV", "PREF"]) { const S = forte(base2(i, { faixa: "i35" }, "PSD"), "profissao", 2039); S.max = M.EL[id].v; S.linha.unshift({ ...S.linha[0], cargo: id, ano: 2031, fechada: 1 }); S.vistos = {}; const c = M.sortearCarta(S, C, "cargo"); assert.ok(c); assert.ok(!ini.has(c.id), c.id); tot++; if (c.id.startsWith("px-")) px++; }
   assert.ok(px / tot > 0.6, px + " de " + tot); const n = forte(base2(3, { faixa: "i18" }, "PSD"), "profissao", 2029); n.max = 0; for (let k = 0; k < 40; k++) { const c = M.sortearCarta(n, C, "cargo"); assert.ok(!c.id.startsWith("px-"), c.id); }
+});
+test("fusão em números: filiados do TSE somam, dissidentes saem e ninguém some da conta", () => {
+  const F = Object.fromEntries(C.partidos.map((p, i) => [p.id, i % 3 ? 0.012 : 0.08])), so = (o) => Object.values(o).reduce((a, b) => a + b, 0); assert.ok(C.partidos.every((p) => p.fil > 5000)); let inc = 0, dan = 0;
+  for (let i = 0; i < 60; i++) {
+    const S = forte(base2(i, { faixa: "i35" }, "NOVO"), "FED", 2034); S.forca = { m: { ...F }, e: { ...F }, n: { ...F, NOVO: 0.012 } }; S.impulso = null; const antes = {}; C.partidos.forEach((p) => { antes[p.id] = M.filiados(S, C, p.id); }); assert.equal(antes.NOVO, 93101);
+    for (const tela of ["telaInc", "telaDanca"]) { const T = cl3(S); T.tela = M[tela](T, C); if (!T.tela) continue; for (let k = 0; k < 3; k++) {
+      const z = M.agir(cl3(T), { i: k }, C).S, r = z.tela.res && z.tela.res.fus; assert.ok(r, tela + k); assert.ok(r.pct > 0 && r.pct < 45); assert.equal(r.f, r.fa + r.fb - r.saem); assert.ok(Math.abs(so(z.fil) + r.sem - so(antes)) < 40, "conta fecha"); assert.ok(!z.fusR); assert.ok(Math.abs(so(z.forca.n) - so(T.forca.n)) < 1e-6);
+      assert.ok(z.fil[r.id] >= r.f); if (tela === "telaInc") { inc++; assert.ok(r.meu && r.f1 >= 0 && z.impulso); } else { dan++; if (k === 0) assert.ok(z.fil.NOVO > antes.NOVO); }
+    } }
+  }
+  assert.ok(inc > 100 && dan > 100, inc + " " + dan);
 });
