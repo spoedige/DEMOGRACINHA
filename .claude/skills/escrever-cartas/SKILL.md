@@ -36,3 +36,4 @@ Título | Situação em até 135 letras
 - `rede+N` ou `rede-N`: seguidores. `se=arq:out,sal,fe,vil`: carta só de quem tem o arquétipo (outsider, salvador, fé família e pátria, vilão).
 - `!urna:N`: soma N na próxima eleição. `!trai`, `!posto:id` e `!rompe` são reservados às cartas `z-` de `32-arquetipos.txt`.
 - `tipo=fixa` depende de regra no motor: carta nova com esse tipo nunca aparece sem ela. Não usar em lote.
+- `se=auge>N` ou `se=auge<N`: maior posto da carreira (2 vereador, 4 prefeito, 6 senador ou ministro, 7 governador, 9 presidente). Carta de vida de iniciante leva `auge<4`; pós-cargo fica em `40-pos-cargo.txt`.

@@ -2,7 +2,7 @@
 
 # --- IMPRENSA (tipo=imp: 12 cartas + 6 consequências) ---
 
-@l5-imp-jornal-bairro onde=fora tipo=imp ic=jornal
+@l5-imp-jornal-bairro onde=fora tipo=imp ic=jornal se=auge<4
 Coluna de graça | Um jornal de bairro oferece capa e coluna mensal sem custo, desde que você nunca cite os anunciantes da folha.
 - Aceitar o acordo :: nome+6 im+2 hon-1 >l5-perfil-cobrado@2:75 :: Coluna de {nome} sai ao lado de anúncio de mercado
 - Pagar espaço livre :: cx-5 hon+1 im+1 nome+3 :: Texto de {nome} sai menor, mas sem censura de padaria
@@ -13,13 +13,13 @@ Cobrança do jornalzinho | Quem bancava aquele jornal de bairro da sua antiga co
 - Recusar o favor :: hon+2 im-2 base-2 :: Jornalzinho acusa {nome} de ingratidão em meia página
 - Ouvir e intermediar :: base+4 risco+5 im+2 hon-2 :: Jornalzinho volta a elogiar {nome} na primeira página
 
-@l5-imp-podcast-mesa onde=fora tipo=imp ic=microfone
+@l5-imp-podcast-mesa onde=fora tipo=imp ic=microfone se=auge<4
 Três horas de mesa | Um podcast local chama você para três horas ao vivo. {jornalista} avisa que o canal vive de corte quente.
 - Ir e soltar frases fortes :: nome+8 com+1 im-1 opo+4 :: Três cortes de {nome} somam audiência e dois desafetos
 - Manter tom de conversa :: tec+1 im+2 nome+3 :: Apresentador boceja no ar e elogia a educação de {nome}
 - Mandar só pauta escrita :: im-2 tec+1 :: Podcast lê suas respostas com música de elevador
 
-@l5-imp-doc-escola onde=fora tipo=imp ic=tv
+@l5-imp-doc-escola onde=fora tipo=imp ic=tv se=auge<4
 Câmera de mochila | Estudantes gravam um documentário escolar no bairro e pedem para filmar sua semana inteira sem roteiro.
 - Abrir a semana toda :: pop+5 im+2 sau-2 >l5-doc-festival@2:70 :: Estudantes filmam {nome} esperando ônibus sob chuva
 - Escolher só dois dias :: nome+3 im-1 :: Documentário mostra dois dias perfeitos e um aviso no fim
@@ -104,12 +104,12 @@ Perguntas em bloco | Desde aquela credencial cortada na coletiva, repórteres de
 
 # --- OPOSIÇÃO (tipo=opo: 6 cartas, exatamente 2 saídas cada + 1 consequência) ---
 
-@l5-opo-panfleto-feira onde=fora tipo=opo ic=carta
+@l5-opo-panfleto-feira onde=fora tipo=opo ic=carta se=auge<4
 Panfleto na barraca | {rival} espalhou panfletos na feira de domingo dizendo que você sumiu do bairro desde a última urna.
 - Ir à feira sem câmera :: pop+5 sau-2 opo-4 :: {nome} toma pastel na barraca e desmonta o panfleto
 - Responder com carro de som :: cx-4 nome+5 com+1 opo+3 :: Domingo vira guerra de alto-falantes entre duas esquinas
 
-@l5-opo-evento-horario onde=fora tipo=opo ic=relogio
+@l5-opo-evento-horario onde=fora tipo=opo ic=relogio se=auge<4
 Churrasco na esquina | Você marcou reunião no salão comunitário às 19h. {rival} anunciou churrasco grátis na esquina às 18h30.
 - Manter a pauta no salão :: hon+1 tec+1 pop-2 base+3 :: Reunião tem trinta cadeiras cheias e cheiro de brasa
 - Passar lá e cumprimentar :: com~50 pop+6 nome+5 opo-6 :: {nome} entra no churrasco de {rival} e rouba a conversa // pop-5 opo+5 :: Turma de {rival} vaia {nome} na porta da churrasqueira

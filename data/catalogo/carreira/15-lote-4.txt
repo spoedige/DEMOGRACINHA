@@ -2,7 +2,7 @@
 
 # --- HISTÓRIA 1 (fora): A cooperativa da feira orgânica ---
 
-@k-coop onde=fora ic=trator
+@k-coop onde=fora ic=trator se=auge<4
 Galpão da estação | Quarenta produtores da estrada velha querem abrir cooperativa no galpão da estação. O aluguel vence sexta.
 - Assinar como fiador :: base+6 pop+3 risco+4 >k-coop-aluguel@2:80 :: {nome} assina o contrato do galpão e ganha caixa de verduras
 - Montar barracas na praça :: pop+5 com+1 cx-3 >k-coop-praca@2:80 :: Feira de sexta abre na praça sem pedir bênção à prefeitura
@@ -29,7 +29,7 @@ Lei da mandioca | O episódio dos trezentos quilos de mandioca na praça virou l
 
 # --- HISTÓRIA 2 (fora): O jornalzinho da rotativa ---
 
-@k-jornal onde=fora ic=jornal
+@k-jornal onde=fora ic=jornal se=auge<4
 Rotativa parada | Um gráfico aposentado oferece a rotativa do jornalzinho do bairro por três meses. Falta escolher o foco da edição.
 - Investigar contratos locais :: nome+6 com+1 opo+4 >k-jornal-processo@2:80 :: Edição 4 do jornalzinho esgota nas bancas antes do meio-dia
 - Vender anúncios no comércio :: cx+6 base+4 tec+1 >k-jornal-anunciante@2:75 :: Comerciantes compram contracapa e bancam seis mil exemplares
@@ -51,7 +51,7 @@ Coleção na biblioteca | A biblioteca pública pediu os exemplares daquele jorn
 
 # --- HISTÓRIA 3 (fora): O campão de terra ---
 
-@k-campao onde=fora ic=trofeu
+@k-campao onde=fora ic=trofeu se=auge<4
 Trator na segunda | Uma construtora cercou o campão de terra onde cem crianças treinam todo sábado. O trator chega segunda às sete.
 - Dormir em frente ao portão :: pop+6 com+1 sau-3 >k-campao-liminar@1:80 :: {nome} arma barraca no portão do campão antes do amanhecer
 - Negociar terreno nos fundos :: base+5 tec+1 do+1 >k-campao-terreno@2:80 :: Construtora aceita conversar sobre terreno nos fundos do bairro

@@ -1,0 +1,284 @@
+# Pós-cargo: a vida de quem já ocupou cadeira grande. se=auge>N olha o maior posto da carreira (4 prefeitura, 6 Senado e ministérios, 7 governo, 9 Presidência). Valores (calibrar).
+
+# === EX-PRESIDENTE, SEM CARGO ===
+@px-equipe onde=fora ic=mala se=foi:PRES
+Uma mesa para todos | A lei dá equipe e carro a quem já presidiu o país. Vieram todos no primeiro dia, e a sua sala só tem uma mesa.
+- Fazer rodízio de cadeira :: base+5 sau+2 :: Equipe de {nome} adota rodízio de cadeira, de tomada e de café
+- Devolver parte da equipe :: hon+1 pop+6 base-4 :: {nome} devolve um carro, e o motorista pede para ficar
+- Levar todos à feira :: 50% pop+9 nome+4 :: Comitiva de {nome} carrega sacola para meia feira // pop-5 im-1 :: Comitiva de {nome} fecha a rua, e o tomate sobe
+
+@px-acervo onde=fora ic=trator se=foi:PRES
+Caminhão na garagem | Chegaram quarenta caixas do palácio. Entre cartas e placas, um tapete caro, sem papel que diga de quem é.
+- Entregar o tapete à União :: hon+1 pop+5 cx-3 :: {nome} devolve o tapete, e o museu descobre que não tem sala
+- Estender na sala :: sau+3 risco+4 >px-acervo-volta@1:75 :: Sala de {nome} ganha tapete, e o gato aprova
+- Catalogar caixa por caixa :: tec+1 nome+4 sau-3 :: {nome} acha na caixa doze um discurso que nunca leu
+
+@px-acervo-volta onde=tod so ic=lupa
+O tapete apareceu | Uma visita postou foto na sua sala. No fundo, o tapete que o palácio procura há dois anos.
+- Devolver no mesmo dia :: pop-2 risco-5 hon+1 :: Tapete volta ao palácio com pelo de gato e pedido de desculpas
+- Dizer que é uma cópia :: 35% com+1 risco-3 :: Perito confirma: cópia barata, comprada na internet // risco+9 pop-6 im-1 :: Etiqueta no avesso do tapete desmente {nome}
+
+@px-memorial onde=fora ic=predio se=foi:PRES
+Seis metros de bronze | Querem abrir um memorial da sua gestão. O arquiteto desenhou um café, uma lojinha e uma estátua de seis metros.
+- Trocar a estátua por livros :: tec+1 pop+5 cx-4 :: Memorial de {nome} abre com biblioteca, e o café lota primeiro
+- Aprovar os seis metros :: nome+8 pop-5 cx-6 :: Estátua de {nome} faz sombra em duas escolas
+- Deixar para depois :: hon+1 sau+3 :: {nome} adia o memorial: "Ainda estou usando a memória"
+
+@px-ligacao onde=fora ic=telefone se=foi:PRES
+Onze da noite, palácio | Quem ocupa a sua antiga cadeira ligou. Quer saber, em voz baixa, como você fazia para o Congresso votar.
+- Contar o que funcionava :: tec+1 base+6 pop-2 :: Governo aprova o projeto, e {nome} finge surpresa
+- Contar para {jornalista} :: nome+8 im+1 base-5 :: Ligação das onze vira manchete das seis
+- Dizer que está jantando :: sau+3 opo-2 :: {nome} janta por três horas, e o Planalto espera na linha
+
+@px-culpa onde=fora ic=tv se=foi:PRES
+Culpa de quem saiu | Um ministro culpou a sua gestão pela inflação, pela chuva e pelo elevador parado. O jornal da noite quer resposta.
+- Responder com a planilha :: 55% tec+1 nome+6 pop+4 :: {nome} mostra que o elevador já estava parado antes // pop-4 nome+3 :: Planilha de {nome} tem doze abas, e a TV corta na segunda
+- Assumir só o elevador :: pop+7 com+1 :: "O elevador é meu", admite {nome}, e a chuva fica sem dono
+- Não responder :: sau+3 pop-2 :: Silêncio de {nome} rende quatro colunas e nenhum elevador
+
+@px-retrato onde=fora ic=estrela se=foi:PRES
+O retrato da galeria | O quadro para a galeria dos presidentes ficou pronto. O pintor acertou a roupa e errou o resto.
+- Aprovar assim mesmo :: pop+7 hon+1 :: Retrato de {nome} vira figurinha, e a galeria bate recorde de visita
+- Pedir outro :: cx-5 nome+2 :: Segundo retrato acerta o rosto e erra a faixa
+- Mandar uma foto :: tec+1 pop-2 :: Foto de {nome} destoa da galeria, mas é a única que se parece
+
+@px-palestra onde=fora ic=mundo se=foi:PRES
+O futuro, em 40 minutos | Um banco estrangeiro paga caro por uma palestra sua do outro lado do mundo. O tema é o futuro, com jantar depois.
+- Aceitar o cachê :: cx+16 pop-5 sau-3 :: {nome} fala do futuro, e o banco pergunta do passado
+- Doar o cachê :: hon+1 pop+7 sau-3 :: Cachê de {nome} reforma uma escola, com goteira nova e tudo
+- Mandar um vídeo :: cx+6 sau+2 :: Vídeo de {nome} trava no minuto três, e a plateia aplaude a pausa
+
+@px-ponte onde=fora ic=aperto se=foi:PRES
+Dois países, uma ponte | Dois vizinhos do Brasil brigam por uma ponte. Pedem que você sente no meio, sem cargo e com passagem econômica.
+- Aceitar a mediação :: 55% nome+10 tec+1 sau-4 >px-ponte-volta@1:80 :: {nome} faz os dois lados assinarem no guardanapo do hotel // sau-5 nome+3 :: Reunião de {nome} termina com três pontes em disputa
+- Indicar um diplomata :: base+5 tec+1 :: Diplomata indicado por {nome} resolve e não cita {nome}
+- Opinar da rede de casa :: pop+4 nome-2 :: {nome} propõe uma balsa e volta a cochilar
+
+@px-ponte-volta onde=tod so ic=mundo
+A ponte abriu | A ponte que você ajudou a destravar inaugura amanhã. Os dois países querem você na foto, cada um do seu lado.
+- Ficar bem no meio :: nome+9 pop+4 :: {nome} corta a fita com um pé em cada país
+- Mandar um abraço :: hon+1 pop+5 :: {nome} recusa a foto, e a ponte ganha o apelido de {nome}
+
+@px-velorio onde=fora ic=vela se=foi:PRES
+Atrás da coluna | Velório de um chefe de Estado. O protocolo pôs você ao lado de quem não lhe dirige a palavra desde a posse.
+- Estender a mão :: 60% hon+1 base+7 :: Aperto de mão atrás da coluna encerra uma briga de anos // pop-3 nome+3 :: Mão de {nome} fica no ar, e a câmera também
+- Trocar de cadeira :: sau+2 base-3 :: {nome} muda de fila três vezes e acaba no coral
+- Conversar sobre joelho :: base+5 pop+2 :: Antigos rivais descobrem o mesmo ortopedista
+
+@px-foto-antigos onde=fora ic=jornal se=foi:PRES
+Todos na mesma foto | Um jornal quer reunir quem já ocupou o palácio. Dois não se falam, e um pergunta quem vai ficar sentado.
+- Ir e puxar conversa :: base+6 pop+5 :: Foto sai com todos rindo de uma piada que {nome} não conta
+- Exigir a cadeira do meio :: nome+7 pop-5 com+1 :: {nome} senta no meio, e a cadeira range na legenda
+- Recusar com educação :: hon+1 nome-2 :: Jornal publica a foto com um espaço no lugar de {nome}
+
+@px-bencao onde=fora ic=povo se=foi:PRES
+Três cafés, uma bênção | Três pré-candidatos ao Planalto tomaram café na sua casa hoje. Cada um saiu dizendo que tem o seu apoio.
+- Escolher um agora :: base+9 opo+5 >px-bencao-volta@1:75 :: {nome} escolhe, e dois cafés esfriam na varanda
+- Elogiar os três :: 45% base+10 part+5 :: Três campanhas usam a mesma foto de {nome} // base-6 pop-3 :: Os três comparam mensagens e acham o texto igual
+- Servir só água :: hon+1 sau+2 base-3 :: {nome} não apoia ninguém e economiza no pó
+
+@px-bencao-volta onde=tod so ic=carta
+A conta do café | Quem você apoiou para o Planalto quer seu nome em toda viagem. Quem você deixou de lado quer explicação.
+- Subir no palanque :: nome+7 base+5 sau-5 :: {nome} volta ao palanque e lembra onde ficava a escada
+- Procurar os preteridos :: base+7 hon+1 :: {nome} leva bolo aos preteridos, e um deles aceita a fatia
+
+@px-cachorro onde=fora ic=casa se=foi:PRES
+Saudade no palácio | O cachorro que ficou no palácio não come desde a mudança. Mandam foto dele todo dia, com cobrança.
+- Buscar o cachorro :: pop+9 sau+4 cx-3 :: {nome} busca o cachorro, e o palácio chora no portão
+- Visitar aos domingos :: base+5 pop+3 :: Visita ao cachorro rende a {nome} o café mais político da semana
+- Mandar ração importada :: cx-4 pop-6 :: Cachorro recusa ração importada e vira símbolo nacional
+
+@px-gaveta onde=fora ic=carta se=foi:PRES
+A lista da gaveta | Acharam na sua antiga mesa uma lista de desafetos. Falta um nome, e o dono dele ligou muito ofendido.
+- Incluir o nome :: com+1 pop+4 base-4 :: Lista de {nome} ganha posfácio e fila de interessados
+- Dizer que era o futebol :: 50% pop+7 :: País aceita: era a escalação da pelada // hon-1 pop-4 :: Pelada de {nome} teria trinta e dois goleiros
+- Ligar para todos :: hon+1 base+8 sau-4 :: {nome} pede desculpas em ordem alfabética
+
+# === EX-GOVERNO DE ESTADO ===
+@px-rodovia onde=fora ic=trator se=foi:GOV
+Homenagem em vida | Querem dar o seu nome à rodovia que você fez. A lei não deixa homenagear gente viva, e perguntam se há um jeito.
+- Pôr o nome de sua mãe :: pop+7 hon+1 :: Rodovia ganha o nome da mãe de {nome}, que reclama do pedágio
+- Aceitar um apelido :: 45% nome+9 pop+3 :: Placa sai com o apelido de {nome}, e a lei não acha o dono // risco+4 pop-5 :: Promotor descobre o apelido no santinho de {nome}
+- Recusar e agradecer :: hon+1 base-3 pop+3 :: Rodovia segue com número, e todo mundo erra o número
+
+@px-prefeitos onde=fora ic=aperto se=foi:GOV
+Doze ofícios e um queijo | Doze prefeitos do interior querem que você fale com o governo atual. Um trouxe queijo. Os outros, ofícios.
+- Levar os doze ao palácio :: 55% base+12 nome+5 :: Governo recebe os doze e guarda o queijo // base-3 pop-2 :: Portaria do palácio pede agendamento a {nome}
+- Ensinar o caminho :: tec+1 base+5 :: Prefeitos aprendem a pedir, e {nome} vira tutorial
+- Ficar com o queijo :: sau+3 base-6 hon-1 :: Queijo era do ofício número sete
+
+@px-hospital onde=fora ic=saude se=foi:GOV
+A fita dos outros | O governo inaugura amanhã o hospital que você começou. O convite chegou hoje, sem o seu nome na placa.
+- Ir e bater palma :: pop+8 hon+1 :: {nome} aplaude da última fila, e os pedreiros apontam
+- Inaugurar na véspera :: 45% nome+9 pop+5 opo+4 :: {nome} corta a própria fita às dez da noite // pop-6 im-1 :: Vigia barra {nome} com uma tesoura na mão
+- Mandar as fotos da obra :: nome+5 tec+1 opo+3 :: Álbum de {nome} mostra o buraco que virou hospital
+
+@px-contas onde=fora ic=balanca se=foi:GOV
+Novecentas páginas | O tribunal de contas quer saber de uma ponte do seu governo. A pasta tem novecentas páginas, e o prazo é curto.
+- Ler tudo de novo :: tec+1 risco-8 sau-6 :: {nome} acha a nota fiscal na página 812
+- Contratar um bom advogado :: cx-10 risco-10 :: Defesa de {nome} tem mais páginas que a pasta
+- Culpar o empreiteiro :: 45% risco-6 :: Empreiteiro assume e pede para sair na foto // risco+8 pop-4 :: Empreiteiro guardou todos os bilhetes de {nome}
+
+@px-interior onde=fora ic=onibus se=foi:GOV
+Quarenta cidades | Pedem que você percorra o interior para medir a saudade. São quarenta cidades e o mesmo almoço em todas.
+- Fazer as quarenta :: nome+10 base+8 sau-9 cx-5 :: {nome} volta do interior com apoio, tosse e nove potes de doce
+- Fazer as cinco maiores :: nome+5 base+3 sau-3 :: Trinta e cinco cidades mandam nota de saudade ofendida
+- Mandar mensagem de voz :: nome+3 pop-3 :: Áudio de {nome} toca no carro de som entre duas ofertas de colchão
+
+# === EX-SENADO E EX-PREFEITURA ===
+@px-visitante onde=fora ic=congresso se=foi:SEN
+Crachá de visitante | Você foi ao Senado ver um amigo. A portaria pediu documento, foto e o motivo da visita.
+- Preencher a ficha :: hon+1 pop+6 :: {nome} escreve "saudade" no motivo da visita
+- Citar o próprio retrato :: 40% nome+6 :: Segurança reconhece {nome} pelo quadro do corredor // pop-5 :: Retrato de {nome} está em manutenção
+- Entrar pela cozinha :: base+7 pop+3 :: Copa recebe {nome} com bolo e três segredos de comissão
+
+@px-regimento onde=fora ic=livro se=foi:SEN
+Aula de regimento | Senadores novos querem um curso seu. Dois pedem para aprender a obstruir, e um pergunta onde se almoça.
+- Dar o curso completo :: tec+1 base+7 cx+4 sau-3 :: Turma de {nome} trava a pauta já no primeiro estágio
+- Ensinar só o almoço :: base+9 tec-1 :: Restaurante indicado por {nome} vira a segunda comissão mais cheia
+- Cobrar como consultoria :: cx+11 pop-4 :: {nome} cobra por artigo, e o regimento tem centenas
+
+@px-avenida onde=fora ic=obra se=foi:PREF
+O buraco ficou | Ainda cobram de você o buraco da avenida. Você deixou a prefeitura, e ele aumentou.
+- Ligar para a prefeitura :: base+4 pop+4 :: Prefeitura tapa o buraco e agradece a {nome}, sem querer
+- Explicar que já saiu :: 45% pop+3 hon+1 :: Morador entende e pede só um asfalto pequeno // pop-6 :: "Mas o buraco é do seu tempo", responde a rua inteira
+- Tapar com os vizinhos :: pop+9 sau-4 cx-3 :: {nome} tapa o buraco no domingo, e ele reabre na terça
+
+@px-praca onde=fora ic=sol se=foi:PREF
+A praça mudou de cor | A prefeitura pintou de outra cor a praça que você fez. Moradores querem a sua opinião, e a tinta está fresca.
+- Elogiar a cor nova :: hon+1 pop+4 opo-3 :: {nome} elogia a tinta e desarma a cidade
+- Pedir a cor antiga :: nome+6 opo+4 :: Cidade se divide entre o azul antigo e o verde novo
+- Levar pincel e crianças :: 55% pop+9 nome+3 :: Crianças pintam a praça de onze cores, e todas ficam // pop-3 risco+3 :: Guarda anota {nome} por pichação com autorização dos pais
+
+# === QUALQUER CADEIRA GRANDE, SEM CARGO ===
+@px-segunda onde=fora ic=relogio se=auge>3
+Segunda sem reunião | É a primeira segunda-feira vazia em muitos anos. Às nove, você já arrumou a gaveta de talheres.
+- Aprender a descansar :: sau+9 nome-3 :: {nome} descansa até as dez e considera um recorde
+- Convocar a família :: base+3 sau-2 pop+2 :: Reunião familiar de {nome} tem pauta, ata e nenhum quórum
+- Ligar para os aliados :: 55% base+8 :: Café de segunda de {nome} vira a reunião mais disputada da cidade // sau-3 :: Todos os aliados de {nome} estão em reunião
+
+@px-banco-tras onde=fora ic=carro se=auge>5
+Ninguém no volante | Você entrou por hábito no banco de trás do próprio carro. Faz dez minutos que ninguém dirige.
+- Passar para a frente :: hon+1 pop+5 sau+2 :: {nome} volta a dirigir e redescobre a baliza
+- Chamar um aplicativo :: pop+4 cx-2 :: Motorista dá a {nome} cinco estrelas e doze conselhos
+- Aproveitar e cochilar :: sau+6 pop-2 :: Vizinho fotografa a soneca de {nome} no estacionamento
+
+@px-senha onde=fora ic=caixa se=auge>5
+A senha do banco | Durante anos, alguém pagou as contas por você. O caixa eletrônico pede a senha, e a fila cresce.
+- Pedir ajuda à fila :: pop+8 sau+1 :: Fila ensina {nome} a pagar boleto e pede um viaduto
+- Tentar três datas :: 35% com+1 cx+2 :: Senha de {nome} era o dia da primeira posse // cx-5 pop-2 :: Cartão de {nome} fica preso na terceira posse
+- Ligar para o ex-assessor :: base+4 hon-1 :: Ex-assessor dita a senha, e a fila inteira anota
+
+@px-mesa-cativa onde=fora ic=torta se=auge>4
+A mesa do fundo | O restaurante guardava uma mesa para você. Hoje, ela está com quem ficou com a sua sala.
+- Sentar perto da cozinha :: pop+5 hon+1 :: Garçom conta a {nome} o que se fala na mesa do fundo
+- Pedir para dividir :: 55% base+9 :: Sobremesa rende a {nome} um aliado que era do outro lado // base-3 sau-2 :: Conversa acaba no couvert, e {nome} paga
+- Trocar de restaurante :: sau+3 base-2 :: Metade dos clientes segue {nome} até a churrascaria
+
+@px-livro-assessor onde=fora ic=livro se=auge>4
+Capítulo sete | Quem cuidava da sua agenda lançou um livro. O capítulo sete se chama "Os gritos".
+- Ir ao lançamento :: 55% pop+8 im+1 :: {nome} pede autógrafo no capítulo sete // pop-4 nome+4 :: {nome} grita na fila, e o livro ganha posfácio
+- Pedir desculpas :: hon+1 sau+2 com-1 :: {nome} telefona, fala baixo e ganha uma errata
+- Processar a editora :: nome+4 im-1 cx-6 >px-livro-volta@1:70 :: Processo de {nome} esgota a primeira edição
+
+@px-livro-volta onde=tod so ic=livro
+Quinta edição | O livro que você processou está na quinta edição. A capa nova traz a sua petição.
+- Desistir do processo :: hon+1 pop+5 :: {nome} desiste, e a venda finalmente cai
+- Pedir direitos autorais :: 40% cx+9 com+1 :: Juiz concorda: os gritos são de {nome} // pop-5 im-1 cx-4 :: Pedido de {nome} vira a sexta edição
+
+@px-afilhados onde=fora ic=povo se=auge>4
+Sete indicações | Sete pessoas que você nomeou disputam a mesma vaga. Todas citam o seu nome na entrevista.
+- Recomendar a mais capaz :: tec+1 base+3 hon+1 :: Vaga fica com quem {nome} indicou e seis ficam com o telefone
+- Recomendar as sete :: 40% base+11 :: Empresa abre sete vagas com medo de {nome} // base-6 :: Sete cartas de {nome} têm o mesmo erro de digitação
+- Não atender ninguém :: sau+4 base-7 :: {nome} desliga o celular, e as sete vão ao portão
+
+@px-grupo-notaveis onde=fora ic=telefone se=auge>5
+Grupo dos notáveis | Ex-ministros e ex-governadores criaram um grupo para salvar o país. Às seis da manhã, são noventa áudios.
+- Resumir em uma página :: tec+1 nome+6 sau-3 :: Página de {nome} chega ao governo, que lê o título
+- Marcar um almoço :: base+9 cx-4 :: Almoço salva o cardápio, e o país fica para a sobremesa
+- Silenciar por um ano :: sau+5 base-3 :: {nome} silencia o grupo e perde a eleição para administrador
+
+@px-crise-tv onde=fora ic=tv se=auge>5
+Três canais, um minuto | A crise da semana é igual à que você já enfrentou. Três canais querem você ao vivo, no mesmo horário.
+- Explicar com calma :: tec+1 nome+7 im+1 :: {nome} explica a crise, e o país pede que repita devagar
+- Dizer que avisou :: nome+8 opo+5 com+1 :: "Eu avisei", diz {nome}, e acham o dia em que não avisou
+- Ligar para o governo antes :: base+7 hon+1 nome-2 :: Conselho de {nome} é seguido, e a crise acaba sem crédito
+
+@px-pesquisa onde=fora ic=grafico se=auge>4
+Seu nome na pesquisa | Um instituto pôs o seu nome na lista sem avisar. Deu segundo lugar, e o telefone não parou.
+- Negar com um sorriso :: nome+8 opo+4 :: {nome} nega três vezes, e ninguém repara no não
+- Negar de verdade :: hon+1 sau+4 nome-3 :: {nome} diz não, e o instituto pergunta de novo
+- Começar pelas viagens :: base+8 cx-6 sau-4 :: Visita de {nome} a parente reúne duzentos parentes
+
+@px-acampamento onde=fora ic=megafone se=auge>5
+Barracas no portão | Apoiadores acampam na sua porta e pedem a sua volta. O vizinho da frente pede silêncio.
+- Servir café e conversar :: pop+7 base+4 sau-3 :: Café de {nome} rende abraço, abaixo-assinado e vaso quebrado
+- Mandar todos para casa :: hon+1 pop+3 base-5 :: Acampamento vai embora e deixa uma barraca de lembrança
+- Discursar da varanda :: 50% nome+10 base+5 :: Discurso de {nome} chega à outra rua sem microfone // opo+6 pop-4 :: Vizinho liga o cortador de grama no melhor trecho
+
+@px-exames onde=fora ic=saude se=auge>4
+O médico achou você | Sem a agenda do cargo, acabaram as desculpas. A lista de exames tem duas folhas, frente e verso.
+- Fazer todos :: sau+13 cx-5 nome-2 :: {nome} passa nos exames e reprova só no pão com manteiga
+- Fazer metade :: sau+5 :: Médico liga para perguntar da outra folha
+- Caminhar com a imprensa :: 50% sau+6 pop+6 :: Caminhada de {nome} ganha seguidores a pé // sau-4 pop+2 :: {nome} acelera para a foto e chega de ambulância
+
+@px-parquinho onde=fora ic=escola se=auge>3
+A reforma do parquinho | O bairro quer que você comande a reforma do parquinho. São quatro mães, um tio e nenhum orçamento.
+- Assumir a obra :: 60% pop+10 tec+1 sau-3 :: {nome} entrega o parquinho no prazo, coisa que não fez no cargo // pop-3 sau-4 :: Assembleia do balanço dura quatro horas e termina sem balanço
+- Chamar um empresário :: pop+4 base+3 hon-1 :: Escorregador ganha logomarca maior que a criança
+- Dar só a ideia :: tec+1 pop-3 :: Mães agradecem a ideia de {nome} e pedem a pá
+
+@px-manifesto onde=fora ic=documento se=auge>5
+Lista de assinaturas | Um manifesto em defesa das eleições quer o seu nome. Já assinaram um banqueiro, um sambista e {rival}.
+- Assinar :: hon+1 base+4 nome+3 :: Assinatura de {nome} fica logo abaixo do sambista
+- Pedir para mudar o texto :: tec+1 base-4 :: Emenda de {nome} troca uma vírgula e atrasa a história em um dia
+- Escrever outro :: 40% nome+9 com+1 :: Manifesto de {nome} junta mais gente que o primeiro // pop-4 base-3 :: País acorda com dois manifestos iguais e brigados
+
+@px-porta-ministerio onde=fora ic=porta se=auge>5
+A porta que você abre | Uma mineradora paga bem para você marcar uma reunião no ministério. O contrato chama isso de "relacionamento".
+- Assinar o contrato :: cx+15 risco+7 hon-2 :: Reunião sai em dois dias, e a nota fiscal, em dois meses
+- Pedir reunião pública :: hon+1 tec+1 cx+4 :: Reunião com ata assusta a mineradora, que manda o estagiário
+- Contar para {jornalista} :: pop+5 im+1 base-6 :: "Relacionamento" vira a palavra da semana
+
+@px-aula onde=fora ic=livro se=auge>4
+A primeira pergunta | A universidade quer uma aula sua para os calouros. Um professor avisou que vai fazer a primeira pergunta.
+- Aceitar a pergunta :: 55% tec+1 nome+7 :: {nome} responde ao professor e ganha nota sete // pop-4 nome+4 :: Pergunta do professor dura mais que a aula de {nome}
+- Só aceitar por escrito :: im-1 nome+3 :: Calouros mandam quatrocentas perguntas por escrito
+- Contar o maior erro :: hon+1 pop+7 opo+3 :: Aula de {nome} sobre o próprio erro é a mais vista do ano
+
+@px-serie onde=fora ic=tv se=auge>5
+Você, em três episódios | Uma produtora quer contar a sua trajetória. Pede acesso a tudo e avisa que vai mostrar o lado ruim.
+- Abrir os arquivos :: 55% nome+11 im+1 :: Série de {nome} estreia, e o lado ruim ganha torcida // risco+6 pop-5 :: Episódio dois mostra a reunião que {nome} esqueceu
+- Pedir para ver antes :: im-1 nome+3 :: Produtora filma {nome} pedindo para ver antes
+- Indicar os adversários :: hon+1 pop+5 opo-3 :: {rival} dá entrevista e, sem querer, elogia {nome}
+
+# === DE VOLTA, EM CADEIRA MENOR OU DIFERENTE ===
+@px-lei-antiga onde=lfe,sen ic=documento se=foi:PRES
+Do outro lado do balcão | Você propôs esta lei no palácio, e o Congresso engavetou. Agora o relatório caiu na sua mesa.
+- Relatar a favor :: tec+1 nome+5 base-3 :: {nome} aprova a ideia de {nome}, com elogios ao autor
+- Admitir que era ruim :: hon+1 pop+6 base-4 :: Relatório de {nome} derruba o projeto de {nome}
+- Trocar por cargos :: base+10 hon-1 risco+3 :: Lei antiga volta com dois artigos e nove indicados
+
+@px-fila-foto onde=les,lfe,sen ic=estrela se=auge>6
+Fila no plenário | Os novatos fazem fila para uma foto com você. A sessão começou há vinte minutos, e falta quórum.
+- Tirar todas as fotos :: base+8 tec-1 :: Votação cai, mas o álbum de {nome} fica completo
+- Mandar votar primeiro :: tec+1 base+3 pop+2 :: Quórum aparece em um minuto, com pente e gravata torta
+- Trocar foto por voto :: 55% base+7 part+4 :: Foto com {nome} vale um voto, e a pauta anda // pop-4 im-1 :: Tabela de fotos de {nome} vaza com preço e moldura
+
+@px-estagiario onde=nes,nfe,est ic=predio se=auge>6
+Quem manda na reunião | Quem chefia você hoje já foi seu estagiário. Na reunião, todos olham para você antes de concordar.
+- Olhar para o chefe :: hon+1 base+6 :: {nome} aponta para o chefe, e a sala aprende o caminho
+- Concordar primeiro :: nome+6 base-4 :: {nome} acena, e a reunião acaba antes do chefe falar
+- Contar do estágio :: 50% pop+5 base+4 :: Chefe ri da história da copiadora e aprova a verba // base-6 :: Chefe não achou graça na história da copiadora
+
+@px-lombada onde=emu ic=obra se=foi:GOV
+De estado a lombada | Você já cuidou de um estado inteiro. Hoje, a reunião de duas horas é sobre a lombada da rua do mercado.
+- Resolver na hora :: pop+6 tec+1 base-2 :: {nome} decide a lombada em um minuto, e sobram cento e dezenove
+- Ouvir a rua inteira :: base+7 pop+3 sau-3 :: Rua do mercado sai com lombada, faixa e abraço
+- Ligar para o governo :: 45% cx+8 nome+3 :: Estado manda verba para trinta lombadas // opo+4 :: Palácio diz a {nome} que lombada é assunto municipal
+
+@px-ultima-fala onde=bas ic=microfone se=auge>6
+Fala por último | Na convenção, puseram você no fim da lista para ninguém ir embora. São dezoito oradores antes.
+- Esperar os dezoito :: part+8 sau-4 :: {nome} fala à meia-noite para um auditório que ficou
+- Falar primeiro :: nome+6 part-4 :: {nome} fala, o auditório esvazia, e o tesoureiro discursa para cadeiras
+- Falar por um minuto :: pop+6 part+4 :: Discurso de um minuto de {nome} é aplaudido por três

@@ -191,13 +191,13 @@ Dez anos sem ICMS | Uma fábrica ameaça mudar para o estado vizinho se a Assemb
 
 # --- SEM CARGO (fora: 3 cartas + 1 consequência) ---
 
-@f-podcast-corte onde=fora ic=microfone
+@f-podcast-corte onde=fora ic=microfone se=auge<4
 Vinte segundos fora | Um corte seu de 20 segundos num podcast local passou de 200 mil visualizações, mas arrancou a frase do contexto.
 - Publicar o trecho inteiro :: tec+1 hon+1 nome+3 pop+1 :: Vídeo completo tem um décimo das visualizações do corte
 - Surfar na polêmica :: nome+8 com+2 pop-2 opo+4 :: {nome} vira assunto da semana sem gastar um real
 - Pedir desculpa rápido :: pop+2 com-1 nome-1 :: Polêmica morre antes do almoço de domingo
 
-@f-mutirao-posto onde=fora ic=povo
+@f-mutirao-posto onde=fora ic=povo se=auge<4
 Mato no posto | Moradores do seu antigo bairro chamam você para puxar um mutirão e limpar o terreno do posto de saúde abandonado.
 - Puxar o mutirão :: pop+5 base+4 sau-3 >mutirao-rendeu@2:65 :: {nome} aparece de enxada e o bairro inteiro comparece
 - Levar a imprensa sem enxada :: nome+4 pop-4 hon-1 :: Morador pergunta se {nome} veio trabalhar ou gravar
@@ -208,7 +208,7 @@ O terreno limpo | Depois daquele mutirão, a prefeitura ficou sem desculpa e ret
 - Ir na inauguração :: pop+6 base+3 nome+3 :: Moradores aplaudem {nome} mais alto que o prefeito
 - Só mandar mensagem :: hon+1 pop+2 :: Bairro lembra quem levou a primeira enxada
 
-@f-convite-adversario onde=fora ic=aperto
+@f-convite-adversario onde=fora ic=aperto se=auge<4
 Vaga no outro lado | O gabinete de {rival} oferece uma vaga técnica discreta na equipe de transição. Suas contas estão no limite.
 - Aceitar a vaga :: cx+8 tec+1 base-7 hon-1 :: Antigos aliados chamam {nome} de vira-casaca
 - Recusar no osso :: hon+2 base+4 cx-4 :: {nome} recusa cargo de {rival} e parcela o aluguel
