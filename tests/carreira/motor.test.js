@@ -166,7 +166,8 @@ test("frentes da oposição: plano e cabo de guerra aparecem no máximo uma vez 
     else { assert.ok(leg); if (t.k === "cabo") { cb++; assert.ok(t.n > 0); } else { cs++; assert.ok(t.n <= 0); const r = M.agir(S, { i: 2 }, C).S; assert.notEqual(r.cargo.id, S.cargo.id); assert.equal(r.ineleg, S.ineleg); } }
   }); assert.ok(pl > 120 && cb > 35 && fim > 20, [pl, cb, cs, fim].join());
   // A votação do mandato é rara (menos de 1% das carreiras), então é provocada aqui em vez de esperar a semente.
-  for (const cg of ["PREF", "GOV", "FED", "SEN"]) { const S = sem(5, cg); S.fr = { k: "cabo", n: 0, v: 0 }; const t = M.telaFrente(S, C); assert.equal(t.k, "cassa"); assert.ok(t.ops[0].p >= 55); const r = joga(S, t, 2); assert.notEqual(r.cargo.id, cg); assert.equal(r.ineleg, S.ineleg); }
+  for (const cg of ["PREF", "GOV", "PRES"]) { const S = sem(5, cg); S.fr = { k: "cabo", n: 0, v: 0 }; assert.equal(M.telaFrente(S, C).k, "imp1"); assert.equal(S.fr, null); } // no Executivo, a votação virou impeachment em etapas
+  for (const cg of ["FED", "SEN"]) { const S = sem(5, cg); S.fr = { k: "cabo", n: 0, v: 0 }; const t = M.telaFrente(S, C); assert.equal(t.k, "cassa"); assert.ok(t.ops[0].p >= 55); const r = joga(S, t, 2); assert.notEqual(r.cargo.id, cg); assert.equal(r.ineleg, S.ineleg); }
 });
 test("cabo de guerra: com três ou menos, o feito da carta trava", () => {
   let n = 0; for (let i = 0; i < 60; i++) jogar(i, (S) => { if (S.tela.t !== "evento" || !["lmu", "les", "lfe", "sen", "emu", "ees", "efe"].includes(M.ctx(S, C))) return; const T = JSON.parse(JSON.stringify(S)); T.fr = { k: "cabo", n: 3, v: 1, u: T.ciclo }; for (let k = 0; k < T.tela.ops.length; k++) { const r = M.agir(T, { i: k }, C); assert.ok(!(r.res.e.obra > 0)); if (/travou/.test(r.res.selo || "")) n++; } }); assert.ok(n > 5, n);
@@ -777,4 +778,21 @@ test("ministério e secretaria chamam de novo só oito anos depois", () => {
   let v = 0; for (let i = 0; i < 25; i++) { const S = forte(base2(i, { faixa: "i35" }, "PSD"), "profissao", 2045); S.max = 6; S.gov.f.al = 1; S.postos = ["min-saude", "bndes"]; const l0 = S.linha[S.linha.length - 1]; S.linha.unshift({ ...l0, cargo: "min-saude", ano: 2022 }, { ...l0, cargo: "bndes", ano: 2022 });
     const tem = (z, id) => { for (let q = 0; q < 10; q++) { z.ofertas = {}; if (M.convites(z, C, 6, false).some((o) => o.id === id)) return true; } return false; }; if (tem(cl3(S), "min-saude")) v++; assert.ok(!tem(cl3(S), "bndes")); S.linha[0].ano = 2028; assert.ok(!tem(cl3(S), "min-saude")); }
   assert.ok(v > 5, String(v));
+});
+test("impeachment: três telas com placar, dois terços de verdade e pena de oito anos", () => {
+  assert.deepEqual([513, 81, 10, 94, 24, 9].map(M.terco), [172, 28, 4, 32, 9, 4]); const v = {};
+  for (const cg of ["PREF", "GOV", "PRES"]) for (let i = 0; i < 90; i++) {
+    let S = forte(base2(i, { faixa: "i35" }, "PSD"), cg, 2036); S.st.pop = 20 + i % 20; S.st.base = 20 + i % 25; S.st.opo = 50; S.tela = M.telaImp(S, C); assert.equal(S.tela.k, "imp1"); let n = 0;
+    while (S.tela.t === "cen") { assert.ok(n++ < 3); assert.ok(!/undefined|NaN|\{/.test(JSON.stringify([S.tela.tx, S.tela.fx, S.tela.ops.map((o) => o.r + o.d)]))); const vis = S.tela.vis; if (vis) assert.ok(vis.tem >= 1 && vis.tem <= vis.n && vis.meta < vis.n); S = M.agir(S, { i: (i + n) % 3 }, C).S; }
+    if (S.cargo.id === cg) { v[cg + "fica" + n] = 1; assert.ok(S.marcas.escapou); } else { assert.equal(n, 3); v[(S.ineleg || 0) > S.ano ? "pena" : "livre"] = 1; assert.ok(S.marcas.impedido); if (S.ineleg) assert.equal(S.ineleg, 2042); }
+  }
+  assert.deepEqual(Object.keys(v).sort(), ["GOVfica1", "GOVfica2", "PRESfica1", "PRESfica2", "PREFfica1", "PREFfica2", "livre", "pena"].sort());
+});
+test("toga: na ativa ninguém disputa; largar abre a urna, e processo aberto pode derrubar o registro", () => {
+  let cai = 0, fica = 0; for (const cg of ["juiz", "procurador"]) for (let i = 0; i < 40; i++) {
+    let S = forte(base2(i, { faixa: "i35", origem: "advogado" }, "PSD"), cg); S.max = 4; for (const id of Object.keys(M.EL)) assert.ok(!M.podeDisputar(S, C, id, 2034));
+    for (let k = 0; k < 4; k++) { S.tela = M.telaVara(S, C); S = M.agir(S, { i: 1 }, C).S; assert.equal(S.tela.t, "resultado"); } assert.equal(M.telaVara(S, C), null); S.vara.pad = i % 2 ? 2 : 0;
+    S.tela = M.telaLarga(S, C); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.cargo.id, "profissao"); assert.ok(S.linha.some((l) => l.cargo === cg)); assert.ok(M.podeDisputar(S, C, "FED", 2034));
+    if (i % 2) { S.cargo = { id: "FED", ini: 2035, fim: 2038, man: 1 }; S.ano = 2035; S.tela = M.telaRegis(S, C); S = M.agir(S, { i: 0 }, C).S; if (S.cargo.id === "FED") fica++; else { cai++; assert.ok(S.ineleg > 2040); } assert.equal(M.telaRegis(S, C), null); } else assert.ok(!S.vara.reg);
+  } assert.ok(cai && fica);
 });

@@ -1,9 +1,26 @@
 # Cartas acionadas pelo motor (tipo=fixa): concurso do MPF, palácio do Rio, assembleia permanente e a sequência utópica.
 
-@x-mpf onde=fora,bas,leg tipo=fixa ic=balanca se=origem:advogado
+@x-mpf onde=fora,bas,leg tipo=fixa ic=balanca
 Edital do MPF | Abriu concurso para procurador da República. São quatro fases, e só quem é da carreira pode chegar a PGR um dia.
 - Virar noites e tentar :: tec~42 nome+5 sau-5 tec+2 +procurador :: {nome} passa em 14º lugar no concurso do Ministério Público // sau-6 tec+1 :: {nome} perde a vaga do Ministério Público na prova oral, ao errar uma pergunta sobre prazo
 - Abrir um cursinho :: cx+9 hon-1 nome+2 :: {nome} desiste do concurso, abre um cursinho e aprova sete alunos
+
+@x-magis onde=fora,bas tipo=fixa ic=balanca
+Concurso para a magistratura | São duzentas questões, uma sentença à mão e uma banca que não sorri. O diploma de Direito já está na parede.
+- Estudar de madrugada :: tec~42 nome+4 sau-5 tec+2 +juiz :: {nome} passa no concurso e ganha uma toga dois números maior // sau-6 tec+1 :: Sentença de {nome} fica ótima e acaba o tempo na segunda linha
+- Vender os livros :: cx+6 sau+3 :: Livros de {nome} aprovam o vizinho
+
+@t-mensagens onde=tod so ic=telefone
+As mensagens vazaram | As conversas do tempo de fórum saíram no jornal. O seu bom-dia virou legenda de foto.
+- Confirmar e explicar :: tec~48 hon+1 nome+6 :: {nome} explica mensagem por mensagem, e o país decora duas // pop-7 opo+6 :: Explicação de {nome} tem mais dúvidas que as mensagens
+- Dizer que não lembra :: pop-4 im-1 risco+3 :: {nome} não lembra das mensagens nem do celular
+- Atacar quem vazou :: base+6 com+1 im-2 opo+4 :: {nome} pede investigação do carteiro
+
+@t-sentenca-antiga onde=tod so ic=balanca
+A sentença ou o comício | {rival} pergunta na TV se a sua última decisão no fórum foi sentença ou lançamento de campanha.
+- Ler a decisão ao vivo :: tec+1 pop-3 hon+1 :: {nome} lê noventa páginas ao vivo, e a novela atrasa
+- Responder com humor :: com~50 pop+7 nome+5 :: {nome} condena {rival} a ouvir a resposta até o fim // pop-5 opo+5 :: Piada de {nome} cabe recurso
+- Mudar de assunto :: base+3 im-1 :: {nome} fala da merenda e ganha a torcida das merendeiras
 
 @x-rio onde=ees tipo=fixa ic=algema se=uf:RJ
 O palácio e a chave | No Palácio Guanabara, o mordomo mostra quarto, gabinete e a mala pronta que todo governador do Rio herda.

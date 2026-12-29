@@ -72,7 +72,7 @@ function compilar() {
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
-  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$|^t-(mensagens|sentenca-antiga)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   cartas.filter((c) => !c.so && !/^fam-(chegou|casa)/.test(c.id) && /\{(anos)?filho\}/.test(JSON.stringify(c)) && !(c.se || []).some((s) => s[0] === "filho" && s[1] === ">")).forEach((c) => erros.push("cita {filho} sem se=filho>N: " + c.id));

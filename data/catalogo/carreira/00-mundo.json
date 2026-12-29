@@ -19,6 +19,7 @@
 ["conselho","Conselheiro de empresa|Conselheira de empresa","fora",0,"m",40,"mala","","cx+10 pop-2"],
 ["escritorio","Sócio de escritório|Sócia de escritório","fora",0,"m",0,"balanca","","cx+7 tec+1 base+1","advogado"],
 ["procurador","Procurador da República|Procuradora da República","fora",4,"f",999,"balanca","","tec+1 nome+6 cx+3"],
+["juiz","Juiz federal|Juíza federal","fora",4,"f",999,"balanca","","tec+1 nome+5 cx+4"],
 ["stf","Ministro do Supremo|Ministra do Supremo","fora",7,"f",999,"balanca","","tec+1 nome+6 sau+5"],
 ["movimento","Líder de movimento","fora",0,"m",0,"megafone","","base+4 com+1 nome+2"],
 ["tv","Comentarista de TV","fora",0,"m",42,"tv","","nome+6 cx+4"],
