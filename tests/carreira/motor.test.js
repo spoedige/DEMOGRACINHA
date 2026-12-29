@@ -758,3 +758,23 @@ test("fusão em números: filiados do TSE somam, dissidentes saem e ninguém som
   }
   assert.ok(inc > 100 && dan > 100, inc + " " + dan);
 });
+test("Esplanada: presidente escolhe quantos ministérios, e a porta fechada não convida ninguém", () => {
+  let menos = 0, mais = 0; for (let i = 0; i < 40; i++) {
+    const S = forte(base2(i, { faixa: "i35" }, "PSD"), "PRES", 2039); S.cargo.fim = 2042; assert.ok(M.esplPede(S)); S.tela = M.telaEsp(S, C); assert.equal(S.tela.ops.length, 4); const k = i % 4;
+    let z = M.agir(cl3(S), { i: k }, C).S; assert.equal(z.tela.k, "esp2"); assert.equal(z.tela.ops.length, 3); z.tela.ops.forEach((o) => assert.ok(o.d)); const id = z.tela.ops[i % 3].k; z = M.agir(z, { i: i % 3 }, C).S; assert.equal(z.tela.t, "resultado"); assert.equal(z.esp.n, [15, 23, 31, 39][k]); assert.ok(!M.esplPede(z) && M.esplDe(z));
+    if (k < 2) { menos++; assert.deepEqual([...z.esp.fora], [id]); assert.ok(C.postos.some((p) => p.id === id)); const f = cl3(z); f.cargo = { id: "profissao", ini: 2040, fim: 0, man: 0 }; f.gov.f.al = 1; f.ano = 2040; for (let q = 0; q < 12; q++) assert.ok(!M.convites(f, C, 6, false).some((o) => o.id === id)); } else { mais++; assert.ok(z.esp.nova); }
+    z.cargo = { ...z.cargo, fim: 2046 }; assert.ok(!M.esplDe(z)); z.cargo.id = "GOV"; assert.ok(!M.esplPede(z));
+  }
+  assert.ok(menos && mais);
+});
+test("comando da Casa: só quem preside decide a pauta, até três telas sem repetir", () => {
+  for (const [id, f] of [["VER", "Presidente da Câmara"], ["EST", "Presidente da Assembleia"], ["FED", "Presidente da Câmara dos Deputados"], ["SEN", "Presidente do Senado"]]) for (let i = 0; i < 12; i++) {
+    let S = forte(base2(i, { faixa: "i35" }, "PSD"), id, 2035); S.func = "Líder da bancada"; assert.equal(M.telaCasa(S, C), null); S.func = f; const v = []; for (let k = 0; k < 4; k++) { S.ciclo += 1; const t = M.telaCasa(S, C); if (!t) break; v.push(t.q); S.tela = t; assert.ok(!/undefined|\{/.test(t.tx + t.tit)); S = M.agir(S, { i: (i + k) % 3 }, C).S; assert.equal(S.tela.t, "resultado"); S.func = f; }
+    assert.equal(v.length, id === "SEN" ? 2 : 3); assert.equal(new Set(v).size, v.length);
+  }
+});
+test("ministério e secretaria chamam de novo só oito anos depois", () => {
+  let v = 0; for (let i = 0; i < 25; i++) { const S = forte(base2(i, { faixa: "i35" }, "PSD"), "profissao", 2045); S.max = 6; S.gov.f.al = 1; S.postos = ["min-saude", "bndes"]; const l0 = S.linha[S.linha.length - 1]; S.linha.unshift({ ...l0, cargo: "min-saude", ano: 2022 }, { ...l0, cargo: "bndes", ano: 2022 });
+    const tem = (z, id) => { for (let q = 0; q < 10; q++) { z.ofertas = {}; if (M.convites(z, C, 6, false).some((o) => o.id === id)) return true; } return false; }; if (tem(cl3(S), "min-saude")) v++; assert.ok(!tem(cl3(S), "bndes")); S.linha[0].ano = 2028; assert.ok(!tem(cl3(S), "min-saude")); }
+  assert.ok(v > 5, String(v));
+});

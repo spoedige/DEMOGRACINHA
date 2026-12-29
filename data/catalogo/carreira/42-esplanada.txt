@@ -1,0 +1,156 @@
+# Ministérios, secretarias e subprefeitura que entraram com a Esplanada. Pessoas e casos inventados. Valores (calibrar).
+
+@mx-ri-cafezinho onde=nfe ic=aperto se=pasta:articulacao
+Fila do cafezinho | Trinta deputados esperam no seu corredor. Todos disseram à secretária que é rapidinho.
+- Atender um por um :: base+9 sau-5 :: {nome} atende trinta deputados e descobre trinta afilhados
+- Atender só os líderes :: base+4 part+4 opo+3 :: Líderes saem contentes, e o corredor sai em nota
+- Servir mais café :: 50% base+6 nome+3 :: Café de {nome} vira ponto turístico do plenário // base-6 opo+4 :: Café acaba às dez, e a paciência também
+
+@mx-sg-conselho onde=nfe ic=povo se=pasta:movimentos
+Cadeira para quarenta | Quarenta movimentos foram convidados para uma sala de vinte cadeiras. Todos chegaram cedo.
+- Levar para o gramado :: pop+7 sau-2 nome+3 :: Reunião de {nome} no gramado termina com roda de violão
+- Dividir em dois dias :: tec+1 base-3 :: Segundo grupo discorda do que o primeiro decidiu
+- Deixar quem chegou :: base+5 opo+4 pop-2 :: Metade dos movimentos funda um movimento contra a sala
+
+@mx-sg-carta onde=nfe ic=carta se=pasta:movimentos
+Cartas ao Planalto | Chegam duas mil cartas por semana. Uma criança pede bicicleta. Um senhor pede que respondam a carta anterior.
+- Responder à mão :: pop+8 sau-4 nome+3 :: Senhor recebe resposta de {nome} e escreve outra carta
+- Carta padrão :: tec+1 pop-3 cx+2 :: Criança recebe agradecimento pelo interesse em saneamento
+- Montar uma exposição :: 55% nome+7 im+1 :: Cartas do povo lotam o museu // im-1 pop-3 :: Autores das cartas pedem as cartas de volta
+
+@mx-secom-slogan onde=nfe ic=tv se=pasta:comunicacao
+O novo slogan | Três agências, seis meses e um slogan de duas palavras. Uma delas é Brasil.
+- Aprovar o slogan :: nome+5 cx-5 part+3 :: Slogan novo estreia, e metade do país lembra o antigo
+- Pedir outra rodada :: tec+1 cx-3 base-2 :: Agências voltam com as mesmas palavras em outra ordem
+- Abrir concurso popular :: 45% pop+9 nome+4 :: Professora ganha concurso com slogan que rima // pop-3 im-1 :: Vence o slogan que ninguém pode publicar
+
+@mx-secom-verba onde=nfe ic=caixa se=pasta:comunicacao
+Anúncio no lugar certo | Um portal com nove leitores pede verba de publicidade. Os nove são da mesma família, e um deles vota no Congresso.
+- Usar critério técnico :: hon+1 tec+1 base-5 :: Portal de nove leitores perde a verba e um leitor
+- Dar uma cota pequena :: base+6 risco+5 im-1 :: Anúncio do governo alcança nove pessoas, duas vezes
+
+@mx-plan-tesourada onde=nfe ic=grafico se=pasta:planejamento
+A tesourada | Falta cortar uma despesa até sexta. Cada ministério mandou a lista de cortes do vizinho.
+- Cortar igual para todos :: tec+1 base-6 cx+7 :: Corte de {nome} une a Esplanada, contra {nome}
+- Cortar propaganda :: pop+5 im-1 cx+4 :: Governo corta anúncio e anuncia o corte
+- Adiar para o ano que vem :: base+5 cx-5 opo+3 :: Corte fica para o ano que vem, que já tem dono
+
+@mx-plan-concurso onde=nfe ic=documento se=pasta:planejamento
+Um milhão de inscritos | O concurso unificado tem um milhão de inscritos e uma prova que coube em papel A3.
+- Aplicar em mil cidades :: 60% pop+9 obra+1 cx-5 :: Prova começa na hora em mil cidades // pop-7 opo+4 :: Caixa de prova chega à cidade de nome parecido
+- Dividir em etapas :: tec+1 pop+2 cx-3 :: Candidato passa na primeira etapa e estuda para a sétima
+
+@mx-soc-cadastro onde=nfe ic=povo se=pasta:social
+Cadastro com surpresa | A revisão do cadastro achou famílias sem benefício e um dono de lancha recebendo em dia.
+- Cruzar todos os dados :: tec+1 hon+1 pop-2 cx+4 :: Lancha sai do cadastro, e três mil famílias entram
+- Buscar de porta em porta :: pop+8 sau-3 cx-4 :: Equipe de {nome} chega de barco onde o sistema não chega
+- Revisar depois :: base+4 risco+5 :: Dono da lancha elogia a calma do ministério
+
+@mx-soc-cozinha onde=nfe ic=torta se=pasta:social
+Cozinha na praça | Uma cozinha comunitária serve quinhentos almoços por dia com duas panelas. Pede a terceira.
+- Mandar dez panelas :: pop+7 cx-3 nome+3 :: Cozinha ganha panelas e serve mil almoços
+- Criar um edital :: tec+1 pop-3 :: Edital da panela tem quarenta páginas e exige panela própria
+
+@mx-prev-fila onde=nfe ic=relogio se=pasta:previdencia
+A fila que não anda | O pedido mais antigo da fila fez aniversário. Os servidores cantaram parabéns para o processo.
+- Mutirão de fim de semana :: pop+8 sau-4 cx-4 :: Mutirão de {nome} zera a pilha mais alta
+- Decisão automática :: 50% tec+1 pop+6 :: Sistema libera em um dia o que levava um ano // pop-8 im-2 :: Sistema aposenta um rapaz de vinte e dois anos
+
+@mx-prev-prova onde=nfe ic=saude se=pasta:previdencia
+Prova de vida | Uma senhora foi ao banco provar que está viva. O sistema discordou, com educação.
+- Acabar com a exigência :: pop+9 risco+4 :: Senhora comemora a decisão, viva, em casa
+- Fazer por telefone :: tec+1 pop+3 cx-2 :: Neta prova que o avô está vivo e gravando áudio
+
+@mx-com-antena onde=nfe ic=telefone se=pasta:telecom
+Uma barra de sinal | A vila só tem sinal em cima da mangueira. Os moradores organizaram uma fila por galho.
+- Levar uma antena :: obra+1 pop+6 cx-4 :: Vila ganha antena, e a mangueira volta a dar manga
+- Exigir da operadora :: 50% tec+1 pop+6 hon+1 :: Operadora instala antena antes do prazo // opo+3 pop-3 :: Operadora manda um folheto sobre a antena
+
+@mx-com-radio onde=nfe ic=microfone se=pasta:telecom
+Rádio do cunhado | O pedido de rádio comunitária tem endereço, projeto e o sobrenome de um senador.
+- Seguir a fila :: hon+1 base-5 :: Rádio da associação sai antes da rádio do senador
+- Passar na frente :: base+7 risco+6 :: Rádio nova toca o jingle do senador de hora em hora
+
+@mx-ind-fabrica onde=nfe ic=predio se=pasta:empresas
+Três estados, uma fábrica | Uma montadora quer construir uma fábrica. Três governadores mandaram terreno, isenção e doce de leite.
+- Escolher pelo projeto :: tec+1 obra+1 base-4 :: Fábrica vai para onde havia estrada
+- Deixar os três disputarem :: cx+5 base-3 nome+4 :: Disputa por fábrica termina com um estádio de brinde
+- Pedir três fábricas :: 30% obra+3 nome+7 :: Montadora aceita e divide o carro em três // cx-3 opo+3 :: Montadora escolhe o país vizinho
+
+@mx-ind-parafuso onde=nfe ic=lupa se=pasta:empresas
+O parafuso nacional | A indústria pede imposto sobre o parafuso importado. O marceneiro pede o contrário, com um parafuso na mão.
+- Subir o imposto :: base+6 cx+5 pop-5 :: Parafuso sobe, e a cadeira fica mais cara
+- Manter como está :: pop+4 base-4 :: Indústria do parafuso solta nota apertada
+
+@mx-por-fila onde=nfe ic=predio se=pasta:porto
+Navio na fila | Quarenta navios esperam para atracar. A tripulação de um deles já montou um time de futebol.
+- Abrir turno de madrugada :: obra+1 cx+4 sau-3 :: Porto opera de madrugada, e o time perde o goleiro
+- Conceder um terminal :: cx+9 opo+4 part-3 :: Terminal vai a leilão, e {nome} bate o martelo duas vezes
+
+@mx-por-aeroporto onde=nfe ic=foguete se=pasta:porto
+Aeroporto sem avião | O aeroporto do interior está pronto há dois anos. Só pousou um urubu.
+- Trazer uma linha :: 50% obra+1 pop+6 nome+3 :: Primeiro voo pousa com banda e dezoito passageiros // cx-4 pop-2 :: Voo inaugural pousa na cidade vizinha
+- Virar escola de aviação :: tec+1 obra+1 cx-3 :: Alunos decolam, e o urubu muda de pista
+
+@mx-gsi-grade onde=nfe ic=policia se=pasta:inteligencia
+A grade do palácio | A grade do palácio tem um vão. Um entregador entrou, deixou a pizza e saiu com autógrafo.
+- Reforçar a guarda :: tec+1 cx-3 pop-1 :: Pizza passa a ser recebida por quatro agentes
+- Contratar o entregador :: 55% pop+7 nome+4 :: Entregador mostra outros três vãos à segurança // im-1 opo+3 :: Oposição pergunta quem pediu a pizza
+
+@mx-gsi-relatorio onde=nfe ic=lupa se=pasta:inteligencia
+Relatório confidencial | Chegou o relatório secreto sobre {rival}: doze páginas copiadas da rede social do próprio alvo.
+- Arquivar e cobrar :: hon+1 tec+1 :: Agência promete parar de curtir as fotos investigadas
+- Vazar assim mesmo :: opo-6 risco+8 hon-2 :: {rival} confirma o relatório: as fotos ficaram boas
+
+@mx-dir-abrigo onde=nfe ic=casa se=pasta:direitos
+Uma noite no abrigo | O abrigo do relatório tem piscina. O abrigo de verdade tem goteira e um diretor surpreso com a visita.
+- Trocar a direção :: hon+1 pop+5 base-4 :: {nome} troca a direção do abrigo na mesma noite
+- Mandar verba e prazo :: obra+1 cx-4 pop+3 :: Abrigo ganha telhado e perde a piscina do relatório
+- Pedir outro relatório :: base+3 risco+4 pop-3 :: Novo relatório traz a piscina aquecida
+
+@mx-dir-canal onde=nfe ic=telefone se=pasta:direitos
+O número que ninguém atende | O canal de denúncias toca até cair. Você ligou para testar e ouviu quarenta minutos de flauta.
+- Dobrar a equipe :: pop+6 cx-5 tec+1 :: Canal atende em um minuto, e a flauta se aposenta
+- Atender pessoalmente :: 60% pop+8 sau-3 nome+4 :: {nome} passa a tarde atendendo ligação // sau-5 im-1 :: Ministério inteiro procura {nome}, que está ao telefone
+
+@mx-est-fazenda onde=nes ic=caixa se=pasta:fazenda
+Folha ou fornecedor | O caixa do estado paga a folha ou os fornecedores. Os dois mandaram mensagem de bom-dia.
+- Pagar a folha :: pop+5 base-4 :: Salário cai em dia, e fornecedor leva a cadeira embora
+- Pagar os fornecedores :: base+6 pop-6 obra+1 :: Obra volta a andar, e a greve também
+- Renegociar com a União :: 45% cx+9 tec+1 :: Dívida do estado ganha prazo e desconto // cx-3 opo+4 :: União oferece café e a mesma parcela
+
+@mx-est-cultura onde=nes ic=mascara se=pasta:cultura
+Teatro com cupim | O teatro do estado reabre em um mês. O cupim está no palco desde a última peça.
+- Adiar a reabertura :: tec+1 pop-3 cx-3 obra+1 :: Teatro reabre no ano seguinte com palco inteiro
+- Estrear na praça :: pop+7 nome+4 :: Peça estreia na praça, e o cupim perde a sessão
+
+@mx-est-esporte onde=nes ic=trofeu se=pasta:esporte
+Final com chuva | A final do campeonato estudantil é amanhã. O ginásio tem goteira bem na marca do pênalti.
+- Cobrir com lona :: 55% pop+7 nome+4 :: Lona segura a chuva e o título vai para o interior // pop-4 im-1 :: Lona cai no intervalo e leva o placar
+- Mudar de cidade :: base+5 cx-3 :: Final muda de cidade, e a rival ganha em casa
+
+@mx-est-social onde=nes ic=povo se=pasta:social
+Restaurante popular | O prato custa dois reais há quinze anos. A conta de verdade custa nove.
+- Manter o preço :: pop+7 cx-5 :: Prato segue a dois reais, com sobremesa às sextas
+- Subir para três :: cx+3 pop-5 tec+1 :: Um real a mais rende três dias de manchete
+
+@mx-sub-bueiro onde=nmu ic=chuva se=pasta:regional
+O dono do bueiro | O bueiro transborda na divisa de duas regiões. As duas mediram, e ele é sempre da outra.
+- Assumir o bueiro :: obra+1 pop+6 cx-3 :: {nome} adota o bueiro, e a rua seca
+- Levar trena e testemunha :: tec+1 pop-3 :: Medição prova que o bueiro é meio a meio
+
+@mx-sub-feira onde=nmu ic=torta se=pasta:regional
+Feira na rua errada | A feira mudou de rua para a obra. A obra acabou, e a feira gostou da sombra.
+- Deixar onde está :: pop+6 base-3 :: Feira fica na sombra, e o pastel agradece a {nome}
+- Voltar ao lugar :: tec+1 pop-4 hon+1 :: Feira volta ao sol com protesto e melancia
+- Fazer duas feiras :: 50% pop+8 cx+2 :: Bairro ganha segunda feira, às quintas // base-4 pop-2 :: Duas feiras disputam o mesmo ponto do pastel
+
+@mx-sub-ligacao onde=nmu ic=telefone se=pasta:regional
+Todos têm o seu número | Alguém pôs o seu telefone no grupo do bairro. São seis da manhã e já houve foto de quatro buracos.
+- Responder a todos :: pop+7 sau-5 nome+3 :: {nome} responde a todos, inclusive ao bom-dia
+- Criar um canal oficial :: tec+1 pop+2 cx-2 :: Canal oficial recebe foto de buraco com figurinha
+
+@mx-gov-mapa onde=nmu ic=aperto se=pasta:articulacao
+O mapa dos vereadores | O prefeito quer saber com quem conta. Seu mapa tem três cores e muita cor de dúvida.
+- Visitar os indecisos :: base+7 sau-3 :: {nome} toma onze cafés e vira três votos
+- Prometer asfalto :: base+9 risco+4 cx-3 :: Asfalto chega primeiro à rua dos indecisos
