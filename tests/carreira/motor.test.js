@@ -321,7 +321,7 @@ test("lembrança do fim combina com o nível e com a condição", () => {
 });
 /* == Décimo oitavo pedido == */
 test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espectro", () => {
-  assert.ok(!M.podeAliar(C, "PCB", "PL", "e")); assert.ok(!M.podeAliar(C, "PCB", "MDB", "e")); assert.ok(M.podeAliar(C, "PT", "MDB", "e")); assert.ok(M.podeAliar(C, "PCB", "PP", "m")); assert.ok(!M.podeAliar(C, "PCO", "PT", "m")); assert.ok(!M.podeAliar(C, "PL", "PCO", "m"));
+  assert.ok(!M.podeAliar(C, "PCB", "PL", "e")); assert.ok(!M.podeAliar(C, "PCB", "MDB", "e")); assert.ok(M.podeAliar(C, "PT", "MDB", "e")); assert.ok(!M.podeAliar(C, "PCB", "PP", "m")); assert.ok(!M.podeAliar(C, "UP", "PT", "m")); assert.ok(M.podeAliar(C, "PSTU", "UP", "n")); assert.ok(!M.podeAliar(C, "PCO", "PT", "m")); assert.ok(!M.podeAliar(C, "PL", "PCO", "m"));
   const F = Object.fromEntries(C.partidos.map((p) => [p.id, 0.034])); let vices = 0, col = 0; for (const pt of ["PCO", "PCB", "PL", "PT"]) for (let i = 0; i < 50; i++) { const r = lances(i + 40); let S = M.agir(nova(i, { faixa: "i24", forca: { m: F, e: F, n: F } }), { t: "partido", id: pt }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 900) { const t = S.tela;
     if (t.t === "chapa") { vices++; assert.ok(M.podeAliar(M.mundo(S, C), S.partido, t.tit.p, M.EL[t.id].es), S.partido + " com " + t.tit.p + " " + t.id); if (S.partido === "PCO") assert.equal(t.tit.p, "PCO"); }
     if (t.t === "cen" && t.k === "colig") { col++; assert.notEqual(S.partido, "PCO"); t.ops.forEach((o) => assert.notEqual(o.id, "PCO")); } if (t.t === "cen" && t.k === "apoio") { assert.notEqual(S.partido, "PCO"); S.camp.t1.forEach((x) => assert.notEqual(x.p, "PCO")); }
@@ -496,7 +496,7 @@ test("regime do jogador: o golpe pede um título entre seis, e ele muda o cargo,
   for (let i = 0; i < 700; i++) {
     let S = M.agir(nova(i), { t: "partido", id: C.partidos[i % 29].id }, C).S; const r = lances(i); S.cargo = { id: "PRES", ini: 2027, fim: 2030, man: 1 }; S.max = 9; S.linha[0].cargo = "PRES"; S.tela = { t: "evento", id: "g-minuta", k: "golpe", ops: [0, 1, 2] }; S.vistos["g-minuta"] = 0;
     S = M.agir(S, { i: 2 }, C).S; if (S.cargo.id !== "regime") continue; let g = 0, k = null;
-    while (S.tela.t !== "fim") { assert.ok(g++ < 600); if (S.tela.k === "reg") { assert.equal(k, null); k = ks[i % 6]; S = M.agir(S, { i: i % 6 }, C).S; assert.equal(S.reg, k); assert.equal(M.nomeCargo(S, C, "regime"), M.REG[k].n.split("|")[S.genero === "f" ? 1 : 0]); viu[k] = 1; continue; }
+    while (S.tela.t !== "fim") { assert.ok(g++ < 600); if (S.cargo.id !== "regime") k = null; /* saiu do regime: um segundo golpe pede outro título */ if (S.tela.k === "reg") { assert.equal(k, null); k = ks[i % 6]; S = M.agir(S, { i: i % 6 }, C).S; assert.equal(S.reg, k); assert.equal(M.nomeCargo(S, C, "regime"), M.REG[k].n.split("|")[S.genero === "f" ? 1 : 0]); viu[k] = 1; continue; }
       if (S.tela.t === "evento") { const m = S.tela.id.match(/^g-(ben|ent|mon|pro|sup|mar)-/); if (m) { assert.equal(m[1], S.reg); vis[m[1]] = 1; } } if (S.tela.regime) assert.ok(k, "destino antes do título");
       S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; }
   } assert.equal(Object.keys(viu).length, 6); assert.equal(Object.keys(vis).length, 6, Object.keys(vis).join());
@@ -712,4 +712,26 @@ test("racha: só com dois anos de comando, e quem perde fica com o mandato e esc
     S.tela.ops.forEach((o, k) => { const z = M.agir(cl3(S), { i: k }, C).S; assert.ok(["resultado", "cena"].includes(z.tela.t) || z.tela.k, z.tela.t); if (i % 2) assert.equal(z.cargo.id, "FED"); if (o.k === "sai") { saiu++; assert.equal(z.partido, o.id); } });
   }
   assert.ok(g > 10 && p > 10 && saiu > 8, [g, p, saiu].join(" "));
+});
+
+const REAL = { PL: 0.166, PT: 0.121, UNIAO: 0.093, PP: 0.079, PSD: 0.076, MDB: 0.073, REPUBLICANOS: 0.07, PODE: 0.051, PSB: 0.038, PSOL: 0.035, PDT: 0.035, PSDB: 0.03, PRD: 0.027, SOLIDARIEDADE: 0.023, AVANTE: 0.02, CIDADANIA: 0.015, NOVO: 0.012, PCDOB: 0.011, PV: 0.009, REDE: 0.007, AGIR: 0.001, DC: 0.001, PSTU: 0.0003, UP: 0.0005, PCB: 0.0008 };
+test("coligação: tamanho pesa na urna, na chance e no caixa, e a segunda resposta aparece", () => {
+  let fim = 0, sim = 0; for (let i = 0; i < 40; i++) {
+    let S = forte(base2(i, { faixa: "i35" }, "MDB"), "profissao"); S.forca = { m: { ...REAL }, e: { ...REAL }, n: { ...REAL } }; Object.assign(S.st, { pop: 55, base: 50, part: 50, cx: 40 }); S.nm = { m: 55, e: 55, n: 45 }; assert.ok(M.chanceColig(S, C, "GOV", "PSD") < M.chanceColig(S, C, "GOV", "MOBILIZA")); assert.ok(M.pesoCol(0.12) > 3 * M.pesoCol(0.01));
+    S.camp = { id: "GOV", b: 0, u: 0.5, usou: [], q: [], pl: [], n: 0, adv: { n: "X", p: "PL" }, o: { k: "disputar", id: "GOV" } }; S.tela = M.telaColig(S, C); for (let v = 0; v < 2; v++) { const ps = S.tela.ops.filter((o) => o.k === "par"); assert.equal(ps.length, 2); assert.ok((ps[0].f >= 0.05) !== (ps[1].f >= 0.05)); ps.forEach((o) => assert.ok(!["PCO", "PSTU", "UP", "PCB", "PV", "REDE", "CIDADANIA"].includes(o.id), o.id)); const cx = S.st.cx, o = S.tela.ops[0], n = S.camp.colig.ok.length; S = M.agir(S, { i: 0 }, C).S; if (S.camp.colig.ok.length > n) { sim++; assert.ok(!o.cu || S.st.cx < cx); } }
+    assert.equal(S.tela.t, "resultado"); assert.match(S.tela.res.selo, /na urna|sem aliados/); fim++; const t = M.agir(S, { i: 0 }, C).S; assert.ok(t.camp || ["apuracao", "resultado"].includes(t.tela.t), t.tela.t + " " + t.tela.k);
+  }
+  assert.ok(fim === 40 && sim > 15, String(sim));
+});
+test("cláusula: abaixo do piso a fusão passa na frente, e siglas alheias também se juntam", () => {
+  let inc = 0, dan = 0; for (let i = 0; i < 60; i++) {
+    const S = forte(base2(i, { faixa: "i35" }, "NOVO"), "FED", 2034); S.forca = { m: { ...REAL }, e: { ...REAL }, n: { ...REAL } }; const c = M.clausulaPede(S, C, () => true); assert.equal(c.id, "inc"); const g = cl3(S); g.partido = "PL"; assert.equal(M.clausulaPede(g, C, () => true), null); const a = cl3(S); a.ano = 2029; assert.equal(M.clausulaPede(a, C, () => true), null); inc++;
+    S.tela = M.telaDanca(S, C); if (!S.tela) continue; dan++; const de = S.tela.de, nv = S.tela.nv[0]; S.rival.partido = de[0]; S.gov.e.p = de[1]; const so = (z) => Object.values(z.forca.n).reduce((x, y) => x + y, 0); const tot = so(S), f0 = S.forca.n.NOVO;
+    for (const k of [0, 1, 2]) { const z = M.agir(cl3(S), { i: k }, C).S, W = M.mundo(z, C); assert.equal(z.partido, "NOVO"); assert.equal(z.rival.partido, nv); assert.equal(z.gov.e.p, nv); assert.ok(W.partidos.some((p) => p.id === nv)); de.filter((d) => d !== nv).forEach((d) => assert.ok(!W.partidos.some((p) => p.id === d))); assert.ok(Math.abs(so(z) - tot) < 0.03); if (k === 0) assert.ok(z.forca.n.NOVO > f0); }
+  }
+  assert.ok(inc === 60 && dan > 50, inc + " " + dan);
+});
+test("coligação: a tela sempre tem alguém para convidar, mesmo em sigla fechada", () => {
+  let n = 0; const F = Object.fromEntries(C.partidos.map((p) => [p.id, 0.034])); for (const pt of ["PCB", "PSTU", "UP", "PL"]) for (let i = 0; i < 40; i++) { const r = lances(i + 9); let S = M.agir(nova(i, { faixa: "i24", forca: { m: F, e: F, n: F } }), { t: "partido", id: pt }, C).S, g = 0; while (S.tela.t !== "fim" && g++ < 900) { const t = S.tela; if (t.k === "colig") { n++; assert.ok(t.ops.filter((o) => o.k === "par").length >= 1, S.partido + " sem convidado"); }
+    if (S.camp && S.camp.adv) assert.ok(M.mundo(S, C).partidos.some((p) => p.id === S.camp.adv.p), "sigla extinta: " + S.camp.adv.p); let b = r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1); if (t.ops && t.ops[b] && t.ops[b].off) b = t.ops.findIndex((o) => !o.off); S = M.agir(S, { i: b }, C).S; } } assert.ok(n > 60, n);
 });
