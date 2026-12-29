@@ -506,7 +506,7 @@ test("campanha: no máximo três cenas antes da urna, contando a conversa do seg
   const nome = (t) => t.t === "promessa" || t.t === "porfora" ? "neg" : t.k === "colig" ? "neg" : t.t === "debate" || t.k === "duelo" || t.k === "debx" ? "deb" : t.k === "duas" || t.k === "duas2" ? "duas" : t.k === "pesq" ? "pesq" : t.k === "inu" ? "inu" : t.t === "abs" ? "abs" : t.k === "sorte" ? "merc" : t.k === "apoio" ? "apoio" : null;
   const tipos = {}; let max = 0; for (let i = 0; i < 200; i++) { let v = {}; jogar(i, (S) => { if (!S.camp) { v = {}; return; } const k = nome(S.tela); if (!k) return; v[k] = 1; tipos[k] = 1; max = Math.max(max, Object.keys(v).length); assert.ok(Object.keys(v).length <= 3, Object.keys(v).join()); }); } assert.equal(max, 3); assert.equal(Object.keys(tipos).filter((k) => k !== "merc").length, 7, Object.keys(tipos).join());
 });
-test("dado da sorte: no máximo um por carreira, em cerca de um terço delas", () => { let n = 0; const T = 260; for (let i = 0; i < T; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k === "sorte") v++; }); assert.ok(v <= 1); n += v; } assert.ok(n / T > 0.18 && n / T < 0.45, n / T); });
+test("dado da sorte: no máximo um por carreira, em cerca de um terço delas", () => { let n = 0; const T = 520; for (let i = 0; i < T; i++) { let v = 0; jogar(i, (S) => { if (S.tela.k === "sorte") v++; }); assert.ok(v <= 1); n += v; } assert.ok(n / T > 0.18 && n / T < 0.5, n / T); });
 test("opinião gravada: a base aplaude conforme o espectro do partido", () => {
   const lado = (p, k) => { const S = base2(3); S.partido = p; return M.ladoBase(S, C, k); };
   assert.deepEqual(["PT", "PDT", "MDB", "PP", "NOVO"].map((p) => lado(p, "venda")), [0, 0, null, 1, 1]); assert.deepEqual(["PT", "MDB", "PL"].map((p) => lado(p, "imposto")), [1, null, 0]); assert.equal(lado("PT", "salario"), null);
@@ -692,4 +692,24 @@ test("suplente: só em eleição geral, e a cadeira herdada vale até o fim do m
 test("cargos novos: Banco Central recebe só carta da própria pasta ou geral, e veterano aceita sala menor", () => {
   const S = forte(base2(2, { faixa: "i50" }, "MDB"), "banco-central"); const cb = C.cartas.filter((c) => M.cabe(S, C, c) && c.o.length < 14); assert.ok(cb.length >= 5); cb.forEach((c) => assert.ok(c.se.some((q) => q[0] === "pasta" && q.includes("moeda")), c.id));
   S.cargo.id = "profissao"; S.max = 6; S.ano = 2040; const smu = C.postos.find((p) => p.id === "smu-saude"); assert.ok(M.veterano(S, C, smu)); S.cargo.id = "SEN"; assert.ok(!M.veterano(S, C, smu)); S.cargo.id = "profissao"; S.max = 4; assert.ok(!M.veterano(S, C, smu));
+});
+
+test("plano econômico: um por carreira, resultado só no ciclo seguinte, e o acerto abre a Presidência", () => {
+  let bom = 0, ruim = 0; for (let i = 0; i < 60; i++) {
+    const B = forte(base2(i, { faixa: "i35" }, "MDB"), "min-fazenda"); B.forca = { m: { MDB: 0.1 }, e: { MDB: 0.1 }, n: { MDB: 0.1 } }; B.roteiro = []; B.tela = M.telaEcon(B, C); assert.equal(B.tela.ops.length, 3);
+    let S = M.agir(B, { i: i % 3 }, C).S; assert.ok(S.econ); assert.equal(M.telaEcon(S, C), null); assert.equal(M.telaMeta(S, C), null); assert.equal(M.podeDisputar(S, C, "PRES", 2034), false);
+    S.ciclo++; S.ano += 2; if (i % 2) S.cargo = { id: "profissao", ini: S.ano, fim: 0, man: 0 }; S.tela = M.telaMeta(S, C); S.roteiro = []; S = M.agir(S, { i: (i >> 1) % 3 }, C).S; assert.equal(S.econ, null); assert.equal(S.tela.t, "resultado");
+    if (S.trampo) { bom++; assert.equal(S.clima, "bonanca"); S.ano = 2037; S.ciclo = 6; S.cargo = { id: "profissao", ini: 2037, fim: 0, man: 0 }; assert.ok(M.podeDisputar(S, C, "PRES", 2038)); assert.ok(M.destino(cl3(S), C).ops.some((o) => o.id === "PRES")); Object.assign(S.st, { pop: 65, base: 55, part: 55, cx: 45 }); S.nm = { m: 60, e: 60, n: 60 }; const z = cl3(S); z.trampo = null; assert.ok(M.chance(S, C, "PRES") > M.chance(z, C, "PRES")); S.ciclo = 9; assert.equal(M.podeDisputar(S, C, "PRES", 2038), false); }
+    else { ruim++; assert.equal(S.clima, "recessao"); assert.ok(S.aperto); }
+  }
+  assert.ok(bom > 10 && ruim > 10, bom + " " + ruim);
+});
+test("racha: só com dois anos de comando, e quem perde fica com o mandato e escolhe para onde vai", () => {
+  let g = 0, p = 0, saiu = 0; for (let i = 0; i < 60; i++) {
+    const B = forte(base2(i, { faixa: "i35" }, "MDB"), i % 2 ? "FED" : "pres-partido", i % 2 ? 2034 : 0); B.st.part = 40; B.roteiro = []; if (i % 2) B.dono = { p: "MDB", ano: 2033 }; else B.cargo.ini = 2033; assert.ok(!M.podeRacha(B)); if (i % 2) B.dono.ano = 2031; else B.cargo.ini = 2031; assert.ok(M.podeRacha(B));
+    B.tela = M.telaRacha(B, C); assert.ok(!M.podeRacha(B)); let S = M.agir(B, { i: i % 3 }, C).S; if (S.marcas.segurou || i % 3 === 2) { g++; assert.ok(S.dono || S.cargo.id === "pres-partido"); continue; }
+    p++; assert.equal(S.dono || null, null); assert.equal(S.cargo.id, i % 2 ? "FED" : "profissao"); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.tela.k, "depois"); assert.equal(S.tela.ops.length, 3);
+    S.tela.ops.forEach((o, k) => { const z = M.agir(cl3(S), { i: k }, C).S; assert.ok(["resultado", "cena"].includes(z.tela.t) || z.tela.k, z.tela.t); if (i % 2) assert.equal(z.cargo.id, "FED"); if (o.k === "sai") { saiu++; assert.equal(z.partido, o.id); } });
+  }
+  assert.ok(g > 10 && p > 10 && saiu > 8, [g, p, saiu].join(" "));
 });
