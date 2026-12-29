@@ -793,3 +793,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 158. Suplente de senador: vaga na chapa em eleição geral, até duas vezes. Se o titular sair, você assume até o fim do mandato dele. (calibrar)
 159. Cargos novos: Banco Central, Ministério dos Transportes e Ministério da Ciência e Tecnologia, com cartas próprias em `39-cargos-novos.txt`. Origens novas: ex-militar e engenheiro. São 20 profissões, em cinco linhas de quatro.
 160. Volta de veterano: a partir dos 48 anos, quem já teve cadeira grande e está sem mandato aceita secretaria ou estatal menor. Ex-senador pode ser candidato a vice-prefeito. (calibrar)
+161. Convite final aceito (ONU, embaixada ou tribunal) aparece no cartão de compartilhar como última linha da carreira, em destaque, e também na estante.

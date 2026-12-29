@@ -3151,7 +3151,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "d38b6e7d19e1", viu = 0;
+  var VERSAO = "78a3c80f0e50", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
@@ -3308,6 +3308,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   var FIMT = { aposentadoria: "saiu pela porta da frente", saude: "parou quando o corpo pediu", vitalicio: "trocou o voto pela cadeira eterna", onu: "trocou a faixa pelo crachá azul da ONU", exilio: "saiu do país antes do amanhecer", florida: "trocou o Brasil por um condomínio na Flórida", paraguai: "atravessou a ponte e não olhou para trás", marechal: "perdeu o cargo, a urna e o país para o Marechal Gabriel Higa" };
   var imagem = null, querImagem = false;
   // Cartão final em canvas: a mesma imagem que aparece na tela é a que sai no compartilhamento.
+  // Convite final aceito: ONU, embaixada ou tribunal. É o último marco da carreira.
+  function marcoFinal(s) { var z = s.desfecho && /^(onu|vitalicio)$/.test(s.fim) && C.desfechos.filter(function (q) { return q[0] === s.desfecho; })[0]; if (!z) return null; var n = z[1].split("|"); return { n: s.genero === "f" && n[1] || n[0], ic: z[4], onu: s.fim === "onu", ano: s.linha[s.linha.length - 1].ano + 2 }; }
   function cartao(s) {
     var t = s.tela, W = 1080, cv = document.createElement("canvas"), x = cv.getContext("2d"), fam = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', COR = { n0: "#8D99AB", nm: "#35C2A4", ne: "#5C9DFF", nf: "#FFC93C", np: "#FF9A3C" };
     var fm = C.famas[t.fama], pt = C.partidos.filter(function (q) { return q.id === s.partido; })[0], so = C.sonhos.filter(function (q) { return q[0] === s.sonho; })[0], cor = COR[nivel(t.topo)], seg = [];
@@ -3331,7 +3333,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       var l = [[]], n = 0; if (g[1].length > 10) g[1] = [g[1][0], ["mais " + (g[1].length - 9), ""]].concat(g[1].slice(-8)); fonte("650", 27);
       g[1].forEach(function (a, k) { var w = x.measureText(a[0]).width + (a[1] ? 36 : 0) + (k < g[1].length - 1 ? 46 : 0); if (n + w > 952 && n) { l.push([]); n = 0; } l[l.length - 1].push([a[0], a[1], w, k < g[1].length - 1]); n += w; }); return [g[0], l];
     }), hT = tri.reduce(function (h, g) { return h + 62 + g[1].length * 42; }, 0);
-    var yT = 706, yP = yT + 44 + vis.length * 62 + (cort > 0 ? 34 : 0), yM = yP + hT + (hT ? 26 : 0), ml = man ? quebra(man, 880, 36, 27, 'Georgia, "Times New Roman", serif', "700") : null, yC = yM + (man ? 60 + ml.l.length * (ml.z + 8) : 0), H = yC + (tl.length ? 40 + tl.length * 62 : 0) + (so ? 66 : 0) + 74;
+    var mf = marcoFinal(s), nR = vis.length + (mf ? 1 : 0), yT = 706, yP = yT + 44 + nR * 62 + (cort > 0 ? 34 : 0), yM = yP + hT + (hT ? 26 : 0), ml = man ? quebra(man, 880, 36, 27, 'Georgia, "Times New Roman", serif', "700") : null, yC = yM + (man ? 60 + ml.l.length * (ml.z + 8) : 0), H = yC + (tl.length ? 40 + tl.length * 62 : 0) + (so ? 66 : 0) + 74;
     cv.width = W; cv.height = H; x.textBaseline = "alphabetic";
     var g = x.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, cor); g.addColorStop(0.03, "#1B2431"); g.addColorStop(1, "#0A0D12"); x.fillStyle = "#0A0D12"; x.fillRect(0, 0, W, H);
     g = x.createRadialGradient(170, 210, 40, 170, 210, 900); g.addColorStop(0, cor); g.addColorStop(1, "rgba(10,13,18,0)"); x.globalAlpha = 0.34; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 0.07; ico(M.def(s, C, t.topo).ic, 560, 20, 560, "#fff", 1.6); x.globalAlpha = 1;
@@ -3349,7 +3351,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     cx(64, 336, 952, 150, 20, "#fff"); cx(71, 343, 938, 136, 14, "#15428F"); txt("A cidade decidiu lembrar você como", W / 2, 392, "600", 27, "#E2EBFF", 0, "center"); var pq = quebra(t.lem || t.grau, 870, 54, 30, fam, "850"); if (pq.l.length > 1) pq = quebra(t.lem || t.grau, 870, 37, 26, fam, "850"); pq.l.forEach(function (s, k) { txt(s, W / 2, pq.l.length > 1 ? 428 + k * 38 : 452, "850", pq.z, "#fff", 0, "center"); });
     [[t.cac, "cacife máximo"], [s.vit + " de " + (s.vit + s.der), "eleições vencidas"], [curto(t.votos), "votos na vida"], [s.obra, "feitos"]].forEach(function (q, k) { var X = 64 + k * 241; cx(X, 512, 229, 128, 22, "rgba(255,255,255,.07)"); txt(String(q[0]), X + 114, 576, "850", 48, "#F3F5F8", 205, "center"); txt(q[1], X + 114, 614, "600", 23, "#AEB9C9", 205, "center"); });
     txt("A carreira", 64, yT, "800", 32, "#F3F5F8");
-    x.strokeStyle = "#323D4E"; x.lineWidth = 4; x.beginPath(); x.moveTo(90, yT + 46); x.lineTo(90, yT + 46 + (vis.length - 1) * 62); x.stroke();
+    x.strokeStyle = "#323D4E"; x.lineWidth = 4; x.beginPath(); x.moveTo(90, yT + 46); x.lineTo(90, yT + 46 + (nR - 1) * 62); x.stroke();
     vis.forEach(function (a, k) {
       var Y = yT + 22 + k * 62, c = COR[nivel(a.id)], d = M.def(s, C, a.id), topo = a.id === t.topo; cx(64, Y, 52, 52, 16, topo ? c : "#141922"); x.strokeStyle = c; x.lineWidth = 3; x.stroke(); ico(d.ic, 75, Y + 11, 30, topo ? "#0A0D12" : c, 2.2);
       txt(a.de + " a " + a.ate, 136, Y + 36, "600", 25, "#AEB9C9"); var fim = W - 64;
@@ -3359,7 +3361,11 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
       if (a.f) { txt(String(a.f), fim - 34, Y + 36, "800", 26, "#D3DAE5", 0, "right"); ico("trator", fim - 28, Y + 13, 28, "#D3DAE5", 2); fim -= 78; }
       txt(a.ex ? a.ex : a.func || M.nomeCargo(s, C, a.id, a.idd), 316, Y + 37, topo ? "800" : "650", 30, "#F3F5F8", fim - 326);
     });
-    if (cort > 0) txt(cort === 1 ? "e mais uma passagem" : "e mais " + cort + " passagens", 136, yT + 50 + vis.length * 62, "600", 25, "#8E9AAC");
+    if (mf) {
+      var yF = yT + 22 + vis.length * 62, cF = mf.onu ? "#6CB8F5" : "#FFC93C"; cx(64, yF - 2, 952, 56, 16, cF); ico(mf.ic, 75, yF + 11, 30, "#0A0D12", 2.4);
+      txt("desde " + mf.ano, 136, yF + 36, "700", 25, "#0A0D12"); ico("estrela", W - 114, yF + 10, 32, "#0A0D12", 2.4); txt(mf.n, 316, yF + 37, "850", 30, "#0A0D12", 570);
+    }
+    if (cort > 0) txt(cort === 1 ? "e mais uma passagem" : "e mais " + cort + " passagens", 136, yT + 50 + nR * 62, "600", 25, "#8E9AAC");
     tri.forEach(function (g) { txt(g[0], 64, yP + 44, "800", 32, "#F3F5F8"); yP += 62; g[1].forEach(function (l) { var X = 64; l.forEach(function (a) { var z = X; if (a[1]) { cx(X, yP + 4, 26, 26, 7, a[1]); x.strokeStyle = "#fff8"; x.lineWidth = 2; x.stroke(); z += 36; } txt(a[0], z, yP + 27, "650", 27, "#D3DAE5", 950); if (a[3]) ico("M5 12h13M13 7l5 5-5 5", X + a[2] - 37, yP + 5, 26, "#8E9AAC", 2.6); X += a[2]; }); yP += 42; }); });
     if (man) { cx(64, yM + 4, 952, 36 + ml.l.length * (ml.z + 8), 10, "#F2EDE1"); x.fillStyle = "#17140E"; x.textAlign = "center"; x.font = "700 " + ml.z + 'px Georgia, "Times New Roman", serif'; ml.l.forEach(function (s, k) { x.fillText(s, W / 2, yM + 22 + (k + 0.85) * (ml.z + 8)); }); x.textAlign = "left"; }
     var Y = yC + 24; if (tl.length) { txt("Conquistas", 64, Y, "800", 32, "#F3F5F8"); Y += 22; tl.forEach(function (l) { var X = 64; l.forEach(function (a) { cx(X, Y, a[1], 50, 16, "#28313F"); ico("trofeu", X + 14, Y + 10, 30, "#FFC93C", 2.2); txt(a[0], X + 54, Y + 35, "700", 27, "#F3F5F8"); X += a[1] + 12; }); Y += 62; }); }
@@ -3369,8 +3375,8 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   }
   function pintarLegado(s, novo) {
     var t = s.tela, d = M.def(s, C, t.topo), fm = C.famas[t.fama], so = C.sonhos.filter(function (x) { return x[0] === s.sonho; })[0], velho = S; S = s; C = M.mundo(s, C);
-    if (novo && !s.contado) { s.contado = 1; t.titulos.forEach(function (k) { perfil.titulos[k] = (perfil.titulos[k] || 0) + 1; }); if (!s.desafio) lembrar(s); else { perfil.dias = perfil.dias || {}; perfil.dias[s.desafio] = Math.max(perfil.dias[s.desafio] || 0, t.pts); } perfil.carreiras.unshift({ n: s.nome, c: M.nomeCargo(s, C, t.topo), g: t.grau, p: t.pts, f: t.fama }); perfil.carreiras = perfil.carreiras.slice(0, 12); gravar(CHAVE_P, perfil); salvar(); SOM.bom(); }
-    var cv = cartao(s), alt = s.nome + ": " + M.nomeCargo(s, C, t.topo) + ", " + s.vit + " vitórias, " + s.der + " derrotas, " + s.obra + " feitos. Legado: " + (t.lem || t.grau) + ".";
+    if (novo && !s.contado) { s.contado = 1; t.titulos.forEach(function (k) { perfil.titulos[k] = (perfil.titulos[k] || 0) + 1; }); if (!s.desafio) lembrar(s); else { perfil.dias = perfil.dias || {}; perfil.dias[s.desafio] = Math.max(perfil.dias[s.desafio] || 0, t.pts); } perfil.carreiras.unshift({ n: s.nome, c: M.nomeCargo(s, C, t.topo) + (marcoFinal(s) ? " e " + marcoFinal(s).n : ""), g: t.grau, p: t.pts, f: t.fama }); perfil.carreiras = perfil.carreiras.slice(0, 12); gravar(CHAVE_P, perfil); salvar(); SOM.bom(); }
+    var cv = cartao(s), alt = s.nome + ": " + M.nomeCargo(s, C, t.topo) + (marcoFinal(s) ? ", depois " + marcoFinal(s).n : "") + ", " + s.vit + " vitórias, " + s.der + " derrotas, " + s.obra + " feitos. Legado: " + (t.lem || t.grau) + ".";
     imagem = null, querImagem = false; cv.toBlob(function (b) { imagem = b; if (querImagem && b) { querImagem = false; AC.compartilhar(); } }, "image/png");
     var falta = M.TIT.filter(function (x) { return !perfil.titulos[x[0]]; }), f1 = falta[(perfil.carreiras.length * 7) % (falta.length || 1)], f2 = falta[(perfil.carreiras.length * 7 + 3) % (falta.length || 1)];
     tela('<img class="leg" alt="' + esc(alt) + '" src="' + cv.toDataURL("image/png") + '" width="' + cv.width + '" height="' + cv.height + '"><div class="lin"><button class="bt" data-a="compartilhar">Compartilhar imagem</button></div><div class="lin"><button class="bt s" data-a="nova">Outra vida</button><button class="bt s" data-a="capa">Capa</button></div>' + (falta.length > 1 && f1 !== f2 ? '<div class="falta"><h3>Falta na sua estante</h3>' + [f1, f2].map(function (x) { return "<p>" + ic("cadeado") + "<span><b>" + esc(x[1]) + "</b>. " + esc(x[2]) + "</span></p>"; }).join("") + "</div>" : ""), "fimT"); S = s || velho;

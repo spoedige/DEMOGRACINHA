@@ -342,3 +342,12 @@ test("visual Jornal: opcional, guardado no aparelho, legível e sem mudar nada d
     assert.deepEqual(ruins, {}); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+
+test("cartão final mostra o convite aceito, como a ONU, com uma linha a mais", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); const base = await pg.evaluate(() => JSON.stringify(__jogo.estado()));
+    const ve = async (id) => { await pg.evaluate(({ b, id }) => { const s = JSON.parse(b); s.cargo.id = "PRES"; s.linha[s.linha.length - 1].cargo = "PRES"; s.tela = { t: "destino", ops: [id ? { k: "desfecho", id } : { k: "aposentar" }] }; __jogo.por(Motor.agir(s, { i: 0 }, __jogo.conteudo).S); }, { b: base, id }); await pg.waitForSelector("img.leg"); if (process.env.CAPTURA) require("node:fs").writeFileSync(process.env.CAPTURA + "marco-" + (id || "nada") + ".png", Buffer.from((await pg.getAttribute("img.leg", "src")).split(",")[1], "base64")); return pg.$eval("img.leg", (e) => [e.alt, e.height ? +e.getAttribute("height") : 0]); };
+    const nada = await ve(null), onu = await ve("onu-geral"), emb = await ve("embaixada"); assert.doesNotMatch(nada[0], /ONU|Embaix/); assert.match(onu[0], /geral da ONU/); assert.match(emb[0], /Embaixador/); assert.ok(onu[1] > nada[1] + 40, onu + " " + nada); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
