@@ -183,9 +183,12 @@ test("PCO e PSTU na Presidência abrem a assembleia do golpe; os outros não", (
   for (const p of ["PCO", "PSTU", "PSOL"]) for (let k = 0; k < 8; k++) { const S = posto(filia(uf("clt", { semente: "g" + k }), p), "PRES", 2039); S.ciclo = 6; M.montarRoteiro(S, C); assert.equal(S.roteiro.some((r) => r.id === "g-assembleia"), p !== "PSOL", p); }
 });
 test("descoberta: uma por carreira, acerto social leva ao espaço e erro derruba a economia", () => {
-  let bom = 0, ruim = 0; for (let k = 0; k < 60; k++) { let S = posto(filia(uf("clt", { semente: "t" + k }), "PSD"), "PRES", 2039); S.ciclo = 6; S.tela = M.telaTesouro(S, C); assert.equal(S.tela.ops.length, 5); const D = M.agir(S, { i: 3 }, C).S;
-    if (D.tela.res.ok) { bom++; assert.ok(D.fila.some((f) => f.id === "u-energia")); let U = D, g = 0; while (U.tela.t !== "fim" && !U.marcas.utopia && g++ < 80) U = M.agir(U, { i: 0 }, C).S; if (g < 80 && U.marcas.utopia) bom += 100; } else { ruim++; assert.ok(D.marcas.crise && D.clima === "recessao" && D.st.pop < S.st.pop); } }
-  assert.ok(bom > 300 && ruim > 5, bom + " " + ruim);
+  let foi = 0, ruim = 0; for (let k = 0; k < 40; k++) { let S = posto(filia(uf("clt", { semente: "t" + k }), "PSD"), "PRES", 2039); S.ciclo = 6; S.tela = M.telaTesouro(S, C); assert.equal(S.tela.ops.length, 3);
+    const D0 = M.agir(S, { i: 0 }, C).S, fura = (T, g) => M.agir(T, { i: T.tela.ops.findIndex((o) => o.x === T.tela.m.indexOf(g)) }, C).S;
+    const R = fura(D0, -1); assert.ok(R.marcas.crise && R.clima === "recessao" && R.st.pop < D0.st.pop && !R.marcas.tesouro); ruim++;
+    let D = fura(fura(D0, 3), 2); assert.equal(D.tela.pote, 5); D = M.agir(D, { i: D.tela.ops.length - 1 }, C).S; assert.equal(D.tela.f, "dest"); D = M.agir(D, { i: 0 }, C).S; assert.ok(D.tela.res.ok && D.marcas.tesouro && D.st.pop > D0.st.pop && D.fila.some((f) => f.id === "u-energia"));
+    let g = 0; while (D.tela.t !== "fim" && !D.marcas.utopia && g++ < 80) D = M.agir(D, { i: 0 }, C).S; if (D.marcas.utopia) foi++; }
+  assert.ok(foi > 3 && ruim === 40, foi + " " + ruim);
 });
 test("Supremo: sabatina, salto no tempo, volta com fama nacional e pode disputar", () => {
   let foi = 0; for (let k = 0; k < 30; k++) { let S = posto(filia(uf("advogado", { semente: "s" + k }), "PSD"), "FED", 2037); S.ciclo = 5; S.tela = M.telaToga(S, C, "sabatina"); S = M.agir(S, { i: k % 3 }, C).S; while (S.tela.t === "cen" || S.tela.t === "resultado") { if (S.tela.t === "resultado" && !S.togaP) break; S = M.agir(S, { i: 1 }, C).S; } if (S.tela.t !== "toga") { assert.ok(!S.marcas.togado); continue; }
@@ -562,15 +565,15 @@ test("Stevens José: perde e abre jornal, vence e nomeia quatro primeiros-damos,
 test("família: ninguém é citado antes de ser apresentado, a idade bate com a carta e a relação pesa", () => {
   let ap = 0, sem = 0; const n = 480, viu = {};
   for (let i = 0; i < n; i++) { let ja = false; const S = jogar(i, (S) => { const t = S.tela; if (t.t !== "evento") return; const c = C.cartas.find((x) => x.id === t.id); if (/^fam-/.test(c.id)) viu[c.id] = (viu[c.id] || 0) + 1; if (/^fam-(chegou|casa)/.test(c.id)) { assert.ok(!ja, "duas apresentações"); ja = true; } if (/\{(anos)?filho\}/.test(JSON.stringify(c))) { assert.ok(S.fam, c.id + " sem filho"); assert.ok(ja, c.id + " antes da apresentação"); } }, { faixa: ["i15", "i18", "i24", "i35", "i50", "i65"][i % 6] }); if (S.fam && S.fam.ap) ap++; else sem++; }
-  assert.ok(ap > n * 0.05 && ap < n * 0.6, ap + " " + sem);
+  assert.ok(ap > n * 0.05 && ap < n * 0.3, ap + " " + sem);
   // Toda carta de família cabe em alguma situação (várias são raras demais para depender do sorteio).
   for (const c of C.cartas.filter((x) => /^fam-/.test(x.id) && x.se)) { let ok = false; for (let i = 5; i < 45 && !ok; i++) for (const fa of [-3, 3]) { const S = base2(3); S.nasc = S.ano - 62; S.fam = { nasc: S.ano - i, ap: 1 }; S.rel.fa = fa; if (M.cabe(S, C, c)) ok = true; S.cargo = { id: "FED", ini: S.ano, fim: S.ano + 3, man: 1 }; if (M.cabe(S, C, c)) ok = true; } assert.ok(ok, c.id + " nunca cabe"); }
   const S = base2(3); S.fam = { nasc: S.ano - 20, ap: 1 }; S.rel.fa = 3; assert.equal(M.famSaude(S), 2); assert.equal(M.famVoto(S), 1.5); S.rel.fa = -2; assert.equal(M.famSaude(S), -2); assert.equal(M.famVoto(S), -1.5); S.fam = null; assert.equal(M.famSaude(S) + M.famVoto(S), 0);
 });
-test("filho é raro, vai a metade no esquema e quase sempre dá trabalho", () => {
+test("filho é raro, vai a um quinto no esquema e quase sempre dá trabalho", () => {
   const n = 3000, c = { limpo: 0, sujo: 0, trab: 0 };
   for (let i = 0; i < n; i++) for (const k of ["limpo", "sujo"]) { const S = { semente: "f" + i, ano: 2040, nasc: 1990, marcas: {}, ax: { hon: k === "sujo" ? -5 : 0 }, st: { risco: 0 }, origem: "medico" }; M.familia0(S); if (S.fam) { c[k]++; if (k === "sujo" && M.trabalhoso(S)) c.trab++; if (k === "limpo") assert.ok(!M.trabalhoso(S)); } }
-  assert.ok(Math.abs(c.limpo / n - 0.05) < 0.02, "limpo " + c.limpo / n); assert.ok(Math.abs(c.sujo / n - 0.5) < 0.04, "sujo " + c.sujo / n); assert.ok(Math.abs(c.trab / c.sujo - 0.8) < 0.04, "trabalho " + c.trab / c.sujo);
+  assert.ok(Math.abs(c.limpo / n - 0.05) < 0.02, "limpo " + c.limpo / n); assert.ok(Math.abs(c.sujo / n - 0.2) < 0.03, "sujo " + c.sujo / n); assert.ok(Math.abs(c.trab / c.sujo - 0.8) < 0.07, "trabalho " + c.trab / c.sujo);
 });
 test("idade mínima dos postos, e jovem tem trabalho no partido", () => {
   let bas = 0; for (let i = 0; i < 300; i++) jogar(i, (S) => { const t = S.tela; if (t.t !== "destino" && t.t !== "recomeco") return; t.ops.forEach((o) => { if (o.k !== "posto" || ["movimento", "sabatico", "profissao", "stf"].includes(o.id)) return; const p = C.postos.find((x) => x.id === o.id); assert.ok(M.idade(S) + 1 >= M.idadePosto(p), p.id + " aos " + M.idade(S)); if (p.c === "bas" && M.idade(S) < 28) bas++; }); }, { faixa: i % 2 ? "i18" : "i15" });
@@ -868,4 +871,24 @@ test("notícia dos amigos: até duas por carreira, todos aparecem, quem deixou a
   }, { faixa: ["i18", "i24", "i35"][i % 3] }); assert.ok(n <= 2, n); if (n) com++; }
   assert.ok(com / N > 0.7, com / N); Object.keys(M.OVON).forEach((x) => assert.ok(q[x] / N > 0.08, x + " " + q[x]));
   for (let i = 0; i < 80; i++) jogar(i, (S) => { if (S.tela.t === "resultado" && S.tela.res && S.tela.res.pia) assert.ok(!S.tela.res.t.includes(i % 2 ? "Larissa Eme" : "Gustavo")); }, { nome: i % 2 ? "Larissa Souza" : "Gustavo Lima" });
+});
+test("herança maldita só no primeiro mandato, e nunca de um governo do próprio jogador", () => {
+  const S = base2(1); S.cargo = { id: "PRES", ini: S.ano, fim: S.ano + 3, man: 1 }; S.heranca = { p: "PL", c: "PRES" }; assert.ok(M.temHeranca(S)); S.cargo.man = 2; assert.ok(!M.temHeranca(S)); S.cargo.man = 1; S.ano += 4; assert.ok(!M.temHeranca(S));
+  for (let i = 0; i < 250; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^h-(mun|est|fed)/.test(S.tela.id)) assert.ok(!(S.cargo.man > 1), S.tela.id); });
+});
+test("descoberta: furar é sorte, parar guarda, vazar perde tudo e o fundo sempre agrada ao povo", () => {
+  const novo = (i) => { const S = base2(3); S.rng.cartas = M.semear("tes" + i); S.cargo = { id: "PRES", ini: S.ano, fim: S.ano + 3, man: 1 }; S.linha[0].cargo = "PRES"; S.st.pop = 40; S.tela = M.telaTesouro(S, C); return S; };
+  let vaza = 0, seco = 0, dest = 0; for (let i = 0; i < 600; i++) { let S = M.agir(novo(i), { i: i % 3 }, C).S; const t = S.tela, r = lances(i); assert.equal(t.m.length, 9); assert.equal(t.m.filter((g) => g < 0).length, i % 3 === 1 ? 1 : 2); assert.ok(!t.ops.some((o) => o.k === "parar"));
+    let g = 0; while (S.tela.f === "furo") { assert.ok(g++ < 5); const pt = S.tela.pote; if (pt >= 3) S = M.agir(S, { i: S.tela.ops.length - 1 }, C).S; else S = M.agir(S, { i: r(S.tela.ops.length - (pt ? 1 : 0)) }, C).S; }
+    if (S.tela.t === "resultado") { if (S.marcas.crise) vaza++; else seco++; continue; } dest++; const pop = S.st.pop; S = M.agir(S, { i: dest % 3 }, C).S; assert.equal(S.tela.t, "resultado"); assert.ok(!/[{}]|undefined/.test(S.tela.res.t)); if (dest % 3 === 0) assert.ok(S.st.pop > pop); }
+  assert.ok(vaza > 90 && vaza < 330, vaza); assert.ok(dest > 250, dest);
+  const V = novo(1); V.tela = { t: "tes", k: "terras", ops: [{ k: "eua", p: 40 }, { k: "social", p: 40 }] }; assert.equal(M.agir(V, { i: 1 }, C).S.tela.f, "socio"); // partida salva na tela antiga
+});
+test("cargo com mandato fixo: governo novo não tira a opção de seguir, e a tela diz quando o tempo acabou", () => {
+  const bc = C.postos.find((p) => p.pa === "moeda"); let S = base2(1, { faixa: "i50" }); S.max = 7; S.cargo = { id: bc.id, ini: S.ano - 2, fim: 0, man: 0 }; S.linha[0].cargo = bc.id; S.gov.f.al = -1;
+  S.tela = M.destino(S, C); assert.equal(S.tela.ops[0].k, "ficar"); assert.equal(S.tela.fimN, 0); const de = S.cargo.id; let T = M.agir(S, { i: 0 }, C).S; assert.equal(T.cargo.id, de);
+  S.cargo.ini = S.ano - 4; S.tela = M.destino(S, C); assert.ok(!S.tela.ops.some((o) => o.k === "ficar")); assert.equal(S.tela.fimN, 2);
+});
+test("filho leva o sobrenome de quem joga só na primeira menção", () => {
+  const S = base2(3); S.elenco.filho = "Bia"; S.nome = "Ana Souza Neto"; assert.equal(M.texto(S, C, "{filho} e {filho}"), "Bia Souza e Bia"); S.nome = "Ana"; assert.equal(M.filhoNome(S), "Bia"); S.nome = "Ana Neto"; assert.equal(M.filhoNome(S), "Bia Neto");
 });

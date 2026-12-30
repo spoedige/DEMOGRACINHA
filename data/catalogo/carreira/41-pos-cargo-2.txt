@@ -444,13 +444,13 @@ Quadros grandes demais | Seu gabinete novo tem metade da antiga sala de espera. 
 - Reformar a sala por conta :: cx-6 nome+3 pop-3 :: Reforma particular no gabinete de {nome} rende nota curiosa no jornal
 
 @p10-leg-lider-novato onde=les,lfe,sen ic=voto se=auge>6
-Ordem do líder jovem | O líder da bancada, vinte anos mais novo, pede que você siga o voto fechado do partido numa pauta que você sempre combateu.
+Ordem do líder jovem | O líder da bancada tem 29 anos e chama você de "lenda". Quer o seu voto numa pauta que você sempre combateu.
 - Votar contra por coerência :: hon+2 pop+6 part-6 >p10-leg-lider-volta@1:80 :: Voto solitário de {nome} ganha respeito fora e cobrança no partido
 - Seguir a bancada quieto :: part+7 base+3 hon-2 >p10-leg-lider-volta@1:75 :: {nome} vota com o líder jovem e evita crise em {partido}
 - Negociar uma emenda :: 55% tec+2 part+4 base+4 :: Emenda de {nome} salva a coerência e mantém a bancada unida // part-4 tec-1 :: Bancada recusa a emenda de {nome} e fecha a questão mesmo assim
 
 @p10-leg-lider-volta onde=tod so ic=aperto
-O líder cresceu | Aquele líder jovem da bancada agora disputa posto maior em {partido} e procura você para relembrar a votação daquela noite.
+O líder cresceu | O líder que chamava você de "lenda" agora disputa posto maior em {partido} e procura você para relembrar a votação daquela noite.
 - Apoiar a renovação :: part+6 base+5 hon+1 :: Aliança entre {nome} e a nova geração fortalece {partido}
 - Cobrar espaço na mesa :: base+6 com+1 part-3 :: {nome} lembra o peso da própria história antes de fechar apoio
 
