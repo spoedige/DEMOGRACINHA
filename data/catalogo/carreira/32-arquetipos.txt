@@ -7,6 +7,18 @@ Herança maldita | O {antes} deixou a prefeitura com um cofre aberto, uma conta 
 - Culpar por quatro anos :: base+6 opo+3 com+1 pop-2 :: "Foi o {antes}", diz {nome} sobre a chuva
 - Pagar e ficar quieto :: cx-9 hon+1 opo-6 :: {nome} paga a luz, e ninguém percebe que faltava
 
+@h-mun-frota onde=emu tipo=fixa ic=onibus
+A frota do {antes} | O {antes} deixou nove ambulâncias. Três andam, duas têm motor e uma virou canteiro de flores.
+- Consertar as que dão :: cx-7 obra+1 pop+5 :: Ambulância volta a andar, com um girassol no painel
+- Leiloar tudo :: cx+7 pop-4 tec+1 :: Ambulância-canteiro bate recorde no leilão
+- Desfilar com a frota :: nome+6 com+1 opo+5 :: Frota do {antes} desfila de guincho, sob aplausos
+
+@h-mun-gaveta onde=emu tipo=fixa ic=documento
+Seiscentos cargos | O {antes} deixou seiscentos nomeados. Quarenta têm mesa, e doze sabem onde fica a prefeitura.
+- Cortar a lista :: cx+8 hon+1 base-7 :: Corredor da prefeitura fica largo, e a fila do lado de fora, longa
+- Trocar pelos seus :: base+9 pop-5 risco+3 :: Seiscentos nomes mudam, e as quarenta mesas continuam
+- Chamar todos no sábado :: pop+6 nome+4 opo+4 :: Nove aparecem no sábado, e um era o vigia
+
 @h-mun-obra onde=emu tipo=fixa ic=obra
 A obra do outro | O {antes} deixou metade de um ginásio: tem arquibancada e placa, faltam teto e quadra.
 - Terminar com a placa deles :: cx-9 obra+2 hon+1 opo-4 :: Ginásio abre, e a placa do {antes} agradece a {nome}

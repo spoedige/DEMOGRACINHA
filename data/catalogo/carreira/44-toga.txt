@@ -1,0 +1,144 @@
+# Toga na ativa: juiz, promotor, procurador e desembargador. se=toga vale para os quatro; se=cargo:x, só para quem decide aquilo.
+# Quem está na carreira não faz política partidária nem ocupa outro cargo, salvo dar aula (Constituição, arts. 95 e 128).
+
+@tg-resort onde=fora ic=mala se=toga
+Congresso à beira-mar | Uma empresa convida você para um congresso num resort. São duas palestras e seis dias. Ela tem processo na casa.
+- Ir e palestrar :: cx+9 nome+4 risco+7 hon-1 >tg-resort-foto@2:75 :: Palestra de {nome} dura vinte minutos, e o bufê, seis dias
+- Ir pagando a diária :: cx-6 nome+4 tec+1 :: {nome} paga o quarto e descobre o preço da água de coco
+- Ficar trabalhando :: hon+1 sau-2 :: {nome} recusa a praia e ganha a mesa do colega que foi
+
+@tg-resort-foto onde=tod so ic=jornal
+A foto da piscina | Saiu no jornal a foto daquele congresso no resort. Você está de boia, ao lado do dono da empresa.
+- Explicar a boia :: com+1 nome+5 pop-4 :: Nota de {nome} esclarece que a boia era emprestada
+- Devolver a diária :: hon+1 cx-8 risco-5 :: {nome} devolve a diária, e o hotel não sabe onde lançar
+
+@tg-auxilio onde=fora ic=caixa se=toga
+Auxílio do auxílio | Apareceu um auxílio novo no contracheque. Ninguém sabe o que ele auxilia, mas já caiu na conta.
+- Devolver :: hon+2 cx-4 base-4 :: Setor de pessoal não tem formulário para devolver dinheiro
+- Ficar quieto :: cx+10 pop-5 im-1 :: Auxílio de {nome} auxilia a reforma da varanda
+- Perguntar para que serve :: tec+1 nome+3 base-2 :: Resposta sobre o auxílio cita uma norma que cita o auxílio
+
+@tg-sistema onde=fora ic=relogio se=toga
+Fora do ar às 17h58 | O sistema de processos caiu às 17h58. O prazo vence às 18h, e quarenta advogados ligam ao mesmo tempo.
+- Dar mais um dia a todos :: pop+4 base+3 :: Prazo novo é festejado com petição de doze páginas
+- Cobrar o suporte :: tec~50 nome+5 tec+1 :: Suporte manda desligar e ligar, e funciona // sau-4 :: Suporte abre um chamado sobre o chamado
+- Aceitar petição em papel :: pop+3 tec-1 nome+3 :: Estagiário vê papel carbono pela primeira vez
+
+@tg-genro onde=fora ic=aperto se=toga
+O genro advogado | O genro de um colega seu virou o advogado mais procurado da cidade. Hoje ele quer dar um alô antes da audiência.
+- Receber com a porta aberta :: hon+1 tec+1 base-2 :: Alô do genro é feito em voz alta, para o corredor
+- Receber com café :: base+7 cx+4 risco+7 hon-1 :: Genro sai com a causa e com a receita do café
+- Avisar o colega :: nome+3 hon+1 base-5 :: Almoço de família do colega de {nome} termina antes do pudim
+
+@tg-escolta onde=fora ic=carro se=toga
+Carro escuro na esquina | Há três noites o mesmo carro para em frente à sua casa. O caso da sua mesa tem réu com muitos amigos.
+- Pedir escolta :: sau-2 nome+5 hon+1 :: Escolta de {nome} ganha apelido e cadeira na padaria
+- Passar o caso a um colega :: sau+6 hon-1 nome-3 :: Colega recebe o caso e o carro
+- Apressar o processo :: 55% nome+9 com+1 sau-3 :: Processo anda rápido, e o carro some da esquina // sau-9 nome+3 :: Era entregador de pizza, mas o susto ficou
+
+@tg-sobrinho onde=fora ic=telefone se=toga
+A opinião do sobrinho | Seu sobrinho publicou o que você acha do governo. Você disse no churrasco, com a boca cheia.
+- Dizer que é conversa privada :: hon+1 im-1 nome+3 :: Churrasco de {nome} passa a exigir celular na cesta
+- Negar tudo :: hon-1 risco+3 base+3 :: Sobrinho publica o áudio, com farofa
+- Pedir desculpas :: sau-2 im+1 opo-4 :: Desculpa de {nome} é mais lida que a opinião
+
+@tg-pilha onde=fora ic=documento se=toga
+Nove mil processos | A sua mesa tem nove mil processos. O mais antigo já tem idade para votar.
+- Fazer mutirão :: pop+7 tec+1 sau-7 :: Mutirão resolve mil casos, e a máquina de café pede licença
+- Começar pelo mais antigo :: hon+1 pop+3 :: Processo antigo termina, e o autor pergunta de que era
+- Pedir mais gente :: base+4 cx-2 nome+1 :: Chegam dois servidores e uma cadeira
+
+@tg-robo onde=fora ic=lupa se=toga
+A lei que não existe | O estagiário usou um robô para escrever a peça. Ficou ótima, e cita uma lei que nunca foi feita.
+- Assumir e corrigir :: hon+1 tec+1 nome-3 :: {nome} revoga em público uma lei que não existia
+- Trocar sem avisar :: risco+4 sau+1 >tg-robo-citada@2:65 :: Peça some do sistema e reaparece melhor
+- Ensinar o estagiário :: tec+1 sau-2 base+3 :: Estagiário aprende a conferir, e o robô aprende a se desculpar
+
+@tg-robo-citada onde=tod so ic=livro
+Citaram a sua lei | A lei inventada pelo robô, aquela que você trocou sem avisar, já foi citada em onze processos de outros estados.
+- Contar a verdade :: hon+2 nome+4 pop-3 :: {nome} desfaz a lei, e três professores perdem um capítulo
+- Deixar crescer :: risco+5 nome+3 hon-1 :: Lei que não existe ganha comentário em dois volumes
+
+@tg-cidadao onde=fora ic=trofeu se=toga
+Título de cidadão | Querem dar a você um título de cidadão, com banda e coxinha. O autor da homenagem é réu num caso da sua mesa.
+- Recusar o título :: hon+2 base-3 :: Banda ensaia para outra pessoa
+- Aceitar e largar o caso :: nome+5 pop+3 tec-1 :: {nome} ganha o título e perde o processo
+- Aceitar os dois :: nome+6 base+6 risco+8 hon-1 :: Coxinha da homenagem entra nos autos
+
+@tg-aula onde=fora ic=escola se=toga
+Aula às sete da manhã | A faculdade quer você às sete da manhã, para uma turma que dorme às seis.
+- Aceitar :: cx+4 tec+1 sau-4 nome+2 :: Aluno acorda na prova e elogia a matéria
+- Dar uma aula aberta :: pop+5 nome+3 sau-1 :: Aula aberta de {nome} lota, porque tinha ar-condicionado
+- Recusar :: sau+4 :: Faculdade chama o colega que dorme pouco
+
+@tg-ju-galinha onde=fora ic=casa se=cargo:juiz
+A galinha do vizinho | Dois vizinhos brigam há quatro anos por uma galinha. A galinha morreu no segundo ano.
+- Forçar um acordo :: 60% pop+5 sau+2 :: Vizinhos fazem as pazes e adotam um galo // sau-4 pop-1 :: Acordo cai na discussão sobre os ovos
+- Dar a sentença :: tec+1 nome+2 :: Sentença de {nome} divide uma galinha em partes ideais
+- Visitar o quintal :: pop+4 nome+4 sau-2 :: {nome} mede a cerca, e os dois lados servem bolo
+
+@tg-ju-remedio onde=fora ic=saude se=cargo:juiz
+O remédio de sexta | Uma mãe pede um remédio de sessenta mil por mês. O hospital diz que não tem verba. Ela trouxe a caixa vazia.
+- Mandar entregar já :: pop+7 hon+1 opo+3 :: Remédio chega na sexta, com escolta e recibo
+- Ouvir um médico antes :: tec+2 pop-2 :: Médico confirma em quatro horas e pergunta por que demoraram
+- Dividir com a União :: tec+1 base+2 pop-1 :: Conta do remédio viaja mais que a caixa
+
+@tg-ju-famoso onde=fora ic=tv se=cargo:juiz
+O réu trouxe a equipe | Um cantor famoso é réu na sua vara. Trouxe quatro advogados, dois seguranças e um diretor de fotografia.
+- Proibir a filmagem :: hon+1 tec+1 im-1 :: Audiência corre sem luz de cinema e termina no horário
+- Deixar filmar :: nome+10 im+1 risco+3 :: {nome} aparece no documentário com trilha de suspense
+- Marcar para as sete :: sau-2 pop+4 nome+3 :: Cantor descobre que existe sete da manhã
+
+@tg-pr-esgoto onde=fora ic=agua se=cargo:promotor
+O rio mudou de cor | O rio amanheceu roxo atrás da fábrica de tinta. Ela emprega metade do bairro e patrocina o time.
+- Fechar um acordo :: tec~55 pop+7 obra+1 tec+1 :: Fábrica trata o esgoto, e o peixe volta desconfiado // pop-4 :: Fábrica assina o acordo com caneta roxa
+- Processar :: hon+1 nome+6 base-5 :: Time entra em campo sem patrocínio e com o rio limpo na faixa
+- Pedir outro laudo :: base+4 cx+3 pop-4 hon-1 :: Laudo novo diz que roxo é tendência
+
+@tg-pr-testemunha onde=fora ic=povo se=cargo:promotor
+A testemunha viajou | O júri é amanhã, e a sua testemunha principal foi para a praia. Mandou uma foto com o polegar para cima.
+- Ir buscar :: sau-4 nome+5 com+1 :: Testemunha depõe de chinelo e convence os sete
+- Ir ao júri sem ela :: tec~48 tec+2 nome+6 :: {nome} ganha o júri só com o mapa e a paciência // pop-4 nome+2 :: Jurados pedem para ouvir quem estava na foto
+- Pedir outra data :: tec+1 pop-2 :: Júri muda de data, e a testemunha prolonga a viagem
+
+@tg-pr-som onde=fora ic=megafone se=cargo:promotor
+O paredão de som | O bairro pede silêncio, e a festa da praça pede mais uma hora. Os dois abaixo-assinados têm os mesmos nomes.
+- Marcar um horário :: pop+4 tec+1 base+2 :: Festa acaba às onze, e o último a sair reclama do barulho
+- Recolher o som :: hon+1 pop-4 nome+4 :: Paredão apreendido treme o depósito inteiro
+- Ir à festa medir :: nome+6 sau-2 pop+3 :: {nome} mede o som, e o aparelho marca "nossa"
+
+@tg-pf-garimpo onde=fora ic=trator se=cargo:procurador
+A balsa voltou | A balsa de garimpo que você mandou retirar voltou ao rio, pintada de azul e com nome de santa.
+- Pedir a destruição :: hon+1 nome+7 opo+5 :: Balsa vira sucata, e três donos aparecem para dizer que não eram
+- Seguir o dinheiro :: tec~50 tec+2 nome+9 :: Conta da balsa leva a um escritório com vista para o parque // sau-4 nome+2 :: Conta da balsa está no nome da balsa
+- Pedir multa :: tec+1 base+2 pop-2 :: Multa chega pelo correio, que não entrega no rio
+
+@tg-pf-aposentado onde=fora ic=documento se=cargo:procurador
+O aposentado de 131 anos | Uma lista de benefícios mostra um aposentado de 131 anos, muito ativo no caixa eletrônico.
+- Investigar a agência :: tec+1 nome+7 risco-2 base-4 :: Aposentado de 131 anos tem três celulares e uma lancha
+- Mandar visitar :: pop+4 hon+1 :: Visita encontra um senhor de 72 que nunca viu esse dinheiro
+- Avisar o órgão :: base+4 nome-1 :: Órgão cancela o benefício e a festa de 132
+
+@tg-pf-ponte onde=fora ic=obra se=cargo:procurador
+Ponte sem rio | Uma obra federal entregou a ponte antes de alguém procurar o rio. Custou o dobro, e a placa está linda.
+- Cobrar o dinheiro :: hon+1 nome+6 opo+4 :: Empreiteira devolve parte e pergunta se pode ficar com a placa
+- Exigir uso para a ponte :: tec+1 obra+1 pop+3 :: Ponte vira feira coberta com vista para nada
+- Ouvir os engenheiros :: tec+2 pop-3 sau-1 :: Engenheiro diz que o rio constava do anexo
+
+@tg-de-sono onde=fora ic=relogio se=cargo:desembargador
+O colega dormiu | No meio do julgamento, o colega ao lado dormiu. A sessão é transmitida, e o voto dele é o próximo.
+- Derrubar um livro :: sau+2 nome+4 base+2 :: Livro cai, e o colega acompanha o relator
+- Pedir uma pausa :: hon+1 tec+1 base-2 :: Pausa de dez minutos dura quarenta e tem travesseiro
+- Seguir a sessão :: base+5 im-2 :: Voto do colega é registrado como longo silêncio
+
+@tg-de-presidencia onde=fora ic=coroa se=cargo:desembargador
+A chave do tribunal | O tribunal vai escolher o presidente. Você tem votos, um rival antigo e um retrato que ficaria bem na parede.
+- Disputar :: base~45 nome+11 base+6 obra+1 :: {nome} ganha a presidência e a conta da infiltração // base-5 nome+3 :: {nome} perde por dois votos que juraram ser seus
+- Apoiar o rival :: base+8 com-1 :: Rival ganha e esquece o nome de {nome} no discurso
+- Só votar :: hon+1 sau+2 :: {nome} vota e volta para a pilha de processos
+
+@tg-de-marmore onde=fora ic=predio se=cargo:desembargador
+Mármore no banheiro | A nova sede do tribunal prevê mármore no banheiro e heliporto. Ninguém do tribunal tem helicóptero.
+- Votar contra :: hon+2 base-6 nome+5 :: Heliporto vira estacionamento de bicicleta
+- Votar a favor :: base+8 pop-6 im-1 :: Banheiro novo do tribunal ganha visita guiada
+- Trocar por cartório :: tec~52 obra+2 pop+5 :: Dinheiro do mármore abre três cartórios no interior // base-4 :: Emenda de {nome} vira nota de rodapé em mármore

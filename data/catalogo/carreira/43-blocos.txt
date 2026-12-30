@@ -28,7 +28,7 @@ O pote voltou | O sócio que você cobrou no Mercosul mandou outro doce de leite
 @bl-mer-parlasul onde=lfe,sen ic=congresso
 Terça em Montevidéu | Puseram seu nome na bancada brasileira do Parlamento do Mercosul. A sessão cai no mesmo dia da votação em Brasília.
 - Ir a Montevidéu :: tec+1 nome+4 base-5 :: {nome} discursa em portunhol e recebe aplauso nas duas línguas
-- Ficar em Brasília :: base+5 nome-1 :: Cadeira de {nome} em Montevidéu ganha uma mala de outro deputado
+- Ficar em Brasília :: base+5 nome-1 :: Cadeira de {nome} em Montevidéu ganha uma mala de outro colega
 - Ir e esticar até domingo :: sau+5 pop-6 risco+3 im-1 :: Missão oficial de {nome} inclui praia, churrasco e um relatório de meia página
 
 @bl-mer-fila onde=ees ic=onibus se=uf:RS,PR,SC,MS
@@ -70,7 +70,7 @@ A fila do queijo | O queijo cujo nome você defendeu ganhou prêmio em Paris. Ag
 @bl-ue-carne onde=efe,nfe tipo=ext ic=trator se=pasta:exterior,agro,empresas
 Boi demais no porto | A União Europeia diz que chegou carne demais do Mercosul e ameaça suspender a vantagem. Há tratores na rua, com bandeira.
 - Negociar um limite :: tec~50 cx+6 do+2 nome+4 :: Carne segue embarcando, agora com senha // cx-4 do-2 :: Reunião termina em salada
-- Ameaçar o vinho deles :: com+1 pop+6 opo+3 cx-3 :: Brasil ameaça o vinho, e o vinho nacional comemora sem provar
+- Propor taxar o vinho deles :: com+1 pop+6 opo+3 cx-3 :: Brasil ameaça o vinho, e o vinho nacional comemora sem provar
 - Vender para a Ásia :: cx+5 tec+1 do-1 :: Navio muda de rumo, e o boi ganha terceiro passaporte
 
 @bl-ue-satelite onde=nfe tipo=ext ic=lupa se=pasta:ambiente,agro
@@ -81,8 +81,8 @@ O satélite viu a fazenda | O comprador europeu quer prova de que a soja não ve
 
 @bl-ue-mapa onde=tod so ic=mundo
 O mapa pegou alguém | O mapa que você abriu mostrou um pasto dentro de um parque. O dono do pasto é {doador}.
-- Mandar investigar :: hon+2 do-3 nome+6 cx-5 :: Fiscal encontra o parque pela cerca nova
-- Pedir uma nova medição :: do+2 risco+7 hon-1 :: Nova medição conclui que quem invadiu foi o parque
+- Cobrar investigação :: hon+2 do-3 nome+6 cx-5 :: Fiscal encontra o parque pela cerca nova
+- Questionar o mapa :: do+2 risco+7 hon-1 :: Nova medição conclui que quem invadiu foi o parque
 
 @bl-ue-licitacao onde=ees,emu ic=onibus
 Ônibus com sotaque | Uma empresa europeia entrou na licitação dos ônibus elétricos. Tem o menor preço e um manual em alemão.
@@ -104,16 +104,16 @@ A foto não cabe no palco | A cúpula dos BRICS é aqui, e o bloco cresceu. O pa
 - Tirar duas fotos :: tec+1 com-1 base+3 :: Cúpula termina com duas fotos oficiais e um só bufê
 - Pôr os dois juntos :: com~42 nome+13 pop+5 +diplomata :: Rivais trocam telefone ao lado de {nome} // opo+7 nome+3 pop-4 :: Rivais trocam cadeiras, e uma delas voa
 
-@bl-bri-dolar onde=efe,nfe tipo=ext ic=caixa se=pasta:exterior,fazenda,moeda
+@bl-bri-dolar onde=efe,nfe,est tipo=ext ic=caixa se=pasta:exterior,fazenda,moeda
 Cada um na sua moeda | Os BRICS querem comerciar sem dólar. Uma potência avisou, em letra maiúscula, que vai taxar quem tentar.
 - Fazer um teste pequeno :: tec~52 nome+7 cx+4 :: Primeiro navio pago em real carrega laranja e um tradutor // cx-6 opo+4 :: Teste compra laranja e recebe parafuso
 - Assinar com todos :: com+1 pop+5 opo+6 cx-5 >bl-bri-taxa@1:65 :: {nome} assina em cinco alfabetos
 - Pedir mais estudos :: tec+1 pop-2 do+1 :: Grupo de estudos recebe em dólar
 
-@bl-bri-taxa onde=efe,nfe so ic=documento
+@bl-bri-taxa onde=tod so ic=documento
 A letra maiúscula cumpriu | A potência taxou o Brasil pelo acordo de moedas que você assinou nos BRICS. A lista inclui suco, aço e chinelo.
-- Ligar e negociar :: base+3 cx+4 com-1 pop-2 :: Chinelo sai da lista, o suco fica
-- Responder em maiúscula :: com+1 pop+7 cx-7 :: Nota de {nome} sai toda em maiúscula, e o ministro perde a voz
+- Pedir conversa :: base+3 cx+4 com-1 pop-2 :: Chinelo sai da lista, o suco fica
+- Responder em maiúscula :: com+1 pop+7 cx-7 :: Nota de {nome} sai toda em maiúscula, e o tradutor perde a voz
 
 @bl-bri-entrada onde=efe,nfe tipo=ext ic=porta se=pasta:exterior
 Mais um na porta do bloco | Um país rico e malfalado quer entrar nos BRICS. Oferece investimento e pede que ninguém pergunte pela eleição de lá.

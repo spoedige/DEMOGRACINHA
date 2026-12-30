@@ -943,3 +943,15 @@ test("blocos: cada carta fica com quem decide, e as consequências existem", () 
   let pres = 0, ext = 0; for (let i = 0; i < 260; i++) { let p = 0, e = 0; jogar(i, (S) => { if (M.ctx(S, C) === "efe") { p = 1; if (S.tela.t === "evento" && C.cartas.find((c) => c.id === S.tela.id).k === "ext") e = 1; } }, { faixa: "i50" }); pres += p; ext += e; } assert.ok(pres > 5 && ext >= pres * 0.3, "presidente vê o mundo: " + ext + " de " + pres);
   assert.deepEqual([...de("bl-bri-senado").o], ["sen"]); assert.deepEqual([...de("bl-mer-parlasul").o].sort(), ["lfe", "sen"]);
 });
+
+test("toga na ativa: baralho e próximo passo próprios, sem convite, protesto ou carta de quem está sem cargo", () => {
+  const deck = new Set(), fora = C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "toga" || (q[0] === "cargo" && M.NATOGA.includes(q[2])))).map((c) => c.id); assert.ok(fora.length >= 20); let telas = 0, fim75 = 0, extoga = 0;
+  for (const cg of M.NATOGA) for (let i = 0; i < 30; i++) { let S = base2(i, { faixa: "i35", origem: "advogado", uf: ["SP", "DF"][i % 2] }); S.marcas = {}; S.fila = []; S.cargo = { id: cg, ini: S.ano, fim: 0, man: 0 }; S.linha[S.linha.length - 1].cargo = cg; S.roteiro = []; S.tela = M.destino(S, C); const r = lances(i + 7); let g = 0;
+    while (S.tela.t !== "fim" && M.naToga(S) && g++ < 400) { const T = S.tela; telas++; assert.doesNotMatch(JSON.stringify(Object.assign({}, T, { id: 0 })), /NaN|undefined/);
+      if (T.t === "evento") { const c = C.cartas.find((x) => x.id === T.id); assert.ok(c.so || c.k === "jus" || fora.includes(c.id) || M.VIDA_TOGA.includes(c.id), cg + " recebeu " + c.id); if (fora.includes(c.id)) deck.add(c.id); }
+      if (T.t === "destino") { assert.equal(T.ops.length, 3); assert.equal(new Set(T.ops.map((o) => o.k + (o.id || ""))).size, 3); if (M.idade(S) >= 74) fim75++; else for (const o of T.ops) assert.ok(["ficar", "sair", "aposentar"].includes(o.k) || ["stf", "pgr"].includes(o.id), JSON.stringify(o)); assert.deepEqual([...M.convites(S, C, 3)], []); assert.equal(M.protesto(S, C, 2034, "fora"), null); }
+      let k = r(T.t === "postura" ? 3 : T.ops ? T.ops.length : 1); if (T.k === "larga") k = 2; if (T.t === "destino" && T.toga === 1 && i % 5) k = T.ops.findIndex((o) => o.k === "ficar"); S = M.agir(S, { i: k }, C).S; } if (S.marcas.extoga) extoga++; }
+  assert.ok(telas > 2000 && deck.size >= 18 && fim75 && extoga, [telas, deck.size, fim75, extoga].join());
+  const f = base2(1, { origem: "advogado" }); f.cargo = { id: "profissao", ini: f.ano, fim: 0, man: 0 }; for (const id of fora) assert.equal(M.cabe(f, C, C.cartas.find((c) => c.id === id)), false, id);
+  const p = base2(1); p.marcas = {}; p.nasc = p.ano - 45; p.cargo = { id: "promotor", ini: p.ano - 12, fim: 0, man: 0 }; p.vara = { v: [], pad: 0, d: 0 }; assert.equal(M.podeQuinto(p, C), true); p.vara.pad = 2; assert.equal(M.podeQuinto(p, C), false);
+});

@@ -30,8 +30,8 @@ function condicoes(txt, err) {
     let m;
     if ((m = t.match(/^(\w+)([<>])(\d+)$/))) a.push([m[1], m[2], +m[3]]);
     else if ((m = t.match(/^(tem|sem|gov|clima|origem|pasta|partido|npartido|uf|nuf|cargo|arq|foi|fim|regime):([\w-]+)$/))) a.push([m[1], ":", m[2]]);
-    else if (["ciclo2", "perdeu", "sujo", "antigo", "inelegivel"].includes(t)) a.push([t]);
-    else if (a.length && ["pasta", "partido", "uf", "arq"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
+    else if (["toga", "ciclo2", "perdeu", "sujo", "antigo", "inelegivel"].includes(t)) a.push([t]);
+    else if (a.length && ["pasta", "partido", "uf", "arq", "cargo"].includes(a[a.length - 1][0])) a[a.length - 1].push(t);
     else err("condição desconhecida: " + t);
     return a;
   }, []);

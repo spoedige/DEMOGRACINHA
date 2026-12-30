@@ -836,3 +836,8 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 201. Banco dos BRICS (`ndb`, fim `brics`): convite final a partir de 2030, para ex-presidente e quem comandou Fazenda, Relações Exteriores, Planejamento, Banco Central ou BNDES, sem processo. O mandato atual vai até julho de 2030.
 202. `43-blocos.txt`: cartas do Mercosul, do acordo com a União Europeia, dos BRICS, da ALADI e da CPLP, cada uma no cargo que decide ou participa. O acordo com a União Europeia é tratado como em vigor (aplicação provisória desde maio de 2026). A ratificação definitiva não é citada.
 203. O presidente tem vaga própria para política externa: as cenas de governo ocupavam o ciclo inteiro, e nenhuma carta externa saía (0 em 69 presidentes simulados; depois, 52).
+204. Toga na ativa tem ciclo próprio (auditoria 5, J1 a J3): baralho `44-toga.txt` (24 cartas, condições `se=toga` e `se=cargo:a,b`), poucas cartas gerais (`VIDA_TOGA`) e próximo passo com focos da carreira (`FOCOT`) ou saída. Sem convite, protesto ou carta de quem está sem cargo. Aposentadoria compulsória aos 75 anos (Constituição, art. 40, § 1º, II; LC 152/2015).
+205. Vaga no tribunal não sai para quem tem processo na Corregedoria. Pedir mandados é do Ministério Público, liberar é do juiz. Desembargador recebe as cenas próprias mesmo depois de esgotar as da carreira anterior.
+206. ONU, Banco Mundial e Banco dos BRICS se revezam na prioridade do convite final; o dos BRICS também vale na saída da Presidência.
+207. A carta externa do presidente troca de lugar com uma carta comum quando o ciclo está cheio. Herança municipal ganha duas versões e rodízio entre partidas.
+208. Auditoria 5, J8 descartado: a toga já recebe o salário todo ciclo pelos efeitos do posto.
