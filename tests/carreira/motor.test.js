@@ -332,7 +332,7 @@ test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espec
     S = M.agir(S, { i: r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1) }, C).S; } } assert.ok(vices > 20 && col > 60, vices + " " + col);
 });
 test("quem perde o mandato mantém a linha do cargo até o ano da queda, e isso é raro", () => {
-  let n = 0, cai = 0; const T = 450; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && !["regime", "procurador", "juiz"].includes(S.cargo.id)) { foi = 1; /* concurso é saída por escolha */ n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
+  let n = 0, cai = 0; const T = 450; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && !["regime"].concat(M.NATOGA).includes(S.cargo.id)) { foi = 1; /* concurso é saída por escolha */ n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
 });
 /* == Auditoria antes da publicação == */
 test("condenado e preso: sem nomeação por dois ciclos, sem volta à cadeira antiga, e Justiça só depois da pena", () => {
@@ -370,7 +370,7 @@ test("vice disputa a reeleição uma vez, nunca um terceiro mandato seguido", ()
 });
 test("cadeira vitalícia, estatal e convite respeitam pena, idade e mandato", () => {
   let vit = 0, est = 0; for (let i = 0; i < 300; i++) jogar(i, (S) => { const t = S.tela, d = M.def(S, C, S.cargo.id), el = M.EL[S.cargo.id]; if (t.t !== "destino") return; t.ops.forEach((o) => {
-    if (o.k === "desfecho") { vit++; assert.ok(!S.marcas.condenado && !S.marcas.preso); assert.ok(/^onu|^embaixada|^bird/.test(o.id) || M.idade(S) < 69); assert.ok(!(d.exe && S.cargo.fim > S.ano + 1)); }
+    if (o.k === "desfecho") { vit++; assert.ok(!S.marcas.condenado && !S.marcas.preso); assert.ok(/^onu|^embaixada|^bird|^ndb/.test(o.id) || M.idade(S) < 69); assert.ok(!(d.exe && S.cargo.fim > S.ano + 1)); }
     if (o.k === "posto") { const p = C.postos.find((x) => x.id === o.id); if (p.c === "est") { assert.ok(!o.lic); if (el && !el.exe && !el.vice && S.cargo.fim > S.ano + 1) { est++; assert.equal(o.ren, 1); } } if (p.c === "bas" && d.c !== "fora") assert.ok(p.v >= d.v, S.cargo.id + " desce para " + p.id); } }); }, { faixa: "i24" });
   assert.ok(vit > 10 && est > 3, vit + " " + est);
 });
@@ -792,9 +792,9 @@ test("impeachment: três telas com placar, dois terços de verdade e pena de oit
   assert.deepEqual(Object.keys(v).sort(), ["GOVfica1", "GOVfica2", "PRESfica1", "PRESfica2", "PREFfica1", "PREFfica2", "livre", "pena"].sort());
 });
 test("toga: na ativa ninguém disputa; largar abre a urna, e processo aberto pode derrubar o registro", () => {
-  let cai = 0, fica = 0; for (const cg of ["juiz", "procurador"]) for (let i = 0; i < 40; i++) {
+  let cai = 0, fica = 0; for (const cg of ["juiz", "procurador", "promotor", "desembargador"]) for (let i = 0; i < 40; i++) {
     let S = forte(base2(i, { faixa: "i35", origem: "advogado" }, "PSD"), cg); S.max = 4; for (const id of Object.keys(M.EL)) assert.ok(!M.podeDisputar(S, C, id, 2034));
-    for (let k = 0; k < 4; k++) { S.tela = M.telaVara(S, C); S = M.agir(S, { i: 1 }, C).S; assert.equal(S.tela.t, "resultado"); } assert.equal(M.telaVara(S, C), null); S.vara.pad = i % 2 ? 2 : 0;
+    for (let k = 0; k < 8 && (S.tela = M.telaVara(S, C)); k++) { S = M.agir(S, { i: 1 }, C).S; assert.equal(S.tela.t, "resultado"); } assert.equal(M.telaVara(S, C), null); S.vara.pad = i % 2 ? 2 : 0;
     S.tela = M.telaLarga(S, C); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.cargo.id, "profissao"); assert.ok(S.linha.some((l) => l.cargo === cg)); assert.ok(M.podeDisputar(S, C, "FED", 2034));
     if (i % 2) { S.cargo = { id: "FED", ini: 2035, fim: 2038, man: 1 }; S.ano = 2035; S.tela = M.telaRegis(S, C); S = M.agir(S, { i: 0 }, C).S; if (S.cargo.id === "FED") fica++; else { cai++; assert.ok(S.ineleg > 2040); } assert.equal(M.telaRegis(S, C), null); } else assert.ok(!S.vara.reg);
   } assert.ok(cai && fica);
@@ -926,3 +926,20 @@ test("ex-ministro disputa a Presidência, e ex-juiz pode ser ministro da Justiç
   let viu = 0; for (let i = 0; i < 80; i++) { const J = base2(2); J.nasc = J.ano - 45; J.max = 4; J.marcas = { extoga: { ano: J.ano } }; J.cargo = { id: "profissao", ini: J.ano, fim: 0, man: 0 }; J.postos = []; J.ofertas = {}; J.st.pop = J.st.base = 60; J.nm = { m: 60, e: 60, n: 60 }; J.gov.f.al = 1; J.rng.cartas = M.semear("j" + i); if (M.convites(J, C, 3).some((o) => o.id === "min-justica")) viu++; } assert.ok(viu > 5, "convites " + viu);
 });
 test("Democrata: nome novo na tela, id antigo no save", () => { const p = C.partidos.find((q) => q.id === "PMB"); assert.equal(p.n, 35); assert.match(p.nome, /^Democrata/); assert.equal(M.sgl("PMB"), "DEMOCRATA"); assert.equal(M.siglaOk(C, "DEMOCRATA"), false); });
+
+test("tribunal: promotor, procurador e juiz só chegam com tempo de carreira, e a vaga dá a cadeira", () => {
+  let ok = 0; for (const cg of ["promotor", "procurador", "juiz"]) { const S = base2(2); S.nasc = S.ano - 45; S.marcas = {}; S.cargo = { id: cg, ini: S.ano - 6, fim: 0, man: 0 }; assert.equal(M.podeQuinto(S, C), false); S.cargo.ini = S.ano - 10; assert.equal(M.podeQuinto(S, C), true);
+    for (let i = 0; i < 30; i++) for (const k of [0, 1, 2]) { const T = JSON.parse(JSON.stringify(S)); T.rng.cartas = M.semear(cg + i); T.tela = M.telaQuinto(T, C); assert.equal(T.tela.ops.length, 3); const U = M.agir(T, { i: k }, C).S; if (U.cargo.id === "desembargador") { ok++; assert.ok(U.marcas.quinto); assert.equal(M.podeQuinto(U, C), false); assert.equal(M.podeDisputar(U, C, "FED", 2030), false); } else assert.equal(U.cargo.id, cg); } }
+  assert.ok(ok > 30, "vagas " + ok); for (const k in M.VARA) for (const o of M.VARA[k][2]) assert.ok(o[3].length <= 92 && M.VARA[k][1].length <= 135, k);
+});
+test("Banco dos BRICS: depois de 2030, para ex-presidente limpo, e encerra a carreira", () => {
+  const S = base2(3, { faixa: "i35" }); Object.assign(S.st, { pop: 80, base: 80, cx: 80, part: 80, risco: 0 }); S.nm = { m: 90, e: 90, n: 90 }; S.max = 9; S.marcas = {}; S.nasc = 1980; S.gov.f.al = 1; S.cargo = { id: "profissao", ini: 2041, fim: 0, man: 0 }; S.linha[0].cargo = "PRES";
+  const acha = () => { let o = null; for (let i = 0; i < 20 && !o; i++) { S.ndN = 0; o = M.bancoBrics(S, C); } return o; }; S.ano = 2029; assert.equal(acha(), null); S.ano = 2043; const o = acha(); assert.equal(o.id, "ndb"); S.marcas.reu = { ano: 2042 }; assert.equal(acha(), null); delete S.marcas.reu; S.linha[0].cargo = "VER"; assert.equal(acha(), null); S.linha[0].cargo = "PRES";
+  S.tela = { t: "destino", ops: [o] }; const f = M.agir(S, { i: 0 }, C).S; assert.equal(f.fim, "brics"); assert.ok(f.tela.titulos.includes("brics"));
+});
+test("blocos: cada carta fica com quem decide, e as consequências existem", () => {
+  const l = C.cartas.filter((c) => /^bl-/.test(c.id)); assert.ok(l.length >= 30); const de = (id) => l.find((c) => c.id === id);
+  for (const c of l) if (!c.so) assert.ok(c.o.every((x) => ["efe", "nfe", "ees", "emu", "lfe", "sen", "est", "fora"].includes(x)), c.id); for (const c of l.filter((q) => !q.so && q.o.includes("nfe"))) assert.ok(c.se.some((q) => q[0] === "pasta"), c.id);
+  let pres = 0, ext = 0; for (let i = 0; i < 260; i++) { let p = 0, e = 0; jogar(i, (S) => { if (M.ctx(S, C) === "efe") { p = 1; if (S.tela.t === "evento" && C.cartas.find((c) => c.id === S.tela.id).k === "ext") e = 1; } }, { faixa: "i50" }); pres += p; ext += e; } assert.ok(pres > 5 && ext >= pres * 0.3, "presidente vê o mundo: " + ext + " de " + pres);
+  assert.deepEqual([...de("bl-bri-senado").o], ["sen"]); assert.deepEqual([...de("bl-mer-parlasul").o].sort(), ["lfe", "sen"]);
+});

@@ -10,6 +10,11 @@ Concurso para a magistratura | São duzentas questões, uma sentença à mão e 
 - Estudar de madrugada :: tec~42 nome+4 sau-5 tec+2 +juiz :: {nome} passa no concurso e ganha uma toga dois números maior // sau-6 tec+1 :: Sentença de {nome} fica ótima e acaba o tempo na segunda linha
 - Vender os livros :: cx+6 sau+3 :: Livros de {nome} aprovam o vizinho
 
+@x-promotor onde=fora,bas tipo=fixa ic=balanca
+Vaga de promotor | O Ministério Público do estado abriu concurso para promotor. A lei pede três anos de prática jurídica, e você tem quatro caixas dela.
+- Encarar a prova :: tec~46 nome+4 sau-5 tec+2 +promotor :: {nome} passa no concurso e recebe uma comarca sem elevador // sau-6 tec+1 :: {nome} acerta o crime e erra o artigo
+- Dar aula de reforço :: cx+6 pop+2 :: Turma de {nome} passa inteira e manda convite para a posse
+
 @t-mensagens onde=tod so ic=telefone
 As mensagens vazaram | As conversas do tempo de fórum saíram no jornal. O seu bom-dia virou legenda de foto.
 - Confirmar e explicar :: tec~48 hon+1 nome+6 :: {nome} explica mensagem por mensagem, e o país decora duas // pop-7 opo+6 :: Explicação de {nome} tem mais dúvidas que as mensagens

@@ -1,0 +1,207 @@
+# Blocos e organismos: Mercosul, Mercosul com União Europeia, BRICS, ALADI e CPLP. Cada carta só sai para quem decide ou participa.
+# Quem faz o quê: tratado é do presidente (Constituição, art. 84, VIII) e passa pelo Congresso (art. 49, I); empréstimo externo de estado e cidade passa pelo Senado (art. 52, V).
+
+# --- MERCOSUL ---
+
+@bl-mer-presidencia onde=efe tipo=ext ic=mundo
+Seis meses na ponta da mesa | O Brasil assume a presidência do Mercosul por seis meses. A pasta de pendências veio em dois carrinhos.
+- Resolver uma pendência :: tec~50 nome+7 do+2 tec+1 :: Fronteira passa a aceitar o mesmo carimbo dos dois lados // sau-3 opo+3 :: Reunião de nove horas aprova a data da próxima reunião
+- Caprichar na foto :: nome+5 pop+3 cx-3 :: Foto do bloco sai linda, e a pasta de pendências aparece ao fundo
+- Propor moeda comum :: com+1 nome+8 opo+6 >bl-mer-moeda@2:70 :: {nome} propõe moeda comum, e cada sócio já escolheu o rosto da nota
+
+@bl-mer-moeda onde=tod so ic=caixa
+A moeda que não saiu | A moeda comum que você propôs ganhou nome, desenho e comissão. Só faltou existir. Um jornal pediu entrevista.
+- Defender a ideia :: com+1 nome+5 opo+3 :: {nome} mostra o protótipo da nota, impresso em casa
+- Dizer que era estudo :: tec+1 pop-3 :: Estudo de {nome} tem 80 páginas, e 60 são sobre a cor da nota
+
+@bl-mer-sozinho onde=efe,nfe tipo=ext ic=aperto se=pasta:exterior,fazenda,empresas
+O sócio quer sair sozinho | Um sócio do Mercosul quer fechar acordo por conta própria com uma potência. Avisou pela imprensa e mandou um doce de leite.
+- Cobrar a regra do bloco :: com+1 base+4 do-1 >bl-mer-doce@2:70 :: Brasil cobra a regra, e o vizinho responde que o doce já foi comido
+- Liberar uma lista de exceções :: tec+1 do+2 opo+4 :: Lista de exceções fica maior que a regra
+- Devolver o doce :: nome+7 pop+4 tec-1 :: Devolução do doce de leite vira crise de três dias e recorde de audiência
+
+@bl-mer-doce onde=tod so ic=torta
+O pote voltou | O sócio que você cobrou no Mercosul mandou outro doce de leite. Desta vez veio com um pedido de desculpas e uma fatura.
+- Pagar e agradecer :: cx-4 hon+1 nome+3 :: Paz do bloco custa doze potes e uma nota fiscal
+- Mandar goiabada de volta :: pop+5 nome+4 com+1 :: Goiabada de {nome} fica retida na alfândega vizinha
+
+@bl-mer-parlasul onde=lfe,sen ic=congresso
+Terça em Montevidéu | Puseram seu nome na bancada brasileira do Parlamento do Mercosul. A sessão cai no mesmo dia da votação em Brasília.
+- Ir a Montevidéu :: tec+1 nome+4 base-5 :: {nome} discursa em portunhol e recebe aplauso nas duas línguas
+- Ficar em Brasília :: base+5 nome-1 :: Cadeira de {nome} em Montevidéu ganha uma mala de outro deputado
+- Ir e esticar até domingo :: sau+5 pop-6 risco+3 im-1 :: Missão oficial de {nome} inclui praia, churrasco e um relatório de meia página
+
+@bl-mer-fila onde=ees ic=onibus se=uf:RS,PR,SC,MS
+Oitocentos caminhões parados | A fila na fronteira passou de trinta quilômetros. O fiscal é federal, o caminhoneiro é seu eleitor.
+- Cobrar o ministro :: base~50 pop+9 nome+6 :: Turno da noite reabre, e a fila anda com buzinaço de gratidão // pop-4 opo+4 :: Ministro recebe {nome} e elogia a paciência dos caminhoneiros
+- Levar água e comida :: pop+6 cx-5 hon+1 :: Marmita de {nome} chega antes do fiscal
+- Pagar um pátio novo :: obra+2 cx-9 :: Pátio novo organiza a fila, que agora espera sentada
+
+@bl-mer-prefeitos onde=emu ic=predio
+Rede de prefeitos | A rede de cidades do Mercosul quer a sua prefeitura no próximo encontro. O tema é lixo, e o hotel tem vista para o rio.
+- Mandar um técnico :: tec+2 obra+1 nome-1 :: Técnico volta com um plano de coleta e sem nenhuma foto do rio
+- Ir pessoalmente :: nome+6 cx-4 pop-3 :: {nome} aprende sobre lixo no exterior enquanto o caminhão falha em {cidade}
+- Oferecer {cidade} de sede :: cx-7 nome+5 pop+4 do+1 :: Prefeitos de três países elogiam {cidade} e anotam os buracos
+
+@bl-mer-diploma onde=nfe tipo=ext ic=livro se=pasta:educacao,saude
+O diploma do vizinho | Quatro mil brasileiros se formaram em Medicina do outro lado da fronteira. Querem trabalhar aqui, e o carimbo demora.
+- Fazer prova duas vezes por ano :: tec+1 pop+4 opo+3 :: Prova de revalidação tem mais acompanhante que candidato
+- Facilitar no interior :: pop+7 opo+6 tec-1 >bl-mer-medico@2:75 :: Interior ganha médico, e a capital ganha protesto
+- Deixar na fila :: base+4 pop-5 hon-1 :: Fila de diplomas completa quatro anos e também quer se formar
+
+@bl-mer-medico onde=tod so ic=saude
+O médico ficou | O médico que você liberou no interior casou, comprou uma vaca e quer lhe mostrar o posto.
+- Visitar o posto :: pop+8 nome+4 sau-2 :: {nome} vai para a foto e sai com a pressão medida
+- Mandar um abraço :: base+3 sau+1 :: Abraço de {nome} chega por áudio de quatro minutos
+
+# --- MERCOSUL COM UNIÃO EUROPEIA ---
+
+@bl-ue-queijo onde=efe,nfe tipo=ext ic=torta se=pasta:exterior,agro,empresas
+O nome do queijo | Pelo acordo com a União Europeia, alguns nomes de queijo só valem para quem é do lugar. O produtor daqui quer saber o do dele.
+- Defender os nomes daqui :: tec+1 pop+6 do+1 >bl-ue-queijo-fama@2:75 :: Queijo da serra ganha nome protegido e um advogado
+- Aceitar a lista deles :: cx+6 pop-5 do-1 :: Pizzaria muda o cardápio e chama o queijo de "aquele"
+- Servir os dois às cegas :: 55% nome+10 pop+4 :: Europeu elogia o queijo mineiro e pede a origem em segredo // nome+3 opo+4 :: Ministro daqui escolhe o de lá, e a câmera estava ligada
+
+@bl-ue-queijo-fama onde=tod so ic=trofeu
+A fila do queijo | O queijo cujo nome você defendeu ganhou prêmio em Paris. Agora custa o triplo, e o produtor manda um para você todo mês.
+- Contar a história :: nome+6 pop+4 :: {nome} vira padrinho de um queijo com mais seguidores que o gabinete
+- Devolver o presente :: hon+2 sau-1 :: Queijo devolvido de {nome} chega curado
+
+@bl-ue-carne onde=efe,nfe tipo=ext ic=trator se=pasta:exterior,agro,empresas
+Boi demais no porto | A União Europeia diz que chegou carne demais do Mercosul e ameaça suspender a vantagem. Há tratores na rua, com bandeira.
+- Negociar um limite :: tec~50 cx+6 do+2 nome+4 :: Carne segue embarcando, agora com senha // cx-4 do-2 :: Reunião termina em salada
+- Ameaçar o vinho deles :: com+1 pop+6 opo+3 cx-3 :: Brasil ameaça o vinho, e o vinho nacional comemora sem provar
+- Vender para a Ásia :: cx+5 tec+1 do-1 :: Navio muda de rumo, e o boi ganha terceiro passaporte
+
+@bl-ue-satelite onde=nfe tipo=ext ic=lupa se=pasta:ambiente,agro
+O satélite viu a fazenda | O comprador europeu quer prova de que a soja não veio de área desmatada. Pede mapa de cada lote até o fim do mês.
+- Abrir os mapas :: tec+2 im+1 do-2 >bl-ue-mapa@2:70 :: Mapa mostra soja legal e uma piscina que ninguém declarou
+- Dizer que é barreira :: com+1 pop+5 cx-4 do+2 :: {nome} chama o mapa de barreira, e o comprador compra do vizinho
+- Pagar um selo privado :: cx-6 do+1 risco+4 :: Selo sai em dois dias, com o verde ainda molhado
+
+@bl-ue-mapa onde=tod so ic=mundo
+O mapa pegou alguém | O mapa que você abriu mostrou um pasto dentro de um parque. O dono do pasto é {doador}.
+- Mandar investigar :: hon+2 do-3 nome+6 cx-5 :: Fiscal encontra o parque pela cerca nova
+- Pedir uma nova medição :: do+2 risco+7 hon-1 :: Nova medição conclui que quem invadiu foi o parque
+
+@bl-ue-licitacao onde=ees,emu ic=onibus
+Ônibus com sotaque | Uma empresa europeia entrou na licitação dos ônibus elétricos. Tem o menor preço e um manual em alemão.
+- Escolher pelo preço :: cx+5 tec+1 do-2 :: Ônibus novo é silencioso, e o passageiro perde o ponto
+- Exigir oficina aqui :: obra+2 base+4 cx-5 :: Oficina abre com doze vagas e um intérprete
+- Refazer o edital :: do+3 risco+7 hon-1 :: Edital novo pede que o ônibus fale português
+
+@bl-ue-setor onde=lfe,sen ic=aperto
+O setor pediu tempo | Fabricantes de vinho e chocolate dizem que o acordo com a Europa chegou rápido demais. Trouxeram amostras para a comissão.
+- Propor um fundo de ajuda :: base+6 cx-3 do+2 pop+2 :: Fundo do vinho nasce com três sócios e um sommelier
+- Cobrar modernização :: tec+1 hon+1 do-3 nome+3 :: {nome} pede máquina nova, e o setor pede de volta as amostras
+- Provar tudo antes de votar :: pop+4 nome+4 im-1 :: Comissão de {nome} encerra os trabalhos sem quórum e sem chocolate
+
+# --- BRICS ---
+
+@bl-bri-foto onde=efe tipo=ext ic=mundo
+A foto não cabe no palco | A cúpula dos BRICS é aqui, e o bloco cresceu. O palco foi feito para cinco, e dois convidados não podem ficar lado a lado.
+- Montar um palco maior :: cx-6 nome+7 obra+1 :: Palco novo aguenta todos, e o orçamento desce pela escada
+- Tirar duas fotos :: tec+1 com-1 base+3 :: Cúpula termina com duas fotos oficiais e um só bufê
+- Pôr os dois juntos :: com~42 nome+13 pop+5 +diplomata :: Rivais trocam telefone ao lado de {nome} // opo+7 nome+3 pop-4 :: Rivais trocam cadeiras, e uma delas voa
+
+@bl-bri-dolar onde=efe,nfe tipo=ext ic=caixa se=pasta:exterior,fazenda,moeda
+Cada um na sua moeda | Os BRICS querem comerciar sem dólar. Uma potência avisou, em letra maiúscula, que vai taxar quem tentar.
+- Fazer um teste pequeno :: tec~52 nome+7 cx+4 :: Primeiro navio pago em real carrega laranja e um tradutor // cx-6 opo+4 :: Teste compra laranja e recebe parafuso
+- Assinar com todos :: com+1 pop+5 opo+6 cx-5 >bl-bri-taxa@1:65 :: {nome} assina em cinco alfabetos
+- Pedir mais estudos :: tec+1 pop-2 do+1 :: Grupo de estudos recebe em dólar
+
+@bl-bri-taxa onde=efe,nfe so ic=documento
+A letra maiúscula cumpriu | A potência taxou o Brasil pelo acordo de moedas que você assinou nos BRICS. A lista inclui suco, aço e chinelo.
+- Ligar e negociar :: base+3 cx+4 com-1 pop-2 :: Chinelo sai da lista, o suco fica
+- Responder em maiúscula :: com+1 pop+7 cx-7 :: Nota de {nome} sai toda em maiúscula, e o ministro perde a voz
+
+@bl-bri-entrada onde=efe,nfe tipo=ext ic=porta se=pasta:exterior
+Mais um na porta do bloco | Um país rico e malfalado quer entrar nos BRICS. Oferece investimento e pede que ninguém pergunte pela eleição de lá.
+- Votar a favor :: cx+9 hon-1 im-2 opo+4 :: Novo sócio chega com cheque e sem oposição
+- Votar contra :: hon+2 cx-4 nome+5 :: Brasil diz não, e o candidato entra como convidado permanente
+- Criar a fila de espera :: tec+1 com-1 base+2 :: Fila de entrada dos BRICS já tem fila de entrada
+
+@bl-bri-emprestimo onde=ees,emu ic=caixa
+O banco do outro lado do mundo | O Banco dos BRICS topa financiar a sua obra maior. Precisa do aval da União e do sim do Senado. O contrato veio em inglês.
+- Buscar o aval :: base~48 obra+4 cx+6 nome+5 >bl-bri-visita@2:75 :: Dinheiro atravessa o mundo e para na licitação // cx-4 sau-3 :: Aval volta por falta de uma assinatura na página 212
+- Fazer obra menor :: obra+1 tec+1 hon+1 :: Obra menor fica pronta antes da tradução do contrato
+- Assinar sem ler o anexo :: obra+3 cx+9 risco+8 tec-1 >bl-bri-visita@2:90 :: {nome} assina, e o anexo assina de volta
+
+@bl-bri-visita onde=tod so ic=mala
+Xangai veio ver a obra | O Banco dos BRICS mandou dois técnicos visitar a obra que financiou com você. Eles tiram foto de tudo, inclusive do que falta.
+- Mostrar tudo :: hon+1 tec+1 pop-2 risco-4 :: Relatório elogia a franqueza e pede a outra metade da obra
+- Levar para almoçar :: base+3 risco+4 cx-2 :: Visita técnica conhece a feijoada e perde o voo
+- Mostrar só a maquete :: pop+3 risco+6 hon-1 :: Técnicos fotografam a maquete e perguntam onde fica a porta
+
+@bl-bri-senado onde=sen ic=documento
+Quinhentos milhões em inglês | Um governador quer o sim do Senado para um empréstimo do Banco dos BRICS. A relatoria caiu com você, e ele já está na sala.
+- Aprovar com relatório :: tec+2 base+4 nome+3 :: Relatório de {nome} traduz os juros e estraga o café do governador
+- Aprovar por amizade :: base+9 risco+5 cx+4 hon-1 :: Empréstimo passa em quatro minutos, com abraço
+- Segurar o processo :: opo+4 com+1 base-3 pop+2 :: {nome} pede vista, e o governador pede água
+
+@bl-bri-parceria onde=est ic=aperto se=pasta:credito
+Parceria com Xangai | O Banco dos BRICS propõe dividir com o seu banco o crédito de três usinas solares. Querem reunião às quatro da manhã, no fuso deles.
+- Aceitar o fuso :: obra+3 tec+1 sau-5 nome+4 :: Usina sai do papel, e {nome} dorme na inauguração
+- Pedir outro horário :: com-1 sau+2 cx+2 :: Reunião muda para as cinco
+- Indicar a obra de {doador} :: do+3 cx+9 risco+9 hon-2 :: Terceira usina solar fica embaixo de um viaduto
+
+# --- ALADI ---
+
+@bl-ala-papel onde=nfe tipo=ext ic=documento se=pasta:exterior,empresas,transporte
+Três vias e um carimbo | Pelas regras da ALADI, a carga só paga menos imposto com certificado de origem. O exportador ainda imprime em três vias.
+- Trocar por certificado digital :: tec~54 cx+5 do+2 nome+3 :: Certificado digital funciona, e o carimbo pede aposentadoria // do-1 pop-2 :: Sistema novo cai e pede três vias do erro
+- Manter o papel :: base+3 do-1 :: Gráfica da fronteira declara apoio a {nome}
+
+@bl-ala-carro onde=efe,nfe tipo=ext ic=onibus se=pasta:empresas,exterior,fazenda
+O carro do México | O acordo de carros com o México, feito dentro da ALADI, vai ser revisto. A montadora quer limite, o comprador quer desconto.
+- Pôr limite de importação :: do+3 pop-4 base+3 :: Carro importado some da loja e reaparece usado, mais caro
+- Deixar o comércio livre :: pop+6 do-3 opo+3 :: Pátio da montadora vira cinema ao ar livre
+- Trocar carro por peça :: tec+1 cx+4 :: Acordo novo tem mais parafuso que carro
+
+@bl-ala-vaga onde=nfe tipo=ext ic=mala se=pasta:exterior
+Vaga em Montevidéu | Falta um embaixador na ALADI, em Montevidéu. {padrinho} tem um sobrinho que gosta de frio.
+- Mandar gente de carreira :: tec+1 hon+1 base-4 :: Diplomata reduz tarifa de quarenta produtos, e ninguém tira foto
+- Mandar o sobrinho :: base+7 im-2 risco+3 hon-1 :: Sobrinho apresenta um plano para o bloco e outro para a carne
+
+# --- CPLP ---
+
+@bl-cplp-cupula onde=efe tipo=ext ic=mundo
+O mesmo idioma, mais ou menos | Na cúpula da CPLP todos falam português. Mesmo assim, a reunião parou por uma palavra na ata.
+- Escrever das duas formas :: com-1 base+3 tec+1 :: Ata sai com duas versões e uma terceira só para as vírgulas
+- Falar de comércio :: tec~50 cx+6 nome+5 do+1 :: Acordo de comércio é assinado em português de cinco sotaques // nome+2 opo+2 :: Comércio fica para a próxima ata
+- Contar uma piada :: 50% nome+9 pop+5 :: {nome} faz a cúpula rir em quatro continentes // pop-4 im-1 opo+3 :: Piada de {nome} significa outra coisa em Lisboa
+
+@bl-cplp-visto onde=nfe tipo=ext ic=porta se=pasta:justica,exterior,trabalho
+Visto em português | Estudantes de Angola e Moçambique têm vaga na universidade daqui e estão sem visto. As aulas começam em três semanas.
+- Fazer mutirão de vistos :: pop+4 hon+1 nome+5 sau-3 >bl-cplp-aluna@2:75 :: Mutirão emite novecentos vistos e acaba com a tinta do consulado
+- Mandar entrar na fila :: tec+1 pop-4 im-1 :: Aula inaugural acontece por vídeo, com quatro horas de fuso
+- Dar visto provisório :: tec-1 pop+3 opo+3 :: Visto provisório vale seis meses, e o curso, cinco anos
+
+@bl-cplp-aluna onde=tod so ic=escola
+Ela se formou | Uma estudante moçambicana que entrou no seu mutirão de vistos se formou em primeiro lugar. Convidou você para a festa.
+- Ir à formatura :: pop+6 nome+5 sau-2 :: Discurso da formanda dura três minutos, e o de {nome}, nenhum
+- Mandar uma carta :: hon+1 im+1 :: Carta de {nome} é lida no palco com sotaque de Maputo
+
+@bl-cplp-livro onde=nfe tipo=ext ic=livro se=pasta:cultura,educacao
+Facto ou fato | Editoras de Portugal querem vender livro escolar aqui. As daqui querem vender lá. O revisor pediu férias.
+- Abrir os dois mercados :: tec+1 cx+4 opo+3 nome+3 :: Aluno descobre que comboio é trem e que facto é fato
+- Comprar só daqui :: do+2 pop+3 com+1 :: Editora nacional comemora com erro de crase no convite
+- Criar um prêmio comum :: nome+7 cx-4 im+1 :: Prêmio vai para um livro que ninguém dos dois lados leu
+
+@bl-cplp-vacina onde=nfe tipo=ext ic=saude se=pasta:saude,ciencia
+Receita de vacina | Um país da CPLP pede ajuda para montar a sua fábrica de vacinas. Quer técnicos daqui por um ano.
+- Mandar a equipe :: hon+1 nome+7 obra+1 cx-5 +diplomata :: Primeira dose sai com rótulo em português e festa na rua
+- Mandar o manual :: tec+1 nome+2 pop-1 :: Manual chega sem a página do meio
+- Vender a vacina pronta :: cx+7 hon-1 do+1 :: Vacina vai pronta, e o frete custa mais que a dose
+
+@bl-cplp-delegacao onde=lfe,sen ic=mala
+Delegação para Luanda | A assembleia parlamentar da CPLP tem três vagas e trinta e um candidatos. Um deles nunca saiu do gabinete.
+- Ir e levar um projeto :: tec+1 nome+5 sau-3 :: Projeto de {nome} sobre estudantes é aprovado sem precisar de intérprete
+- Ceder a vaga :: base+8 nome-1 :: Colega viaja no lugar de {nome} e volta com três estátuas
+- Levar a família junto :: sau+4 pop-7 im-2 risco+4 :: Delegação oficial tem mais sobrenome igual que parlamentar
+
+@bl-forum-lisboa onde=fora ic=mundo se=auge>6
+Fórum em Lisboa | Um fórum em Lisboa convidou você para falar do Brasil. Na plateia há mais brasileiro com cargo que em Brasília na sexta.
+- Falar sem rodeio :: nome+6 com+1 opo+3 :: Palestra de {nome} é aplaudida, e o corredor muda de assunto
+- Ficar no corredor :: base+9 cx+4 risco+2 :: {nome} resolve no café o que não resolveu em quatro anos
+- Pagar a própria passagem :: hon+2 cx-5 im+1 :: {nome} mostra o recibo da passagem, e o auditório procura o próprio
