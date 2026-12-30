@@ -818,3 +818,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 183. Troca de partido: vale em toda tela que não depende da sigla. Quando não vale, o botão diz o motivo em vez de abrir a lista.
 184. Redes sociais: no máximo quatro telas por carreira, com três ciclos de intervalo, três saídas por vez e dez situações próprias que não se repetem na carreira.
 185. Cena combina com o cargo: nomeado só opina no microfone sobre a própria pasta; exoneração diz qual cargo acabou; Banco Central e agências não caem no primeiro ciclo de governo novo; bico de começo de carreira não é oferecido a quem já foi grande.
+186. José Augusto não aparece para quem tem José, Zé ou Augusto em qualquer parte do nome (pedido do autor). Os outros amigos seguem a regra do primeiro nome.

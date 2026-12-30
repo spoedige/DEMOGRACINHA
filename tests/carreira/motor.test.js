@@ -834,3 +834,8 @@ test("troca de partido: abre na maior parte das telas, sempre funciona quando ab
     if (n % 3) return; const W = M.mundo(S, C), id = W.partidos.find((x) => x.id !== S.partido).id, r = M.agir(S, { t: "partido", id }, C).S; assert.equal(r.partido, id); assert.equal(r.trocou, 1); assert.ok(r.tela); if (r.tela.ops && r.tela.ops.length && r.tela.t === t.t) M.agir(r, { i: 0 }, C);
   }); assert.ok(p / n > 0.55, p + " de " + n);
 });
+test("José ou Augusto em qualquer parte do nome: o José Augusto não aparece na carreira", () => {
+  for (const nome of ["José", "Augusto", "João Augusto", "Antônio José", "Maria Jose", "Zé da Feira", "AUGUSTO LIMA"]) assert.ok(!M.amigos({ nome }, null).includes("José Augusto"), nome);
+  for (const nome of ["Augusta", "Joseane", "Fulana"]) assert.ok(M.amigos({ nome }, null).includes("José Augusto"), nome);
+  let v = 0; for (let i = 0; i < 60; i++) jogar(i, (S) => { v++; const t = JSON.stringify([S.rival, S.elenco, S.banco, S.turma, S.gr, S.afi, S.camp, S.tela]); assert.ok(!t.includes("José Augusto")); }, { nome: i % 2 ? "João Augusto" : "Antônio José" }); assert.ok(v > 1000);
+});

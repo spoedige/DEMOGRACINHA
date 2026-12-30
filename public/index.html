@@ -313,7 +313,7 @@ var Motor = (function () {
   // Amigos do autor (pedido dele): cada um pesa o mesmo que um nome comum, aparece uma vez por carreira e some se o jogador usa o mesmo primeiro nome.
   var AMIGOS = ["Yan Vieira", "Daniel Carvalho", "Antônio Soares", "Amoedinho Junior", "Larissa Eme", "Gustavo Rocha", "Gustavo Ernandes", "Stevens José", "José Augusto", "Neto", "Marechal Gabriel Higa", "Giovanni França"], HIGA = "Marechal Gabriel Higa", P_HIGA = 0.5, P_HIGA_PRES = 0.19; // chance de golpe na posse, pedida pelo autor
   function limpo(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().split(/\s+/).map(function (p) { return p === "amoedinho" ? "amoedo" : p; }); }
-  function amigos(S, l) { var eu = limpo(S.nome)[0]; return AMIGOS.filter(function (a) { return limpo(a).indexOf(eu) < 0 && (S.amg || []).indexOf(a) < 0 && (l !== HOMENS || a !== "Larissa Eme"); }); }
+  function amigos(S, l) { var ns = limpo(S.nome), eu = ns[0], xara = ns.some(function (n) { return ["jose", "ze", "augusto"].indexOf(n) >= 0; }); /* José ou Augusto em qualquer parte do nome tira o José Augusto (pedido do autor) */ return AMIGOS.filter(function (a) { return limpo(a).indexOf(eu) < 0 && !(xara && a === "José Augusto") && (S.amg || []).indexOf(a) < 0 && (l !== HOMENS || a !== "Larissa Eme"); }); }
   var PESO = { "Stevens José": 3, "José Augusto": 3, "Giovanni França": 3, "Daniel Carvalho": 5 }; // quem aparecia pouco pesa o triplo; Daniel só existe em disputa ao Senado ou à Presidência (pedido do autor)
   function pessoa(S, fluxo, l, es) {
     var am = []; amigos(S, l).forEach(function (a) { if (a !== "Daniel Carvalho" || es === "n") for (var k = 0; k < (PESO[a] || 1); k++) am.push(a); }); var i = Math.floor(rnd(S, fluxo) * (l.length + am.length)); if (i < l.length) return l[i] + " " + um(S, fluxo, SOBRE);
@@ -1630,7 +1630,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   var CPIS = ["do Asfalto Fino", "da Merenda Invisível", "das Apostas", "do Wi-Fi da Praça", "da Ambulância Azul"];
   var RCPI = { // [título, texto, opções]: opção [chave, rótulo, eixo e base da aposta ou nada, saldo se der certo, efeito, dica, saldo se errar, efeito se errar]
     rel: [["Quem senta na cadeira?", "A relatoria é sua. A sala tem duas câmeras, água morna e uma cadeira vazia no meio.", [["dono", "O dono do contrato", 0, 1, { nome: 4, opo: 4 }, "Holofote certo. Oposição sobe"], ["mot", "O motorista", ["tec", 52], 2, { nome: 5 }, "de ele saber tudo", 0, {}], ["ami", "Um aliado seu", 0, 2, { part: -8, hon: 1 }, "Muito holofote. Partido cai"]]],
-      ["Um nome para apagar", "{aliado} liga: pede para tirar um nome da lista. O nome é de {aliado}.", [["poupa", "Tirar o nome", 0, -1, { base: 8, hon: -1 }, "Base sobe. Honra e holofote caem"], ["segue", "Deixar o nome", 0, 1, { base: -6, hon: 1 }, "Honra sobe. Base cai"], ["copia", "Tirar e guardar a cópia", ["com", 50], 1, { base: 5, risco: 2 }, "de ninguém notar", -1, { hon: -1, risco: 6 }]]],
+      ["Um nome para apagar", "{aliado} liga e pede para você tirar um nome da lista de investigados. É o nome de quem ligou.", [["poupa", "Tirar o nome", 0, -1, { base: 8, hon: -1 }, "Base sobe. Honra e holofote caem"], ["segue", "Deixar o nome", 0, 1, { base: -6, hon: 1 }, "Honra sobe. Base cai"], ["copia", "Tirar e guardar a cópia", ["com", 50], 1, { base: 5, risco: 2 }, "de ninguém notar", -1, { hon: -1, risco: 6 }]]],
       ["Novecentas páginas", "O relatório está pronto. Um jornal oferece capa se ele vazar hoje.", [["le", "Ler até o fim", 0, 1, { sau: -4, tec: 1 }, "Mais holofote. Saúde cai"], ["vaza", "Vazar na véspera", ["com", 54], 2, { nome: 5, im: 1 }, "de virar capa", -1, { risco: 5 }], ["gaveta", "Guardar na gaveta", 0, -9, { cx: 10, hon: -2, risco: 5 }, "Caixa sobe. Honra desaba"]]]],
     con: [["A cadeira é sua", "A CPI chamou você para depor. A primeira pergunta tem quatro minutos e nenhum ponto final.", [["fala", "Responder tudo", ["tec", 52], 1, { nome: 3 }, "de convencer", -1, { risco: 5 }], ["cala", "Ficar em silêncio", 0, 0, { pop: -5, risco: -4 }, "Povo cai. Rastro cai"], ["ex", "Foi o ex-secretário", ["com", 48], 1, { hon: -0.6 }, "de colar", -1, { base: -5 }]]],
       ["Acharam um recibo", "O recibo tem data, valor e uma mancha de café. A sala inteira olha para a sua xícara.", [["fala", "Explicar o recibo", ["tec", 48], 1, { nome: 3 }, "de fazer sentido", -1, { risco: 6 }], ["cala", "Silêncio, de novo", 0, 0, { pop: -5, risco: -4 }, "Povo cai. Rastro cai"], ["ex", "A letra é do ex-secretário", ["com", 46], 1, { hon: -0.6 }, "de a perícia aceitar", -1, { base: -5 }]]],
@@ -3549,7 +3549,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "a68a387b5310", viu = 0;
+  var VERSAO = "4d2b2e0e7262", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
