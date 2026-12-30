@@ -1,17 +1,17 @@
 # Deputado federal (lfe), senador (sen), ministro (nfe), estatal e autarquia federal (est)
 
-@d-emenda-pix onde=lfe ic=caixa
+@d-emenda-pix onde=lfe,sen ic=caixa
 Transferência direta | Sua emenda pode cair na conta da prefeitura sem projeto e sem prestação de contas clara.
 - Mandar assim :: base+9 risco+7 cx+3 >emenda-sumiu@2:70 :: Dinheiro chega em {cidade} antes do projeto
 - Exigir projeto :: tec+2 obra+2 base-2 hon+1 :: Emenda de {nome} vira ponte com placa e nota fiscal
 
-@d-reforma-votacao onde=lfe ic=congresso
+@d-reforma-votacao onde=lfe,sen ic=congresso
 Painel aberto | A reforma divide o plenário. O governo liga de dez em dez minutos.
 - Votar com o governo :: base+7 cx+6 pop-7 part+2 :: Voto de {nome} aparece em cartaz de protesto
 - Votar contra :: pop+6 com+1 base-5 nome+4 :: {nome} vota contra e perde a relatoria
 - Sair do plenário :: pop-3 hon-1 base+2 :: Painel registra ausência de {nome} por "dor nas costas"
 
-@d-relatoria onde=lfe ic=documento
+@d-relatoria onde=lfe,sen ic=documento
 Relatoria na mão | Você relata a lei mais lida do ano. Os lobistas já sabem o nome do seu cachorro.
 - Ouvir todos em público :: tec+2 nome+7 obra+3 sau-3 :: Relatório de {nome} passa com 31 audiências
 - Deixar o setor redigir :: cx+14 risco+8 hon-2 pop-2 >jabuti@2:65 :: Texto chega pronto e com timbre removido
@@ -23,7 +23,7 @@ CPI ao vivo | A CPI bate a novela. Hoje o depoente é seu, com direito a oito mi
 - Gritar :: nome+9 com+2 pop+1 tec-1 opo+3 :: Trecho de {nome} na CPI vira toque de celular
 - Proteger o depoente :: cx+8 base+4 hon-2 pop-5 :: {nome} usa oito minutos para elogiar a testemunha
 
-@d-lider-bancada onde=lfe ic=coroa se=base>45
+@d-lider-bancada onde=leg ic=coroa se=base>45
 Liderança da bancada | Seu partido escolhe quem fala em nome de todos e quem distribui comissão.
 - Disputar :: base~52 !func:Líder_da_bancada base+8 part+8 nome+5 :: {nome} lidera a bancada // part-4 base-4 :: Bancada escolhe nome mais discreto
 - Trocar por comissão :: tec+1 obra+1 base+4 !func:Presidente_de_comissão :: {nome} preside comissão que ninguém queria
@@ -33,7 +33,7 @@ A cadeira mais alta da casa | Quem preside a Câmara decide o que o país vota. 
 - Entrar na disputa :: base~40 !func:Presidente_da_Câmara_dos_Deputados base+12 nome+14 opo+10 :: {nome} preside a Câmara dos Deputados // base-9 opo+6 nome+4 :: {nome} perde a Câmara por 19 votos
 - Negociar a retirada :: base+9 cx+6 com-1 :: {nome} desiste e ganha a pauta
 
-@d-anistia-colegas onde=lfe ic=balanca
+@d-anistia-colegas onde=lfe,sen ic=balanca
 Madrugada de quinta | Entra na pauta um perdão às multas dos partidos. Inclusive o seu.
 - Votar sim :: part+9 cx+7 pop-6 hon-1 :: Partidos perdoam a própria multa às 2h14
 - Votar não e avisar todos :: pop+6 nome+6 part-9 hon+2 im+1 :: {nome} transmite a votação da madrugada
@@ -48,7 +48,7 @@ Apartamento funcional | Terça a quinta em Brasília, sexta a segunda na base. {
 - Levar a família :: fa+3 sau+4 base-5 nome-1 :: {nome} troca a base pela mesa de jantar
 - Seguir o ritmo :: base+5 nome+3 sau-6 fa-3 :: {nome} completa 200 voos no ano
 
-@d-obstrucao onde=lfe ic=relogio
+@d-obstrucao onde=leg ic=relogio
 Kit obstrução | A oposição vai falar por dez horas para derrubar uma votação. Você tem inscrição para as 4h.
 - Falar às quatro :: com+1 nome+4 part+5 sau-3 :: {nome} recita o regimento até o sol nascer
 - Costurar um acordo :: base+7 com-1 tec+1 :: Acordo encerra obstrução antes do jantar
@@ -132,9 +132,9 @@ Hotel de luxo | A comitiva oficial tem 47 pessoas. Doze são parentes.
 - Cortar a comitiva :: hon+1 pop+4 base-4 :: Comitiva cai para nove e um intérprete
 - Viajar assim mesmo :: base+5 pop-7 opo+4 fa+1 :: Conta do hotel chega antes da comitiva
 
-@m-general-gabinete onde=nfe ic=documento
+@m-general-gabinete onde=nom ic=documento
 A assinatura que falta | O parecer técnico diz não. O bilhete do palácio diz sim. Falta você.
-- Seguir o parecer :: tec+2 hon+1 base-6 :: Ministro nega pedido com o bilhete anexado
+- Seguir o parecer :: tec+2 hon+1 base-6 :: {nome} nega pedido com o bilhete anexado
 - Seguir o bilhete :: base+7 risco+8 hon-1 >bilhete@2:65 :: Pedido negado três vezes é aprovado na quarta
 
 @t-carta-credito onde=est ic=caixa se=pasta:credito

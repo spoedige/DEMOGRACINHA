@@ -15,7 +15,7 @@ De autoria sua | A ideia que você derrubou, e que era sua, voltou com o nome de
 @r-ovo onde=lmu,les,lfe,sen,emu,ees tipo=rara ic=ovo
 Ovo com endereço | Você chega para receber um título de cidadão. Da calçada vem um ovo, e vem bem.
 - Discursar com a gema :: pop+9 nome+10 sau-2 :: {nome} agradece o título e a proteína
-- Abaixar :: 50% sau+1 nome+4 :: Ovo passa direto e acerta o cerimonial // nome+9 pop+3 :: {nome} abaixa na direção do ovo
+- Abaixar :: 50% sau+1 nome+8 pop+5 :: Ovo passa direto e acerta o cerimonial // nome+6 pop+1 sau-3 :: {nome} abaixa na direção do ovo
 - Pedir as câmeras :: opo+6 com+1 pop-4 :: Investigação do ovo ouve três testemunhas e uma granja
 * Em 2017, um prefeito levou uma ovada em Salvador ao chegar para receber o título de cidadão da cidade.
 

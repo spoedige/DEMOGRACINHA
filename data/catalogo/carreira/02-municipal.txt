@@ -1,6 +1,6 @@
 # Vereador (lmu), prefeito (emu), secretário e autarquia municipal (nmu)
 
-@v-verba-gabinete onde=lmu ic=caixa
+@v-verba-gabinete onde=leg ic=caixa
 Parte do salário | Um colega explica como funciona: o assessor recebe e devolve metade. "Todo mundo faz."
 - Entrar no esquema :: cx+12 risco+12 hon-3 +rachadinha >rachadinha-assessor@2:80 :: Gabinete de {nome} contrata seis de uma vez
 - Recusar calado :: hon+1 base+1 :: Gabinete mais enxuto da casa é o de {nome}
@@ -56,9 +56,9 @@ Uma emenda, dois bairros | Sua emenda paga uma obra só. O bairro que elegeu voc
 - Praça no seu bairro :: pop+6 obra+1 :: Praça inaugura com banda e o vizinho alaga
 - Drenagem no vizinho :: tec+1 pop-2 obra+1 nome+4 >drenagem-lembrada@2:75 :: Obra que ninguém vê consome a emenda de {nome}
 
-@v-sessao-tumulto onde=lmu ic=megafone
+@v-sessao-tumulto onde=leg ic=megafone
 Microfone cortado | {rival} corta sua fala no meio. A galeria grita. O celular de todo mundo está ligado.
-- Subir na mesa :: nome+8 com+2 pop+1 opo+5 base-3 :: Vereador discursa em cima da mesa e viraliza
+- Subir na mesa :: nome+8 com+2 pop+1 opo+5 base-3 :: {nome} discursa em cima da mesa e viraliza
 - Esperar e responder :: pop+3 com-1 tec+1 :: Resposta de dois minutos cala o plenário
 
 @v-hospital-promessa onde=emu ic=saude
@@ -66,13 +66,13 @@ O hospital prometido | No palanque da campanha alguém pergunta a data do novo h
 - Dar uma data :: pop+8 tec-1 +promessa-hospital >hospital-cobrado@2:85 :: {nome} promete hospital para daqui a dois anos
 - Dizer que não há verba :: hon+1 tec+1 pop-3 im+1 :: {nome} diz que não tem dinheiro e a praça esfria
 
-@p-folha-atrasada onde=emu ic=caixa
+@p-folha-atrasada onde=emu,ees ic=caixa
 Dia 30 sem dinheiro | A folha não fecha. Dá para atrasar fornecedor, servidor ou mexer no fundo de previdência.
-- Atrasar servidores :: pop-9 cx+6 opo+5 :: Servidores recebem metade e param a prefeitura
+- Atrasar servidores :: pop-9 cx+6 opo+5 :: Servidores recebem metade e param o atendimento
 - Atrasar fornecedores :: cx+4 do-2 base-4 :: Fornecedores cortam remédio e papel
 - Usar a previdência :: risco+11 pop+2 >previdencia-rombo@3:80 :: Folha sai em dia e ninguém pergunta como
 
-@p-secretariado onde=emu ic=aperto se=npartido:PCO
+@p-secretariado onde=emu,ees ic=aperto se=npartido:PCO
 Doze cadeiras | Doze secretarias, cinco partidos e trinta e um nomes "imprescindíveis".
 - Repartir com aliados :: base+12 tec-1 risco+4 pop-2 :: Secretariado tem mais partido que ideia
 - Chamar técnicos :: tec+2 obra+1 base-8 pop+3 :: Metade do secretariado nunca pediu voto
@@ -161,15 +161,15 @@ Aditivo número sete | A empreiteira pede o sétimo aditivo da mesma avenida e l
 - Assinar :: do+2 cx+8 risco+9 hon-2 >avenida-auditoria@2:70 :: Avenida custa o preço de duas
 - Romper o contrato :: hon+2 do-3 tec+1 obra-1 nome+4 :: Secretaria rompe com empreiteira no meio da obra
 
-@s-prefeito-viaja onde=nmu ic=predio
-Chefe em viagem | O prefeito viaja por quinze dias e deixa na sua mesa tudo o que ele adiava na sua pasta.
-- Decidir tudo :: nome+7 obra+2 base-4 tec+1 :: Secretaria resolve em quinze dias o que levava um ano
-- Esperar a volta :: base+5 com-1 :: Prefeito volta e encontra tudo no lugar
+@s-prefeito-viaja onde=nom ic=predio
+Chefe em viagem | O chefe viaja por quinze dias e deixa na sua mesa tudo o que ele adiava na sua pasta.
+- Decidir tudo :: nome+7 obra+2 base-4 tec+1 :: {nome} resolve em quinze dias o que levava um ano
+- Esperar a volta :: base+5 com-1 :: Chefe volta e encontra tudo no lugar
 
-@s-planilha onde=nmu ic=grafico
-Dois números | Seu relatório mostra piora. O prefeito pede "um olhar mais positivo" antes da coletiva.
-- Mudar o gráfico :: base+6 hon-1 tec-1 risco+3 :: Gráfico da prefeitura começa a contar em março
-- Manter o relatório :: tec+2 hon+1 base-5 im+1 :: Secretaria divulga piora e explica o motivo
+@s-planilha onde=nom ic=grafico
+Dois números | Seu relatório mostra piora. O chefe pede "um olhar mais positivo" antes da coletiva.
+- Mudar o gráfico :: base+6 hon-1 tec-1 risco+3 :: Gráfico oficial começa a contar em março
+- Manter o relatório :: tec+2 hon+1 base-5 im+1 :: {nome} divulga a piora e explica o motivo
 
 @s-loteamento-cargos onde=nmu ic=aperto
 Bilhete no paletó | Três vereadores deixam currículos de parentes na sua mesa. Sem eles seu projeto não passa.

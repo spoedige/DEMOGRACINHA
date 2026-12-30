@@ -57,10 +57,10 @@ Troca de favores | Um colega vota no seu projeto se você votar no dele: feriado
 - Trocar :: base+5 obra+1 pop-1 :: {cidade} ganha creche e o Dia do Tropeiro
 - Recusar :: hon+1 base-4 com+1 :: Projeto de {nome} perde por um voto e um tropeiro
 
-@v-fiscalizar-obra onde=lmu ic=lupa
+@v-fiscalizar-obra onde=lmu,les ic=lupa
 Capacete emprestado | Um pedreiro avisa: a escola nova está sendo feita com metade do ferro.
-- Entrar na obra :: nome+7 hon+1 pop+4 opo+3 :: Vereador mede ferro com fita métrica ao vivo
-- Avisar a prefeitura :: base+4 tec+1 obra+1 :: Obra é refeita sem uma linha no jornal
+- Entrar na obra :: nome+7 hon+1 pop+4 opo+3 :: {nome} mede ferro com fita métrica ao vivo
+- Avisar a secretaria :: base+4 tec+1 obra+1 :: Obra é refeita sem uma linha no jornal
 - Procurar a construtora :: cx+9 risco+8 hon-2 :: Construtora agradece a "contribuição técnica"
 
 @v-ambulancia-propria onde=lmu ic=saude
@@ -78,10 +78,10 @@ Uma das seis | Uma das seis pessoas daquela audiência abriu o primeiro centro d
 - Aceitar a homenagem :: pop+6 nome+4 :: {nome} corta a fita que ajudou a existir
 - Ir sem avisar ninguém :: hon+2 sau+3 base+3 :: Visita de {nome} só aparece no jornal um mês depois
 
-@p-aumento-servidor onde=emu ic=povo
+@p-aumento-servidor onde=exe ic=povo
 Ano sem reajuste | Servidores estão há três anos sem reajuste. A lei permite dar 4%. Eles pedem 19%.
 - Dar 4% :: tec+1 pop-3 cx-3 :: Servidor recebe 4% e devolve o bolo
-- Dar 19% :: pop+6 cx-13 base+4 :: Folha engole a verba do asfalto
+- Dar 19% :: pop+6 cx-13 base+4 :: Folha engole a verba das obras
 
 @p-turismo-praia onde=emu ic=foguete
 Parque de diversões | Um grupo quer montar um parque gigante em {cidade}. Pede terreno, luz e dez anos sem imposto.
@@ -149,7 +149,7 @@ Colega na cadeia | A casa vota se um colega preso continua preso. Ele presidiu s
 - Manter preso :: hon+2 pop+5 base-7 :: Plenário mantém prisão com voto de {nome}
 - Soltar :: base+8 pop-8 hon-1 :: Plenário solta colega e o telefone de {nome} não para
 
-@d-caneta-orcamento onde=lfe ic=caixa se=base>40
+@d-caneta-orcamento onde=lfe,sen ic=caixa se=base>40
 Relator do orçamento | Quem relata o orçamento distribui bilhões. Colegas que nunca cumprimentaram trazem doce.
 - Dividir com critério :: tec+2 hon+1 obra+3 base-3 :: Orçamento sai com fórmula e sem doce
 - Dividir com amigos :: base+14 cx+6 risco+9 hon-2 >emenda-sumiu@2:60 :: Orçamento tem endereço e apelido

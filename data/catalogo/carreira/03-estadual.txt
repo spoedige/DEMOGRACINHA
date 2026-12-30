@@ -91,8 +91,8 @@ Vender a companhia de água | A venda paga as contas do mandato. O sindicato lot
 - Vender :: base~52 cx+18 pop-5 tec+1 opo+5 >agua-privada@3:80 :: Companhia de água é vendida em leilão // base-8 pop-5 opo+6 :: Assembleia rejeita a venda por dois votos
 - Manter pública :: pop+4 cx-5 obra+1 >agua-publica@3:60 :: Estado mantém a companhia e a dívida dela
 
-@g-hospital-regional onde=ees ic=saude se=ciclo2
-Inaugurar sem médico | O hospital regional está pronto. Não tem equipe. A eleição é em cinco meses.
+@g-hospital-regional onde=emu,ees ic=saude se=ciclo2
+Inaugurar sem médico | O hospital novo está pronto. Não tem equipe. A eleição é em cinco meses.
 - Inaugurar assim mesmo :: pop+6 risco+5 hon-1 nome+3 >hospital-vazio@1:75 :: Fita é cortada em hospital sem paciente
 - Esperar a equipe :: tec+1 hon+1 obra+2 pop-2 :: Hospital abre em silêncio e com médico
 
@@ -137,7 +137,7 @@ Mais aplauso que o chefe | No palanque, gritam seu nome antes do nome do governa
 - Puxar o coro dele :: base+7 com-1 pop-1 :: {nome} puxa palmas para o governador
 - Acenar :: nome+8 pop+4 base-7 >fritura@1:65 :: {nome} acena e o palácio anota
 
-@n-orcamento-corte onde=nes ic=caixa
+@n-orcamento-corte onde=nom ic=caixa
 Vinte por cento até sexta | O palácio mandou cortar 20% do seu orçamento até sexta. A planilha já veio com o seu cafezinho riscado.
 - Demitir indicados :: tec+1 base-7 pop+2 hon+1 :: {nome} corta 200 cargos de indicação, e 200 padrinhos ligam
 - Fechar mais cedo :: base+3 pop-7 :: Atendimento passa a fechar às quatro, e a fila continua até as seis

@@ -896,3 +896,33 @@ test("piadas dos estados: cinco opções nos estados-chave, e a recente espera a
   assert.equal(Object.keys(M.PIADA_MAIS).length, 13); for (const uf of Object.keys(M.PIADA_MAIS)) { const v = new Set(); let rep = 0; for (let i = 0; i < 200; i++) { const S = base2(3); S.uf = uf; S.nasc = 1980; S.rng.cartas = M.semear(uf + i); S.recentes = { ["uf:" + uf + 0]: 1 }; const t = M.piadaUF(S); v.add(t); if (t === M.PIADA_UF[uf]) rep++; } assert.equal(v.size, 5, uf); assert.ok(rep < 24, uf + " " + rep); }
   const S = base2(3); S.uf = "TO"; S.nasc = 2000; for (let i = 0; i < 60; i++) assert.notEqual(M.piadaUF(S), M.PIADA_UF.TO);
 });
+
+test("sem partido: trabalha e é nomeado, não disputa, e nenhum texto fala de partido que ele não tem", () => {
+  for (const uf of ["SP", "DF"]) for (let i = 0; i < 45; i++) {
+    const r = lances(i); let S = M.agir(nova(i, { uf, faixa: ["i15", "i18", "i24", "i35", "i50", "i65"][i % 6] }), { t: "partido", id: M.SEM }, C).S, g = 0; assert.ok(M.sem(S)); assert.equal(S.partidos.length, 0);
+    while (S.tela.t !== "fim") {
+      assert.ok(g++ < 900, "não termina"); const t = S.tela, o = t.ops || []; let k = r(t.t === "postura" ? 3 : o.length || 1);
+      assert.ok(!M.EL[S.cargo.id] && S.cargo.id !== "pres-partido", "mandato sem partido: " + S.cargo.id); assert.ok(!o.some((q) => q && (q.k === "disputar" || q.k === "suplente")), "disputa sem filiação");
+      if (t.t === "evento") { const c = C.cartas.find((q) => q.id === t.id); assert.ok(c.k !== "mil" && !M.falaPartido(c), t.id); }
+      if (t.t === "cen" && t.k !== "funda") assert.ok(!M.falaPartido([t.tit, t.tx, t.ops]), t.k + " " + t.tx);
+      if (t.t === "convP" || t.k === "funda") k = o.length - 1; else if (o[k] && o[k].k === "filiar" && g % 2) k = (k + 1) % o.length;
+      S = M.agir(S, { i: k }, C).S;
+    }
+    assert.ok(M.sem(S)); assert.equal(S.st.part, 0);
+  }
+});
+test("filiação: abre a urna na mesma hora, sem castigo de troca, e a toga vem antes", () => {
+  let n = 0; for (let i = 0; i < 60 && n < 12; i++) {
+    let S = M.agir(nova(i, { faixa: "i24" }), { t: "partido", id: M.SEM }, C).S, g = 0; const r = lances(i);
+    while (S.tela.t !== "fim" && M.sem(S) && g++ < 300) { const o = S.tela.ops || [], f = o.findIndex((q) => q && q.k === "filiar"); if (f >= 0) { const pop = S.st.pop, T = M.agir(S, { i: f }, C).S; assert.equal(T.tela.t, "convP"); assert.equal(T.tela.ops.length, 3); const U = M.agir(T, { i: 0 }, C).S; assert.ok(!M.sem(U)); assert.ok(U.st.pop >= pop); assert.ok(U.st.part >= 30); assert.equal(U.trocou, 0); assert.equal(U.partidos.length, 1); n++; break; } S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : o.length || 1) }, C).S; }
+  } assert.ok(n >= 12);
+  const J = base2(1); J.partido = M.SEM; J.cargo = { id: "juiz", ini: J.ano, fim: 0, man: 0 }; J.tela = { t: "evento", ops: [0, 1] }; assert.equal(M.podeTrocar(J, C).pode, false);
+  const N = M.agir(nova(3), { t: "partido", id: C.partidos[0].id }, C).S; assert.throws(() => M.agir(N, { t: "partido", id: M.SEM }, C));
+});
+test("ex-ministro disputa a Presidência, e ex-juiz pode ser ministro da Justiça", () => {
+  const S = base2(2); S.nasc = S.ano - 50; S.max = 6; S.linha.push(Object.assign({}, S.linha[0], { cargo: "PREF", res: 1 })); S.eleitoEm = { PREF: 1 }; S.cargo = { id: "profissao", ini: S.ano, fim: 0, man: 0 }; S.lic = null;
+  let ano = 2030; assert.equal(M.topoEleito(S), "PREF"); assert.equal(M.podeDisputar(S, C, "PRES", ano), true); S.max = 4; assert.equal(M.podeDisputar(S, C, "PRES", ano), false);
+  const T = base2(2); T.nasc = T.ano - 50; T.eleitoEm = {}; T.linha = T.linha.slice(0, 1); T.cargo = { id: "profissao", ini: T.ano, fim: 0, man: 0 }; T.max = 7; assert.equal(M.podeDisputar(T, C, "PRES", ano), true); T.max = 6; assert.equal(M.podeDisputar(T, C, "PRES", ano), false);
+  let viu = 0; for (let i = 0; i < 80; i++) { const J = base2(2); J.nasc = J.ano - 45; J.max = 4; J.marcas = { extoga: { ano: J.ano } }; J.cargo = { id: "profissao", ini: J.ano, fim: 0, man: 0 }; J.postos = []; J.ofertas = {}; J.st.pop = J.st.base = 60; J.nm = { m: 60, e: 60, n: 60 }; J.gov.f.al = 1; J.rng.cartas = M.semear("j" + i); if (M.convites(J, C, 3).some((o) => o.id === "min-justica")) viu++; } assert.ok(viu > 5, "convites " + viu);
+});
+test("Democrata: nome novo na tela, id antigo no save", () => { const p = C.partidos.find((q) => q.id === "PMB"); assert.equal(p.n, 35); assert.match(p.nome, /^Democrata/); assert.equal(M.sgl("PMB"), "DEMOCRATA"); assert.equal(M.siglaOk(C, "DEMOCRATA"), false); });

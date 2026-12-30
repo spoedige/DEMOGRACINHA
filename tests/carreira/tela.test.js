@@ -363,3 +363,19 @@ test("cartão final mostra o convite aceito, como a ONU, com uma linha a mais", 
     const nada = await ve(null), onu = await ve("onu-geral"), emb = await ve("embaixada"); assert.doesNotMatch(nada[0], /ONU|Embaix/); assert.match(onu[0], /geral da ONU/); assert.match(emb[0], /Embaixador/); assert.ok(onu[1] > nada[1] + 40, onu + " " + nada); assert.deepEqual(erros, []);
   } finally { await nav.close(); }
 });
+
+test("sem partido: tecla da urna, ficha de filiação e troca cabem a 360x640", { skip: !chromium, timeout: 110000 }, async () => {
+  const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
+  try {
+    await pg.goto(URL_); await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" }); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click("[data-a=semP]");
+    const urna = await pg.evaluate(() => [...document.querySelectorAll(".tec button, .visor div")].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2).map((e) => e.textContent)); assert.deepEqual(urna, []); if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "sem0.png" });
+    await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); assert.match(await pg.textContent("#quem"), /Sem partido/); const falas = [];
+    let fic = 0; for (let i = 0; i < 160 && !fic; i++) {
+      const q = await pg.evaluate((k) => { const s = __jogo.estado(), f = (s.tela.ops || []).findIndex((o) => o && o.k === "filiar"), tx = document.getElementById("pn").innerText; if (s.tela.t === "convP") return { fic: 1 }; const b = document.querySelector("#pn [data-a=segue]"); if (f >= 0) return { f }; if (b) b.click(); else { const o = document.querySelectorAll(".ops .op"); o[k % o.length].click(); } return { tx, k: s.tela.t + (s.tela.k || "") }; }, i);
+      if (q.fic) { fic = 1; break; } if (q.f !== undefined) { if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "sem1.png" }); await pg.click(".ops .op:nth-child(" + (q.f + 1) + ")"); } else if (/do Sem partido|undefined|NaN/.test(q.tx)) falas.push(q.k + ": " + q.tx); await pg.waitForTimeout(12);
+    }
+    assert.ok(fic, "sem convite de filiação"); assert.deepEqual(falas, []);
+    const ruim = await pg.evaluate(() => { const r = [], x = document.querySelector(".pn .tx"); if (x.scrollHeight > x.clientHeight + 2) r.push("texto"); document.querySelectorAll(".ops .op").forEach((e) => { const a = e.querySelector(".ro"), p = e.querySelector(".pil"); if (a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().bottom > p.getBoundingClientRect().top + 2) r.push(e.innerText); }); return r; }); assert.deepEqual(ruim, []);
+    if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "sem2.png" }); await pg.click(".ops .op:nth-child(1)"); await pg.waitForTimeout(40); assert.ok(!/Sem partido/.test(await pg.textContent("#quem"))); if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "sem3.png" }); assert.deepEqual(erros, []);
+  } finally { await nav.close(); }
+});
