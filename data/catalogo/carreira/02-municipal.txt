@@ -17,7 +17,7 @@ Subsídio do ônibus | A empresa quer mais subsídio para não subir a tarifa. A
 - Votar a favor :: cx+7 base+4 pop-8 do+1 :: Subsídio passa e a galeria decora o nome de {nome}
 - Pedir a planilha :: tec~48 tec+2 pop+4 nome+4 :: Planilha do subsídio tinha pneu contado duas vezes // tec+1 base-4 :: Empresa entrega planilha de 900 páginas
 
-@v-presidencia-camara onde=lmu ic=coroa se=base>42
+@v-presidencia-camara onde=lmu ic=coroa se=base>42 voto=sim:0
 Eleição da mesa | A presidência da câmara municipal vaga em dezembro. Faltam quatro votos.
 - Buscar os quatro votos :: base~50 !func:Presidente_da_Câmara base+8 nome+6 opo+5 :: {nome} preside a câmara de {cidade} // base-6 opo+4 :: {rival} vence a mesa por um voto
 - Apoiar outro nome :: base+6 com-1 >divida-de-honra@2:60 :: Voto de {nome} decide a presidência
@@ -83,10 +83,10 @@ Rio acima da régua | Choveu em seis horas o esperado para o mês. O alerta cheg
 - Evacuar já :: pop+6 cx-6 obra+1 tec+1 sau-3 :: Evacuação noturna esvazia o bairro antes da água
 - Esperar a madrugada :: 45% pop+1 :: Chuva para às duas e o risco passa // pop-14 opo+10 risco+3 +tragedia >inquerito-enchente@1:70 :: Água chega antes do aviso em {cidade}
 
-@p-camara-pauta onde=emu ic=congresso
+@p-camara-pauta onde=emu ic=congresso voto=sim:1
 Orçamento travado | A câmara segura o orçamento até você "conversar". Conversar tem preço.
 - Pagar o preço :: base+8 cx-8 risco+5 hon-1 :: Orçamento passa na véspera do recesso
-- Chamar o povo :: pop~55 pop+6 com+1 base-3 opo-4 obra+1 :: Galeria lotada aprova orçamento no grito // base-9 opo+8 com+1 :: Câmara esvazia a sessão e a praça também
+- Chamar o povo :: pop~55 pop+6 com+1 base-3 opo-4 obra+1 :: Galeria lotada aprova orçamento no grito // base-9 opo+8 com+1 :: Câmara vota contra, e a praça vai embora antes da conta
 - Cortar emendas deles :: com+2 base-10 opo+7 cx+5 :: Prefeitura congela emendas de vereadores
 
 @p-contrato-lixo onde=emu ic=mala

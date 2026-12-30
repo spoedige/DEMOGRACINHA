@@ -839,3 +839,17 @@ test("José ou Augusto em qualquer parte do nome: o José Augusto não aparece n
   for (const nome of ["Augusta", "Joseane", "Fulana"]) assert.ok(M.amigos({ nome }, null).includes("José Augusto"), nome);
   let v = 0; for (let i = 0; i < 60; i++) jogar(i, (S) => { v++; const t = JSON.stringify([S.rival, S.elenco, S.banco, S.turma, S.gr, S.afi, S.camp, S.tela]); assert.ok(!t.includes("José Augusto")); }, { nome: i % 2 ? "João Augusto" : "Antônio José" }); assert.ok(v > 1000);
 });
+test("votação: só carta que vai a voto tem placar, com as cadeiras da casa e o resultado certo", () => {
+  const casas = { VER: "Câmara Municipal", PREF: "Câmara Municipal", EST: "Assembleia Legislativa", GOV: "Assembleia Legislativa", FED: "Câmara dos Deputados", PRES: "Câmara dos Deputados", SEN: "Senado" }, tam = { FED: 513, PRES: 513, SEN: 81 };
+  for (const id of Object.keys(casas)) for (let i = 0; i < 40; i++) {
+    const S = sem(i, id); S.ciclo = i;
+    for (const rg of ["sim", "q35", "cai", "fica"]) for (const ok of [true, false]) {
+      const v = M.votar(S, C, rg, ok, "Texto " + i), r = [id, rg, ok, JSON.stringify(v)].join(" "); assert.equal(v.q, casas[id]); if (tam[id]) assert.equal(v.n, tam[id]); assert.ok(v.n >= 9 && v.n <= 513);
+      assert.equal(v.s + v.c + v.a, v.n, r); assert.ok(v.s >= 0 && v.c >= 0 && v.a >= 0, r); assert.equal(rg === "sim" ? v.s > v.c : v.s >= v.p, ok, r);
+    }
+    for (const [t, g] of [["cai por um voto", 1], ["cai por três votos", 3], ["passa por dois votos", 2]]) for (const ok of [true, false]) { const v = M.votar(S, C, "sim", ok, t); assert.equal(Math.abs(v.s - v.c), g, id + t + JSON.stringify(v)); assert.equal(v.s > v.c, ok); }
+    assert.equal(M.votar(S, C, "sim", true, "passa por unanimidade").c, 0);
+  }
+  const com = C.cartas.filter((c) => c.vt).map((c) => c.id); assert.ok(com.includes("z-reforma-grande") && com.length >= 16); for (const x of ["z-afi-cafe", "b-intervencao", "w-refugiados", "o-cpi"]) assert.ok(!com.includes(x), x);
+  let n = 0; for (let i = 0; i < 80; i++) jogar(i, (S) => { const v = S.tela.t === "resultado" && S.tela.res && S.tela.res.vt; if (v) { n++; assert.equal(v.s + v.c + v.a, v.n); } }); assert.ok(n > 5, n);
+});

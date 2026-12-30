@@ -221,10 +221,10 @@ A conta da bomba | O preço que você segurou virou prejuízo de bilhões na est
 - Assumir :: pop-6 hon+1 tec+1 :: "Escolhi o motorista", diz {nome}
 - Maquiar o balanço :: risco+14 hon-3 cx+4 :: Balanço da estatal é assinado sem auditor
 
-@conta-chega onde=efe so ic=caixa
+@conta-chega onde=efe so ic=caixa voto=sim:1
 A conta chegou | O auxílio dobrado estourou o orçamento. O mercado cobra juros e o Congresso cobra cargos.
 - Cortar pela metade :: pop-13 cx+8 tec+1 :: Auxílio volta ao que era e a fila também
-- Aumentar imposto de rico :: base~42 cx+9 pop+5 do-2 opo+5 :: Congresso aprova imposto sobre fortuna // base-8 cx-6 :: Imposto sobre fortuna cai na primeira comissão
+- Aumentar imposto de rico :: base~42 cx+9 pop+5 do-2 opo+5 :: Congresso aprova imposto sobre fortuna // base-8 cx-6 :: Imposto sobre fortuna cai no plenário, com fortuna na galeria
 - Empurrar com dívida :: cx-6 tec-2 opo+5 >rombo-estatal@2:30 :: Dívida cresce e ninguém olha
 
 @sucessor-destino onde=tod so ic=estrela

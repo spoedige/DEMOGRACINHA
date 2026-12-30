@@ -28,7 +28,7 @@ Liderança da bancada | Seu partido escolhe quem fala em nome de todos e quem di
 - Disputar :: base~52 !func:Líder_da_bancada base+8 part+8 nome+5 :: {nome} lidera a bancada // part-4 base-4 :: Bancada escolhe nome mais discreto
 - Trocar por comissão :: tec+1 obra+1 base+4 !func:Presidente_de_comissão :: {nome} preside comissão que ninguém queria
 
-@d-presidencia-camara onde=lfe ic=coroa se=base>62
+@d-presidencia-camara onde=lfe ic=coroa se=base>62 voto=sim:0
 A cadeira mais alta da casa | Quem preside a Câmara decide o que o país vota. E está na linha de sucessão.
 - Entrar na disputa :: base~40 !func:Presidente_da_Câmara_dos_Deputados base+12 nome+14 opo+10 :: {nome} preside a Câmara dos Deputados // base-9 opo+6 nome+4 :: {nome} perde a Câmara por 19 votos
 - Negociar a retirada :: base+9 cx+6 com-1 :: {nome} desiste e ganha a pauta
@@ -74,7 +74,7 @@ Pedido na gaveta | Há 40 assinaturas para investigar um ministro do Supremo. Fa
 - Assinar :: com+2 nome+8 opo+6 pop+2 risco+5 :: {nome} assina e Brasília dorme mal
 - Rasgar o papel :: com-1 base+6 pop-3 risco-3 :: {nome} devolve a caneta
 
-@s-presidencia-senado onde=sen ic=coroa se=base>58
+@s-presidencia-senado onde=sen ic=coroa se=base>58 voto=sim:0
 Mesa do Senado | Oitenta colegas, voto secreto. Todo mundo prometeu a todo mundo.
 - Disputar :: base~45 !func:Presidente_do_Senado base+12 nome+12 opo+8 :: {nome} preside o Congresso Nacional // base-6 nome+3 :: Doze votos prometidos somem na urna
 - Apoiar o favorito :: base+8 com-1 :: {nome} fica com a comissão mais disputada

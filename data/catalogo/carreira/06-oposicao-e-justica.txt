@@ -12,13 +12,13 @@ Assinaturas para uma CPI | {rival} precisa de um terço da {casa} para investiga
 - Abrir as contas :: hon+2 tec+1 risco-6 pop+2 :: Governo entrega documentos antes da CPI pedir
 - Criar outra CPI :: com+2 base-4 opo+3 nome+3 :: Duas CPIs se investigam mutuamente
 
-@o-impeachment onde=exe tipo=opo ic=porta se=pop<34,base<45
+@o-impeachment onde=exe tipo=opo ic=porta se=pop<34,base<45 voto=fica:0,1
 Pedido de impeachment | {rival} tem os votos para abrir o processo. A votação é na quarta.
 - Comprar votos com cargos :: base~67 base+3 risco+8 hon-2 opo-5 :: Governo sobrevive e o Diário Oficial engorda // !perde opo+5 nome+5 :: {nome} é afastado do cargo por dois terços da {casa}
-- Falar ao povo :: pop~60 pop+9 opo-9 com+1 :: Praça lotada muda vinte votos // !perde nome+7 com+1 :: Praça vazia e {nome} afastado do cargo
+- Falar ao povo :: pop~60 pop+9 opo-9 com+1 :: Praça lotada muda o voto de quem olhou pela janela // !perde nome+7 com+1 :: Praça vazia e {nome} afastado do cargo
 - Renunciar antes :: !perde hon-1 risco-5 :: Carta de renúncia tem quatro linhas
 
-@o-obstrucao onde=exe tipo=opo ic=relogio
+@o-obstrucao onde=exe tipo=opo ic=relogio voto=sim:1
 Pauta parada | {rival} comanda a obstrução e nada seu é votado há dois meses.
 - Chamar {rival} para conversar :: ri+2 opo-9 com-1 obra+1 part-3 :: Conversa de três horas destrava quatro projetos
 - Atropelar no voto :: base~50 obra+2 com+1 opo+3 :: Governo passa o trator e quatro projetos // base-6 opo+5 :: Trator do governo quebra na {casa}

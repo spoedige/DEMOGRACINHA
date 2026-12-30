@@ -5,7 +5,7 @@ Ambulância com seu nome | Sua emenda compra dez ambulâncias. Há dez prefeitos
 - Só para os aliados :: base+9 part+4 hon-1 :: Dez prefeitos posam ao lado de dez ambulâncias
 - Para quem não tem :: tec+1 pop+5 obra+2 base-4 :: Ambulância chega a cidade que nunca votou em {nome}
 
-@e-lei-agrotoxico onde=les ic=trator
+@e-lei-agrotoxico onde=les ic=trator voto=sim:2
 Galeria dividida | Projeto limita veneno perto de escola rural. Produtores de um lado, professores do outro.
 - Votar a favor :: pop+4 cx-6 hon+1 opo+4 obra+1 :: Assembleia cria distância mínima entre lavoura e escola
 - Votar contra :: cx+9 do+1 pop-4 base+3 :: Projeto cai por três votos, um deles de {nome}
@@ -16,8 +16,8 @@ Pedágio por minuto | A concessionária duplicou a tarifa e não duplicou a pist
 - Assinar :: nome+8 com+1 cx-5 opo+4 >cpi-relatoria@1:75 :: Assinatura de {nome} abre a CPI do pedágio
 - Vender caro a assinatura :: cx+10 risco+7 hon-2 :: CPI do pedágio perde força na véspera
 
-@e-presidencia-assembleia onde=les ic=coroa se=base>50
-Setenta gabinetes | O governador quer escolher quem preside a Assembleia. Você tem votos próprios.
+@e-presidencia-assembleia onde=les ic=coroa se=base>50 voto=sim:0
+A mesa da Assembleia | O governador quer escolher quem preside a Assembleia. Você tem votos próprios.
 - Disputar contra o palácio :: base~42 !func:Presidente_da_Assembleia base+9 nome+9 opo+7 com+1 :: {nome} derrota o palácio na Assembleia // base-8 opo+6 nome+3 :: Palácio vence e {nome} muda de sala
 - Entrar na chapa oficial :: base+8 com-1 part+3 :: {nome} vira primeiro-secretário da mesa
 
@@ -86,7 +86,7 @@ Foto do cofre | Seu auxiliar mais próximo aparece numa foto com dinheiro na sal
 - Defender :: base+6 pop-9 opo+7 hon-2 :: "Confio plenamente", diz {nome}
 - Esperar a perícia :: pop-5 opo+4 :: Três dias de silêncio custam caro
 
-@g-privatizar-agua onde=ees ic=agua
+@g-privatizar-agua onde=ees ic=agua voto=sim:0
 Vender a companhia de água | A venda paga as contas do mandato. O sindicato lota a Assembleia.
 - Vender :: base~52 cx+18 pop-5 tec+1 opo+5 >agua-privada@3:80 :: Companhia de água é vendida em leilão // base-8 pop-5 opo+6 :: Assembleia rejeita a venda por dois votos
 - Manter pública :: pop+4 cx-5 obra+1 >agua-publica@3:60 :: Estado mantém a companhia e a dívida dela
@@ -138,7 +138,7 @@ Mais aplauso que o chefe | No palanque, gritam seu nome antes do nome do governa
 - Acenar :: nome+8 pop+4 base-7 >fritura@1:65 :: {nome} acena e o palácio anota
 
 @n-orcamento-corte onde=nes ic=caixa
-Corte linear | A Fazenda manda cortar 20% da sua pasta até sexta.
-- Cortar cargos :: tec+1 base-7 pop+2 hon+1 :: Secretaria corta 200 cargos de indicação
-- Cortar serviço :: base+3 pop-7 :: Atendimento passa a fechar às quatro
-- Brigar na imprensa :: nome+6 com+1 base-6 im+1 :: Secretário expõe corte do próprio governo
+Vinte por cento até sexta | O palácio mandou cortar 20% do seu orçamento até sexta. A planilha já veio com o seu cafezinho riscado.
+- Demitir indicados :: tec+1 base-7 pop+2 hon+1 :: {nome} corta 200 cargos de indicação, e 200 padrinhos ligam
+- Fechar mais cedo :: base+3 pop-7 :: Atendimento passa a fechar às quatro, e a fila continua até as seis
+- Reclamar no jornal :: nome+6 com+1 base-6 im+1 :: {nome} expõe o corte do próprio governo, e o palácio risca também o açúcar

@@ -40,10 +40,10 @@ Café com generais | Dois comandantes pedem uma conversa sem ata sobre "o clima 
 - Ouvir e registrar em ata :: tec+1 hon+1 base+2 :: Conversa com generais ganha ata e testemunha
 - Prometer reajuste :: base+5 cx-7 com-1 :: Soldo sobe e o clima melhora
 
-@z-reforma-grande onde=efe ic=congresso
+@z-reforma-grande onde=efe ic=congresso voto=q35:0,1
 A reforma do século | Imposto, previdência e máquina. Exige três quintos do Congresso e todo o seu capital.
 - Mandar tudo junto :: base~42 obra+5 tec+2 nome+6 pop-4 +reformador :: Congresso aprova a maior reforma em décadas // base-14 pop-6 opo+9 :: Reforma cai por 22 votos
-- Fatiar :: base~62 obra+2 tec+1 base+2 :: Primeira fatia da reforma passa // base-5 :: Congresso engaveta a primeira fatia
+- Fatiar :: base~62 obra+2 tec+1 base+2 :: Primeira fatia da reforma passa // base-5 :: Primeira fatia da reforma cai por nove votos
 - Deixar para depois :: base+5 tec-1 :: Reforma volta para a gaveta de origem
 
 @z-supremo-vaga onde=efe ic=balanca
@@ -78,7 +78,7 @@ Agenda em branco | Você tem carro, gabinete, três seguranças e nenhuma funç�
 - Rodar o interior :: base+7 nome+5 sau-3 :: Vice toma café em sessenta cidades
 - Aproveitar o descanso :: sau+6 nome-3 :: Vice lê trinta livros no mandato
 
-@x-conspiracao onde=vic ic=faca se=opo>25
+@x-conspiracao onde=vic ic=faca se=opo>25 voto=cai:0
 Jantar para quarenta | A oposição tem votos para derrubar o titular e pergunta se você já escolheu o terno.
 - Escolher o terno :: base~50 !assume com+1 hon-2 base+7 opo+8 +derrubou-titular >golpe-lembrado@2:70 :: Titular cai e {nome} toma posse à meia-noite // base-12 hon-2 part-6 :: Jantar vaza e o titular sobrevive
 - Avisar o titular :: hon+2 base+8 com-1 +leal :: Vice entrega o cardápio da conspiração

@@ -26,7 +26,7 @@ Pedido de socorro | Uma cidade governada pelo grupo de {rival} pede ajuda de eme
 - Ajudar na hora :: pop+6 opo-8 ri+2 hon+1 base-3 :: Ajuda chega em território rival e {rival} engole seco
 - Pedir mais documentos :: opo+6 hon-2 base+3 :: Pedido de ajuda volta por falta de carimbo
 
-@o-pacote-bomba onde=exe tipo=opo ic=fogo se=base<60
+@o-pacote-bomba onde=exe tipo=opo ic=fogo se=base<60 voto=sim:2
 Pauta-bomba | {rival} pôs em votação um gasto popular que o caixa não aguenta. Ninguém quer votar contra.
 - Vetar :: tec+1 cx+2 pop-7 com+1 opo+4 :: Veto de {nome} é lido em voz alta na praça
 - Sancionar :: pop+6 cx-13 :: Lei generosa entra em vigor sem dinheiro

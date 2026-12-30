@@ -354,7 +354,7 @@ Poda na avenida | Moradores protestam na câmara contra lei que facilita o corte
 - Apresentar emenda de reposição :: tec+2 pop+5 base+2 :: Lei passa obrigando plantar três árvores para cada corte
 - Votar contra o projeto inteiro :: pop+6 com+1 base-4 :: Projeto é barrado e construtoras fecham a cara para {nome}
 
-@l7-lmu-taxa-lixo onde=lmu ic=caixa
+@l7-lmu-taxa-lixo onde=lmu ic=caixa voto=sim:1
 Taxa na conta de água | O Executivo manda projeto criando taxa do lixo cobrada junto na conta de água. A votação é na quarta.
 - Votar contra a taxa :: pop+8 base-5 com+1 :: Taxa é adiada e a prefeitura corta limpeza de praças
 - Isentar bairros populares :: 55% tec+2 pop+6 base+4 :: Emenda social passa e reduz o estrago na conta // pop-5 base-3 :: Base derruba a emenda e aprova a taxa cheia
@@ -375,7 +375,7 @@ Congresso na praia | A câmara liberou diárias para um encontro de vereadores n
 - Recusar a viagem :: pop+6 hon+2 base-5 :: {nome} fica no plenário enquanto seis colegas mandam foto do mar
 - Ir e apresentar relatório :: tec+1 base+3 pop-4 :: Relatório de vinte páginas não abafa a foto no saguão do hotel
 
-@l7-lmu-feriado-novo onde=lmu ic=relogio
+@l7-lmu-feriado-novo onde=lmu ic=relogio voto=sim:1
 Dia da paçoca | Um colega pede seu apoio para criar o Dia Municipal da Paçoca em troca de voto no seu projeto de saneamento.
 - Fechar a troca :: base+5 pop+2 tec-1 :: Cidade ganha saneamento no papel e feriado sem folga
 - Recusar e buscar outros votos :: 50% hon+1 tec+2 pop+4 :: Saneamento passa sem paçoca por dois votos // base-3 pop-2 :: Projeto cai e o Dia da Paçoca passa por unanimidade

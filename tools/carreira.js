@@ -64,6 +64,7 @@ function compilar() {
       }).filter(Boolean);
       if (ops.length < 2 || ops.length > 3) err("precisa de 2 ou 3 opções");
       const c = { id, o: onde, ic: at.ic || "estrela", t, d, op: ops };
+      if (at.voto) { const [rg, l] = at.voto.split(":"), ix = (l || "").split(",").map(Number); if (!["sim", "q35", "cai", "fica"].includes(rg)) err("regra de voto desconhecida: " + rg); ix.forEach((n) => { if (!ops[n] || !ops[n].b) err("voto em opção sem aposta: " + n); }); c.vt = [rg, ix]; }
       if (at.tipo) c.k = at.tipo; if (fato) c.f = fato; if (at.so) c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
       cartas.push(c);
     });

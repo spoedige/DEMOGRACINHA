@@ -67,7 +67,7 @@ Quarenta cães na porta | O canil municipal lotou. Protetores acamparam na entra
 
 # --- VEREADOR (lmu: 6 cartas + 2 consequências) ---
 
-@v-zona-azul onde=lmu ic=onibus
+@v-zona-azul onde=lmu ic=onibus voto=sim:2
 Estacionamento pago | O Executivo manda projeto criando zona azul no centro inteiro. O líder quer votar em regime de urgência hoje.
 - Votar a favor :: base+5 cx+3 pop-7 :: Comerciante cola boleto da zona azul no vidro da câmara
 - Votar contra :: pop+6 base-5 com+1 :: Projeto trava e o centro segue sem vaga
