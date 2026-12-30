@@ -329,7 +329,7 @@ test("alianças: PCO nunca se coliga, e chapa de estado e país respeita o espec
     S = M.agir(S, { i: r(t.t === "postura" ? 3 : t.ops ? t.ops.length : 1) }, C).S; } } assert.ok(vices > 20 && col > 60, vices + " " + col);
 });
 test("quem perde o mandato mantém a linha do cargo até o ano da queda, e isso é raro", () => {
-  let n = 0, cai = 0; const T = 450; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && S.cargo.id !== "regime") { foi = 1; n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
+  let n = 0, cai = 0; const T = 450; for (let i = 0; i < T; i++) { let ant = null, foi = 0; jogar(i, (S) => { if (ant && ant.ciclo === S.ciclo && M.EL[ant.id] && !M.EL[S.cargo.id] && !["regime", "procurador", "juiz"].includes(S.cargo.id)) { foi = 1; /* concurso é saída por escolha */ n++; const L = S.linha, a = L[L.length - 2], b = L[L.length - 1]; assert.equal(a.cargo, ant.id); assert.equal(a.ano, S.ano); assert.ok(a.fechada && a.ev.includes("caiu")); assert.equal(b.cargo, S.cargo.id); assert.equal(b.ano, S.ano); } ant = { ciclo: S.ciclo, id: S.cargo.id }; }); cai += foi; } assert.ok(n > 3, n); assert.ok(cai / T < 0.14, cai + " de " + T);
 });
 /* == Auditoria antes da publicação == */
 test("condenado e preso: sem nomeação por dois ciclos, sem volta à cadeira antiga, e Justiça só depois da pena", () => {
@@ -400,10 +400,10 @@ test("dinheiro: cargo paga, campanha grande custa mais, fundo segue o tamanho do
 });
 /* == Pedido dos dados, da fusão e do regime == */
 const base2 = (i, o, pt) => M.agir(nova(i, o), { t: "partido", id: pt || "PSB" }, C).S;
-test("piadas dos amigos: metade das vezes quando pedido, sempre em José, e uma vez por carreira", () => {
+test("piadas dos amigos: em oito de dez disputas, sempre em José, e uma vez por carreira", () => {
   const roda = (n, id, o) => { let k = 0, S; const vs = new Set(); for (let i = 0; i < 400; i++) { S = base2(3, o); S.rng.cartas = M.semear("ovo" + n + i); S.camp = { id, adv: { n, p: "MDB" }, b: 0 }; if (M.ovo(S, C)) { k++; assert.equal(S.tela.t, "resultado"); assert.ok(S.camp.meio); const de = JSON.parse(JSON.stringify(S)); assert.ok(!M.ovo(de, C) || S.camp.adv.n !== n); assert.ok(S.tela.res.t.length <= 100, S.tela.res.t); assert.ok(!/[{}]/.test(S.tela.res.t)); const sai = M.OVOS[n][1].find((q) => S.tela.res.t.startsWith(q[0].split("{")[0])); assert.ok(sai, S.tela.res.t); vs.add(sai[0]); assert.equal(S.camp.adv.n !== n, ["sai", "nome", "herdeiro"].includes(sai[1])); if (/ajuda/i.test(S.tela.res.selo)) assert.ok(S.camp.b > 0); if (sai[1] === "nome") { assert.equal(S.camp.adv.p, "MDB"); assert.notEqual(S.camp.adv.n, "Neto"); assert.ok(S.tela.res.t.includes(S.camp.adv.n)); assert.equal(S.camp.b, 0); assert.ok(!M.AMIGOS.includes(S.camp.adv.n)); } } } if (k) assert.equal(vs.size, M.OVOS[n][1].length, n + " tem piada que nunca sai"); return k / 400; };
-  for (const n of ["Gustavo Rocha", "Yan Vieira", "Amoedinho Junior", "Antônio Soares", "Larissa Eme", "Neto", "Giovanni França"]) { const p = roda(n, "PREF"); assert.ok(p > 0.42 && p < 0.58, n + " " + p); }
-  const st = roda("Stevens José", "PREF"); assert.ok(st > 0.32 && st < 0.48, st); assert.equal(roda("Daniel Carvalho", "SEN", { uf: "GO" }), 1); assert.equal(roda("Daniel Carvalho", "SEN", { uf: "RJ" }), 0); assert.equal(roda("José Augusto", "GOV"), 1); assert.equal(roda("Gustavo Ernandes", "GOV", { uf: "PE" }), 1); assert.equal(roda("Gustavo Ernandes", "GOV", { uf: "SP" }), 0); assert.equal(roda("Gustavo Ernandes", "PREF", { uf: "PE" }), 0);
+  for (const n of ["Gustavo Rocha", "Yan Vieira", "Amoedinho Junior", "Antônio Soares", "Larissa Eme", "Neto", "Giovanni França"]) { const p = roda(n, "PREF"); assert.ok(p > 0.73 && p < 0.87, n + " " + p); }
+  const st = roda("Stevens José", "PREF"); assert.ok(st > 0.62 && st < 0.78, st); assert.equal(roda("Daniel Carvalho", "SEN", { uf: "GO" }), 1); assert.equal(roda("Daniel Carvalho", "SEN", { uf: "RJ" }), 0); assert.equal(roda("José Augusto", "GOV"), 1); assert.equal(roda("Gustavo Ernandes", "GOV", { uf: "PE" }), 1); assert.equal(roda("Gustavo Ernandes", "GOV", { uf: "SP" }), 0); assert.equal(roda("Gustavo Ernandes", "PREF", { uf: "PE" }), 0);
 });
 test("herdeiro, empresário e agricultor em cidade pequena: vereança certa e prefeitura perto de 80%", () => {
   for (const o of ["herdeiro", "empresario", "agricultor"]) { const S = base2(1, { origem: o, faixa: "i24", cid: { id: 1, nome: "T", eleitorado: 60000 } }); assert.equal(M.chance(S, C, "VER"), 1); assert.ok(M.chance(S, C, "PREF") >= 0.78); S.cid.eleitorado = 400000; assert.ok(M.chance(S, C, "VER") < 1); }
@@ -860,4 +860,12 @@ test("depois da fuga: a tela conta o final, governo só chama com anistia, e ex-
     const a = M.recomeco(S, C, "anistia"); a.ops.forEach((x) => { const p = C.postos.find((q) => q.id === x.id); if (["nmu", "nes", "nfe", "est"].includes(p.c)) { vistos.gov = 1; assert.equal(p.es, "f", x.id); } });
   }
   assert.deepEqual(Object.keys(vistos).sort(), ["fica", "gov", "limpo", "preso", "volta"]);
+});
+test("notícia dos amigos: até duas por carreira, todos aparecem, quem deixou a disputa não volta e xará do jogador fica de fora", () => {
+  const q = {}; let com = 0; const N = 300; for (let i = 0; i < N; i++) { let n = 0, ant = null, saiu = null; jogar(i, (S) => {
+    const r = S.tela.t === "resultado" ? S.tela.res : null; if (r && r.pia && r.t !== ant) { ant = r.t; n++; assert.ok(!/[{}]/.test(r.t) && r.t.length <= 110, r.t); const a = Object.keys(M.OVON).find((x) => r.t.includes(x)); assert.ok(a, r.t); q[a] = (q[a] || 0) + 1; }
+    if (saiu) assert.ok(![S.elenco.rival, S.elenco.aliado, S.camp && S.camp.adv && S.camp.adv.n].includes(saiu), saiu + " voltou"); if (S.tela.t !== "resultado" && S.amgF && S.amgF.length) saiu = S.amgF[0];
+  }, { faixa: ["i18", "i24", "i35"][i % 3] }); assert.ok(n <= 2, n); if (n) com++; }
+  assert.ok(com / N > 0.7, com / N); Object.keys(M.OVON).forEach((x) => assert.ok(q[x] / N > 0.08, x + " " + q[x]));
+  for (let i = 0; i < 80; i++) jogar(i, (S) => { if (S.tela.t === "resultado" && S.tela.res && S.tela.res.pia) assert.ok(!S.tela.res.t.includes(i % 2 ? "Larissa Eme" : "Gustavo")); }, { nome: i % 2 ? "Larissa Souza" : "Gustavo Lima" });
 });
