@@ -2848,7 +2848,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     SE: "É o menor estado. A carreata deu duas voltas e sobrou gasolina.",
     TO: "O estado é de 1988. Você é mais velho que ele e quer respeito."
   };
-  // Mais quatro por estado-chave, com rodízio entre partidas: a que saiu há pouco espera a vez. Textos à espera do ok do autor (decisão 195).
+  // Mais quatro por estado-chave, com rodízio entre partidas: a que saiu há pouco espera a vez. Textos aprovados pelo autor (decisão 195).
   var PIADA_MAIS = {
     SP: ["A garoa foi convidada para a posse. Chegou antes de todo mundo.", "A reunião era às 8h. Às 8h01, ela já tinha outra reunião.", "Você encomendou a pizza da posse. A escolha do sabor foi para segundo turno.", "Você abriu um posto para acabar com as filas. A fila do posto dobra a esquina."],
     PR: ["As quatro estações passaram pela sua posse. O discurso durou uma manhã.", "Uma capivara deitou na porta do palácio. Já aparece na sua frente na pesquisa.", "A gralha-azul enterrou um pinhão. É a primeira obra da sua gestão.", "Você serviu cachorro-quente com uma vina só. A oposição pediu CPI."],
@@ -3674,7 +3674,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "0014da45d603", viu = 0;
+  var VERSAO = "f665fd86d4aa", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {

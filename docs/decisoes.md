@@ -827,4 +827,4 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 192. Cargo com mandato fixo (Banco Central e agências) oferece seguir no posto mesmo com governo novo. Quando o tempo acaba, a tela diz o motivo.
 193. Filho mais raro (muda a 145): conversa da cozinha em 15% dos casos e corrupto em 20%, antes 40% e 50%. O filho leva o sobrenome do jogador na primeira menção de cada texto. (calibrar)
 194. Tela "Próximo passo": o texto segue os cartões. Eleição, clima e rival só aparecem quando há disputa entre as opções; o rival, só quando mira a mesma cadeira. Sem disputa, o texto fala do mandato ou do tempo fora.
-195. Piadas dos estados: SP, PR, SC, RS, RJ, MG, ES, PE, PB, RN, GO, TO e BA ganham mais quatro cada, com rodízio entre partidas. As 27 da decisão 52 continuam. Publicar só depois do ok do autor aos textos novos.
+195. Piadas dos estados: SP, PR, SC, RS, RJ, MG, ES, PE, PB, RN, GO, TO e BA ganham mais quatro cada, com rodízio entre partidas. As 27 da decisão 52 continuam. As 52 novas foram aprovadas pelo autor.
