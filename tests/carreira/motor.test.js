@@ -853,3 +853,11 @@ test("votação: só carta que vai a voto tem placar, com as cadeiras da casa e 
   const com = C.cartas.filter((c) => c.vt).map((c) => c.id); assert.ok(com.includes("z-reforma-grande") && com.length >= 16); for (const x of ["z-afi-cafe", "b-intervencao", "w-refugiados", "o-cpi"]) assert.ok(!com.includes(x), x);
   let n = 0; for (let i = 0; i < 80; i++) jogar(i, (S) => { const v = S.tela.t === "resultado" && S.tela.res && S.tela.res.vt; if (v) { n++; assert.equal(v.s + v.c + v.a, v.n); } }); assert.ok(n > 5, n);
 });
+test("depois da fuga: a tela conta o final, governo só chama com anistia, e ex-presidente não vira secretário", () => {
+  const vistos = {}; for (let i = 0; i < 160; i++) {
+    const S = candidatoFujao(i, 70); if (S.tela.k !== "fuga") continue; S.max = 9; S.nasc -= 8; S.st.base = S.st.part = 90; S.nm = { m: 80, e: 80, n: 80 }; S.gov = { m: { p: "PSB", al: 1 }, e: { p: "PSB", al: 1 }, f: { p: "PSB", al: 1 } };
+    S.tela.ops.forEach((o, j) => { const r = M.agir(S, { i: j }, C), c = o.f ? o.f[r.res.casa] : "fica"; if (c === "fora") return; const t = M.agir(r.S, {}, C).S.tela; vistos[c] = 1; assert.equal(t.t, "recomeco"); assert.equal(t.motivo, c); assert.equal(new Set(t.ops.map((x) => x.id)).size, 3); t.ops.forEach((x) => assert.equal(C.postos.find((p) => p.id === x.id).c, "fora", c + " " + x.id)); });
+    const a = M.recomeco(S, C, "anistia"); a.ops.forEach((x) => { const p = C.postos.find((q) => q.id === x.id); if (["nmu", "nes", "nfe", "est"].includes(p.c)) { vistos.gov = 1; assert.equal(p.es, "f", x.id); } });
+  }
+  assert.deepEqual(Object.keys(vistos).sort(), ["fica", "gov", "limpo", "preso", "volta"]);
+});
