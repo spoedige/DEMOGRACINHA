@@ -282,7 +282,7 @@ test("piadas dos estados cabem a 360x640", { skip: !chromium, timeout: 60000 }, 
   const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
   try {
     await pg.goto(URL_); await pg.click("[data-a=desafio]"); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
-    const x = await pg.evaluate(() => { const b = JSON.stringify(__jogo.estado()); return Object.entries(Motor.PIADA_UF).filter(([uf, t]) => { const s = JSON.parse(b); s.tela = { t: "resultado", res: { ok: true, t, e: {}, cmd: [], selo: "Governo novo, " + uf } }; __jogo.por(s); const m = document.querySelector(".man"); return m.scrollHeight > m.clientHeight + 1 || !m.textContent.includes(t); }).map((q) => q[0]); }); assert.deepEqual(x, []);
+    const x = await pg.evaluate(() => { const b = JSON.stringify(__jogo.estado()); return Object.entries(Motor.PIADA_UF).concat(...Object.entries(Motor.PIADA_MAIS).map(([u, l]) => l.map((t) => [u, t]))).filter(([uf, t]) => { const s = JSON.parse(b); s.tela = { t: "resultado", res: { ok: true, t, e: {}, cmd: [], selo: "Governo novo, " + uf } }; __jogo.por(s); const m = document.querySelector(".man"); return m.scrollHeight > m.clientHeight + 1 || !m.textContent.includes(t); }).map((q) => q[0]); }); assert.deepEqual(x, []);
     if (process.env.CAPTURA) await pg.screenshot({ path: process.env.CAPTURA + "piada.png" });
   } finally { await nav.close(); }
 });

@@ -267,7 +267,7 @@ test("herança maldita só no Executivo, com partido adversário antes, e no má
 test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 260; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.deepEqual(Object.keys(v).sort(), ["z-afi-cafe", "z-afi-mao", "z-afi-palanque", "z-afi-porta"]); });
 test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", () => {
   const U = Object.keys(M.PIADA_UF); assert.equal(U.length, 27); let n = 0;
-  for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.equal(S.tela.res.t, M.PIADA_UF[uf]); if (uf === "TO") assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
+  for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.ok([M.PIADA_UF[uf]].concat(M.PIADA_MAIS[uf] || []).includes(S.tela.res.t)); if (S.tela.res.t === M.PIADA_UF.TO) assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
 });
 /* == Décimo quinto pedido == */
 test("operação às seis: véspera do cerco, só com esquema, três decisões, e as caixas decidem o que vem", () => {
@@ -891,4 +891,8 @@ test("cargo com mandato fixo: governo novo não tira a opção de seguir, e a te
 });
 test("filho leva o sobrenome de quem joga só na primeira menção", () => {
   const S = base2(3); S.elenco.filho = "Bia"; S.nome = "Ana Souza Neto"; assert.equal(M.texto(S, C, "{filho} e {filho}"), "Bia Souza e Bia"); S.nome = "Ana"; assert.equal(M.filhoNome(S), "Bia"); S.nome = "Ana Neto"; assert.equal(M.filhoNome(S), "Bia Neto");
+});
+test("piadas dos estados: cinco opções nos estados-chave, e a recente espera a vez", () => {
+  assert.equal(Object.keys(M.PIADA_MAIS).length, 13); for (const uf of Object.keys(M.PIADA_MAIS)) { const v = new Set(); let rep = 0; for (let i = 0; i < 200; i++) { const S = base2(3); S.uf = uf; S.nasc = 1980; S.rng.cartas = M.semear(uf + i); S.recentes = { ["uf:" + uf + 0]: 1 }; const t = M.piadaUF(S); v.add(t); if (t === M.PIADA_UF[uf]) rep++; } assert.equal(v.size, 5, uf); assert.ok(rep < 24, uf + " " + rep); }
+  const S = base2(3); S.uf = "TO"; S.nasc = 2000; for (let i = 0; i < 60; i++) assert.notEqual(M.piadaUF(S), M.PIADA_UF.TO);
 });
