@@ -191,7 +191,7 @@ test("descoberta: uma por carreira, acerto social leva ao espaço e erro derruba
   assert.ok(foi > 3 && ruim === 40, foi + " " + ruim);
 });
 test("Supremo: sabatina, salto no tempo, volta com fama nacional e pode disputar", () => {
-  let foi = 0; for (let k = 0; k < 30; k++) { let S = posto(filia(uf("advogado", { semente: "s" + k }), "PSD"), "FED", 2037); S.ciclo = 5; S.tela = M.telaToga(S, C, "sabatina"); S = M.agir(S, { i: k % 3 }, C).S; while (S.tela.t === "cen" || S.tela.t === "resultado") { if (S.tela.t === "resultado" && !S.togaP) break; S = M.agir(S, { i: 1 }, C).S; } if (S.tela.t !== "toga") { assert.ok(!S.marcas.togado); continue; }
+  let foi = 0; for (let k = 0; k < 30; k++) { let S = posto(filia(uf("advogado", { semente: "s" + k }), "PSD"), "FED", 2037); S.ciclo = 5; S.tela = M.telaToga(S, C, "sabatina"); S = M.agir(S, { i: k % 3 }, C).S; while (S.tela.t === "cen" || S.tela.t === "resultado") { if (S.tela.t === "resultado" && !S.togaP) break; S = M.agir(S, { i: S.tela.k === "chato" ? 0 : 1 }, C).S; } if (S.tela.t !== "toga") { assert.ok(!S.marcas.togado); continue; }
     const j = k % S.tela.ops.length, o = S.tela.ops[j]; assert.ok(o.idd <= 75); S = M.agir(S, { i: j }, C).S; foi++; assert.equal(S.tela.k, "salto"); assert.equal(S.linha.filter((l) => l.cargo === "stf").length, o.n / 2); assert.equal(M.idade ? M.idade(S) : S.ano - S.nasc, o.idd); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.tela.ops[0].id, "min-justica"); assert.ok(M.podeDisputar(S, C, "PRES", 2030 + 4 * 20)); assert.ok(S.nm.n >= 70);
     let g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 300); S = M.agir(S, { i: S.tela.ops ? Math.max(0, S.tela.ops.findIndex((o) => !o.off)) : 0 }, C).S; } }
   assert.ok(foi > 12, foi);
@@ -964,4 +964,20 @@ test("auxílio inventado: lista por cargo e tamanho de cidade, rende no cargo e 
     S.tela = M.telaAux1(S, C); assert.equal(S.tela.ops.length, 3); assert.equal(M.telaAux1(S, C), null); S = M.agir(S, { i: i % 3 }, C).S; assert.equal(S.tela.k, "aux2"); S = M.agir(S, { i: (i >> 1) % 3 }, C).S; assert.equal(S.tela.t, "resultado"); assert.ok(S.marcas.penduricalho); if (!S.aux) { nao++; continue; } on++;
     const T = JSON.parse(JSON.stringify(S)); T.ciclo = T.aux.q; assert.equal(M.auxPede(T, C, () => false).id, "aux3"); T.tela = M.telaAux3(T, C); const U = M.agir(T, { i: i % 3 }, C).S; assert.equal(U.tela.t, "resultado"); if (i % 3 === 0) assert.equal(U.aux.on, 0); T.cargo.id = "profissao"; assert.equal(M.telaAux3(T, C), null); }
   assert.ok(on > 60 && nao > 20, on + " " + nao); const S = base2(1); S.cargo = { id: "profissao", ini: S.ano - 4 }; assert.equal(M.auxPede(S, C, () => true), null);
+});
+
+test("Supremo jogável: quatro avisos, fases em ordem, julgamentos com placar e saída até os 75", () => {
+  const deck = new Set(), jul = new Set(), fase = new Set(); let queda = 0, caiu = 0, fim = 0, telas = 0, vista = 0, volta = 0, velho = 0;
+  for (const k of Object.keys(M.JUL)) for (const o of M.JUL[k][3]) assert.equal(o.length, 7, k); for (const T of [M.FASE, M.DOIS]) for (const k of Object.keys(T)) { assert.equal(T[k][3].length, 3, k); for (const o of T[k][3]) assert.equal(o.length, 5, k); }
+  for (let i = 0; i < 100; i++) { let S = posto(filia(uf("advogado", { semente: "sj" + i, genero: "mf"[i % 2] }), "PSD"), "FED", 2037); S.ciclo = 5; S.nasc = S.ano - [40, 50, 62][i % 3]; S.gr = null; S.tela = M.telaChato(S, C, 0); const r = lances(i + 3);
+    for (let n = 0; n < 4; n++) { assert.equal(S.tela.k, "chato"); assert.equal(S.tela.n, n); if (n < 3) { const P = M.agir(S, { i: 0 }, C).S; assert.equal(P.tela.k, "tempo"); } S = M.agir(S, { i: 1 + (n + i) % 2 }, C).S; }
+    assert.equal(S.cargo.id, "stf"); let g = 0, seq = [];
+    while (M.noSup(S) && S.tela.t !== "fim" && g++ < 500) { const T = S.tela; telas++; assert.doesNotMatch(JSON.stringify(Object.assign({}, T, { id: 0 })), /NaN|undefined|\{\w+\}/); assert.ok(M.idade(S) <= 73, "idade " + M.idade(S)); assert.deepEqual([...M.convites(S, C, 3)], []);
+      if (T.t === "evento") { const c = C.cartas.find((x) => x.id === T.id); assert.ok(c.so || M.VIDA_TOGA.includes(c.id) || c.se.some((q) => q[0] === "cargo" && q[2] === "stf"), c.id); deck.add(c.id); }
+      if (T.k === "stfase" && !T.dois) { seq.push(T.f); fase.add(T.f); } if (T.dois) fase.add(T.f); if (T.k === "jul") { jul.add(T.q); if (/^De volta/.test(T.fx)) volta++; }
+      let k = r(T.ops ? T.ops.length : 1); if (T.t === "destino") { if (T.toga === 4) { velho++; k = 0; } else k = r(25) ? r(2) : 2; if (i % 4 === 0) S.st.risco = 80; if (i % 4 === 1) S.st.opo = 80; } const R = M.agir(S, { i: k }, C); S = R.S; if (T.k === "jul" && T.ops[k].k === "vista") vista++;
+      if (R.res && R.res.vt) { const v = R.res.vt; assert.equal(v.s + v.c + v.a, v.n); assert.equal(v.s >= v.p, R.res.ok, JSON.stringify(v)); } if (T.k === "stqueda") { queda++; if (S.marcas.caiustf) { caiu++; assert.ok(S.ineleg > S.ano + 6); assert.equal(S.linha.filter((l) => l.cargo === "stf").pop().ev.includes("caiu"), true); } } }
+    assert.ok(g < 500); assert.deepEqual(seq, M.ORDEM.filter(Boolean).slice(0, seq.length)); if (S.tela.t === "toga") { fim++; assert.equal(S.tela.k, "salto"); assert.ok(S.tela.idd <= 75 && S.tela.man.length >= 1); assert.ok(S.marcas.togado); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.tela.motivo, "toga"); }
+    g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 400); S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } }
+  assert.ok(jul.size >= 20 && fase.size === 12 && deck.size >= 18 && queda > 8 && caiu && fim > 50 && vista && volta && velho, [jul.size, fase.size, deck.size, queda, caiu, fim, vista, volta, velho, telas].join());
 });

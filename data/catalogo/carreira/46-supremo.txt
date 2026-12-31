@@ -1,0 +1,108 @@
+# Supremo jogável: cartas de quem recusou pular. se=cargo:stf vale só para ministro na ativa. Casos e pessoas fictícios.
+
+@sp-capinha onde=fora ic=estrela se=cargo:stf
+O homem da cadeira | Um assistente puxa a sua cadeira toda vez que você senta. Hoje ele faltou, e onze ministros estão de pé.
+- Puxar a própria :: hon+1 pop+6 nome+3 :: {nome} puxa a cadeira sozinho, e o vídeo passa de um milhão
+- Esperar o substituto :: base+3 pop-5 sau-1 :: Sessão atrasa quarenta minutos por falta de quem empurre
+- Puxar a de todos :: pop+7 base+4 sau-3 :: {nome} puxa onze cadeiras e ganha onze votos de bom-dia
+
+@sp-lagosta onde=fora ic=torta se=cargo:stf
+O edital da lagosta | O almoço institucional prevê lagosta, vinho premiado e taça "de cristal, sem emendas". O edital é seu.
+- Trocar por marmita :: pop+8 hon+1 base-5 :: Ministros comem marmita e pedem vista da salada
+- Manter o cristal :: base+6 pop-8 im-1 :: Taça sem emendas é a única coisa sem emendas em Brasília
+- Exigir só as emendas :: nome+7 tec+1 pop-2 :: Edital sai corrigido, com lagosta parcelada
+
+@sp-voo onde=fora ic=mala se=cargo:stf
+Poltrona 12C | No voo, um passageiro reconheceu você. Ele trouxe quarenta perguntas, um celular ligado e a poltrona ao lado.
+- Responder a todas :: pop+7 sau-5 com-1 :: Passageiro da 12C desce em Brasília formado em Direito
+- Fingir que dorme :: sau+2 nome+3 :: {nome} ronca com fundamentação
+- Voar só de jatinho :: sau+5 pop-6 risco+7 >sp-jatinho@2:75 :: {nome} aceita carona de um amigo que tem hangar
+
+@sp-jatinho onde=tod so ic=jornal
+O amigo do hangar | Descobriram o dono do jatinho das suas caronas. Ele tem três hangares e quatro processos no Supremo.
+- Pagar as passagens :: hon+1 cx-10 risco-6 :: {nome} paga onze voos e pergunta das milhas
+- Dizer que é amizade :: pop-7 im-1 com+1 :: Amigo confirma a amizade, com nota fiscal
+
+@sp-lisboa onde=fora ic=mundo se=cargo:stf
+O Brasil se discute lá fora | Convidaram você para um fórum sobre o Brasil, em Lisboa. Metade dos convidados tem causa na sua mesa.
+- Ir e palestrar :: cx+8 base+6 risco+7 hon-1 :: Fórum conclui que os problemas do Brasil têm vista para o Tejo
+- Ir e pagar a conta :: cx-7 nome+5 hon+1 :: {nome} paga o próprio bacalhau e vira caso isolado
+- Propor em Sergipe :: pop+7 base-4 nome+4 :: Fórum em Aracaju perde quarenta inscritos e ganha caranguejo
+
+@sp-boneco onde=fora ic=povo se=cargo:stf
+O boneco inflável | Fizeram um boneco seu de doze metros. Está na Esplanada, de toga, com um defeito no nariz.
+- Visitar o boneco :: pop+8 nome+7 sau-2 :: {nome} posa com {nome}, e o vento escolhe um dos dois
+- Mandar tirar :: com+1 pop-7 opo+4 :: Boneco é apreendido e pede habeas corpus
+- Reclamar só do nariz :: pop+5 nome+4 :: Nariz é corrigido, e o boneco fica mais bonito que {nome}
+
+@sp-tv onde=fora ic=tv se=cargo:stf
+Ao vivo na TV Justiça | A sessão passa ao vivo. A audiência dobrou, porque um colega brigou com outro. Agora é a sua vez de falar.
+- Entrar na briga :: nome+11 com+1 base-5 :: "Vossa Excelência me respeite", diz {nome}, e o país faz pipoca
+- Ler o voto inteiro :: tec+1 pop-4 sau-3 :: {nome} lê 214 páginas, e a audiência volta ao normal
+- Resumir em um minuto :: pop+8 hon+1 base-3 :: Voto de um minuto assusta advogados e repórteres
+
+@sp-virtual onde=fora ic=relogio se=cargo:stf
+Vinte e três e cinquenta e nove | O plenário virtual fecha à meia-noite. Faltam o seu voto, a sua senha e a boa vontade da internet.
+- Votar pelo celular :: 60% tec+1 nome+3 :: Voto de {nome} entra às 23h59 e é o decisivo // sau-3 nome+5 pop-3 :: {nome} vota às 0h01, em um julgamento que já acabou
+- Pedir destaque :: base-3 tec+1 :: Caso vai ao plenário de verdade, com cadeira e tudo
+- Ligar para o neto :: pop+5 sau+2 :: Senha de {nome} era o nome do cachorro
+
+@sp-copia onde=fora ic=documento se=cargo:stf
+Copiou e colou | O seu voto saiu com um parágrafo de outro caso. Por três linhas, você condenou uma empresa e um papagaio.
+- Corrigir na hora :: hon+1 nome+3 :: Papagaio é absolvido por erro material
+- Culpar o estagiário :: hon-1 base+3 pop-4 :: Estagiário de {nome} pede para falar e fala bem
+- Defender o parágrafo :: com+1 nome+8 tec-1 :: Papagaio recorre
+
+@sp-stj onde=fora ic=balanca se=cargo:stf
+Visita do STJ | Três ministros do STJ vieram tomar café. Querem que você pare de derrubar o que eles decidem às terças.
+- Combinar um filtro :: tec+1 base+6 :: STJ e Supremo combinam de errar juntos
+- Derrubar às quartas :: nome+6 base-4 com+1 :: STJ muda a sessão para quinta, por segurança
+- Servir mais café :: base+4 sau+1 :: Visita do STJ termina sem súmula e sem açúcar
+
+@sp-tst onde=fora ic=relogio se=cargo:stf
+O bilhete do TST | O TST avisou, com educação, que quem entende de hora extra é ele. O bilhete chegou às dez da noite.
+- Deixar com o TST :: base+4 pop+4 :: TST fica com o caso e cobra adicional noturno
+- Trazer para o Supremo :: nome+6 opo+3 base-3 :: Supremo decide hora extra depois do expediente
+- Julgar junto :: tec+1 sau-4 :: Dois tribunais fazem uma sessão só, e ninguém bate o ponto
+
+@sp-tcu onde=fora ic=caixa se=cargo:stf
+O TCU mediu a sala | O TCU auditou o seu gabinete e achou onze cadeiras a mais. Ninguém sabe quem senta nelas.
+- Devolver as cadeiras :: hon+1 tec+1 cx+3 :: Cadeiras vão para uma escola, e três assessores ficam de pé
+- Lembrar quem julga o TCU :: hon-2 com+1 base+3 risco+4 :: Auditor de repente gosta das cadeiras
+- Convidar o auditor a sentar :: base+5 nome+3 :: Auditor testa as onze e recomenda a sétima
+
+@sp-pec onde=fora ic=congresso se=cargo:stf
+A emenda do cronômetro | O Congresso quer dar prazo de oito anos a ministro do Supremo. A proposta andou no dia seguinte ao seu voto.
+- Apoiar o prazo :: hon+1 pop+8 base-6 :: {nome} apoia o cronômetro, e os colegas escondem o relógio
+- Criticar a emenda :: nome+7 opo+7 pop-3 :: Congresso ouve {nome} e corta para seis anos
+- Jantar com os líderes :: base+7 risco+5 hon-1 :: Emenda perde o fôlego entre a entrada e a sobremesa
+
+@sp-indicador onde=fora ic=telefone se=cargo:stf
+Quem indicou quer falar | Ligou quem pôs você no Supremo. Não vai pedir nada, só lembrar. Está lembrando há vinte minutos.
+- Desligar com carinho :: hon+2 base-6 :: {nome} esquece o favor e lembra a Constituição
+- Ouvir até o fim :: base+7 risco+6 hon-1 :: Memória de quem indicou {nome} é ótima e tem anexos
+- Contar à imprensa :: nome+10 opo+7 base-8 im+1 :: Ligação de vinte minutos ganha transcrição e trilha
+
+@sp-sorveteria onde=fora ic=povo se=cargo:stf
+A fila da sorveteria | Você saiu para tomar um sorvete. A fila se dividiu em duas torcidas, e o atendente pediu a sua decisão.
+- Pagar para todos :: pop+9 cx-5 :: Torcidas se abraçam com boné sujo de flocos
+- Tomar e ir embora :: nome+3 sau+2 :: {nome} pede de creme, para não tomar partido
+- Dar uma liminar :: nome+7 pop+3 com+1 :: Liminar garante duas bolas a cada cidadão da fila
+
+@sp-greve onde=fora ic=megafone se=cargo:stf
+Silêncio no gabinete | Os assessores cruzaram os braços. Dizem que o seu voto de 300 páginas tem 299 deles.
+- Assinar com eles :: hon+1 base+6 nome-2 :: Voto sai com doze autores e nenhum erro de vírgula
+- Escrever sozinho :: tec+1 sau-6 pop+3 :: Voto de {nome} tem quatro páginas e é o melhor em anos
+- Contratar mais dois :: cx-4 base+3 pop-3 :: Novos assessores entram e aderem no mesmo dia
+
+@sp-colega onde=fora ic=aperto se=cargo:stf
+Dois colegas não se falam | Dois ministros brigaram e só conversam por ofício. Os ofícios passam pela sua mesa, que fica no meio.
+- Fazer as pazes :: com~50 base+8 hon+1 :: Colegas se abraçam e brigam com {nome} // base-4 sau-3 :: Os dois concordam em uma coisa: a culpa é de {nome}
+- Corrigir os ofícios :: tec+1 nome+3 :: Briga melhora de português
+- Mudar a mesa :: sau+4 base-2 :: Mesa muda, e os ofícios agora chegam de drone
+
+@sp-toga onde=fora ic=livro se=cargo:stf
+Toga sob medida | O alfaiate da casa sugere capa nova: tecido italiano, forro bordado e um bolso secreto "para jurisprudência".
+- Encomendar :: cx-5 nome+6 pop-4 :: Capa nova de {nome} faz sombra em dois colegas
+- Remendar a velha :: pop+6 hon+1 :: Remendo da toga de {nome} vira tendência em três fóruns
+- Pedir só o bolso :: base+2 nome+4 risco+2 :: Bolso secreto é revelado pela TV Justiça
