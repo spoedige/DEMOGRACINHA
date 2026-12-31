@@ -2,7 +2,7 @@
 
 @sp-capinha onde=fora ic=estrela se=cargo:stf
 O homem da cadeira | Um assistente puxa a sua cadeira toda vez que você senta. Hoje ele faltou, e onze ministros estão de pé.
-- Puxar a própria :: hon+1 pop+6 nome+3 :: {nome} puxa a cadeira sozinho, e o vídeo passa de um milhão
+- Puxar a própria :: hon+1 pop+6 nome+3 :: {nome} puxa a cadeira sem ajuda, e o vídeo passa de um milhão
 - Esperar o substituto :: base+3 pop-5 sau-1 :: Sessão atrasa quarenta minutos por falta de quem empurre
 - Puxar a de todos :: pop+7 base+4 sau-3 :: {nome} puxa onze cadeiras e ganha onze votos de bom-dia
 
@@ -92,7 +92,7 @@ A fila da sorveteria | Você saiu para tomar um sorvete. A fila se dividiu em du
 @sp-greve onde=fora ic=megafone se=cargo:stf
 Silêncio no gabinete | Os assessores cruzaram os braços. Dizem que o seu voto de 300 páginas tem 299 deles.
 - Assinar com eles :: hon+1 base+6 nome-2 :: Voto sai com doze autores e nenhum erro de vírgula
-- Escrever sozinho :: tec+1 sau-6 pop+3 :: Voto de {nome} tem quatro páginas e é o melhor em anos
+- Escrever por conta própria :: tec+1 sau-6 pop+3 :: Voto de {nome} tem quatro páginas e é o melhor em anos
 - Contratar mais dois :: cx-4 base+3 pop-3 :: Novos assessores entram e aderem no mesmo dia
 
 @sp-colega onde=fora ic=aperto se=cargo:stf

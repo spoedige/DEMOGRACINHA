@@ -979,5 +979,25 @@ test("Supremo jogável: quatro avisos, fases em ordem, julgamentos com placar e 
       if (R.res && R.res.vt) { const v = R.res.vt; assert.equal(v.s + v.c + v.a, v.n); assert.equal(v.s >= v.p, R.res.ok, JSON.stringify(v)); } if (T.k === "stqueda") { queda++; if (S.marcas.caiustf) { caiu++; assert.ok(S.ineleg > S.ano + 6); assert.equal(S.linha.filter((l) => l.cargo === "stf").pop().ev.includes("caiu"), true); } } }
     assert.ok(g < 500); assert.deepEqual(seq, M.ORDEM.filter(Boolean).slice(0, seq.length)); if (S.tela.t === "toga") { fim++; assert.equal(S.tela.k, "salto"); assert.ok(S.tela.idd <= 75 && S.tela.man.length >= 1); assert.ok(S.marcas.togado); S = M.agir(S, { i: 0 }, C).S; assert.equal(S.tela.motivo, "toga"); }
     g = 0; while (S.tela.t !== "fim") { assert.ok(g++ < 400); S = M.agir(S, { i: r(S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1) }, C).S; } }
-  assert.ok(jul.size >= 20 && fase.size === 12 && deck.size >= 18 && queda > 8 && caiu && fim > 50 && vista && volta && velho, [jul.size, fase.size, deck.size, queda, caiu, fim, vista, volta, velho, telas].join());
+  assert.ok(jul.size >= 20 && fase.size === 12 && deck.size >= 50 && queda > 8 && caiu && fim > 50 && vista && volta && velho, [jul.size, fase.size, deck.size, queda, caiu, fim, vista, volta, velho, telas].join());
+});
+
+test("perfil do ministro: tabela completa, apelido coerente com as decisões e efeito no voto", () => {
+  const T = { jul: M.JUL, fase: M.FASE, dois: M.DOIS }, K = Object.keys(M.PERF);
+  for (const c of C.cartas.filter((x) => (x.se || []).some((q) => q[0] === "cargo" && q[2] === "stf") || /^(s2|sp)-/.test(x.id))) assert.equal((M.PF[c.id] || []).length, c.op.length, c.id);
+  for (const g of Object.keys(T)) for (const k of Object.keys(T[g])) assert.equal((M.PF[g + ":" + k] || []).length, T[g][k][3].length, k);
+  for (const k of Object.keys(M.PF)) for (const v of M.PF[k]) assert.match(v, /^([LGDECI][12]|--)$/, k);
+  const conta = {}; let ao = 0, com = 0, bat = 0, max = 0;
+  for (let i = 0; i < 84; i++) { const alvo = i < 60 ? K[i % 6] : null; let S = posto(filia(uf("advogado", { semente: "pf" + i, genero: "mf"[i % 2] }), "PSD"), "FED", 2037); S.ciclo = 5; S.nasc = S.ano - 42; S.gr = null; S.tela = M.telaChato(S, C, 0); const r = lances(i + 9); let g = 0;
+    for (let n = 0; n < 4; n++) S = M.agir(S, { i: 1 }, C).S; if (!alvo) ao++;
+    while (M.noSup(S) && S.tela.t !== "fim" && g++ < 220) { const t = S.tela, id = t.t === "evento" ? t.id : t.k === "jul" ? "jul:" + t.q : t.k === "stfase" ? (t.dois ? "dois:" : "fase:") + t.f : ""; let k = r(t.ops ? t.ops.length : 1);
+      if (alvo && M.PF[id] && t.ops) { const l = t.ops.map((o, j) => M.PF[id][t.t === "evento" ? o : j]), q = l.findIndex((v) => v && v[0] === alvo); if (q >= 0) k = q; }
+      if (t.t === "destino") k = 0; const antes = S.stf && S.stf.per, R = M.agir(S, { i: k }, C); S = R.S; assert.ok(!S.stf || (S.stf.bat || 0) <= 3);
+      if (S.stf && S.stf.per && S.stf.per !== antes) { const p = S.stf.pf, v = p[S.stf.per]; bat++; assert.ok(v >= 6 && Object.keys(p).every((x) => x === S.stf.per || v >= p[x] + 2)); assert.ok(M.PERF[S.stf.per].ap.some((a) => a[i % 2] === S.stf.ap)); assert.doesNotMatch(JSON.stringify(S.notas), /\{\w+\}|undefined/); } }
+    const per = S.stf && S.stf.per; if (alvo && per === alvo) conta[alvo] = (conta[alvo] || 0) + 1; if (!alvo && per) com++; max = Math.max(max, (S.stf && S.stf.bat) || 0); }
+  for (const k of K) assert.ok(conta[k] >= 7, k + " " + JSON.stringify(conta)); assert.ok(com >= 6, [com, ao].join()); console.log("perfil", JSON.stringify(conta), com + "/" + ao, bat, max);
+  let S = posto(filia(uf("advogado", { semente: "pv" }), "PSD"), "FED", 2037); S.tela = M.telaChato(S, C, 0); for (let n = 0; n < 4; n++) S = M.agir(S, { i: 1 }, C).S; S.stf.n = 5; S.stf.v = Object.keys(M.JUL).filter((k) => k !== "hc"); S.stf.vi = null;
+  const p = (per) => { const Q = JSON.parse(JSON.stringify(S)); Q.stf.per = per; return M.telaJul(Q, C).ops.map((o) => o.p); }, a = p(null), b = p("G"); assert.equal(b[0], a[0] + 8); assert.equal(b[1], a[1]);
+  S.stf.imp = 0; S.st.risco = 0; S.st.opo = 50; S.stf.per = "D"; assert.equal(M.podeQueda(S), false); S.stf.per = "L"; assert.equal(M.podeQueda(S), true);
+  S = filia(uf("advogado", { semente: "ch" }), "PSD"); assert.equal(M.telaChato(S, C, 0).ops[2].k, "vai"); S.recentes = { chato: 1 }; assert.equal(M.telaChato(S, C, 0).ops[2].k, "fim");
 });

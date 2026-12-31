@@ -1,0 +1,277 @@
+# Supremo jogável 2 (Lote 11): 36 cartas principais (6 por perfil) e 8 segundos capítulos. Casos e pessoas fictícios. Valores (calibrar).
+
+# === BLOCO 1: LINHA-DURA (6 principais + 2 extras) ===
+
+@s2-ld-multa onde=fora ic=caixa se=cargo:stf
+Relógio da multa | Uma plataforma ignorou ordem judicial por três dias. Seu gabinete prepara o valor da multa por atraso.
+- Dobrar a multa por hora :: nome+8 com+1 opo+5 >s2-ld-multa-volta@2:75 :: Multa de {nome} passa do orçamento de três capitais antes do jantar
+- Dar prazo para defesa oral :: tec+1 hon+1 opo-3 :: Plataforma manda seis advogados e nenhuma resposta simples
+- Chamar audiência técnica :: base+5 tec+1 sau-2 :: Audiência dura seis horas e termina com manual de boas práticas
+
+@s2-ld-multa-volta onde=tod so ic=jornal
+A conta da multa | Aquela multa por hora virou cifra astronômica, e a plataforma avisou que vai fechar o escritório no país.
+- Manter a cobrança inteira :: nome+7 com+1 pop-3 :: {nome} sustenta a multa milionária, e o aplicativo some da loja
+- Aceitar acordo reduzido :: base+6 tec+1 nome-3 :: Multa cai para um décimo, e a plataforma reabre o escritório
+- Destinar o valor à ciência :: pop+7 hon+1 cx-2 :: Dinheiro da multa paga laboratórios e rende aplauso tardio
+
+@s2-ld-inquerito onde=fora ic=lupa se=cargo:stf
+Quatro anos sem ponto final | Um inquérito aberto na corte completou quatro anos e sete apensos. Pedem o arquivamento imediato.
+- Prorrogar por mais um ano :: nome+7 com+1 opo+6 :: Inquérito ganha oitavo apenso e festa de aniversário na imprensa
+- Encerrar por excesso :: hon+1 pop+4 base-4 :: Arquivamento de {nome} alivia investigados e irrita a acusação
+- Ouvir a PGR antes :: tec+1 sau+2 nome-2 :: Autos sobem para parecer, e o prazo ganha mais seis meses
+
+@s2-ld-passaporte onde=fora ic=porta se=cargo:stf
+Congresso de gastronomia | Um réu pede o passaporte de volta para ir a um congresso de culinária no exterior. A polícia vê risco.
+- Manter o passaporte retido :: nome+6 pop+4 opo+4 :: Réu acompanha o congresso de receitas por chamada de vídeo
+- Liberar por sete dias :: tec+1 hon+1 pop-4 :: Réu volta no prazo e traz foto com o chef no processo
+- Negar com despacho duro :: nome+9 com+1 im-1 :: Despacho de {nome} cita o cardápio inteiro e viraliza na rede
+
+@s2-ld-tornozeleira onde=fora ic=algema se=cargo:stf
+Bateria na piscina | Um investigado deixou a tornozeleira apagar três vezes e culpou a falta de tomada perto da piscina.
+- Converter em prisão fechada :: nome+8 pop+5 opo+5 >s2-ld-tornozeleira-volta@2:75 :: Investigado troca a piscina por cela com tomada fora de alcance
+- Aplicar advertência formal :: tec+1 base+3 pop-5 :: Defesa promete comprar extensão elétrica homologada
+- Ouvir a defesa antes :: base+4 hon+1 nome-2 :: Audiência discute amperagem por duas horas sem chegar a consenso
+
+@s2-ld-tornozeleira-volta onde=tod so ic=tv
+O caso da bateria | Aquela prisão pela tornozeleira sem carga virou debate fora do país sobre rigor excessivo nas medidas.
+- Defender o rigor da ordem :: com+1 nome+6 opo+4 :: {nome} diz que ordem judicial não depende de tomada disponível
+- Propor regra clara de aviso :: tec+1 hon+1 pop+3 :: Novo protocolo prevê três avisos antes de fechar a cela
+- Não comentar caso antigo :: sau+3 nome-2 :: Silêncio de {nome} esfria o debate em dois dias
+
+@s2-ld-bloqueio onde=fora ic=telefone se=cargo:stf
+Sinal fora do ar | Um aplicativo de mensagens descumpriu ordem judicial e não indicou representante aqui. O prazo venceu ontem.
+- Suspender o serviço hoje :: nome+9 com+1 pop-7 opo+6 :: País inteiro migra para o concorrente em quarenta minutos
+- Multar sem tirar do ar :: tec+1 pop+5 base-3 :: Aplicativo segue no ar e recorre da multa em três idiomas
+- Abrir mesa com operadoras :: base+6 tec+1 nome-2 :: Operadoras pedem prazo técnico e café reforçado na reunião
+
+@s2-ld-audiencia onde=fora ic=microfone se=cargo:stf
+Voz alta na tribuna | Um advogado ergueu o tom na tribuna e criticou a corte durante a fala. Todos os colegas olham para você.
+- Cassar a palavra na hora :: nome+8 com+1 opo+5 :: Microfone desligado por {nome} abre o telejornal da noite
+- Deixar terminar o tempo :: hon+2 pop+5 base-3 :: Advogado gasta os cinco minutos e pede desculpa no último segundo
+- Anotar na ata sem corte :: tec+1 sau+2 nome-2 :: Protesto entra na ata de forma seca e ninguém comenta depois
+
+# === BLOCO 2: GARANTISTA (6 principais + 1 extra) ===
+
+@s2-ga-prova onde=fora ic=documento se=cargo:stf
+Endereço trocado no mandado | Uma busca apreendeu vinte caixas, mas o mandado tinha o número errado da rua. A defesa pede anulação.
+- Anular toda a apreensão :: tec+1 hon+1 pop-6 >s2-ga-prova-volta@2:75 :: Vinte caixas voltam intactas por causa de um dígito trocado
+- Aproveitar o material achado :: pop+6 com+1 tec-1 opo+3 :: Acusação comemora, e professores de processo perdem o sono
+- Baixar para esclarecimento :: sau+2 base+3 nome-2 :: Cartório revisa a numeração da rua com mapa da prefeitura
+
+@s2-ga-prova-volta onde=tod so ic=balanca
+A tese do dígito | Aquela anulação por número errado no mandado virou tese citada em mil recursos por todo o país.
+- Sustentar a regra estrita :: tec+2 hon+1 pop-4 :: {nome} repete que forma protege todo mundo e divide juristas
+- Limitar a casos extremos :: base+5 tec+1 pop+3 :: Corte ajusta o alcance da tese e fecha metade dos recursos
+- Explicar em entrevista :: nome+7 im+1 opo+3 :: {nome} dá aula de processo na TV, e o país corrige o vizinho
+
+@s2-ga-preventiva onde=fora ic=cadeado se=cargo:stf
+Três anos sem sentença | Um réu segue preso há três anos esperando perícia contábil. O pedido de liberdade caiu na sua mesa.
+- Soltar com cautelares :: hon+1 tec+1 pop-5 :: Réu sai após mil dias, e a perícia ainda está no segundo volume
+- Manter preso até o laudo :: pop+5 com+1 hon-1 :: Prisão mantida acelera o pedido de novo perito na vara
+- Dar prazo curto ao perito :: base+5 tec+1 sau-2 :: Laudo atrasado há anos aparece pronto em vinte dias
+
+@s2-ga-sigilo onde=fora ic=lupa se=cargo:stf
+Capa antes da defesa | Trechos de um inquérito sigiloso saíram na capa do jornal antes de a defesa ter acesso aos autos.
+- Apurar quem vazou :: hon+2 tec+1 im-2 :: Investigação do vazamento ouve três setores e irrita redações
+- Explicar o caso à TV :: nome+8 im+1 hon-1 :: Entrevista de {nome} rende mais cliques que a própria capa
+- Reforçar o sigilo sem alarde :: sau+2 tec+1 nome-2 :: Sistema ganha senha dupla, e o vazamento seguinte vem por áudio
+
+@s2-ga-delacao onde=fora ic=carta se=cargo:stf
+Delação sem recibo | Uma delação trouxe nomes conhecidos, mas nenhuma nota, mensagem ou data que confirme o relato.
+- Recusar sem prova externa :: hon+2 tec+2 pop-4 :: Delação sem anexo é devolvida, e o delator busca a agenda velha
+- Homologar para apurar :: nome+7 pop+4 risco+4 :: Delação abre dez frentes e nenhuma nota fiscal até o fim do mês
+- Consultar antigos aliados :: base+6 hon-2 risco+6 :: Rumor sobre o destino da delação corre Brasília antes do despacho
+
+@s2-ga-defesa onde=fora ic=livro se=cargo:stf
+Dez mil páginas na véspera | O processo ganhou dez mil páginas na véspera da sessão. A defesa pede adiamento para ler tudo.
+- Adiar para leitura real :: hon+1 tec+1 base-3 :: Julgamento sai da pauta, e advogados compram duas caixas de café
+- Manter a sessão marcada :: nome+6 com+1 tec-1 :: Defesa lê resumos no celular enquanto a sessão corre
+- Dar dez dias e remarcar :: base+5 tec+1 pop+2 :: Prazo curto agrada ao plenário e mantém o caso no mês
+
+@s2-ga-prisao-dom onde=fora ic=casa se=cargo:stf
+Laudo e raquete | Um réu idoso pede prisão domiciliar com seis laudos. A acusação mostra foto dele jogando tênis na terça.
+- Conceder com exame oficial :: hon+1 tec+1 pop-4 :: Domiciliar sai com condição de perícia mensal e raquete guardada
+- Negar e manter regime :: pop+6 com+1 opo+3 :: Foto na quadra pesa mais que seis carimbos médicos
+- Pedir junta médica neutra :: sau+2 tec+1 nome-2 :: Junta de três médicos entra em campo para decidir o set
+
+# === BLOCO 3: DISCRETO (6 principais + 1 extra) ===
+
+@s2-di-jantar onde=fora ic=torta se=cargo:stf
+Jantar fora da agenda | Um empresário marcou jantar com seis ministros e dois líderes do Congresso. O convite chegou hoje.
+- Recusar e ficar em casa :: hon+2 sau+2 base-5 :: {nome} come sopa em casa enquanto o jantar vira nota de coluna
+- Passar rápido sem foto :: base+5 tec+1 risco+2 :: Presença breve de {nome} evita foto e mantém pontes abertas
+- Ir e discursar no brinde :: nome+8 base+4 im-1 risco+4 :: Brinde de {nome} no jantar sai gravado no jornal da manhã
+
+@s2-di-entrevista onde=fora ic=jornal se=cargo:stf
+Oito páginas no domingo | Uma revista nacional quer perfil seu de oito páginas, com foto na biblioteca e opinião sobre o governo.
+- Recusar e citar os autos :: hon+1 sau+2 im-1 :: Revista publica perfil de {nome} só com fotos de arquivo
+- Aceitar com ensaio de capa :: nome+10 im+2 pop+3 >s2-di-entrevista-volta@2:75 :: Ensaio de {nome} na biblioteca vira assunto da semana inteira
+- Falar só da instituição :: tec+1 base+4 nome+2 :: Entrevista sóbria de {nome} agrada aos colegas e cansa o repórter
+
+@s2-di-entrevista-volta onde=tod so ic=tv
+O trecho da revista | Uma frase daquela capa de domingo voltou a circular bem no meio de um julgamento quente na corte.
+- Dizer que falou em tese :: tec+1 hon+1 nome-2 :: Explicação técnica de {nome} salva a sessão sem grandes danos
+- Reafirmar a frase ao vivo :: nome+8 com+1 opo+5 :: Corte de {nome} confirmando a capa dobra a audiência da sessão
+- Pedir paz no plenário :: base+5 com-1 sau+1 :: Apelo de {nome} baixa o tom da tarde e muda a pauta
+
+@s2-di-voto-curto onde=fora ic=documento se=cargo:stf
+Duas folhas na pilha | Num caso famoso, colegas escreveram trezentas páginas. O seu voto cabe inteiro em duas folhas limpas.
+- Entregar as duas páginas :: tec+2 hon+1 pop+4 :: Voto curto de {nome} vira modelo em concurso de magistratura
+- Somar citações e filosofia :: nome+7 tec-1 sau-3 :: Voto cresce para cento e vinte páginas com dois filósofos gregos
+- Detalhar cada garantia :: tec+1 hon+1 base-2 :: Voto de {nome} vira apostila de advogados criminalistas
+
+@s2-di-redes onde=fora ic=telefone se=cargo:stf
+Selo azul na corte | A assessoria sugere abrir perfil oficial nas redes para rebater boatos com vídeos curtos toda semana.
+- Ficar fora das redes :: hon+1 sau+3 nome-3 :: {nome} segue sem perfil, e boatos perdem quem responda
+- Abrir canal com vídeos :: nome+10 pop+4 risco+4 :: Vídeo de {nome} explicando liminar ganha filtro e dancinha alheia
+- Deixar com a comunicação :: tec+1 base+4 pop+2 :: Perfil oficial da corte responde por todos sem expor ninguém
+
+@s2-di-livro-lanc onde=fora ic=livro se=cargo:stf
+Coletânea no hotel | Uma editora quer lançar seus acórdãos com festa em hotel caro e presença de autoridades.
+- Lançar só em arquivo digital :: hon+2 pop+4 cx-2 :: Livro digital gratuito de {nome} bate recorde entre estudantes
+- Fazer festa com autógrafos :: cx+7 nome+7 risco+3 :: Fila de autógrafos de {nome} tem mais políticos que leitores
+- Convidar o antigo grupo :: base+8 hon-1 risco+4 :: Lançamento de {nome} vira reencontro do antigo governo no salão
+
+@s2-di-aeroporto onde=fora ic=mala se=cargo:stf
+Duas horas no saguão | O voo atrasou em Brasília, e a sala VIP está cheia de políticos, lobistas e repórteres.
+- Esperar no portão comum :: hon+1 pop+5 sau-2 :: {nome} lê o voto na cadeira do portão e passa quase sem nota
+- Cumprimentar todos no café :: base+6 com-1 nome+2 :: Passada breve de {nome} rende três recados e nenhum clique
+- Dar entrevista no saguão :: nome+8 im+1 base-3 :: Coletiva improvisada de {nome} quase atrasa o embarque
+
+# === BLOCO 4: ESTRELA (6 principais + 1 extra) ===
+
+@s2-es-frase onde=fora ic=tv se=cargo:stf
+Pico de audiência | Antes do voto decisivo, avisam que a TV está no pico de audiência e sugerem abrir com frase de efeito.
+- Soltar frase para o corte :: nome+10 pop+4 tec-1 >s2-es-frase-volta@2:75 :: Frase de {nome} vira chamada do jornal antes do fim da sessão
+- Ir direto ao relatório :: tec+2 hon+1 nome-2 :: Audiência cai no segundo parágrafo, mas o voto sai limpo
+- Abrir com recado severo :: com+1 nome+7 opo+5 :: Tom duro de {nome} cala a galeria e rende resposta no Congresso
+
+@s2-es-frase-volta onde=tod so ic=estrela
+Estampa de camiseta | Aquela frase de efeito do plenário virou estampa de camiseta, caneca e questão de vestibular.
+- Rir e elogiar a prova :: pop+7 nome+5 :: {nome} acerta a própria questão no vestibular e ganha aplauso
+- Pedir foco no direito :: tec+1 hon+1 pop-3 :: {nome} diz que o voto tinha cem páginas, mas ninguém lê a segunda
+- Usar a frase de novo :: nome+7 com+1 base-3 :: Repetição da frase de {nome} divide colegas e encanta fãs
+
+@s2-es-palestra-ext onde=fora ic=mundo se=cargo:stf
+Palco na Europa | Uma universidade europeia chamou você para abrir seminário sobre democracia, com transmissão ao vivo.
+- Ir e comentar tudo no palco :: nome+9 im+1 opo+5 :: Fala de {nome} na Europa chega a Brasília antes do avião voltar
+- Mandar texto por escrito :: hon+1 tec+1 sau+2 :: Artigo de {nome} é elogiado na mesa e não gera crise nenhuma
+- Falar só de cooperação :: base+5 tec+1 nome+3 :: Seminário fecha convênio entre cortes sem polêmica no jornal
+
+@s2-es-podcast onde=fora ic=microfone se=cargo:stf
+Três horas de mesa | Um podcast famoso chamou você para três horas de papo solto sobre música, futebol e julgamentos.
+- Aceitar e falar de tudo :: nome+11 pop+6 risco+4 :: {nome} canta refrão no podcast e vira figurinha na semana
+- Recusar em nota breve :: hon+1 sau+2 nome-2 :: Apresentador lê a recusa de {nome} e muda o tema para culinária
+- Ir só para explicar leis :: tec+1 pop+4 nome+3 :: Episódio vira aula gratuita de direitos e perde metade dos cortes
+
+@s2-es-homenagem onde=fora ic=medalha se=cargo:stf
+Medalha no interior | Uma assembleia estadual quer entregar sua maior medalha a você em sessão solene transmitida na TV.
+- Ir e discursar por uma hora :: nome+8 pop+3 sau-3 :: Sessão solene de {nome} atrasa a votação do orçamento estadual
+- Agradecer por ofício :: hon+2 sau+2 base-3 :: Medalha chega pelo correio e vai direto para a gaveta
+- Dividir mesa com aliados :: base+7 hon-1 risco+3 :: Foto da medalha junta {nome} e metade do antigo partido
+
+@s2-es-documentario onde=fora ic=tv se=cargo:stf
+Câmera no gabinete | Uma produtora quer filmar uma semana inteira do seu gabinete para um documentário. Colegas torcem o nariz.
+- Abrir as portas à equipe :: nome+10 im+2 base-6 :: Filme mostra {nome} tomando café e deixa colegas fora de quadro
+- Fechar a porta e recusar :: hon+1 base+4 im-1 :: Produtora muda o roteiro e filma só a fachada do prédio
+- Propor filme da corte toda :: base+6 tec+1 nome+2 :: Documentário mostra onze gabinetes, e o público dorme no terceiro
+
+@s2-es-dissent onde=fora ic=megafone se=cargo:stf
+Dez a zero no placar | O placar já está em dez a zero contra sua tese. Resta acompanhar a maioria ou ler voto isolado longo.
+- Ler voto isolado de uma hora :: nome+9 com+1 base-5 :: Voto vencido de {nome} vira o único trecho exibido na TV
+- Acompanhar com ressalva :: base+6 tec+1 nome-2 :: Placar fecha unânime, e a ressalva de {nome} vai para o rodapé
+- Registrar defesa de garantias :: hon+1 tec+2 pop-2 :: Voto solitário de {nome} vira citação obrigatória em recursos
+
+# === BLOCO 5: CONCILIADOR (6 principais + 1 extra) ===
+
+@s2-co-reforma onde=fora ic=congresso se=cargo:stf
+Orçamento em disputa | Congresso e Executivo brigam na corte por uma regra do orçamento. Os chefes das casas pedem saída negociada.
+- Abrir mesa de conciliação :: base+8 tec+1 pop+2 >s2-co-reforma-volta@2:75 :: Mesa conduzida por {nome} evita choque entre poderes na sexta
+- Derrubar regra por liminar :: nome+8 com+1 opo+7 :: Liminar de {nome} paralisa o orçamento e acende crise no Congresso
+- Sinalizar apoio ao governo :: base+6 hon-1 opo+4 :: Governo comemora o voto de {nome}, e a Câmara promete troco
+
+@s2-co-reforma-volta onde=tod so ic=aperto
+O acordo do orçamento | Aquele acordo de conciliação sobre o orçamento voltou à pauta porque um dos lados acusa descumprimento.
+- Chamar nova rodada de mesa :: base+6 tec+1 sau-3 :: Nova reunião conduzida por {nome} segura o acordo por mais um ano
+- Aplicar multa ao descumpridor :: nome+6 com+1 opo+4 :: {nome} mostra que conciliar não significa esquecer a assinatura
+- Devolver o tema ao plenário :: hon+1 tec+1 base-3 :: Plenário decide de vez o que a mesa só tinha adiado
+
+@s2-co-greve onde=fora ic=povo se=cargo:stf
+Greve nos hospitais | Servidores da saúde e governadores chegam à corte sem acordo. A liminar pode multar ou mediar.
+- Mediar acordo em dois dias :: base+7 pop+5 sau-3 :: Hospitais reabrem após madrugadas de conversa na sala de {nome}
+- Multar o sindicato já :: com+1 base+4 pop-7 :: Multa diária irrita servidores e vira faixa na frente do prédio
+- Garantir direito de greve :: hon+1 pop+6 base-5 :: Decisão de {nome} protege a greve e exige escala mínima
+
+@s2-co-demarcacao onde=fora ic=mundo se=cargo:stf
+Terra de vinte anos | Produtores rurais e comunidades tradicionais disputam uma área há vinte anos. O plenário está dividido.
+- Propor indenização e prazo :: base+7 tec+1 pop+2 :: Solução mista de {nome} reduz a tensão e ganha seis votos
+- Confirmar direito originário :: hon+2 pop+5 opo+5 :: Decisão firme de {nome} gera festa na galeria e nota no Congresso
+- Adiar para ouvir o governo :: base+5 hon-1 pop-3 :: Adiamento ganha fôlego para o Planalto e adia o veredito
+
+@s2-co-divida onde=fora ic=caixa se=cargo:stf
+Cinco governadores na porta | Cinco governadores pedem suspensão da dívida com a União. A Fazenda avisa que o caixa não aguenta.
+- Montar grupo União e estados :: base+8 tec+1 sau-2 :: Grupo técnico acha fórmula de desconto e desarma a crise fiscal
+- Segurar a conta para a União :: base+5 hon-1 opo+4 :: Fazenda agradece a {nome}, e governadores saem sem café
+- Julgar a letra do contrato :: tec+2 hon+1 base-5 :: {nome} aplica o contrato seco e desagrada aos dois lados
+
+@s2-co-plenaria onde=fora ic=aperto se=cargo:stf
+Café quente no intervalo | No intervalo da sessão, dois blocos de ministros ameaçam levar uma briga feia para o plenário ao vivo.
+- Costurar tese comum no café :: base+9 com-1 sau-2 :: Sessão volta em paz, e ninguém sabe o que {nome} prometeu no café
+- Deixar o debate ferver no ar :: nome+8 im+1 base-5 :: Tarde rende recorde na TV Justiça e três pedidos de desculpa
+- Voltar à sala em silêncio :: sau+3 tec+1 base-2 :: {nome} ouve a discussão em silêncio e lê só o dispositivo
+
+@s2-co-meio onde=fora ic=agua se=cargo:stf
+Estrada na floresta | Uma rodovia federal parou por ação ambiental. A região cobra o asfalto, e técnicos apontam risco.
+- Liberar com contrapartida :: base+7 tec+1 pop+3 :: Obra anda com fiscalização extra e ponte para fauna
+- Manter parada até estudo :: hon+2 pop+4 opo+4 :: Floresta respira, e caminhoneiros fazem buzinaço na praça
+- Destravar obra do governo :: base+6 cx+3 hon-1 pop-4 :: Governo comemora a liminar de {nome} e reabre o canteiro
+
+# === BLOCO 6: LEAL A QUEM INDICOU (6 principais + 2 extras) ===
+
+@s2-le-emenda onde=fora ic=carta se=cargo:stf
+Decreto da sexta-feira | Um decreto do governo que indicou você foi contestado na corte. O sorteio caiu no seu gabinete na sexta.
+- Manter decreto e pedir calma :: base+8 hon-1 opo+4 >s2-le-emenda-volta@2:75 :: Decreto segue de pé, e o Planalto respira aliviado no domingo
+- Suspender na mesma tarde :: hon+2 nome+7 base-7 :: Liminar rápida de {nome} surpreende quem apostava em lealdade
+- Enviar direto ao plenário :: tec+1 sau+2 base-2 :: {nome} evita decisão solitária e divide o peso com os colegas
+
+@s2-le-emenda-volta onde=tod so ic=balanca
+O decreto caiu depois | Aquele decreto mantido na sexta-feira acabou derrubado pelo plenário anos depois, e lembram da sua caneta.
+- Defender o voto da época :: base+5 com+1 pop-3 :: {nome} diz que o contexto era outro e mantém o antigo apoio
+- Aceitar a virada do plenário :: tec+1 hon+1 base-2 :: {nome} elogia o colegiado e encerra o assunto sem ruído
+- Culpar a demora da pauta :: nome+4 im-1 :: Explicação de {nome} sobre a pauta vira piada nas colunas
+
+@s2-le-churrasco onde=fora ic=casa se=cargo:stf
+Churrasco no palácio | Quem indicou você faz aniversário e convidou para churrasco fechado com ministros e líderes aliados.
+- Ir ao churrasco e posar :: base+9 hon-2 risco+5 :: Foto de {nome} perto da churrasqueira rende três dias de editorial
+- Mandar telegrama formal :: hon+2 sau+2 base-5 :: Telegrama seco de {nome} evita crise e esfria antiga amizade
+- Passar rápido sem câmera :: base+5 com-1 risco+2 :: Visita discreta de {nome} dura quinze minutos e ninguém registra
+
+@s2-le-indicacao onde=fora ic=aperto se=cargo:stf
+Nome na lista tríplice | Quem indicou você ligou sugerindo um nome amigo na lista tríplice para vaga aberta em tribunal superior.
+- Apoiar o nome sugerido :: base+9 hon-2 risco+4 >s2-le-indicacao-volta@2:75 :: Nome amigo entra na lista com apoio decisivo de {nome}
+- Votar só por currículo :: hon+2 tec+1 base-6 :: Candidato técnico vence a votação, e o telefone silencia
+- Lançar nome próprio na mídia :: nome+8 base-4 im+1 :: Disputa de bastidor vira notícia antes mesmo da sessão
+
+@s2-le-indicacao-volta onde=tod so ic=faca
+O indicado divergiu | Aquele nome que você ajudou a pôr na lista tríplice votou contra a sua tese num caso de enorme repercussão.
+- Elogiar a independência :: hon+2 pop+5 base-2 :: {nome} diz que juiz não deve favor e ganha respeito fora
+- Lembrar quem abriu a porta :: com+1 base+4 pop-5 :: Recado azedo de {nome} vaza e vira novela nos tribunais
+- Conversar no café depois :: base+5 tec+1 sau+1 :: Dois magistrados acertam as diferenças longe das câmeras
+
+@s2-le-pauta onde=fora ic=relogio se=cargo:stf
+Pedido de vista amigo | Um processo que pode desgastar seu antigo grupo político entrou na pauta. Pedem que você ganhe tempo.
+- Pedir vista e esfriar :: base+8 hon-2 pop-4 risco+4 :: Processo sai da pauta e ganha pó até depois da eleição
+- Votar hoje sem adiamento :: hon+2 nome+6 base-7 :: {nome} vota no dia marcado e fecha a porta para recados
+- Ampliar prazo da defesa :: tec+1 base+3 pop-2 :: Novo prazo técnico adia a sessão sem parecer favor político
+
+@s2-le-ministro-antigo onde=fora ic=balanca se=cargo:stf
+Inquérito de ex-colega | Chegou à sua mesa pedido de investigação contra um ex-ministro do governo que indicou você.
+- Arquivar por falta de prova :: base+9 hon-2 opo+5 risco+5 :: Arquivamento rápido de {nome} vira tema de discurso no Senado
+- Abrir inquérito hoje :: nome+8 hon+1 base-8 opo+4 :: {nome} autoriza investigação de antigo aliado e choca Brasília
+- Declarar suspeição no ato :: hon+2 tec+1 nome-2 :: Caso vai a sorteio limpo, e {nome} sai sem arranhão
+
+@s2-le-reforma-trib onde=fora ic=grafico se=cargo:stf
+Rombo de bilhões | Uma ação tributária pode abrir rombo bilionário nas contas do governo que indicou você. Placar empatado.
+- Modular efeitos para frente :: base+8 tec+1 pop-4 :: União escapa de devolver bilhões, e empresas reclamam no jornal
+- Devolver tudo ao pagador :: hon+1 pop+6 base-7 :: Contribuintes comemoram, e a Fazenda refaz o orçamento na madrugada
+- Propor parcelamento longo :: base+5 tec+1 pop+2 :: Parcelamento em dez anos agrada à corte e acalma o mercado
