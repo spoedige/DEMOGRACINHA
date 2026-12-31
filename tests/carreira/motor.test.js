@@ -1001,3 +1001,15 @@ test("perfil do ministro: tabela completa, apelido coerente com as decisões e e
   S.stf.imp = 0; S.st.risco = 0; S.st.opo = 50; S.stf.per = "D"; assert.equal(M.podeQueda(S), false); S.stf.per = "L"; assert.equal(M.podeQueda(S), true);
   S = filia(uf("advogado", { semente: "ch" }), "PSD"); assert.equal(M.telaChato(S, C, 0).ops[2].k, "vai"); S.recentes = { chato: 1 }; assert.equal(M.telaChato(S, C, 0).ops[2].k, "fim");
 });
+
+test("Miragem no Supremo: quatro capítulos, uma vez, com e sem festa, e fim dentro da toga", () => {
+  const abre = (i, caso) => { let S = posto(filia(uf("advogado", { semente: "mi" + i, genero: "mf"[i % 2] }), "PSD"), "FED", 2037); S.ciclo = 5; S.nasc = S.ano - 45; S.gr = null; S.caso = caso && Object.assign({ n: "Fulano Teste", x: 2, q: 6 }, caso); S.tela = M.telaChato(S, C, 0); for (let n = 0; n < 4; n++) S = M.agir(S, { i: 1 }, C).S; return S; };
+  const v = {}, fins = {}; let tri = 0, queda = 0;
+  for (let i = 0; i < 90; i++) { const tipo = i % 3, r = lances(i + 21); let S = abre(i, [{ f: 3 }, { f: 5, nao: 7 }, null][tipo]), g = 0, caps = [], cic = [], saiu = 0;
+    while (S.tela.t !== "fim" && g++ < 260) { const t = S.tela; let k = r(t.ops ? t.ops.length : 1); assert.doesNotMatch(JSON.stringify(Object.assign({}, t, { id: 0 })), /NaN|undefined|\{\w+\}/);
+      if (M.noSup(S) && t.t === "destino") k = i % 5 === 4 && caps.length === 1 ? t.ops.findIndex((o) => o.k === "pendura") : 0; if (t.k === "casofim") { tri++; assert.ok(tipo === 0 && saiu && S.caso.f === 4, "Tridente só para quem saiu no meio"); break; }
+      if (t.k === "stmi") { caps.push(S.stf.mi.f); cic.push(S.ciclo); v[S.stf.mi.f + S.stf.mi.lig + k] = 1; assert.equal(S.stf.mi.foi, tipo === 0 ? 1 : 0); } if (t.k === "stqueda" && S.stf.mv) queda++;
+      const antes = M.noSup(S), R = M.agir(S, { i: k }, C); S = R.S; if (R.res) assert.doesNotMatch(R.res.t || "", /undefined|\{\w+\}/); if (antes && !M.noSup(S)) saiu = 1; if (saiu && !(tipo === 0 && S.caso && S.caso.f === 4)) break; }
+    assert.ok(g < 260, JSON.stringify([i, S.ano, M.idade(S), S.cargo.id, S.tela.t, S.tela.k, saiu, caps, S.caso, S.stf && S.stf.mi]).slice(0, 500)); assert.deepEqual(caps, [...caps].sort()); assert.equal(new Set(caps).size, caps.length); if (tipo < 2 && i % 5 !== 4) assert.ok(caps.length >= 1, "festa ou feira sempre voltam"); if (S.stf && S.stf.mi && S.stf.mi.f === 5) { fins[caps.length] = (fins[caps.length] || 0) + 1; assert.equal(S.caso.f, 5); assert.equal(S.caso.r, "toga"); } }
+  console.log("miragem", Object.keys(v).length, JSON.stringify(fins), tri, queda); assert.ok(Object.keys(v).length >= 20 && fins[4] > 5 && tri && queda);
+});

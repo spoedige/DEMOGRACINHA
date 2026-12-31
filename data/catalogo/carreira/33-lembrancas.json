@@ -93,6 +93,7 @@
     [5, "Capítulo sobre as Diretas", "tem:diretas"],
     [5, "Estudo de caso em direito público", "tem:togado"],
     [5, "Súmula citada em prova de concurso", "tem:presstf"],
+    [5, "Livro que abriu a lista do banco", "tem:mirtoga"],
     [6, "Busto de toga na Praça", "tem:presstf"],
     [4, "Avenida em pedido de vista", "tem:teimoso"],
     [5, "Capítulo que cai só na recuperação", ""],
