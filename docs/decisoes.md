@@ -841,3 +841,5 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 206. ONU, Banco Mundial e Banco dos BRICS se revezam na prioridade do convite final; o dos BRICS também vale na saída da Presidência.
 207. A carta externa do presidente troca de lugar com uma carta comum quando o ciclo está cheio. Herança municipal ganha duas versões e rodízio entre partidas.
 208. Auditoria 5, J8 descartado: a toga já recebe o salário todo ciclo pelos efeitos do posto.
+209. `45-penduricalhos.txt`: aumento do próprio salário e penduricalhos por cargo, em tom sarcástico (pedido do autor). Salário de prefeito e governador é lei do Legislativo local, que o chefe sanciona ou veta; o do Congresso e o do presidente são decididos pelo Congresso (Constituição, arts. 27, 28, 29 e 49).
+210. Auxílio inventado (`AUX`, cenas `aux1` a `aux3`): três opções por cargo e, para vereador e prefeito, por tamanho da cidade: até 30 mil eleitores, até 200 mil e acima. Quem consegue recebe caixa por ciclo enquanto ficar no cargo, até o jornal descobrir. No máximo duas vezes por carreira. Valores (calibrar).

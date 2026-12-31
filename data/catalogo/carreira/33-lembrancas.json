@@ -38,6 +38,8 @@
     [1, "Menção honrosa no boletim local", ""],
     [1, "Recorte de jornal no consultório", "origem:medico"],
     [1, "Nota educada sobre a aposentadoria", "fim:aposentadoria"],
+    [2, "Rua com auxílio-calçada", "tem:penduricalho"],
+    [4, "Avenida que recebe auxílio", "tem:penduricalho"],
     [1, "Errata impressa em letra miúda", ""],
     [1, "Legenda trocada na página dois", ""],
     [1, "Charge antiga colada na padaria", ""],

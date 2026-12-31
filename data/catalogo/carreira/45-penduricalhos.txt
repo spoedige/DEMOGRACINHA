@@ -1,0 +1,132 @@
+# Aumento do próprio salário e penduricalhos. Quem decide o quê: vereador, prefeito, deputado estadual e governador, por lei (Constituição, arts. 27, 28 e 29);
+# deputado federal, senador e presidente, pelo Congresso (art. 49, VII e VIII). A cena do auxílio inventado fica no motor (AUX).
+
+@pn-terno onde=les,lfe ic=mala
+Auxílio-terno | O auxílio-terno vai subir. A justificativa diz que o país não pode ser representado por uma lapela vencida.
+- Receber e comprar o terno :: cx+8 pop-5 im-1 >pn-terno-gala@2:70 :: Terno novo de {nome} tem forro de seda e bolso para outro auxílio
+- Devolver e usar o velho :: hon+1 pop+5 base-5 :: {nome} usa o terno da formatura e respira só no intervalo
+- Pedir auxílio-gravata também :: nome+8 base+5 pop-6 :: Emenda da gravata passa, e a meia já montou uma comissão
+
+@pn-terno-gala onde=tod so ic=tv
+O terno voltou | Um programa de TV reconheceu o terno pago com o auxílio. Ele foi a três casamentos, um batizado e nenhuma votação.
+- Leiloar o terno :: hon+1 pop+5 cx-3 :: Terno de {nome} é vendido para um noivo com pressa
+- Alegar agenda oficial :: nome+5 im-1 risco+2 :: {nome} explica que dançar com a noiva também é representar
+
+@pn-moradia onde=lfe,sen ic=casa
+Auxílio-moradia | Você tem apartamento próprio em Brasília e direito a auxílio-moradia. O formulário não pergunta uma coisa sobre a outra.
+- Pedir o auxílio :: cx+10 risco+3 hon-1 >pn-moradia-predio@2:70 :: Auxílio de {nome} ajuda a pagar a vista para o lago
+- Abrir mão por escrito :: hon+2 cx-3 base-3 :: Renúncia de {nome} volta porque faltou o comprovante de moradia
+- Alugar o seu e pedir :: cx+13 risco+6 hon-2 :: {nome} mora de auxílio e recebe de inquilino
+
+@pn-moradia-predio onde=tod so ic=predio
+Reunião de condomínio | O prédio descobriu que nove moradores recebiam auxílio-moradia para morar no que já era deles. Você é o do 402.
+- Devolver o dinheiro :: hon+1 cx-9 risco-5 :: {nome} devolve o auxílio e perde a vaga de visitante
+- Dizer que era legal :: com+1 pop-6 im-1 :: "Era legal", diz {nome}, e o síndico pede para constar em ata
+
+@pn-salario-est onde=les ic=caixa voto=sim:0
+O reajuste das onze da noite | O projeto que sobe o salário dos deputados estaduais entrou na pauta às onze da noite, entre dois votos de pesar.
+- Votar a favor :: base~58 cx+11 base+5 pop-8 :: Reajuste passa em nove segundos, um minuto a menos que o silêncio // pop-6 base-3 :: Reajuste cai porque alguém esqueceu a galeria aberta
+- Votar contra e receber :: pop+4 cx+4 hon-1 im-1 :: {nome} vota contra o aumento e confere o extrato às oito
+- Pedir voto aberto :: hon+1 nome+8 base-8 :: Voto aberto esvazia o plenário mais rápido que o alarme
+
+@pn-salario-fed onde=lfe,sen ic=congresso voto=sim:0
+Reajuste por unanimidade | Esquerda e direita não concordam nem com o cardápio. Hoje, sorriem juntas: é o reajuste do Congresso.
+- Votar a favor :: base~60 cx+12 base+6 pop-9 :: Reajuste une o país que trabalha contra o que votou // pop-7 base-4 :: Reajuste cai, e a união nacional dura quatro minutos
+- Votar contra e receber :: pop+4 cx+5 hon-1 im-1 :: {nome} discursa contra o aumento e agradece ao banco
+- Doar a diferença :: hon+1 pop+6 cx-2 base-5 :: Diferença doada por {nome} compra fralda, e o recibo, moldura
+
+@pn-salario-pref onde=emu ic=caixa
+A câmara pensou em você | A câmara aprovou um aumento para o prefeito. Ninguém pediu, dizem. O deles vem na página seguinte.
+- Sancionar :: cx+9 base+8 pop-8 opo+3 :: Aumento de {nome} sai no Diário Oficial, ao lado do corte da merenda
+- Vetar os dois :: hon+2 pop+8 base-9 :: Veto de {nome} é lido em silêncio e com calculadora
+- Vetar só o seu :: hon+1 base+4 pop-2 :: {nome} fica sem aumento, e a câmara manda flores
+
+@pn-salario-gov onde=ees ic=caixa
+O teto precisa de altura | A Assembleia aprovou aumento para o governador. O seu salário serve de teto, e muita gente bateu a cabeça nele.
+- Sancionar :: cx+8 base+9 pop-8 :: Teto sobe, e seiscentos salários levantam junto
+- Vetar :: hon+1 pop+7 base-8 opo+3 :: Seiscentos servidores descobrem que o teto é o do ano passado
+- Parcelar em quatro anos :: tec+1 pop-3 base+3 cx+3 :: Aumento parcelado de {nome} dói menos e dura mais
+
+@pn-salario-pres onde=efe ic=coroa
+Você foi incluído | O Congresso subiu o próprio salário e pôs o seu no mesmo texto. A assinatura não é sua, mas a manchete será.
+- Aceitar calado :: cx+8 base+6 pop-7 :: Silêncio de {nome} sobre o aumento ocupa o jornal inteiro
+- Doar a sua parte :: hon+1 pop+6 cx-3 base-4 :: {nome} doa o aumento, e onze parlamentares ficam sem assunto no elevador
+- Criticar o Congresso :: com+1 pop+8 base-10 nome+4 :: Congresso responde a {nome} com três projetos na gaveta
+
+@pn-jeton onde=nfe,nes ic=mala
+Conselho das quartas | Ofereceram a você uma cadeira num conselho de estatal. A reunião é mensal, dura quarenta minutos e paga outro salário.
+- Aceitar a cadeira :: cx+12 pop-4 im-1 :: {nome} aconselha a estatal a manter o conselho
+- Indicar um técnico :: tec+2 base-4 :: Técnico faz uma pergunta, e a reunião passa de quarenta minutos
+- Aceitar dois conselhos :: cx+17 pop-7 risco+5 hon-1 :: Conselhos de {nome} caem no mesmo horário, e os dois têm ata
+
+@pn-gasolina onde=lmu,les ic=carro
+Quatro voltas ao mundo | Pela cota de combustível, o seu gabinete rodou quatro vezes a volta da Terra. O carro está na oficina desde março.
+- Devolver a diferença :: hon+1 cx-7 risco-3 :: {nome} devolve a gasolina em dinheiro, por motivo de segurança
+- Culpar o hodômetro :: tec-1 nome+5 pop-4 :: Hodômetro de {nome} é ouvido e apresenta outra versão
+- Pedir aumento da cota :: cx+9 pop-6 risco+4 :: Cota sobe para o caso de a Terra crescer
+
+@pn-decimo onde=lmu,emu ic=relogio
+O décimo quarto | Um parecer descobriu que o ano da câmara tem catorze meses. O décimo quarto cai em julho, com efeito retroativo.
+- Receber :: cx+9 pop-7 base+4 :: Calendário novo de {cidade} tem dois dezembros
+- Recusar :: hon+1 pop+5 base-6 :: {nome} fica com doze meses e com os vizinhos de gabinete virados
+- Pedir um parecer do parecer :: tec+1 base+2 pop-2 :: Segundo parecer cobra honorário do décimo quinto
+
+@pn-bonus onde=est ic=trofeu
+Meta batida | O conselho aprovou um bônus para a diretoria por meta batida. A meta era terminar o ano.
+- Receber o bônus :: cx+14 pop-6 im-1 :: Diretoria comemora a chegada de dezembro
+- Dividir com todos :: pop+7 base+5 cx-4 :: Bônus dividido paga uma pizza por setor, e {nome} fica com a borda
+- Trocar a meta :: tec+2 base-5 hon+1 :: Meta nova exige trabalho, e dois diretores se aposentam
+
+@pn-cartao onde=efe,nfe ic=caixa
+O cartão sem limite | O cartão do governo registrou seis quilos de camarão numa terça. O sistema classificou como "material de escritório".
+- Publicar todas as notas :: hon+1 im+1 base-5 risco-3 :: Notas publicadas trazem camarão, gelo e um violão
+- Pôr sob sigilo :: risco+5 pop-6 im-1 base+6 :: Camarão entra em sigilo por cem anos e já cheira
+- Pagar do bolso :: cx-6 pop+4 nome+3 :: {nome} paga o camarão e pede para levar a sobra
+
+@pn-selo onde=lfe,sen ic=carta
+Cota de selos | A verba postal ainda existe. O seu gabinete pode mandar quarenta mil cartas por mês e recebeu quatro no ano.
+- Mandar cartas a todos :: nome+9 cx-4 im-1 :: Carta de {nome} chega a quarenta mil casas e a dois fornos de pizza
+- Acabar com a cota :: hon+1 tec+1 base-5 :: Fim da cota de selos é comunicado por carta
+- Trocar por outra verba :: cx+7 pop-4 :: Verba postal vira verba digital, e o digital vira gasolina
+
+@pn-recesso onde=leg ic=estrela
+Férias das férias | O recesso acaba segunda. A mesa propõe mais uma semana para "readaptação ao trabalho".
+- Aceitar a semana :: sau+6 pop-6 base+3 :: {nome} volta ao plenário de bronzeado e protetor na testa
+- Aparecer na segunda :: pop+6 nome+4 base-5 :: {nome} abre a sessão, preside, apoia e pede a palavra a si
+- Fazer atendimento na rua :: pop+7 sau-4 :: Banca de {nome} na calçada atende mais que o plenário
+
+@pn-vice onde=vic ic=porta
+Gabinete da espera | O vice tem doze assessores, dois carros e uma função: esperar. Agora oferecem um terceiro carro, para esperar em movimento.
+- Aceitar o carro :: cx+6 pop-5 base+4 :: Comitiva do vice passa e ninguém sabe se já passou
+- Devolver os dois :: hon+1 pop+6 base-4 :: {nome} chega de ônibus e é barrado pelo próprio gabinete
+- Pedir uma função :: tec+1 nome+4 com+1 :: Pedido de função do vice cria um grupo de trabalho sobre o vice
+
+@pn-carro onde=emu,ees,nmu,nes ic=carro
+Carro oficial no mercado | O carro oficial foi visto no supermercado, no pilates e no churrasco. Na agenda, consta "visita técnica".
+- Assumir e pagar :: hon+1 cx-4 pop+2 :: {nome} paga a gasolina e perde a vaga do pilates
+- Manter a visita técnica :: nome+4 im-1 risco+3 :: Relatório técnico de {nome} elogia a seção de queijos
+- Cortar os carros :: pop+7 base-6 cx+3 :: Carros cortados, e a reunião das nove começa às onze
+
+@pn-sofa onde=ees,efe ic=palacio
+O sofá do palácio | O palácio comprou um sofá pelo preço de um apartamento. A nota diz que ele é de "interesse público".
+- Devolver o sofá :: hon+1 pop+4 cx+4 :: Sofá volta para a loja e cobra diária
+- Abrir para visitas :: pop+6 nome+6 opo+3 :: Fila para sentar no sofá dá a volta no palácio
+- Comprar o par :: cx-6 pop-7 base+4 :: Sofá ganha companhia, e o interesse público, pufe
+
+@pn-sorriso onde=lfe,sen ic=saude
+Sorriso reembolsado | O plano de saúde do Congresso cobre implante dentário, lente e um clareamento "compatível com a função".
+- Fazer o tratamento :: cx+4 nome+7 pop-6 :: Sorriso novo de {nome} é visto do espaço
+- Usar o posto do bairro :: pop+7 hon+1 sau-3 :: {nome} pega a senha 84 e faz amizade até a 60
+- Pôr um limite :: tec+1 base-5 pop+3 :: Limite aprovado: um dente por votação
+
+@pn-lagosta onde=lmu,les,lfe ic=torta
+Lanche da sessão | A licitação do lanche inclui lagosta, três queijos e "água de duas nacionalidades". A sessão dura vinte minutos.
+- Cortar para pão de queijo :: pop+5 hon+1 base-4 :: Quórum cai pela metade com o pão de queijo
+- Aprovar como está :: base+7 pop-7 im-1 :: Lagosta tem presença maior que a de onze colegas
+- Servir na galeria :: pop+8 cx-4 nome+4 :: Povo prova a lagosta e pede sessão extraordinária
+
+@pn-ferias-toga onde=fora ic=caixa se=toga
+Vender as férias | Você tem sessenta dias de férias. Pode tirar trinta, vender trinta e reclamar do cansaço nos dois casos.
+- Vender trinta :: cx+11 sau-3 pop-4 :: {nome} vende as férias e trabalha de camisa florida
+- Tirar os sessenta :: sau+8 pop-3 :: Processo de {nome} também aproveita e descansa
+- Pedir só trinta :: hon+2 pop+5 base-6 :: Pedido de {nome} por menos férias trava o sistema

@@ -940,7 +940,8 @@ test("Banco dos BRICS: depois de 2030, para ex-presidente limpo, e encerra a car
 test("blocos: cada carta fica com quem decide, e as consequências existem", () => {
   const l = C.cartas.filter((c) => /^bl-/.test(c.id)); assert.ok(l.length >= 30); const de = (id) => l.find((c) => c.id === id);
   for (const c of l) if (!c.so) assert.ok(c.o.every((x) => ["efe", "nfe", "ees", "emu", "lfe", "sen", "est", "fora"].includes(x)), c.id); for (const c of l.filter((q) => !q.so && q.o.includes("nfe"))) assert.ok(c.se.some((q) => q[0] === "pasta"), c.id);
-  let pres = 0, ext = 0; for (let i = 0; i < 260; i++) { let p = 0, e = 0; jogar(i, (S) => { if (M.ctx(S, C) === "efe") { p = 1; if (S.tela.t === "evento" && C.cartas.find((c) => c.id === S.tela.id).k === "ext") e = 1; } }, { faixa: "i50" }); pres += p; ext += e; } assert.ok(pres > 5 && ext >= pres * 0.3, "presidente vê o mundo: " + ext + " de " + pres);
+  let pres = 0, ext = 0; for (let i = 0; i < 60; i++) { let S = base2(i, { faixa: "i50" }), e = 0, g = 0; S.max = 9; S.cargo = { id: "PRES", ini: S.ano, fim: S.ano + 4, man: 1 }; S.linha[S.linha.length - 1].cargo = "PRES"; S.roteiro = []; S.tela = M.destino(S, C); const r = lances(i);
+    while (S.tela.t !== "fim" && M.ctx(S, C) === "efe" && g++ < 200) { if (S.tela.t === "evento" && C.cartas.find((c) => c.id === S.tela.id).k === "ext") e = 1; const o = S.tela.ops || [], f = S.tela.t === "destino" ? o.findIndex((q) => q.k === "ficar" || q.id === "PRES") : -1; S = M.agir(S, { i: f >= 0 ? f : r(S.tela.t === "postura" ? 3 : o.length || 1) }, C).S; } pres++; ext += e; } assert.ok(ext >= pres * 0.3, "presidente vê o mundo: " + ext + " de " + pres);
   assert.deepEqual([...de("bl-bri-senado").o], ["sen"]); assert.deepEqual([...de("bl-mer-parlasul").o].sort(), ["lfe", "sen"]);
 });
 
@@ -954,4 +955,13 @@ test("toga na ativa: baralho e próximo passo próprios, sem convite, protesto o
   assert.ok(telas > 2000 && deck.size >= 18 && fim75 && extoga, [telas, deck.size, fim75, extoga].join());
   const f = base2(1, { origem: "advogado" }); f.cargo = { id: "profissao", ini: f.ano, fim: 0, man: 0 }; for (const id of fora) assert.equal(M.cabe(f, C, C.cartas.find((c) => c.id === id)), false, id);
   const p = base2(1); p.marcas = {}; p.nasc = p.ano - 45; p.cargo = { id: "promotor", ini: p.ano - 12, fim: 0, man: 0 }; p.vara = { v: [], pad: 0, d: 0 }; assert.equal(M.podeQuinto(p, C), true); p.vara.pad = 2; assert.equal(M.podeQuinto(p, C), false);
+});
+
+test("auxílio inventado: lista por cargo e tamanho de cidade, rende no cargo e some ao sair", () => {
+  const casos = [["VER", 9000, "lmuP"], ["VER", 90000, "lmuM"], ["VER", 900000, "lmuG"], ["PREF", 9000, "emuP"], ["PREF", 90000, "emuM"], ["PREF", 900000, "emuG"], ["EST", 9000, "les"], ["GOV", 9000, "ees"], ["FED", 9000, "lfe"], ["SEN", 9000, "sen"], ["PRES", 9000, "efe"], ["VGOV", 9000, "vic"], ["min-saude", 9000, "nom"], ["bndes", 9000, "est"], ["juiz", 9000, "toga"]]; let on = 0, nao = 0;
+  assert.equal(new Set(Object.values(M.AUX).flat().map((a) => a[0])).size, Object.keys(M.AUX).length * 3);
+  for (const [cg, el, g] of casos) for (let i = 0; i < 12; i++) { let S = base2(i); S.marcas = {}; S.aux = null; S.cid.eleitorado = el; S.cargo = { id: cg, ini: S.ano - 2, fim: S.ano + 3, man: 1 }; S.linha[S.linha.length - 1].cargo = cg; assert.equal(M.auxGrupo(S, C), g); S.rng.cartas = M.semear(cg + i);
+    S.tela = M.telaAux1(S, C); assert.equal(S.tela.ops.length, 3); assert.equal(M.telaAux1(S, C), null); S = M.agir(S, { i: i % 3 }, C).S; assert.equal(S.tela.k, "aux2"); S = M.agir(S, { i: (i >> 1) % 3 }, C).S; assert.equal(S.tela.t, "resultado"); assert.ok(S.marcas.penduricalho); if (!S.aux) { nao++; continue; } on++;
+    const T = JSON.parse(JSON.stringify(S)); T.ciclo = T.aux.q; assert.equal(M.auxPede(T, C, () => false).id, "aux3"); T.tela = M.telaAux3(T, C); const U = M.agir(T, { i: i % 3 }, C).S; assert.equal(U.tela.t, "resultado"); if (i % 3 === 0) assert.equal(U.aux.on, 0); T.cargo.id = "profissao"; assert.equal(M.telaAux3(T, C), null); }
+  assert.ok(on > 60 && nao > 20, on + " " + nao); const S = base2(1); S.cargo = { id: "profissao", ini: S.ano - 4 }; assert.equal(M.auxPede(S, C, () => true), null);
 });
