@@ -2188,9 +2188,11 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
   function telaAux1(S, C) {
     var g = auxGrupo(S, C); if (!g || (S.auxG || []).indexOf(g) >= 0) return null; S.auxN = (S.auxN || 0) + 1; S.auxG = (S.auxG || []).concat(g);
     var V = semRepetir(S, "aux1", [["Falta um auxílio", "O contracheque tem uma linha em branco. A assessoria jura que ela sofre. Que auxílio você cria?"], ["Uma ideia para o país", "Fizeram as contas: ainda existe despesa sua que sai do seu bolso. Que auxílio resolve essa injustiça?"]]);
-    return cen(S, C, "aux1", "caixa", "Invente o seu auxílio", V[0], V[1], AUX[g].map(function (a, i) { return { k: "a" + i, r: a[0], d: a[1] }; }), { g: g });
+    return cen(S, C, "aux1", "caixa", "Invente o seu auxílio", V[0], V[1], AUX[g].map(function (a, i) { return { k: "a" + i, r: a[0], d: a[1] }; }).concat({ k: "nao", r: "Não criar nenhum", d: "Povo e honra sobem. Base cai" }), { g: g });
   }
-  function jogarAux1(S, C, i) { var a = AUX[S.tela.g][i]; S.aux = { n: a[0], m: a[2], g: S.tela.g, cg: S.cargo.id, on: 0, ano: S.ano }; S.tela = telaAux2(S, C); return { ok: true, passo: 1 }; }
+  function jogarAux1(S, C, i) {
+    if (S.tela.ops[i].k === "nao") { S.auxN = 2; S.marcas.semaux = { ano: S.ano, r: "Nenhum", t: "Auxílio" }; return fimCen(S, C, "Auxílio recusado", "aperto", S.tela.ops[i].r, true, semRepetir(S, "semaux", ["{nome} não cria auxílio nenhum, e a assessoria pede auxílio-susto", "{nome} recusa o auxílio, e o contracheque fica sem graça e sem vergonha", "Sem auxílio novo, {nome} paga o próprio paletó e guarda a nota de lembrança"]), { pop: 5, hon: 1, base: -4 }, "Ninguém pergunta de novo"); }
+    var a = AUX[S.tela.g][i]; S.aux = { n: a[0], m: a[2], g: S.tela.g, cg: S.cargo.id, on: 0, ano: S.ano }; S.tela = telaAux2(S, C); return { ok: true, passo: 1 }; }
   function telaAux2(S, C) {
     var a = S.aux; if (!a || a.on) return null; var p = Math.round(lim(48 + S.ax.com * 4 + S.st.base * 0.15, 25, 82)), q = Math.round(lim(56 + S.ax.tec * 4, 30, 84)), b = Math.round(lim(40 + S.st.base * 0.5, 30, 90));
     return cen(S, C, "aux2", "documento", a.n, "Agora, a justificativa", "O " + a.n.toLowerCase() + " está pronto. Só falta explicar por que o contribuinte sempre quis pagar por ele.", [{ k: "digno", r: "Dignidade do cargo", d: p + "%: vira lei. Nome sobe", p: p }, { k: "esconde", r: "Pôr na página 214", d: q + "%: ninguém lê. Deixa rastro", p: q }, { k: "todos", r: "Estender aos colegas", d: b + "%: todos aprovam. Povo cai", p: b }]);
@@ -3438,6 +3440,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     ["expulso", "Cartão vermelho", "Levou expulsão do próprio partido", function (S) { return !!S.marcas.expulso; }],
     ["banco", "Juros altos", "Terminou no Banco Mundial", function (S) { return S.fim === "banco"; }],
     ["brics", "Fuso de Xangai", "Terminou no Banco dos BRICS", function (S) { return S.fim === "brics"; }],
+    ["semaux", "Paletó próprio", "Teve a chance de criar um auxílio e não criou", function (S) { return !!S.marcas.semaux; }],
     ["penduricalho", "Direito adquirido", "Inventou o próprio auxílio", function (S) { return !!S.marcas.penduricalho; }],
     ["quinto", "Um quinto", "Chegou a desembargador", function (S) { return !!S.marcas.quinto; }],
     ["onu", "Crachá azul", "Foi da Presidência para a ONU", function (S) { return S.fim === "onu"; }],
@@ -3998,7 +4001,7 @@ if (r.length < 4 && (S.mil || 0) < (fe ? 4 : 3) && S.ciclo - (S.milU || -9) >= 2
     };
   }
   /* == VERSÃO == A página fica dias aberta no celular. Ao voltar para ela, confere se saiu versão nova no mesmo endereço. A partida já está salva a cada toque. */
-  var VERSAO = "f4d789399150", viu = 0;
+  var VERSAO = "551eec38d5bc", viu = 0;
   function conferir() {
     if (!/^http/.test(location.protocol) || document.hidden || Date.now() - viu < 60000) return; viu = Date.now();
     fetch("versao.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : VERSAO; }).then(function (v) {
