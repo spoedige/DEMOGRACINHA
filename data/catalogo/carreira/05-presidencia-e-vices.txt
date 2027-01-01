@@ -72,6 +72,11 @@ A cadeira ao lado | O titular recebeu proposta para disputar outro cargo. Precis
 - Prometer por escrito :: 60% !assume base+6 nome+8 :: Titular renuncia e {nome} assume // base+3 :: Titular desiste e guarda sua carta
 - Prometer nada :: 35% !assume nome+8 com+1 :: Titular renuncia assim mesmo e {nome} assume // base-5 opo+3 :: Titular fica e troca a sua sala
 
+@x-pres-cansou onde=vic ic=carta se=cargo:VPRES
+O titular quer sair | {titular} recebeu convite para dirigir um organismo na Suíça. Aceita, se você prometer não mexer nos móveis.
+- Prometer por escrito :: 45% !assume base+6 nome+8 :: {titular} embarca com três malas, e {nome} assume com os móveis no lugar // base+3 :: {titular} descobre o preço do aluguel na Suíça e desiste
+- Prometer nada :: 25% !assume nome+8 com+1 :: {titular} embarca assim mesmo, e {nome} troca o sofá no primeiro dia // base-5 opo+3 :: {titular} fica e manda parafusar o sofá
+
 @x-agenda-vazia onde=vic ic=relogio
 Agenda em branco | Você tem carro, gabinete, três seguranças e nenhuma função.
 - Inventar uma missão :: tec+1 obra+1 nome+5 base+1 :: Vice assume programa que ninguém tocava

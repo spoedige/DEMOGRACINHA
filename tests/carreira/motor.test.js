@@ -547,6 +547,14 @@ test("calibragem: honesto fica de fora do impeachment, caixa blinda, partido e c
   assert.ok(cid(3e4, "PL") > cid(9e6, "PL") + 0.2); assert.ok(cid(3e4, "PL") > cid(3e4, "PCO") + 0.2, cid(3e4, "PL") + " " + cid(3e4, "PCO"));
   const g = (n) => { const S = b({ st: { base: n } }); M.aplicarNumeros(S, C, { base: 5 }); return S.st.base - n; }; assert.equal(g(50), 5); assert.ok(Math.abs(g(90) - 2) < 0.01);
 });
+test("titular só larga o cargo para disputar outro antes de eleição geral, e presidente nunca", () => {
+  const c = C.cartas.find((x) => x.id === "x-carta-renuncia"), p = C.cartas.find((x) => x.id === "x-pres-cansou"), v = (id, ano, fim) => { const S = filia(nova(3), "PSD"); S.ano = ano; S.cargo = { id, ini: fim - 4, fim, man: 1 }; return S; };
+  [2083, 2085, 2087].forEach((a) => assert.equal(M.cabe(v("VPRES", a, a + 1), C, c), false)); assert.ok(M.cabe(v("VGOV", 2029, 2030), C, c)); assert.equal(M.cabe(v("VGOV", 2027, 2030), C, c), false); assert.ok(M.cabe(v("VPREF", 2029, 2032), C, c)); assert.equal(M.cabe(v("VPREF", 2031, 2032), C, c), false);
+  assert.ok(M.vale(v("VPRES", 2083, 2086), C, p.se)); assert.ok(!M.vale(v("VGOV", 2029, 2030), C, p.se));
+});
+test("ficar no partido não repete a manchete antes de gastar a lista", () => {
+  let S = filia(nova(2), "PSD"); const v = []; for (let i = 0; i < M.FICA.length; i++) { S.tela = { t: "convP", ops: [{ k: "partido", id: "MDB", x: "vaga" }, { k: "ficar" }] }; const r = M.agir(S, { i: 1 }, C); S = r.S; v.push(r.res.t); assert.ok(!/[{}]/.test(r.res.t) && r.res.t.length <= 105, r.res.t); } assert.equal(new Set(v).size, M.FICA.length);
+});
 /* == Auditoria 4: ritmo, arcos e memória == */
 test("campanha: no máximo três cenas antes da urna, contando a conversa do segundo turno", () => {
   const nome = (t) => t.t === "promessa" || t.t === "porfora" ? "neg" : t.k === "colig" || t.k === "carav" || t.k === "carav2" ? "neg" : t.t === "debate" || t.k === "duelo" || t.k === "debx" ? "deb" : t.k === "duas" || t.k === "duas2" ? "duas" : t.k === "pesq" ? "pesq" : t.k === "inu" ? "inu" : t.t === "abs" ? "abs" : t.k === "sorte" ? "merc" : t.k === "apoio" ? "apoio" : null;
