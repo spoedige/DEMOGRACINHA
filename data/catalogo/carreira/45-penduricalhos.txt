@@ -8,7 +8,7 @@ Auxílio-terno | O auxílio-terno vai subir. A justificativa diz que o país nã
 - Pedir auxílio-gravata também :: nome+8 base+5 pop-6 :: Emenda da gravata passa, e a meia já montou uma comissão
 
 @pn-terno-gala onde=tod so ic=tv
-O terno voltou | Um programa de TV reconheceu o terno pago com o auxílio. Ele foi a três casamentos, um batizado e nenhuma votação.
+O terno voltou | Um programa de TV achou o terno pago com o auxílio. Foi a três casamentos, um batizado e nenhuma votação.
 - Leiloar o terno :: hon+1 pop+5 cx-3 :: Terno de {nome} é vendido para um noivo com pressa
 - Alegar agenda oficial :: nome+5 im-1 risco+2 :: {nome} explica que dançar com a noiva também é representar
 

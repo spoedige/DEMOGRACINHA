@@ -357,6 +357,19 @@ test("visual Jornal: opcional, guardado no aparelho, legível e sem mudar nada d
   } finally { await nav.close(); }
 });
 
+test("interface: ficha no rodapé, medidor explica, rastro alto, ré, quatro colunas e faixas, a 360x640 e 390x844, nos dois visuais", { skip: !chromium, timeout: 60000 }, async () => {
+  for (const [w, h] of [[360, 640], [390, 844]]) for (const vis of ["", "impresso"]) {
+    const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message)); await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(4)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op"); try { if (vis) await pg.evaluate(() => document.documentElement.classList.add("impresso"));
+    const por = (f) => pg.evaluate((f) => { const s = __jogo.estado(); s.marcas = {}; s.genero = "f"; s.st.risco = f.risco; if (f.reu) s.marcas.reu = { ano: s.ano, r: "x", t: "y" }; if (f.id) { const c = JSON.parse(document.querySelector("#conteudo").textContent).cartas.find((x) => x.id === f.id || (f.k && x.k === f.k)); s.tela = { t: "evento", id: c.id, k: f.k || "", ops: c.op.map((_, i) => i) }; } __jogo.por(s); }, f);
+    await por({ risco: 60 }); assert.match(await pg.textContent("#quem"), /rastro alto/); await por({ risco: 60, reu: 1 }); const q = await pg.textContent("#quem"); assert.match(q, /ré na Justiça/); assert.ok(!/rastro alto|réu/.test(q)); await por({ risco: 10 }); assert.ok(!/rastro alto/.test(await pg.textContent("#quem")));
+    assert.equal(await pg.locator(".dock button").count(), 3); assert.equal(await pg.locator(".lh span").count(), 4);
+    for (const k of ["pop", "base", "cx", "sau", "opo"]) { await pg.click("#m-" + k); assert.equal(await pg.locator(".toast.um").count(), 1); assert.match(await pg.textContent(".toast.um"), /^\S+ \d+\/100: \S/); assert.ok(await pg.evaluate(() => { const e = document.querySelector(".toast.um"); return e.scrollWidth <= e.clientWidth; }), k); }
+    await pg.click(".dock [data-a=gaveta]"); assert.ok(await pg.isVisible(".gav")); await pg.click(".qd[data-a=fecharG]");
+    for (const id of ["pn-terno-gala", "s2-ga-prova"]) { await por({ risco: 10, id }); assert.ok(await pg.evaluate(() => { const a = document.querySelector(".pn .tx"), b = document.querySelector(".pn h2"); return a.scrollHeight <= a.clientHeight + 1 && b.scrollWidth <= b.clientWidth; }), id); }
+    const cor = {}; for (const k of ["imp", "ext"]) { await por({ risco: 10, id: "-", k }); await pg.waitForSelector("#pn." + k); await pg.waitForTimeout(350); cor[k] = await pg.evaluate(() => getComputedStyle(document.querySelector("#pn")).backgroundColor); assert.equal(await pg.evaluate(() => document.querySelector("#pn").getBoundingClientRect().bottom <= innerHeight), true); } assert.notEqual(cor.imp, cor.ext);
+    assert.deepEqual(erros, []); } finally { await nav.close(); }
+  }
+});
 test("cartão final mostra o convite aceito, como a ONU, com uma linha a mais", { skip: !chromium, timeout: 60000 }, async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
   try {

@@ -53,7 +53,7 @@ Voz alta na tribuna | Um advogado ergueu o tom na tribuna e criticou a corte dur
 # === BLOCO 2: GARANTISTA (6 principais + 1 extra) ===
 
 @s2-ga-prova onde=fora ic=documento se=cargo:stf
-Endereço trocado no mandado | Uma busca apreendeu vinte caixas, mas o mandado tinha o número errado da rua. A defesa pede anulação.
+Endereço trocado | Uma busca apreendeu vinte caixas, mas o mandado tinha o número errado da rua. A defesa pede anulação.
 - Anular toda a apreensão :: tec+1 hon+1 pop-6 >s2-ga-prova-volta@2:75 :: Vinte caixas voltam intactas por causa de um dígito trocado
 - Aproveitar o material achado :: pop+6 com+1 tec-1 opo+3 :: Acusação comemora, e professores de processo perdem o sono
 - Baixar para esclarecimento :: sau+2 base+3 nome-2 :: Cartório revisa a numeração da rua com mapa da prefeitura
