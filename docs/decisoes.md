@@ -860,3 +860,16 @@ Aprovada pelo autor após a auditoria da etapa 0. Plano e continuidade em `docs/
 225. Crise em turnos: o golpe do dia é avisado, e há quatro defesas (atacar, explicar, tangente, demitir o assessor uma vez). Até quatro dias, no máximo duas por carreira, com quatro ciclos entre elas. Toma o lugar de uma cena da oposição ou da Justiça no ciclo. Não aparece com o gato e rato ligado. Valores (calibrar).
 226. Gaveta de trunfos descartada pelo autor, pelo risco de quebrar o equilíbrio do jogo.
 227. Correção antiga: quem aceitava a vaga do Plano B e era preso ou ficava inelegível no mesmo ciclo ainda ia à urna. Agora a campanha marcada confere a inelegibilidade e volta ao próximo passo.
+228. Calibragem geral (pedido do autor, 8 pontos), sem tela nem mecânica nova. Medida com `chance` e jogadores simulados honesto, corrupto e ao acaso, cerca de 2.600 carreiras antes e 4.400 depois. Valores (calibrar):
+    - Impeachment: com rastro abaixo de 15 e honra de 2 ou mais, só abre com povo abaixo de 28 e com um terço da chance. Honesto: de 8% para 1%.
+    - Caixa e base viram escudo (`blinda`) no julgamento, na pena, na CPI como convocado e, pela metade, no cerco do gato e rato, que é onde o corrupto de fato caía. A Banca de ouro vai de 56% a 80%, conforme o caixa. Prisão do corrupto: de 28% para 23%.
+    - Distrito Federal: 60% da fama local vale na disputa distrital (antes, 100%), e a exigência subiu. Senado: de 54% para 43%.
+    - Porte do partido: sem TV custa 7 pontos na majoritária (antes, 3), e a força do partido pesa mais na disputa do Executivo.
+    - Prefeitura: a exigência sobe mais rápido acima de cerca de 80 mil eleitores. Cidade de 9 milhões: de 86% para 67% das carreiras. Quem começa aos 65 sente menos.
+    - Motoboy troca a perda de saúde por povo. Influencer ganha 2 de nome por ciclo (antes, 3).
+    - Quem começa aos 50 ou aos 65 tem mais nome estadual e nacional. Aos 65 o Senado segue fechado, pela regra de ir direto ao Executivo.
+    - `LIM_PAPEL` caiu cerca de 20%. Acima de 85, a base cresce 60% mais devagar.
+229. Crises em dois atos (`48-crises-dois-atos.txt`): apagão, greve, saúde e obra, no Executivo. Cada uma das três saídas planta um segundo ato próprio, no ciclo seguinte, com 85% de chance, que cita o que você fez.
+230. A caravana da decisão 224 mudou a pedido do autor: só na disputa presidencial, três regiões sorteadas e uma parada. A chance do encontro soma a casa do jogador, o tamanho do partido e o assunto do país. A apuração presidencial termina com uma linha do mapa por região, e a média das regiões fecha com o resultado. A versão do governo saiu. Valores (calibrar).
+231. Imprensa como escudo ou lupa: em carta de imprensa, de Justiça e de crise, relação de 3 ou mais pode cortar a perda de povo pela metade ("Jornal segurou a capa"), e de -3 ou menos pode aumentar em 40% ("Manchete de capa dura"). Valores (calibrar).
+232. Estilo de carreira no cartão final, na linha de "A carreira": seis rótulos tirados dos eixos, medidores e marcas. Não muda o jogo.

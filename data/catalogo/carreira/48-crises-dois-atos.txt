@@ -1,0 +1,85 @@
+# Crises de Executivo em dois atos: cada resposta planta um segundo ato próprio (decisão 229).
+
+@x2-apagao onde=emu,ees,efe ic=sol se=ciclo2
+Apagão às oito da noite | A luz caiu no meio da novela. Cinquenta mil casas no escuro, e o gerador do seu gabinete é o único ligado.
+- Culpar a tempestade :: pop-2 hon-1 opo-3 >x2-apagao-abafou@1:85 :: {nome} culpa a tempestade, e o céu amanhece sem uma nuvem
+- Negociar com a empresa :: tec+1 cx-5 pop+2 >x2-apagao-acordo@1:85 :: {nome} janta à luz de velas com a companhia de energia
+- Prometer luz em um dia :: pop+7 nome+4 risco+2 >x2-apagao-dobrou@1:85 :: {nome} promete luz em 24 horas e deixa um cronômetro na praça
+
+@x2-apagao-abafou onde=tod so ic=chuva
+A tempestade não existiu | O serviço de meteorologia soltou nota: céu limpo na noite do apagão. Você tinha culpado a tempestade.
+- Admitir o erro :: hon+2 pop-4 opo-3 :: {nome} pede desculpa à tempestade, que não comenta
+- Contestar o céu :: 35% pop+4 nome+5 :: Morador acha uma foto com nuvem, e {nome} manda emoldurar // pop-8 im-1 nome+5 :: {nome} discute com o satélite e perde por imagem
+
+@x2-apagao-acordo onde=tod so ic=documento
+A conta do jantar | O acordo da luz que você fechou tem letra miúda: a tarifa sobe 9% em troca dos cabos novos.
+- Defender o acordo :: tec+1 pop-5 base+3 :: {nome} defende a tarifa com um gráfico e um casaco
+- Reabrir a conversa :: cx-6 pop+5 opo+2 :: Segundo jantar de {nome} com a companhia tem menos vela e mais advogado
+
+@x2-apagao-dobrou onde=tod so ic=relogio
+O cronômetro da praça | Aquele cronômetro das 24 horas continua na praça. Está marcando onze meses.
+- Desligar de madrugada :: pop-5 hon-1 opo+3 :: Cronômetro some às três da manhã, e um vizinho filma
+- Inaugurar a rede nova :: cx-10 obra+2 pop+6 :: {nome} zera o cronômetro com a rede nova e a praça faz contagem regressiva
+
+@x2-greve onde=emu,ees,efe ic=onibus se=ciclo2
+Cidade a pé | O transporte parou às cinco da manhã. O sindicato pede 12%, e o seu motorista também aderiu.
+- Dizer que é pontual :: pop-3 opo-2 hon-1 >x2-greve-abafou@1:85 :: {nome} diz que a greve é pontual, e ela chega na hora todo dia
+- Sentar com o sindicato :: cx-7 base+4 com-1 >x2-greve-acordo@1:85 :: {nome} sai da mesa às quatro da manhã com acordo e torcicolo
+- Pôr o pátio para rodar :: 50% nome+7 pop+6 com+1 >x2-greve-dobrou@1:85 :: Ônibus voltam com fiscais ao volante e muita seta errada // pop-7 opo+5 com+1 >x2-greve-dobrou@1:85 :: Fiscal dirige o primeiro ônibus até o poste mais próximo
+
+@x2-greve-abafou onde=tod so ic=megafone
+O pontual voltou | Você chamou a greve de pontual. O sindicato imprimiu a palavra em camisetas e marcou a próxima.
+- Vestir a camiseta :: pop+4 nome+4 base-4 :: {nome} veste a camiseta da greve, e o sindicato perde o rebolado
+- Ir à Justiça :: com+1 opo+3 base+3 pop-3 :: Juiz decide que metade da frota roda, e ninguém sabe qual metade
+
+@x2-greve-acordo onde=tod so ic=aperto
+Os outros leram o acordo | O acordo que você fechou com o transporte circulou. Agora professores, garis e coveiros querem um igual.
+- Estender a todos :: pop+7 base+5 cx-13 :: {nome} dá reajuste geral, e o caixa pede licença médica
+- Explicar que não dá :: tec+1 pop-4 opo+3 :: {nome} explica a conta aos coveiros, que escutam em silêncio
+
+@x2-greve-dobrou onde=tod so ic=balanca
+Quem dirigiu o ônibus | O Ministério Público quer saber quem autorizou fiscal sem carteira a dirigir ônibus na greve.
+- Assumir a ordem :: hon+1 nome+4 risco+5 :: {nome} assume a ordem e mostra a própria carteira, vencida
+- Apontar o diretor :: base-6 hon-1 risco-3 :: Diretor descobre pelo rádio que a ideia tinha sido dele
+
+@x2-saude onde=emu,ees,efe ic=saude se=ciclo2
+Maca no corredor | O hospital tem 41 macas no corredor. A 42ª é uma porta apoiada em duas cadeiras.
+- Pôr biombo no corredor :: pop-2 hon-2 cx-1 >x2-saude-abafou@1:85 :: Corredor ganha biombo e passa a se chamar ala provisória
+- Alugar leitos privados :: cx-9 pop+5 tec+1 >x2-saude-acordo@1:85 :: Hospital particular recebe pacientes e estranha o barulho
+- Mudar o gabinete para lá :: nome+6 pop+6 sau-5 >x2-saude-dobrou@1:85 :: {nome} despacha do pronto-socorro, e a pressão é medida a cada ofício
+
+@x2-saude-abafou onde=tod so ic=tv
+O que havia atrás do biombo | Uma enfermeira filmou o outro lado do biombo que você mandou pôr. O vídeo tem quatro minutos sem corte.
+- Abrir as portas :: hon+2 pop-3 cx-6 obra+1 :: {nome} abre o hospital, e as macas aparecem por ordem de chegada
+- Investigar a enfermeira :: pop-9 com+1 opo+4 base+2 :: Enfermeira investigada por {nome} vira nome de ala
+
+@x2-saude-acordo onde=tod so ic=caixa
+A fatura dos leitos | O hospital que alugou os leitos mandou a conta. Cobraram o travesseiro por hora.
+- Pagar e encerrar :: cx-10 pop+3 do+1 :: {nome} paga a fatura, e cada travesseiro sai pelo preço de um colchão
+- Auditar linha por linha :: tec+1 hon+1 base-4 im+1 :: Auditoria de {nome} acha um paciente internado havia noventa anos
+
+@x2-saude-dobrou onde=tod so ic=medalha
+A mesa no pronto-socorro | Você levou o gabinete para o hospital. A mesa ficou lá, e os pacientes pegam senha nela até hoje.
+- Voltar e cobrar leitos :: pop+6 cx-7 sau-3 obra+1 :: {nome} volta à mesa do hospital e sai com leitos e uma vacina
+- Doar a mesa :: pop-2 tec+1 sau+3 :: Mesa de {nome} vira triagem e atende melhor que antes
+
+@x2-obra onde=emu,ees,efe ic=obra se=ciclo2
+O viaduto que não encosta | As duas metades do viaduto se encontraram no alto. Uma está oitenta centímetros acima da outra.
+- Cobrir com tapume :: cx-2 hon-2 opo-2 >x2-obra-abafou@1:85 :: Tapume com a foto de {nome} cobre o degrau mais caro do país
+- Dividir com a empreiteira :: cx-7 tec+1 do+1 >x2-obra-acordo@1:85 :: {nome} e empreiteira racham os oitenta centímetros, quarenta para cada
+- Chamar de mirante :: 45% nome+8 pop+4 >x2-obra-dobrou@1:85 :: Mirante de {nome} ganha fila, pipoqueiro e avaliação de quatro estrelas // nome+7 pop-7 im-1 >x2-obra-dobrou@1:85 :: Mirante de {nome} vira piada em três idiomas
+
+@x2-obra-abafou onde=tod so ic=porta
+Caiu o tapume | O vento levou o tapume do viaduto. O degrau de oitenta centímetros apareceu, com a sua foto ao lado.
+- Demolir e refazer :: cx-12 obra+1 hon+1 pop+2 :: {nome} derruba o viaduto e convida a banda de novo
+- Comprar tapume melhor :: cx-4 pop-6 risco+4 :: Tapume novo de {nome} resiste ao vento, mas não ao drone
+
+@x2-obra-acordo onde=tod so ic=lupa
+Quarenta centímetros cada | O tribunal de contas quer entender como você dividiu um erro de viaduto em duas partes iguais.
+- Entregar os laudos :: tec+1 risco-5 pop-2 :: Laudo de {nome} tem trezentas páginas e uma régua em anexo
+- Cobrar tudo da empresa :: hon+1 cx+6 do-2 base-3 :: {nome} devolve os quarenta centímetros à empreiteira
+
+@x2-obra-dobrou onde=tod so ic=foguete
+O mirante virou ponto | O viaduto que você chamou de mirante recebe casamentos. O trânsito segue dando a volta por baixo.
+- Cobrar ingresso :: cx+8 pop-4 nome+3 :: Ingresso do mirante de {nome} dá direito a olhar o engarrafamento
+- Terminar a ponte :: cx-9 obra+2 pop+5 :: {nome} une as metades, e os noivos pedem reembolso
