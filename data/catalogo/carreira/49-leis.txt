@@ -1,0 +1,127 @@
+# A lei volta para cobrar (decisão 240). Conjunto mínimo para validar a mecânica; o lote completo vem depois.
+# tipo=lei é a aprovação: a opção que aprova leva a marca com o próprio id. tipo=retorno é o retorno: id da lei + -conta, -acerto ou -bumerangue.
+
+@lei-placa onde=leg tipo=lei ic=documento voto=sim:0
+Obra parada com placa | Seu projeto põe o nome do governante em toda obra parada, em letra grande. Os colegas perguntam o tamanho da letra.
+- Votar como está :: base~55 pop+6 nome+4 opo+3 +lei-placa :: Lei da placa passa, e a primeira obra parada já ganhou moldura // base-5 pop+2 :: Lei da placa cai e vai para a gaveta, em letra pequena
+- Trocar o nome por um número :: base+6 pop-4 :: Placa vira protocolo de doze dígitos, e ninguém decora
+
+@lei-placa-conta onde=exe tipo=retorno ic=predio
+A placa agora é sua | Sua lei de {leiano} põe o nome do governante na obra parada. A obra parada é sua, e o letreiro ficou lindo.
+- Pôr a placa :: hon+1 pop+4 opo+4 cx-2 :: {nome} inaugura a própria placa e posa ao lado
+- Terminar a obra :: cx-9 obra+1 pop+5 :: Obra sai em tempo recorde, movida a vergonha
+- Plantar um ipê na frente :: 45% opo-3 base+3 :: Ipê floresce e cobre o sobrenome inteiro // pop-8 hon-1 im-1 :: Ipê perde as folhas em agosto e entrega {nome}
+
+@lei-placa-bumerangue onde=tod tipo=retorno ic=jornal
+Placa de dois andares | {jornalista} achou uma obra parada há anos. A única coisa pronta é a placa da sua lei, com dois andares.
+- Defender a letra grande :: nome+5 pop-5 :: {nome} diz que a placa cumpre a função, e dá sombra
+- Propor placa menor :: tec+1 pop+3 base-3 :: Placa nova cabe na parede, e a obra continua não cabendo no prazo
+- Culpar a gráfica :: 40% opo-4 :: Gráfica confirma que cobrava por metro // pop-6 hon-1 :: Gráfica mostra o pedido, com a letra de {nome}
+
+@lei-silencio onde=lmu,les tipo=lei ic=som voto=sim:0
+Silêncio depois das dez | O projeto manda baixar o som às 22h. Os bares ameaçam fechar. O vizinho do bar chora de alegria.
+- Votar a favor :: base~52 pop-7 hon+1 opo+4 +lei-silencio :: Lei do silêncio passa, e o bar faz um minuto de barulho // pop-3 base-3 :: Lei do silêncio cai ao som de cavaquinho
+- Só de segunda a quinta :: pop-3 base+4 +lei-silencio :: Silêncio vale até quinta. Sexta é outro país
+- Engavetar :: pop+4 hon-1 :: Projeto dorme na gaveta. O vizinho, não
+
+@lei-silencio-conta onde=emu,ees tipo=retorno ic=som
+Quem mede o som? | Sua lei do silêncio precisa de fiscal, aparelho e turno da noite. Quando você só votava, parecia barato.
+- Comprar os aparelhos :: cx-7 pop+5 tec+1 :: Fiscal de {nome} chega às 22h01, na ponta do pé
+- Fiscalizar de ouvido :: 50% pop+4 cx+2 :: Fiscal músico acerta o volume e o tom // pop-6 opo+3 :: Fiscal multa um liquidificador
+- Deixar para o próximo :: cx+4 hon-1 pop-4 :: Lei de {nome} espera o sucessor, com o som ligado
+
+@lei-silencio-acerto onde=tod tipo=retorno ic=sol
+O bairro dormiu | Anos depois, um estudo liga a sua lei do silêncio ao bom humor dos vizinhos. O dono do bar abriu uma pousada.
+- Receber o abraço :: pop+5 nome+4 !urna:3 :: {nome} é aplaudido baixinho, em respeito à lei
+- Dividir o mérito :: base+8 hon+1 :: {nome} cita quem votou junto, e três aparecem para a foto
+- Dormir na pousada :: sau+7 rede+4 :: {nome} passa a noite no antigo bar e não ouve nada
+
+@lei-silencio-bumerangue onde=tod tipo=retorno ic=megafone
+Cem anos de dona Nair | Sua lei do silêncio multou a festa de cem anos da dona Nair. {rival} levou o bolo e a imprensa.
+- Pagar a multa :: cx-4 pop+5 :: {nome} paga a multa e ganha a fatia com a cereja
+- Defender a lei :: hon+1 tec+1 pop-6 :: {nome} explica o decibel a uma senhora de cem anos
+- Cantar parabéns baixinho :: 50% pop+7 rede+5 :: Parabéns sussurrado vira moda no país // pop-4 opo+4 :: {nome} desafina baixinho, e todo mundo ouve
+
+@lei-piso onde=lfe,sen tipo=lei ic=aperto voto=sim:0
+Piso da merendeira | O projeto cria um piso nacional para merendeira. A galeria trouxe bolo. Ninguém trouxe a fonte do dinheiro.
+- Votar a favor :: base~56 pop+8 nome+4 cx-2 +lei-piso :: Piso da merendeira passa, e sobra bolo para a oposição // base-4 pop+3 :: Piso cai, e a galeria leva o bolo embora
+- Aprovar sem dizer quem paga :: base+5 pop+4 hon-1 tec-1 +lei-piso :: Piso passa com uma nota de rodapé: “ver com alguém”
+- Pedir a conta antes :: tec+1 hon+1 pop-6 :: Projeto espera a conta. A conta espera o projeto
+
+@lei-piso-conta onde=exe tipo=retorno ic=caixa
+A conta do bolo | O piso que você aprovou em {leiano} chegou ao seu orçamento. A merendeira também, com a lei impressa.
+- Pagar em dia :: cx-9 pop+8 hon+1 :: {nome} paga o piso e volta a ganhar bolo
+- Parcelar com jeitinho :: cx-4 pop-3 base+2 :: Piso sai em três vezes, e o bolo também
+- Questionar a lei :: 40% cx+5 tec+1 :: Justiça dá prazo maior para o piso // pop-9 opo+5 hon-1 :: {nome} entra na Justiça contra uma lei de {nome}
+
+@lei-piso-bumerangue onde=tod tipo=retorno ic=jornal
+Nota de rodapé | {jornalista} leu o piso da merendeira até o fim. Pela sua redação, quem ganhou aumento foi o dono do refeitório.
+- Corrigir a lei :: tec+1 pop+4 base-4 :: Errata de {nome} sai com o triplo do tamanho da lei
+- Dizer que era o espírito :: 45% com+1 opo-3 :: O espírito da lei convence metade do país // pop-7 im-1 :: O espírito da lei não assina cheque
+- Almoçar com as merendeiras :: pop+5 cx-4 sau+2 :: {nome} ouve tudo e ainda repete o feijão
+
+@lei-farol onde=lfe,sen tipo=lei ic=onibus voto=sim:0
+Farol aceso de dia | O projeto manda acender o farol na estrada também de dia. O país perguntou se você já ouviu falar do sol.
+- Votar a favor :: base~54 pop-8 tec+1 opo+4 +lei-farol :: Farol de dia passa, e o sol pede explicações // pop-3 base-3 :: Farol de dia cai com a luz do plenário acesa
+- Só em pista simples :: pop-4 base+3 +lei-farol :: Farol vale só em pista simples. A dúvida vale em todas
+- Votar contra :: pop+4 tec-1 :: {nome} defende o sol e sai em defesa da bateria
+
+@lei-farol-acerto onde=tod tipo=retorno ic=estrela
+O farol deu certo | A batida de frente diminuiu na estrada. Ninguém lembra quem riu da sua lei, mas você guardou a lista.
+- Ler a lista em voz alta :: nome+7 com+1 base-5 :: {nome} lê a lista, e dois nomes pedem revisão
+- Agradecer aos motoristas :: pop+6 hon+1 !urna:3 :: Caminhão pisca o farol para {nome}, ao meio-dia
+- Jogar a lista fora :: base+7 opo-4 :: {nome} perdoa em público e fica com a cópia
+
+@lei-farol-bumerangue onde=tod tipo=retorno ic=opo
+A bateria arriou | {rival} reuniu quem ficou sem bateria por esquecer o farol aceso. São muitos, e vieram a pé.
+- Levar um cabo de chupeta :: pop+5 cx-3 :: {nome} faz doze carros pegarem e perde a gravata
+- Explicar a estatística :: tec+1 pop-5 im+1 :: {nome} mostra o gráfico, e o pessoal pede carona
+- Culpar o carro :: 40% opo-5 :: Fábrica admite que a bateria era fraca // pop-6 opo+3 :: Fábrica manda a {nome} o manual, com marcador de página
+
+@lei-ponto onde=exe tipo=lei ic=relogio
+Ponto com digital | Seu decreto põe ponto por digital para todo cargo de confiança. Três chefes pediram para saber onde trabalham.
+- Assinar :: base-8 hon+1 tec+1 +lei-ponto :: Primeiro dia de ponto tem fila, abraço e apresentação entre colegas
+- Assinar com exceções :: base+4 pop-4 +lei-ponto :: Decreto de {nome} tem um artigo e quarenta exceções
+- Rasgar a minuta :: base+6 pop-5 hon-1 :: Minuta some, e o cafezinho rende mais
+
+@lei-ponto-acerto onde=tod tipo=retorno ic=relogio
+O ponto pegou | O ponto por digital do seu decreto virou exemplo. Dois chefes agradeceram: fizeram amigos no trabalho.
+- Ensinar outras cidades :: nome+7 base+3 :: {nome} dá palestra sobre ponto e chega na hora
+- Receber o troféu :: pop+5 !urna:2 :: Troféu tem formato de dedo, e a foto pede cuidado
+- Agradecer a quem ficou :: hon+1 base+6 :: Servidor mais pontual chora às oito em ponto
+
+@lei-ponto-bumerangue onde=tod tipo=retorno ic=lupa
+O dedo de silicone | {jornalista} encontrou uma gaveta com onze dedos de silicone. Todos batiam o ponto criado por você.
+- Abrir a gaveta toda :: hon+1 pop+5 base-7 :: {nome} demite dez pessoas e um estagiário imaginário
+- Trocar por leitura do olho :: cx-6 tec+1 pop+2 :: Ponto novo lê o olho, e a loja de bonecas lucra
+- Dizer que é artesanato :: 35% base+5 :: Exposição de dedos ganha curador // pop-7 hon-1 im-1 :: Perícia conta as digitais e chega a {nome}
+
+@lei-fogos onde=emu,ees tipo=lei ic=sol
+Rojão de bolso | Seu decreto só permite fogos sem barulho. Os cachorros aprovam. A comissão do Ano-Novo mandou uma coroa de flores.
+- Assinar :: pop-6 hon+1 opo+3 +lei-fogos :: Decreto do rojão mudo passa em silêncio, como previsto
+- Só no centro :: pop-3 base+3 +lei-fogos :: Rojão mudo vale no centro. O resto do mapa explode
+- Deixar o barulho :: pop+4 tec-1 :: {nome} libera o rojão, e os cachorros anotam o nome
+
+@lei-fogos-acerto onde=tod tipo=retorno ic=sol
+A virada dos cachorros | Seu decreto dos fogos sem barulho virou programa de família. Veio turista com cachorro, e cachorro com turista.
+- Posar com os cachorros :: pop+6 rede+5 !urna:2 :: {nome} sai em trinta fotos e com a calça mordida
+- Vender a ideia ao turismo :: cx+6 nome+3 tec+1 :: Hotéis criam diária para cachorro, com café da manhã
+- Cobrar o pedido de desculpa :: base-4 com+1 nome+6 :: Comissão do Ano-Novo devolve a coroa de flores
+
+@lei-fogos-bumerangue onde=tod tipo=retorno ic=megafone
+Ninguém viu a virada | Sem barulho, metade do público estava de costas para os fogos. {rival} vende camisetas: “Já virou?”
+- Comprar uma camiseta :: pop+5 cx-3 opo-3 :: {nome} veste a camiseta do rival, no avesso
+- Pôr um sino para avisar :: 50% pop+6 :: Sino vira tradição e cartão-postal // pop-4 cx-4 :: Sino toca às onze, e o ano começa adiantado
+- Manter o silêncio :: hon+1 pop-5 :: {nome} não comenta os fogos. Os fogos também não
+
+@noite-faixa-presente onde=tod so ic=aperto
+O ombro que ajudou | Quem ganhou de você ligou. Nunca esqueceu que recebeu a faixa com um abraço e um alfinete reserva.
+- Pedir um conselho de volta :: base+7 nome+3 :: Duas pessoas que já brigaram tomam café, e o país estranha
+- Cobrar o alfinete :: pop+5 rede+4 :: Alfinete volta pelo correio, com cartão
+- Guardar para a campanha :: nome+7 hon-1 :: {nome} conta a história do alfinete em todo palanque
+
+@noite-sumiu-cadeira onde=tod so ic=jornal
+A cadeira vazia | {jornalista} fez um álbum da posse em que você não foi. A cadeira vazia tem mais curtidas que o seu perfil.
+- Posar na cadeira :: pop+5 nome+4 com+1 :: {nome} senta na cadeira anos depois, e ela range
+- Explicar o sumiço :: 40% pop+4 opo-3 :: Explicação de {nome} convence e inclui atestado // pop-6 rede+4 :: Cada entrevista de {nome} cita uma viagem diferente
+- Comprar a cadeira :: cx-6 opo-4 :: {nome} leva a cadeira para casa, e a piada vai junto

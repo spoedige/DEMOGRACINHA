@@ -608,7 +608,7 @@ test("auditoria 4: uma cadeira por pessoa, rival dentro da lei e do Distrito Fed
     const v = S.rival, x = M.def(S, C, S.cargo.id).c;
     if (v) {
       if (S.uf === "DF") assert.ok(!["VER", "PREF", "VPREF"].includes(v.cargo), "rival municipal no DF");
-      if (["PREF", "GOV", "PRES"].includes(S.cargo.id) && v.ate && !["apuracao", "resultado"].includes(S.tela.t)) assert.notEqual(v.cargo, S.cargo.id, "duas pessoas na mesma cadeira");
+      if (["PREF", "GOV", "PRES"].includes(S.cargo.id) && v.ate && S.tela.k !== "noite" && !["apuracao", "resultado"].includes(S.tela.t)) assert.notEqual(v.cargo, S.cargo.id, "duas pessoas na mesma cadeira");
       if (v.cargo && M.EL[v.cargo].exe) assert.ok((v.man || 1) <= 2, "terceiro mandato do rival");
     }
     if (S.tela.k === "cpi" && S.cpi.p === "con") { con++; if (!S.cpi.n) assert.ok(S.culpa && /Querem saber de \d{4}/.test(JSON.stringify(S.tela)), "CPI sem motivo"); if (!["lmu", "les", "lfe", "sen"].includes(x)) assert.doesNotMatch(JSON.stringify(S.tela.ops), x === "est" ? /ex-secretário/ : /ex-assessor/); }
@@ -1073,4 +1073,41 @@ test("Miragem no Supremo: quatro capítulos, uma vez, com e sem festa, e fim den
       const antes = M.noSup(S), R = M.agir(S, { i: k }, C); S = R.S; if (R.res) assert.doesNotMatch(R.res.t || "", /undefined|\{\w+\}/); if (antes && !M.noSup(S)) saiu = 1; if (saiu && !(tipo === 0 && S.caso && S.caso.f === 4)) break; }
     assert.ok(g < 260, JSON.stringify([i, S.ano, M.idade(S), S.cargo.id, S.tela.t, S.tela.k, saiu, caps, S.caso, S.stf && S.stf.mi]).slice(0, 500)); assert.deepEqual(caps, [...caps].sort()); assert.equal(new Set(caps).size, caps.length); if (tipo < 2 && i % 5 !== 4) assert.ok(caps.length >= 1, "festa ou feira sempre voltam"); if (S.stf && S.stf.mi && S.stf.mi.f === 5) { fins[caps.length] = (fins[caps.length] || 0) + 1; assert.equal(S.caso.f, 5); assert.equal(S.caso.r, "toga"); } }
   console.log("miragem", Object.keys(v).length, JSON.stringify(fins), tri, queda); assert.ok(Object.keys(v).length >= 20 && fins[4] > 5 && tri && queda);
+});
+
+/* == Pacote 1 do Planalto: noite da derrota e lei que volta == */
+const emPres = (i, x) => { const S = filia(nova(i, { faixa: "i50" }), "MDB"); S.cargo = { id: "PRES", ini: S.ano - 2, fim: S.ano + 1, man: 1 }; S.linha[S.linha.length - 1].cargo = "PRES"; S.max = 9; S.roteiro = []; S.camp = null; S.notas = []; S.st.risco = 10; S.st.sau = 90; return Object.assign(S, x || {}); };
+const perdeuPres = (i, x) => { const S = emPres(i, x), r = { t: "apuracao", cargo: "PRES", ok: false, ano: S.ano + 1, cands: [{ n: S.nome, p: S.partido, eu: 1, v: 1 }, { n: "Rita Prado", p: "PSD", v: 2 }] }; S.linha[S.linha.length - 1].fechada = 1; S.ult = r; S.prox = null; S.perdiPara = { es: "f", p: "PSD", n: "Rita Prado" }; S.tela = r; return S; };
+const passo = (S, i) => M.agir(S, { i: i || 0 }, C).S;
+test("noite da derrota: aparece uma vez para o presidente que perde, e cada porta leva a um lugar", () => {
+  let S = passo(perdeuPres(1)); assert.equal(S.tela.k, "noite"); assert.match(S.tela.tx, /^Rita Prado venceu/); assert.deepEqual([...S.tela.ops.map((o) => o.k)], ["faixa", "sumiu", "quartel"]); const ano = S.ano;
+  const a = passo(S, 0); assert.ok(a.marcas.faixa); assert.equal(a.tela.t, "resultado"); assert.equal(a.ano, ano, "virou antes do toque"); const a2 = passo(a); assert.equal(a2.ano, ano + 2); assert.equal(a2.tela.t, "recomeco"); assert.ok(a2.fila.some((f) => /^noite-faixa-/.test(f.id)));
+  Object.assign(a2.st, { pop: 75, base: 70, cx: 60, opo: 10 }); a2.nm.n = 80; const com = M.chance(a2, C, "PRES"), sem = JSON.parse(JSON.stringify(a2)); delete sem.marcas.faixa; assert.ok(com > M.chance(sem, C, "PRES")); assert.equal(M.chance(a2, C, "PREF"), M.chance(sem, C, "PREF"));
+  const b = passo(S, 1); assert.ok(b.marcas.sumiu); let f = M.agir(passo(b), { t: "encerrar" }, C).S; assert.ok(C.lembra.some((x) => x.t === f.tela.lem && x.se.some((q) => q[2] === "sumiu")), f.tela.lem); assert.ok(f.titulos.includes("sumiu"));
+  const r = perdeuPres(2, { noite: 3 }); assert.notEqual(passo(r).tela.k, "noite"); // só uma vez
+  for (const id of ["GOV", "PREF"]) { const g = perdeuPres(3); g.cargo.id = id; g.ult.cargo = id; assert.ok(!M.noitePede(g)); }
+});
+test("noite da derrota: o quartel dá regime, ou processo e fuga, ou cadeia; quem já tentou golpe só pede recontagem", () => {
+  const fins = new Set();
+  for (let i = 0; i < 40; i++) {
+    const S = passo(perdeuPres(i)); S.tela.ops[2].p = i % 2 ? 100 : 0; if (i % 4 === 2) S.fuga = 1; let T = passo(S, 2); assert.ok(T.marcas.golpista); T = passo(T);
+    if (i % 2) { assert.equal(T.cargo.id, "regime"); assert.equal(T.linha[T.linha.length - 1].cargo, "regime"); let g = 0; while (T.tela.k !== "reg" && g++ < 6) T = passo(T); assert.equal(T.tela.k, "reg"); fins.add("regime"); }
+    else { assert.notEqual(T.cargo.id, "PRES"); assert.ok(T.ineleg > T.ano && T.marcas.reu); if (i % 4 === 2) { assert.ok(T.marcas.preso); assert.notEqual(T.tela.k, "fuga"); fins.add("preso"); } else { assert.equal(T.tela.k, "fuga"); fins.add("fuga"); } }
+  }
+  assert.equal(fins.size, 3);
+  const S = perdeuPres(4); S.marcas.golpista = { ano: 2030, r: "x", t: "y" }; const T = passo(S); assert.equal(T.tela.ops[2].k, "conta"); assert.equal(passo(passo(T, 2)).cargo.id === "regime", false);
+  const s = emPres(5); s.sucessor = { es: "f", ok: false }; s.tela = M.telaNoite(s, C); assert.match(s.tela.tx, /^Quem você indicou perdeu/); s.prox = { id: "instituto", fim: 0 }; const u = passo(passo(s, 0)); assert.equal(u.cargo.id, "instituto"); assert.equal(u.sucessor, null);
+});
+test("lei que volta: nasce no Legislativo ou por decreto, e volta uma vez, de 2 a 5 ciclos depois, na vaga de uma carta comum", () => {
+  let voltou = 0, decreto = 0;
+  for (let i = 0; i < 70; i++) { let n = 0, tela = null; jogar(i, (S) => { const t = S.tela; if (t === tela) return; tela = t; if (t.t !== "evento" || (t.k !== "lei" && t.k !== "retorno")) return; const c = C.cartas.find((x) => x.id === t.id); assert.ok(c.o.includes(M.ctx(S, C))); if (t.k === "lei" && /^(emu|ees|efe)$/.test(M.ctx(S, C))) decreto++; if (t.k === "retorno") { n++; const d = S.ciclo - S.lei.q; assert.ok(d >= 2 && d <= 5, "voltou em " + d); assert.ok(t.id.startsWith(S.lei.id + "-")); } assert.ok(!/\{/.test(M.texto(S, C, c.t + c.d + c.op.map((o) => o.r).join()))); }); assert.ok(n <= 1); voltou += n; }
+  assert.ok(voltou >= 8 && decreto >= 1, voltou + " " + decreto);
+  const sim = () => true, S = emPres(9, { lei: { id: "lei-placa", q: 0, ano: 2027, x: "lmu", uf: "ZZ", cid: "Outra", pop: 6 }, ciclo: 3 }); S.cargo.id = "PRES"; const r = [{ k: "mem" }, { k: "cargo" }, { k: "jus" }];
+  assert.deepEqual(JSON.parse(JSON.stringify(M.leiNoCiclo(S, C, r, sim))), [{ k: "mem" }, { k: "lei", id: "lei-placa-bumerangue" }, { k: "jus" }]); // lei de outra cidade não vira conta
+  S.lei.x = "lfe"; assert.equal(M.voltaDe(S, C), "lei-placa-conta"); assert.equal(M.leiNoCiclo(S, C, [{ k: "mem" }], sim).length, 1); S.ciclo = 6; M.leiNoCiclo(S, C, r, sim); assert.equal(S.lei.f, 1);
+  S.lei = { id: "lei-silencio", q: 0, ano: 2027, x: "lmu", uf: "ZZ", cid: "Outra", pop: 4 }; for (let k = 0; k < 12; k++) assert.equal(M.voltaDe(S, C), "lei-silencio-bumerangue"); // sem dor na época, não há acerto tardio
+});
+test("conquistas no feminino de quem jogou", () => {
+  const ids = M.TIT.map((t) => t[0]); Object.keys(M.TITF).forEach((k) => assert.ok(ids.includes(k), k)); assert.equal(M.titulo({ genero: "f" }, "andarilho"), "A Andarilha"); assert.equal(M.titulo({ genero: "m" }, "andarilho"), "O Andarilho");
+  ids.forEach((k) => assert.ok(["governador", "dinastia", "segundo-nome"].includes(k) || !/^O |^Dono /.test(M.titulo({ genero: "f" }, k)), k));
 });

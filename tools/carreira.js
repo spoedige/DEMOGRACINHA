@@ -6,7 +6,7 @@ const RAIZ = path.join(__dirname, ".."), DIR = path.join(RAIZ, "data", "catalogo
 const GRUPOS = { leg: ["lmu", "les", "lfe", "sen"], exe: ["emu", "ees", "efe"], nom: ["nmu", "nes", "nfe", "est"] };
 GRUPOS.man = GRUPOS.leg.concat(GRUPOS.exe, "vic"); GRUPOS.tod = ["fora", "bas"].concat(GRUPOS.man, GRUPOS.nom);
 const ALVOS = "pop base cx part opo risco sau hon com tec obra nome al pa fa im do ri le rede".split(" ");
-const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe", "urna", "trai", "posto", "rompe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa"];
+const DIN = ["base", "pop", "tec", "com", "hon"], CMD = ["perde", "ineleg", "preso", "assume", "func", "fim", "golpe", "urna", "trai", "posto", "rompe"], TIPOS = ["opo", "jus", "orig", "rara", "golpe", "imp", "ext", "afi", "her", "mil", "fixa", "lei", "retorno"];
 const LIM = { titulo: 40, texto: 135, rotulo: 30, manchete: 92, fato: 130 };
 
 function efeitos(txt, err) {
@@ -65,15 +65,25 @@ function compilar() {
       if (ops.length < 2 || ops.length > 3) err("precisa de 2 ou 3 opções");
       const c = { id, o: onde, ic: at.ic || "estrela", t, d, op: ops };
       if (at.voto) { const [rg, l] = at.voto.split(":"), ix = (l || "").split(",").map(Number); if (!["sim", "q35", "cai", "fica"].includes(rg)) err("regra de voto desconhecida: " + rg); ix.forEach((n) => { if (!ops[n] || !ops[n].b) err("voto em opção sem aposta: " + n); }); c.vt = [rg, ix]; }
-      if (at.tipo) c.k = at.tipo; if (fato) c.f = fato; if (at.so) c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
+      if (at.tipo) c.k = at.tipo; if (fato) c.f = fato; if (at.so || at.tipo === "retorno") c.so = 1; const se = condicoes(at.se, err); if (se.length) c.se = se;
       cartas.push(c);
     });
   });
   const PASTAS = new Set(JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")).postos.map((p) => p[7])); cartas.forEach((c) => (c.se || []).filter((s) => s[0] === "pasta").forEach((s) => s.slice(2).forEach((x) => { if (!PASTAS.has(x)) erros.push("pasta desconhecida " + x + ": " + c.id); })));
   const ids = new Set(), sementes = new Set();
   cartas.forEach((c) => { if (ids.has(c.id)) erros.push("id repetido: " + c.id); ids.add(c.id); c.op.forEach((o) => [o.a, o.b].forEach((x) => x && (x.s || []).forEach((s) => sementes.add(s[0])))); });
+  // Lei que volta: a opção que aprova leva a marca com o id da lei, e os retornos saem do nome. Ver docs/BRIEFING-PACOTE-1.md.
+  const VOLTA = /^(lei-[a-z]+)-(conta|acerto|bumerangue)(-\d)?$/, leis = cartas.filter((c) => c.k === "lei");
+  leis.forEach((c) => {
+    if (!/^lei-[a-z]+$/.test(c.id)) erros.push("id de lei é lei-nome: " + c.id);
+    const ap = c.op.flatMap((o) => [o.a, o.b]).filter((x) => x && (x.m || []).includes(c.id)), tem = (q) => cartas.some((x) => x.k === "retorno" && (VOLTA.exec(x.id) || [])[1] === c.id && VOLTA.exec(x.id)[2] === q), leg = c.o.some((o) => GRUPOS.leg.includes(o));
+    if (!ap.length) erros.push("lei sem opção que aprova (+" + c.id + "): " + c.id); if (leg && c.o.some((o) => GRUPOS.exe.includes(o))) erros.push("lei do Legislativo e decreto do Executivo são cartas separadas: " + c.id);
+    if (!tem("bumerangue")) erros.push("lei sem bumerangue: " + c.id); if (!tem("conta") && !tem("acerto")) erros.push("lei precisa de conta ou acerto: " + c.id);
+    if (tem("conta") && !leg) erros.push("conta só existe para lei do Legislativo: " + c.id); if (tem("acerto") && !ap.some((x) => x.e.pop < 0 || x.e.base < 0)) erros.push("acerto pede aprovação impopular (pop- ou base-): " + c.id);
+  });
+  cartas.filter((c) => c.k === "retorno").forEach((c) => { const m = VOLTA.exec(c.id); if (!m || !leis.some((l) => l.id === m[1])) erros.push("retorno sem lei: " + c.id); else if (m[2] === "conta" && c.o.some((o) => !GRUPOS.exe.includes(o))) erros.push("conta é só no Executivo: " + c.id); });
   sementes.forEach((s) => { if (!ids.has(s)) erros.push("semente sem carta: " + s); });
-  cartas.filter((c) => c.so && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$|^t-(mensagens|sentenca-antiga)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
+  cartas.filter((c) => c.so && c.k !== "retorno" && !/^noite-(faixa|sumiu)-/.test(c.id) && !sementes.has(c.id) && !/^op-(cpi|base|reduto|dossie|legenda|video)$|^r-(cadeira|parafuso)$|^t-(mensagens|sentenca-antiga)$/.test(c.id)).forEach((c) => erros.push("carta de memória sem quem a plante: " + c.id));
   const cru = JSON.stringify(cartas); if (/[—–]/.test(cru)) erros.push("travessão no texto");
   // Portão de hierarquia: carta que vale para qualquer lugar não pode supor um cargo.
   cartas.filter((c) => !c.so && !/^fam-(chegou|casa)/.test(c.id) && /\{(anos)?filho\}/.test(JSON.stringify(c)) && !(c.se || []).some((s) => s[0] === "filho" && s[1] === ">")).forEach((c) => erros.push("cita {filho} sem se=filho>N: " + c.id));

@@ -370,6 +370,22 @@ test("interface: ficha no rodapé, medidor explica, rastro alto, ré, quatro col
     assert.deepEqual(erros, []); } finally { await nav.close(); }
   }
 });
+test("noite da derrota, lei e retorno cabem, e o carimbo da apuração não encosta no título", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(); try { for (const [w, h] of [[360, 640], [390, 844]]) {
+    const pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }); await pg.goto(URL_); await pg.addStyleTag({ content: "* { animation: none !important; transition: none !important; }" }); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT"); await pg.click(".grade button:nth-child(9)"); await pg.click("[data-a=confirma]"); await pg.waitForSelector(".op");
+    const ruins = await pg.evaluate(() => {
+      const r = [], M = Motor, C = __jogo.conteudo, base = JSON.stringify(__jogo.estado()), mede = (q) => { const p = document.getElementById("pn"); if (p.scrollHeight > p.clientHeight + 1) r.push(q + " painel"); p.querySelectorAll(".tx, h2, .op .ro").forEach((e) => { if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1) r.push(q + " " + e.textContent); }); };
+      const pres = () => { const s = JSON.parse(base); s.genero = "f"; s.cargo = { id: "PRES", ini: s.ano, fim: s.ano + 3, man: 1 }; s.linha[s.linha.length - 1].cargo = "PRES"; s.camp = null; return s; };
+      for (const g of [0, 1, 2]) { const s = pres(); if (g === 1) s.marcas.golpista = { ano: 2030, r: "x", t: "y" }; if (g < 2) s.ult = { cargo: "PRES", ok: false, cands: [{}, { n: "Epaminondas Barbalho Pinto" }] }; s.tela = M.telaNoite(s, C); __jogo.por(s); mede("noite" + g); }
+      C.cartas.filter((c) => c.k === "lei" || c.k === "retorno").forEach((c) => { const s = pres(); s.lei = { id: c.id.split("-").slice(0, 2).join("-"), ano: 2031, q: 0, x: "lfe", pop: -1 }; s.tela = { t: "evento", id: c.id, k: c.k, ops: c.op.map((_, i) => i) }; __jogo.por(s); mede(c.id); });
+      return r;
+    }); assert.deepEqual(ruins, []);
+    for (const [ok, m, vice] of [[true, 1e7], [false, 2999], [false, 1e6], [true, 1e6, 1]]) { await pg.evaluate(([ok, m, vice]) => { const s = __jogo.estado(); s.genero = "f"; s.camp = null; s.tela = { t: "apuracao", cargo: "PRES", vice, ok, ano: 2034, votos: 6e7, margem: m, mapa: "Só venceu no Centro-Oeste e no Nordeste", cands: [{ eu: 1, n: s.nome, p: s.partido, v: 6e7 }, { n: "Rita Prado", p: "MDB", v: 5e7 }, { n: "Davi Luz", p: "PSB", v: 5e6 }], fato: "Fato." }; __jogo.por(s); }, [ok, m, vice]); await pg.waitForSelector(".carimbo");
+      const o = await pg.evaluate(() => { const q = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, c = document.querySelector(".carimbo").getBoundingClientRect(), p = document.getElementById("pn").getBoundingClientRect(), bate = (a) => c.left < a.right && c.right > a.left && c.top < a.bottom - 1 && c.bottom > a.top + 4; return [bate(q(document.querySelector(".pn h2"))), bate(q(document.querySelector(".pn .fx"))), c.right > p.right || c.top < p.top]; });
+      assert.deepEqual(o, [false, false, false], w + " " + ok + m); }
+    await pg.close();
+  } } finally { await nav.close(); }
+});
 test("urna: os 30 partidos cabem em cinco colunas por seis linhas, sem rolar e sem corte, a 360x640 e 390x844", { skip: !chromium, timeout: 60000 }, async () => {
   const nav = await chromium.launch(); try { for (const [w, h] of [[360, 640], [390, 844]]) {
     const pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }); await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT");
