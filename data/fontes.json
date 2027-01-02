@@ -1855,6 +1855,19 @@
    "proveniencia": "integridade_pendente",
    "evidencia": "Coletado em 2026-12-29. Zip de 230 MB não versionado; soma de QT_FILIADO em 12.651.136 linhas, total 16.095.341, em data/consolidado/filiados.json.",
    "observacoes": "sha256 é do zip original. PSC fica fora do jogo; MISSAO entrou na decisão 236."
+  },
+  {
+   "id": "tse_votacao_partido_2026",
+   "orgao": "TSE",
+   "arquivo": "data/raw/tse/grandes/votacao_partido_munzona_2026.zip",
+   "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_partido_munzona/votacao_partido_munzona_2026.zip",
+   "sha256": "2396db6575defe92a0486758ad35428c3c1fcd128d8ad0e10ed4c9d3480403d1",
+   "referencia": "votação por partido, eleições gerais de 2026, 1º turno",
+   "data_fenomeno": "2026-10-04",
+   "temporalidade": "historico_compativel",
+   "proveniencia": "integridade_pendente",
+   "evidencia": "Coletado em 2027-01-01. Zip de 22 MB não versionado; deputado federal, 113.743.853 votos válidos, em public/data/votos-2026.json.",
+   "observacoes": "O TSE regera o arquivo; o sha256 é da versão gerada em 01/01/2027."
   }
  ]
 }
