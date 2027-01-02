@@ -1854,7 +1854,7 @@
    "temporalidade": "historico_compativel",
    "proveniencia": "integridade_pendente",
    "evidencia": "Coletado em 2026-12-29. Zip de 230 MB não versionado; soma de QT_FILIADO em 12.651.136 linhas, total 16.095.341, em data/consolidado/filiados.json.",
-   "observacoes": "sha256 é do zip original. MISSAO e PSC ficam fora do jogo."
+   "observacoes": "sha256 é do zip original. PSC fica fora do jogo; MISSAO entrou na decisão 236."
   }
  ]
 }

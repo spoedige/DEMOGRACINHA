@@ -417,7 +417,7 @@ test("fusão: as duas siglas somem, a nova assume, sigla repetida é recusada e 
   for (let i = 0; i < 12; i++) {
     let S = base2(i, { faixa: "i35" }, "PSB"); S.funde = "PDT"; S.tela = M.telaSigla(S, C); assert.equal(S.tela.ops.length, 3);
     for (const x of ["PT", "", "A", "SIGLACOMPRIDADEMAIS", "<B>"]) assert.equal(M.agir(S, { t: "sigla", sigla: x }, C).res, null);
-    const antes = JSON.stringify(C.partidos); S = M.agir(S, { t: "sigla", sigla: "pudim", nome: "Partido <b>do Pudim" }, C).S; const W = M.mundo(S, C); assert.equal(S.partido, "PUDIM"); assert.equal(W.partidos.length, 28); assert.ok(!W.partidos.some((p) => p.id === "PSB" || p.id === "PDT")); assert.ok(!/[<>]/.test(JSON.stringify(S.mapa))); assert.equal(JSON.stringify(C.partidos), antes); assert.equal(M.mundo(S, W), W);
+    const antes = JSON.stringify(C.partidos); S = M.agir(S, { t: "sigla", sigla: "pudim", nome: "Partido <b>do Pudim" }, C).S; const W = M.mundo(S, C); assert.equal(S.partido, "PUDIM"); assert.equal(W.partidos.length, C.partidos.length - 1); assert.ok(!W.partidos.some((p) => p.id === "PSB" || p.id === "PDT")); assert.ok(!/[<>]/.test(JSON.stringify(S.mapa))); assert.equal(JSON.stringify(C.partidos), antes); assert.equal(M.mundo(S, W), W);
     const r = lances(i); let g = 0; S = JSON.parse(JSON.stringify(S)); while (S.tela.t !== "fim") { assert.ok(g++ < 900); const n = S.tela.t === "postura" ? 3 : S.tela.ops ? S.tela.ops.length : 1; let b = r(n); if (S.tela.ops && S.tela.ops[b] && S.tela.ops[b].off) b = S.tela.ops.findIndex((o) => !o.off); S = M.agir(S, { i: b }, C).S; assert.ok(M.mundo(S, C).partidos.some((p) => p.id === S.partido)); if (S.camp && S.camp.adv) assert.ok(M.mundo(S, C).partidos.some((p) => p.id === S.camp.adv.p), S.camp.adv.p); }
   }
 });
@@ -554,6 +554,12 @@ test("titular só larga o cargo para disputar outro antes de eleição geral, e 
 });
 test("ficar no partido não repete a manchete antes de gastar a lista", () => {
   let S = filia(nova(2), "PSD"); const v = []; for (let i = 0; i < M.FICA.length; i++) { S.tela = { t: "convP", ops: [{ k: "partido", id: "MDB", x: "vaga" }, { k: "ficar" }] }; const r = M.agir(S, { i: 1 }, C); S = r.S; v.push(r.res.t); assert.ok(!/[{}]/.test(r.res.t) && r.res.t.length <= 105, r.res.t); } assert.equal(new Set(v).size, M.FICA.length);
+});
+test("Missão: número 14, votos de 2026, sem TV, piadas próprias e partida antiga intacta", () => {
+  const p = C.partidos.find((q) => q.id === "MISSAO"); assert.equal(C.partidos.length, 30); assert.equal(p.n, 14); assert.equal(M.sgl("MISSAO"), "MISSÃO"); assert.ok(p.v.SP > p.v.BR && p.v.BR > 0.01 && p.v.BR < 0.012); assert.equal(Object.keys(p.v).length, 28);
+  const semM = Object.assign({}, FORCA); delete semM.MISSAO; const S = filia(nova(0, { origem: "clt", faixa: "i35", uf: "SP", forca: { m: semM, e: semM, n: semM } }), "MISSAO"); assert.equal(semM.MISSAO, undefined); assert.equal(S.forca.e.MISSAO, p.v[S.uf]); assert.equal(S.forca.n.MISSAO, p.v.BR); assert.ok(M.semTV(S, C, "MISSAO")); assert.ok(C.cartas.filter((c) => (c.se || []).some((q) => q[0] === "partido" && q.includes("MISSAO"))).length >= 3);
+  const V = filia(nova(4), "MDB"); delete V.forca.n.MISSAO; delete V.forca.e.MISSAO; delete V.forca.m.MISSAO; V.fil = { MDB: 2e6 }; assert.equal(M.filiados(V, C, "MISSAO"), p.fil); assert.ok(M.semTV(V, C, "MISSAO"));
+  for (let i = 0; i < 12; i++) { const r = lances(i); let T = M.agir(nova(i), { t: "partido", id: "MISSAO" }, C).S, g = 0; while (T.tela.t !== "fim" && g++ < 700) { const t = JSON.stringify(T.tela); assert.ok(!/NaN|undefined/.test(t), t.slice(0, 200)); T = M.agir(T, { i: r(T.tela.ops ? T.tela.ops.length : 1) }, C).S; } assert.equal(T.tela.t, "fim"); }
 });
 /* == Auditoria 4: ritmo, arcos e memória == */
 test("campanha: no máximo três cenas antes da urna, contando a conversa do segundo turno", () => {

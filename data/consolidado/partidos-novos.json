@@ -1,0 +1,129 @@
+{
+ "_fonte": "TSE, registro do partido Missão (RPP 0600684-90.2025.6.00.0000, aprovado em 04/11/2025, número 14) e votação por partido de 2026, 1º turno, deputado federal: votos nominais e de legenda válidos.",
+ "_url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_partido_munzona/votacao_partido_munzona_2026.zip",
+ "_sha256": "2396db6575defe92a0486758ad35428c3c1fcd128d8ad0e10ed4c9d3480403d1",
+ "_nota": "Partidos registrados depois de 2024, fora de partidos.json, que é gerado a partir da votação de 2024. votos = [do partido, total válido]. Cor do jogo, não oficial.",
+ "partidos": [
+  {
+   "id": "MISSAO",
+   "sigla": "MISSÃO",
+   "numero": 14,
+   "nome": "Partido Missão",
+   "cor": "#854D0E",
+   "votosBR": [
+    1223569,
+    113743853
+   ],
+   "votosUF": {
+    "AC": [
+     0,
+     462485
+    ],
+    "AL": [
+     6630,
+     1798341
+    ],
+    "AM": [
+     5109,
+     2119252
+    ],
+    "AP": [
+     1026,
+     459680
+    ],
+    "BA": [
+     34926,
+     8281816
+    ],
+    "CE": [
+     19041,
+     5521642
+    ],
+    "DF": [
+     20186,
+     1659057
+    ],
+    "ES": [
+     15137,
+     2134985
+    ],
+    "GO": [
+     21685,
+     3607744
+    ],
+    "MA": [
+     7222,
+     3970967
+    ],
+    "MG": [
+     67261,
+     11423142
+    ],
+    "MS": [
+     10022,
+     1420762
+    ],
+    "MT": [
+     9561,
+     1901719
+    ],
+    "PA": [
+     11441,
+     4832237
+    ],
+    "PB": [
+     8846,
+     2399949
+    ],
+    "PE": [
+     26945,
+     5264503
+    ],
+    "PI": [
+     4595,
+     2109063
+    ],
+    "PR": [
+     75584,
+     6217229
+    ],
+    "RJ": [
+     75096,
+     8745126
+    ],
+    "RN": [
+     8015,
+     1967700
+    ],
+    "RO": [
+     4263,
+     932939
+    ],
+    "RR": [
+     840,
+     318821
+    ],
+    "RS": [
+     76310,
+     6102644
+    ],
+    "SC": [
+     49229,
+     4231498
+    ],
+    "SE": [
+     5838,
+     1283700
+    ],
+    "SP": [
+     656391,
+     23674285
+    ],
+    "TO": [
+     2370,
+     902567
+    ]
+   }
+  }
+ ]
+}

@@ -108,6 +108,21 @@ Ato de massa | Seu ato lotou: vieram os onze. O fotógrafo pede que todos se esp
 - Trocar de camisa :: nome+5 base+4 hon-1 :: {nome} aparece sete vezes na mesma foto
 - Assumir os onze :: hon+2 pop+7 nome+3 :: "Dá um time", diz {nome}, e aparece um goleiro
 
+@mil-cafe onde=fora,bas,man,nom tipo=mil ic=relogio se=partido:MISSAO
+Missão dada | Você pediu um café. A militância montou equipe, cronograma e um nome para a operação. O café chega na terça.
+- Aprovar a operação :: base+8 nome+5 pop-4 :: Operação Coador é concluída com atraso de três dias e nenhum açúcar
+- Ir à padaria :: pop+7 hon+1 base-4 :: {nome} volta com o café em seis minutos e desmobiliza quarenta pessoas
+
+@mil-cortes onde=fora,bas,man,nom tipo=mil ic=telefone se=partido:MISSAO
+Quarenta cortes | Você ainda está no "boa noite", e a militância já publicou quarenta cortes do discurso. Num deles, você vence o microfone.
+- Falar só em cortes :: nome+10 pop-5 im-1 :: {nome} discursa em frases de nove segundos, e ninguém acha o fim
+- Terminar o discurso :: tec+1 pop+5 base-4 :: {nome} fala até o final e perde para o vídeo do cachorro
+
+@mil-fila onde=fora,bas,man,nom tipo=mil ic=microfone se=partido:MISSAO
+Debate na padaria | Sua militância desafiou o padeiro para um debate sobre o preço do pão. Ele aceitou. Tem réplica, tréplica e fila.
+- Mediar o debate :: 50% pop+9 nome+6 :: {nome} encerra no tempo certo, e o pão sai do forno aplaudido // pop-4 base-3 nome+4 :: Pão queima na tréplica, e a fila vota contra
+- Torcer pelo padeiro :: pop+8 base-6 com-1 :: Padeiro vence por pão a zero e dispensa a revanche
+
 @mil-expediente onde=fora,bas,man,nom tipo=fixa ic=relogio se=origem:comunicador,partido:PL,REPUBLICANOS,NOVO
 Um dia de trabalho | Para dar exemplo, você gravou um dia inteiro de trabalho. A vista escureceu às 9h40. O expediente começou às 9h.
 - Transmitir o soro ao vivo :: nome+10 base+4 sau-5 hon-1 :: {nome} recebe alta e lança curso de produtividade deitado

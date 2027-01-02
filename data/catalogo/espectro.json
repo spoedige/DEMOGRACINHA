@@ -6,7 +6,7 @@
     "REDE": 1, "PDT": 1, "PSB": 1, "PV": 1, "SOLIDARIEDADE": 1,
     "CIDADANIA": 2, "MDB": 2, "PSD": 2, "PSDB": 2, "AVANTE": 2, "PODE": 2, "AGIR": 2, "PMB": 2, "MOBILIZA": 2,
     "UNIAO": 3, "PP": 3, "REPUBLICANOS": 3, "PRD": 3, "DC": 3,
-    "PL": 4, "NOVO": 4, "PRTB": 4
+    "PL": 4, "NOVO": 4, "PRTB": 4, "MISSAO": 4
   },
   "custo": {
     "_nota": "Multiplicador do custo de credibilidade por distância na escala (calibrar).",

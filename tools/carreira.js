@@ -84,7 +84,7 @@ function compilar() {
   const LIVRES = ["o-rival-hospital", "r-dentadura"]; // hospital onde o rival está internado e ponte dentária
   cartas.filter((c) => !LIVRES.includes(c.id) && !c.so && c.o.length < GRUPOS.tod.length && c.o.some((x) => ["nmu", "nes", "nfe", "est"].includes(x)) && !(c.se || []).some((s) => s[0] === "pasta")).forEach((c) => { const x = [c.t, c.d].concat(c.op.map((o) => o.r)).join(" "); if (ASSUNTO.test(x)) erros.push("carta de pasta sem se=pasta (" + x.match(ASSUNTO)[0] + "): " + c.id); });
   cartas.filter((c) => c.o.length === GRUPOS.tod.length && !c.so && /inaugura/i.test(c.t + c.d)).forEach((c) => erros.push("carta geral com inauguração: " + c.id));
-  const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos, feds = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).federacoes;
+  const mundo = JSON.parse(fs.readFileSync(path.join(DIR, "00-mundo.json"), "utf8")), par = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).partidos.concat(JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos-novos.json"), "utf8")).partidos), feds = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "partidos.json"), "utf8")).federacoes;
   const fil = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "consolidado", "filiados.json"), "utf8")).partidos;
   const esp = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "catalogo", "espectro.json"), "utf8")).partidos;
   const fx = (t) => efeitos(t, (m) => erros.push("00-mundo: " + m)).r.e;
@@ -99,7 +99,7 @@ function compilar() {
   const conteudo = Object.assign({}, mundo, { cartas, postos: mundo.postos.map((p) => ({ id: p[0], n: p[1], c: p[2], v: p[3], es: p[4], cac: p[5], ic: p[6], pa: p[7], fx: fx(p[8]), rq: p[9] })),
     famas: Object.fromEntries(Object.entries(mundo.famas).map(([k, f]) => [k, { m: f[0], f: f[1], ic: f[2], d: f[3], fx: fx(f[4]), js: (f[5] || []).map((j) => jogada(j, k)) }])),
     origens: mundo.origens.map(origem), antigas: mundo.antigas.map(origem),
-    partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, fil: fil[p.id], fed: (feds.find((f) => f.partidos.includes(p.id)) || {}).id, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
+    partidos: par.map((p) => ({ id: p.id, n: p.numero, nome: p.nome, cor: p.cor, fil: fil[p.id], v: p.votosBR && Object.fromEntries([["BR", p.votosBR]].concat(Object.entries(p.votosUF)).map(([k, x]) => [k, +(x[0] / x[1]).toFixed(5)])), fed: (feds.find((f) => f.partidos.includes(p.id)) || {}).id, es: esp[p.id] === undefined ? 2 : esp[p.id] })) });
   mundo.origens.forEach((o) => { if (cartas.filter((c) => c.k === "orig" && c.se && c.se[0][2] === o[0]).length < 2) erros.push("profissão sem duas cartas próprias: " + o[0]); });
   const cam = JSON.parse(fs.readFileSync(path.join(DIR, "14-campanha.json"), "utf8")), idsQ = new Set(), lon = (t, m, q) => { if (t.length > m) erros.push("14-campanha " + q + " longo " + t.length + ": " + t); };
   conteudo.debate = cam.debate.map((q) => {
