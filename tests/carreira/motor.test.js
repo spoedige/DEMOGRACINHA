@@ -561,6 +561,11 @@ test("Missão: número 14, votos de 2026, sem TV, piadas próprias e partida ant
   const V = filia(nova(4), "MDB"); delete V.forca.n.MISSAO; delete V.forca.e.MISSAO; delete V.forca.m.MISSAO; V.fil = { MDB: 2e6 }; assert.equal(M.filiados(V, C, "MISSAO"), p.fil); assert.ok(M.semTV(V, C, "MISSAO"));
   for (let i = 0; i < 12; i++) { const r = lances(i); let T = M.agir(nova(i), { t: "partido", id: "MISSAO" }, C).S, g = 0; while (T.tela.t !== "fim" && g++ < 700) { const t = JSON.stringify(T.tela); assert.ok(!/NaN|undefined/.test(t), t.slice(0, 200)); T = M.agir(T, { i: r(T.tela.ops ? T.tela.ops.length : 1) }, C).S; } assert.equal(T.tela.t, "fim"); }
 });
+test("base de 2026: 27 estados, federações novas e rival fora do mesmo lado em partida antiga", () => {
+  const v = JSON.parse(fs.readFileSync(path.join(__dirname, "../../public/data/votos-2026.json"), "utf8")).uf, ids = C.partidos.map((p) => p.id).sort(); assert.equal(Object.keys(v).length, 27); Object.values(v).forEach((u) => assert.deepEqual(Object.keys(u).sort(), ids));
+  const fed = (id) => C.partidos.find((p) => p.id === id).fed; assert.ok(fed("PP") && fed("PP") === fed("UNIAO")); assert.ok(fed("PRD") && fed("PRD") === fed("SOLIDARIEDADE")); assert.equal(nova(1).ano, 2027);
+  const S = filia(nova(5), "PP"); S.rival.partido = "UNIAO"; M.rivaisFora(S, C); assert.ok(!M.parentes(C, "PP", S.rival.partido));
+});
 /* == Auditoria 4: ritmo, arcos e memória == */
 test("campanha: no máximo três cenas antes da urna, contando a conversa do segundo turno", () => {
   const nome = (t) => t.t === "promessa" || t.t === "porfora" ? "neg" : t.k === "colig" || t.k === "carav" || t.k === "carav2" ? "neg" : t.t === "debate" || t.k === "duelo" || t.k === "debx" ? "deb" : t.k === "duas" || t.k === "duas2" ? "duas" : t.k === "pesq" ? "pesq" : t.k === "inu" ? "inu" : t.t === "abs" ? "abs" : t.k === "sorte" ? "merc" : t.k === "apoio" ? "apoio" : null;

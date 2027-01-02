@@ -2,7 +2,7 @@
  "_fonte": "TSE, registro do partido Missão (RPP 0600684-90.2025.6.00.0000, aprovado em 04/11/2025, número 14) e votação por partido de 2026, 1º turno, deputado federal: votos nominais e de legenda válidos.",
  "_url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_partido_munzona/votacao_partido_munzona_2026.zip",
  "_sha256": "2396db6575defe92a0486758ad35428c3c1fcd128d8ad0e10ed4c9d3480403d1",
- "_nota": "Partidos registrados depois de 2024, fora de partidos.json, que é gerado a partir da votação de 2024. votos = [do partido, total válido]. Cor do jogo, não oficial.",
+ "_nota": "Partidos e federações registrados depois de 2024, fora de partidos.json, que é gerado a partir da votação de 2024. votos = [do partido, total válido]. Cor do jogo, não oficial.",
  "partidos": [
   {
    "id": "MISSAO",
@@ -124,6 +124,26 @@
      902567
     ]
    }
+  }
+ ],
+ "federacoes": [
+  {
+   "id": "FED_PP_UNIAO",
+   "sigla": "UNIÃO/PP",
+   "nome": "FEDERAÇÃO UNIÃO PROGRESSISTA",
+   "partidos": [
+    "PP",
+    "UNIAO"
+   ]
+  },
+  {
+   "id": "FED_PRD_SOLIDARIEDADE",
+   "sigla": "PRD/SOLIDARIEDADE",
+   "nome": "FEDERAÇÃO RENOVAÇÃO SOLIDÁRIA",
+   "partidos": [
+    "PRD",
+    "SOLIDARIEDADE"
+   ]
   }
  ]
 }

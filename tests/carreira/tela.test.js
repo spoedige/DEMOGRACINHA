@@ -370,6 +370,13 @@ test("interface: ficha no rodapé, medidor explica, rastro alto, ré, quatro col
     assert.deepEqual(erros, []); } finally { await nav.close(); }
   }
 });
+test("urna: os 30 partidos cabem em cinco colunas por seis linhas, sem rolar e sem corte, a 360x640 e 390x844", { skip: !chromium, timeout: 60000 }, async () => {
+  const nav = await chromium.launch(); try { for (const [w, h] of [[360, 640], [390, 844]]) {
+    const pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce" }); await pg.goto(URL_); await pg.click("[data-a=nova]"); await criar(pg); await pg.waitForSelector(".urnaT");
+    const o = await pg.evaluate(() => { const g = document.querySelector(".grade"), b = [...g.children].map((e) => e.getBoundingClientRect()); return { n: b.length, col: new Set(b.map((q) => q.left)).size, lin: new Set(b.map((q) => q.top)).size, rola: g.scrollHeight - g.clientHeight, min: Math.min(...b.map((q) => Math.min(q.width, q.height))), corta: [...g.querySelectorAll("small")].filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent) }; });
+    assert.deepEqual([o.n, o.col, o.lin, o.corta], [30, 5, 6, []]); assert.ok(o.rola <= 0 && o.min >= 44, JSON.stringify(o)); await pg.close();
+  } } finally { await nav.close(); }
+});
 test("cartão final mostra o convite aceito, como a ONU, com uma linha a mais", { skip: !chromium, timeout: 60000 }, async () => {
   const nav = await chromium.launch(), pg = await nav.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" }), erros = []; pg.on("pageerror", (e) => erros.push(e.message));
   try {
