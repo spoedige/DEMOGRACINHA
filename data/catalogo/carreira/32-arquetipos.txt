@@ -115,6 +115,12 @@ Pasta de volta | {afilhado} cresceu e deve um favor a você. Está na hora de co
 - Cobrar em caixa :: cx+15 risco+4 le-2 :: {afilhado} faz um jantar para {nome}, e o prato custa um carro
 - Deixar crescer :: le+2 base+5 :: {afilhado} cita {nome} no discurso duas vezes, uma delas certa
 
+@z-afi-grupo onde=tod tipo=fixa ic=telefone
+Grupo sem você | {afilhado} e {rival} têm um grupo de mensagens. O nome do grupo é o seu, riscado.
+- Pedir para entrar :: base~48 le+4 rede+4 :: {nome} entra no grupo, e o grupo fica mudo // le-2 !urna:-5 :: {nome} entra, e todos saem para um grupo novo
+- Romper de vez :: !rompe hon+1 nome+3 :: {nome} rompe com {afilhado} e fica com a foto do grupo
+- Silenciar por um ano :: 50% com-1 le+1 :: Grupo vira corrente de bom-dia e morre sozinho // !urna:-7 opo+6 le-3 :: {afilhado} vaza a conversa a {rival}, com as figurinhas
+
 @z-afi-cafe onde=tod tipo=fixa ic=faca
 Café com o inimigo | Viram {afilhado} num café com {rival}. Teve sobremesa. A sua pasta estava na mesa.
 - Cobrar lealdade :: base~48 le+4 base+5 :: {afilhado} jura que era só a sobremesa // le-2 !urna:-5 :: {afilhado} jura lealdade e pede a senha do seu e-mail

@@ -265,7 +265,7 @@ test("jogos: cada um no máximo uma vez, a dupla de pistas aponta uma pessoa só
 test("herança maldita só no Executivo, com partido adversário antes, e no máximo uma por mandato", () => {
   let n = 0; for (let i = 0; i < 120; i++) { let ant = null; jogar(i, (S) => { const id = S.tela.t === "evento" && /^h-(mun|est|fed)/.test(S.tela.id) ? S.tela.id : null; if (id && id !== ant) { n++; assert.ok(["emu", "ees", "efe"].includes(M.ctx(S, C))); assert.notEqual(S.heranca.p, S.partido); } ant = id; }); } assert.ok(n > 40, n);
 });
-test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 260; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.deepEqual(Object.keys(v).sort(), ["z-afi-cafe", "z-afi-mao", "z-afi-palanque", "z-afi-porta"]); });
+test("quem você formou volta: socorro, palanque ou traição", () => { const v = {}; for (let i = 0; i < 260; i++) jogar(i, (S) => { if (S.tela.t === "evento" && /^z-afi/.test(S.tela.id)) { v[S.tela.id] = 1; assert.ok(S.afi && !S.afi.fim); } }); assert.deepEqual(Object.keys(v).sort(), ["z-afi-cafe", "z-afi-grupo", "z-afi-mao", "z-afi-palanque", "z-afi-porta"]); });
 test("piada do estado: 27 textos, uma vez por carreira, só para quem governa", () => {
   const U = Object.keys(M.PIADA_UF); assert.equal(U.length, 27); let n = 0;
   for (let i = 0; i < 108; i++) { let v = 0, ant = false; const uf = U[i % 27]; const S = jogar(i, (S) => { const p = S.tela.t === "resultado" && /^Governo novo/.test(S.tela.res.selo || ""); if (p && !ant) { v++; assert.equal(S.cargo.id, "GOV"); assert.ok([M.PIADA_UF[uf]].concat(M.PIADA_MAIS[uf] || []).includes(S.tela.res.t)); if (S.tela.res.t === M.PIADA_UF.TO) assert.ok(S.nasc < 1988); } ant = p; }, { uf }); assert.ok(v <= 1); n += v; if (uf !== "TO" && !v) assert.ok(!S.linha.slice(0, -1).some((l) => l.cargo === "GOV" && l.fechada), uf); } assert.ok(n > 8, n);
@@ -1054,7 +1054,7 @@ test("perfil do ministro: tabela completa, apelido coerente com as decisões e e
     while (M.noSup(S) && S.tela.t !== "fim" && g++ < 220) { const t = S.tela, id = t.t === "evento" ? t.id : t.k === "jul" ? "jul:" + t.q : t.k === "stfase" ? (t.dois ? "dois:" : "fase:") + t.f : ""; let k = r(t.ops ? t.ops.length : 1);
       if (alvo && M.PF[id] && t.ops) { const l = t.ops.map((o, j) => M.PF[id][t.t === "evento" ? o : j]), q = l.findIndex((v) => v && v[0] === alvo); if (q >= 0) k = q; }
       if (t.t === "destino") k = 0; const antes = S.stf && S.stf.per, R = M.agir(S, { i: k }, C); S = R.S; assert.ok(!S.stf || (S.stf.bat || 0) <= 3);
-      if (S.stf && S.stf.per && S.stf.per !== antes) { const p = S.stf.pf, v = p[S.stf.per]; bat++; assert.ok(v >= 6 && Object.keys(p).every((x) => x === S.stf.per || v >= p[x] + 2)); assert.ok(M.PERF[S.stf.per].ap.some((a) => a[i % 2] === S.stf.ap)); assert.doesNotMatch(JSON.stringify(S.notas), /\{\w+\}|undefined/); } }
+      if (S.stf && S.stf.per && S.stf.per !== antes) { const p = S.stf.pf, v = p[S.stf.per]; bat++; assert.ok(v >= (antes ? 11 : 5) && Object.keys(p).every((x) => x === S.stf.per || v >= p[x] + (antes ? 3 : 2))); assert.ok(M.PERF[S.stf.per].ap.some((a) => a[i % 2] === S.stf.ap)); assert.doesNotMatch(JSON.stringify(S.notas), /\{\w+\}|undefined/); } }
     const per = S.stf && S.stf.per; if (alvo && per === alvo) conta[alvo] = (conta[alvo] || 0) + 1; if (!alvo && per) com++; max = Math.max(max, (S.stf && S.stf.bat) || 0); }
   for (const k of K) assert.ok(conta[k] >= 7, k + " " + JSON.stringify(conta)); assert.ok(com >= 6, [com, ao].join()); console.log("perfil", JSON.stringify(conta), com + "/" + ao, bat, max);
   let S = posto(filia(uf("advogado", { semente: "pv" }), "PSD"), "FED", 2037); S.tela = M.telaChato(S, C, 0); for (let n = 0; n < 4; n++) S = M.agir(S, { i: 1 }, C).S; S.stf.n = 5; S.stf.v = Object.keys(M.JUL).filter((k) => k !== "hc"); S.stf.vi = null;
@@ -1071,7 +1071,7 @@ test("Miragem no Supremo: quatro capítulos, uma vez, com e sem festa, e fim den
       if (M.noSup(S) && t.t === "destino") k = i % 5 === 4 && caps.length === 1 ? t.ops.findIndex((o) => o.k === "pendura") : 0; if (t.k === "casofim") { tri++; assert.ok(tipo === 0 && saiu && S.caso.f === 4, "Tridente só para quem saiu no meio"); break; }
       if (t.k === "stmi") { caps.push(S.stf.mi.f); cic.push(S.ciclo); v[S.stf.mi.f + S.stf.mi.lig + k] = 1; assert.equal(S.stf.mi.foi, tipo === 0 ? 1 : 0); } if (t.k === "stqueda" && S.stf.mv) queda++;
       const antes = M.noSup(S), R = M.agir(S, { i: k }, C); S = R.S; if (R.res) assert.doesNotMatch(R.res.t || "", /undefined|\{\w+\}/); if (antes && !M.noSup(S)) saiu = 1; if (saiu && !(tipo === 0 && S.caso && S.caso.f === 4)) break; }
-    assert.ok(g < 260, JSON.stringify([i, S.ano, M.idade(S), S.cargo.id, S.tela.t, S.tela.k, saiu, caps, S.caso, S.stf && S.stf.mi]).slice(0, 500)); assert.deepEqual(caps, [...caps].sort()); assert.equal(new Set(caps).size, caps.length); if (tipo < 2 && i % 5 !== 4) assert.ok(caps.length >= 1, "festa ou feira sempre voltam"); if (S.stf && S.stf.mi && S.stf.mi.f === 5) { fins[caps.length] = (fins[caps.length] || 0) + 1; assert.equal(S.caso.f, 5); assert.equal(S.caso.r, "toga"); } }
+    assert.ok(g < 260, JSON.stringify([i, S.ano, M.idade(S), S.cargo.id, S.tela.t, S.tela.k, saiu, caps, S.caso, S.stf && S.stf.mi]).slice(0, 500)); assert.deepEqual(caps, [...caps].sort()); assert.equal(new Set(caps).size, caps.length); if (tipo < 2 && i % 5 !== 4) assert.ok(caps.length >= 1, "festa ou feira sempre voltam"); if (S.stf && S.stf.mi && S.stf.mi.f === 5 && !(tipo === 0 && saiu && S.caso.f === 4)) { fins[caps.length] = (fins[caps.length] || 0) + 1; assert.equal(S.caso.f, 5); assert.equal(S.caso.r, "toga"); } }
   console.log("miragem", Object.keys(v).length, JSON.stringify(fins), tri, queda); assert.ok(Object.keys(v).length >= 20 && fins[4] > 5 && tri && queda);
 });
 
@@ -1110,4 +1110,15 @@ test("lei que volta: nasce no Legislativo ou por decreto, e volta uma vez, de 2 
 test("conquistas no feminino de quem jogou", () => {
   const ids = M.TIT.map((t) => t[0]); Object.keys(M.TITF).forEach((k) => assert.ok(ids.includes(k), k)); assert.equal(M.titulo({ genero: "f" }, "andarilho"), "A Andarilha"); assert.equal(M.titulo({ genero: "m" }, "andarilho"), "O Andarilho");
   ids.forEach((k) => assert.ok(["governador", "dinastia", "segundo-nome"].includes(k) || !/^O |^Dono /.test(M.titulo({ genero: "f" }, k)), k));
+});
+
+/* == Auditoria 6 == */
+test("auditoria 6: queda e renúncia no Supremo, auxílio rebatizado e textos sem gênero fixo", () => {
+  const base = () => { let S = posto(filia(uf("advogado", { semente: "a6", genero: "f" }), "PSD"), "FED", 2037); S.nasc = S.ano - 50; S.gr = null; S.tela = M.telaChato(S, C, 0); for (let n = 0; n < 4; n++) S = M.agir(S, { i: 1 }, C).S; S.stf.n = 5; S.stf.imp = 0; S.stf.mi = { f: 2, q: 99, foi: 0, rel: 1, lig: "parente" }; S.stf.caso = null; Object.assign(S.st, { risco: 80, opo: 80, pop: 30, base: 20 }); S.tela = M.telaQueda(S, C); return S; };
+  const r = M.agir(base(), { i: 2 }, C).S; assert.ok(r.marcas.togado && !r.marcas.caiustf); assert.ok(r.st.pop < 40 && r.st.opo > 30, r.st.pop + " " + r.st.opo); assert.equal(r.stf.mi.f, 5);
+  let S = base(); S.tela.ops[0].p = 0; S = M.agir(S, { i: 0 }, C).S; assert.ok(S.marcas.caiustf && S.ineleg > S.ano + 6); assert.equal(S.stf.mi.f, 5); Object.assign(S.st, { risco: 0, opo: 0, pop: 90, base: 90 }); S.marcas.planoeco = { ano: 2030 }; S.cargo.id = "profissao"; S.onu = 1;
+  for (let i = 0; i < 30; i++) { S.semente = "q" + i; assert.equal(M.bancoMundial(S, C), null); assert.equal(M.bancoBrics(S, C), null); assert.equal(M.onu(S, C), null); }
+  const T = filia(nova(4), "PSD"); T.cargo = { id: "VER", ini: T.ano, fim: T.ano + 4, man: 1 }; T.aux = { n: "Auxílio-plenário", m: "x", g: "lmuP", cg: "VER", on: 1, q: 0, ano: 2030 }; const nomes = [];
+  for (let n = 0; n < 3; n++) { T.tela = M.telaAux3(T, C); assert.match(T.tela.tx, n ? /Descobriram a (verba|gratificação) de plenário/ : /Descobriram o auxílio-plenário/); T.tela.ops[2].p = 100; const U = M.agir(T, { i: 2 }, C).S; T.aux = U.aux; nomes.push(U.aux.n); } assert.deepEqual(nomes, ["Verba de plenário", "Gratificação de plenário", "Verba de plenário"]);
+  assert.doesNotMatch(JSON.stringify([M.FASE, M.AUX, M.PERF.D]), /o relator do maior|Prefeito também|coitado|surpresa do vice|vira o “/);
 });

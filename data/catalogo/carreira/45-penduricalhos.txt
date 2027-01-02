@@ -49,7 +49,7 @@ O teto precisa de altura | A Assembleia aprovou aumento para o governador. O seu
 
 @pn-salario-pres onde=efe ic=coroa
 Você foi incluído | O Congresso subiu o próprio salário e pôs o seu no mesmo texto. A assinatura não é sua, mas a manchete será.
-- Aceitar calado :: cx+8 base+6 pop-7 :: Silêncio de {nome} sobre o aumento ocupa o jornal inteiro
+- Aceitar sem comentar :: cx+8 base+6 pop-7 :: Silêncio de {nome} sobre o aumento ocupa o jornal inteiro
 - Doar a sua parte :: hon+1 pop+6 cx-3 base-4 :: {nome} doa o aumento, e onze parlamentares ficam sem assunto no elevador
 - Criticar o Congresso :: com+1 pop+8 base-10 nome+4 :: Congresso responde a {nome} com três projetos na gaveta
 
@@ -66,9 +66,9 @@ Quatro voltas ao mundo | Pela cota de combustível, o seu gabinete rodou quatro 
 - Pedir aumento da cota :: cx+9 pop-6 risco+4 :: Cota sobe para o caso de a Terra crescer
 
 @pn-decimo onde=lmu,emu ic=relogio
-O décimo quarto | Um parecer descobriu que o ano da câmara tem catorze meses. O décimo quarto cai em julho, com efeito retroativo.
+O décimo quarto | Um parecer descobriu que o ano da folha tem catorze meses. O décimo quarto cai em julho, com efeito retroativo.
 - Receber :: cx+9 pop-7 base+4 :: Calendário novo de {cidade} tem dois dezembros
-- Recusar :: hon+1 pop+5 base-6 :: {nome} fica com doze meses e com os vizinhos de gabinete virados
+- Recusar :: hon+1 pop+5 base-6 :: {nome} fica com doze meses e com metade da folha de cara virada
 - Pedir um parecer do parecer :: tec+1 base+2 pop-2 :: Segundo parecer cobra honorário do décimo quinto
 
 @pn-bonus onde=est ic=trofeu
@@ -96,10 +96,10 @@ Férias das férias | O recesso acaba segunda. A mesa propõe mais uma semana pa
 - Fazer atendimento na rua :: pop+7 sau-4 :: Banca de {nome} na calçada atende mais que o plenário
 
 @pn-vice onde=vic ic=porta
-Gabinete da espera | O vice tem doze assessores, dois carros e uma função: esperar. Agora oferecem um terceiro carro, para esperar em movimento.
-- Aceitar o carro :: cx+6 pop-5 base+4 :: Comitiva do vice passa e ninguém sabe se já passou
-- Devolver os dois :: hon+1 pop+6 base-4 :: {nome} chega de ônibus e é barrado pelo próprio gabinete
-- Pedir uma função :: tec+1 nome+4 com+1 :: Pedido de função do vice cria um grupo de trabalho sobre o vice
+Gabinete da espera | A vice tem três assessores, um carro e uma função: esperar. Agora oferecem outro carro, para esperar em movimento.
+- Aceitar o carro :: cx+6 pop-5 base+4 :: Comitiva da vice passa e ninguém sabe se já passou
+- Devolver os dois :: hon+1 pop+6 base-4 :: {nome} chega de ônibus, e a portaria pede identificação duas vezes
+- Pedir uma função :: tec+1 nome+4 com+1 :: {nome} pede uma função e ganha um grupo de trabalho para procurar
 
 @pn-carro onde=emu,ees,nmu,nes ic=carro
 Carro oficial no mercado | O carro oficial foi visto no supermercado, no pilates e no churrasco. Na agenda, consta "visita técnica".
@@ -122,7 +122,7 @@ Sorriso reembolsado | O plano de saúde do Congresso cobre implante dentário, l
 @pn-lagosta onde=lmu,les,lfe ic=torta
 Lanche da sessão | A licitação do lanche inclui lagosta, três queijos e "água de duas nacionalidades". A sessão dura vinte minutos.
 - Cortar para pão de queijo :: pop+5 hon+1 base-4 :: Quórum cai pela metade com o pão de queijo
-- Aprovar como está :: base+7 pop-7 im-1 :: Lagosta tem presença maior que a de onze colegas
+- Aprovar como está :: base+7 pop-7 im-1 :: Lagosta tem mais presença que metade dos colegas
 - Servir na galeria :: pop+8 cx-4 nome+4 :: Povo prova a lagosta e pede sessão extraordinária
 
 @pn-ferias-toga onde=fora ic=caixa se=toga
