@@ -1,0 +1,552 @@
+# Lote 12: leis que voltam para cobrar e retornos da noite da derrota (Pacote 1).
+# 24 leis (5 lmu, 4 les, 7 lfe/sen, 8 decretos), 55 retornos e 10 cartas de noite da derrota.
+
+# === LEIS MUNICIPAIS (5 lmu) ===
+
+@lei-calcada onde=lmu tipo=lei ic=trator voto=sim:0
+Calçada de régua | O projeto exige piso tátil e rampa uniforme em toda calçada. Comerciantes avisam que a obra vai quebrar a rua.
+- Votar a favor :: base~52 pop-6 tec+1 hon+1 +lei-calcada :: Lei da calçada passa, e o pedreiro vira autoridade no bairro // base-4 pop+3 :: Lei cai, e cada esquina segue com seu próprio degrau
+- Só em avenida grande :: pop-3 base+3 +lei-calcada :: Calçada padrão vale na avenida. No bairro, segue o salto livre
+- Engavetar :: pop+5 tec-1 :: Projeto dorme na gaveta, e o carrinho de bebê sobe no braço
+
+@lei-calcada-conta onde=emu tipo=retorno ic=trator
+A régua na porta | Sua lei de {leiano} obriga a prefeitura a refazer toda calçada pública fora do padrão. A primeira é a do prédio.
+- Refazer tudo no prazo :: cx-8 obra+1 pop+6 :: {nome} inaugura calçada com nível de bolha e discurso
+- Fazer só a frente :: cx-3 pop-5 im-1 :: Frente da prefeitura brilha, e os fundos pedem bota
+- Adiar por decreto :: 45% cx+4 base+3 :: Justiça aceita o prazo novo sem multa // pop-7 hon-1 opo+4 :: {nome} suspende uma lei assinada por {nome}
+
+@lei-calcada-acerto onde=tod tipo=retorno ic=estrela
+Rua sem tropeço | Anos depois, sua lei da calçada virou referência de acessibilidade. Mães com carrinho e idosos lembram do seu nome.
+- Caminhar pelo bairro :: pop+6 nome+4 !urna:3 :: {nome} cruza dez quarteirões sem tropeçar uma vez
+- Dividir o mérito :: base+7 hon+1 :: {nome} cita os pedreiros, e a fila de abraço dobra a esquina
+- Dar entrevista na esquina :: nome+6 im+1 pop-2 :: {nome} elogia a própria rampa, e um ciclista passa buzinando
+
+@lei-calcada-bumerangue onde=tod tipo=retorno ic=jornal
+Lajota de ouro | {jornalista} descobriu que só uma loja vende a lajota exigida pela sua lei de {leiano}. O dono está sorrindo.
+- Propor troca de norma :: tec+1 pop+4 base-4 :: Norma nova aceita três lajotas, e a loja faz liquidação
+- Defender a qualidade :: hon+1 pop-5 :: {nome} elogia a lajota, e o preço sobe no mesmo dia
+- Culpar a fiscalização :: 45% opo-4 :: Fiscal admite que exagerou na régua // pop-6 im-1 :: Loja mostra a lei de {nome} emoldurada no balcão
+
+@lei-feira onde=lmu tipo=lei ic=torta voto=sim:0
+Feira até meia-noite | Seu projeto libera feira livre até meia-noite, com banca de pastel e música. Os vizinhos da praça já estão acordados.
+- Votar a favor :: base~54 pop+7 nome+3 opo+4 +lei-feira :: Feira noturna passa, e o caldo de cana ganha turno extra // base-4 pop+2 :: Projeto cai, e a barraca fecha com o sol
+- Só às sextas :: pop+4 base+3 opo+2 +lei-feira :: Sexta vira noite do pastel. Sábado vira noite da vassoura
+- Votar contra :: pop-5 hon+1 base+3 :: {nome} defende o sono da praça e perde o pastel de graça
+
+@lei-feira-conta onde=emu tipo=retorno ic=torta
+A vassoura da madrugada | Sua feira noturna de {leiano} exige limpeza às duas da manhã e guarda na praça. A conta caiu no seu colo.
+- Pagar turno noturno :: cx-8 pop+6 :: {nome} come pastel às 23h e confere o varredor à 1h
+- Cobrar taxa da barraca :: cx+5 pop-7 base-3 :: Pastel sobe dois reais e ganha o nome de {nome}
+- Fechar às dez :: 45% cx+4 base+2 :: Feirantes aceitam o corte sem protesto // pop-8 opo+5 :: Feirantes fazem carreata de carrinho de mão
+
+@lei-feira-bumerangue onde=tod tipo=retorno ic=megafone
+Cheiro de alho às duas | {rival} gravou vídeo na janela de um prédio vizinho à sua feira noturna. O cheiro de fritura atravessa a tela.
+- Levar um exaustor :: cx-4 pop+5 :: {nome} doa exaustor para a barraca e sai com cheiro de pastel
+- Defender o comércio :: base+6 pop-5 :: {nome} diz que alho é aroma de emprego
+- Jantar na feira :: 50% pop+6 rede+4 :: Foto de {nome} com pastel viraliza // pop-5 opo+4 :: {nome} queima a língua ao vivo na primeira mordida
+
+@lei-banca onde=lmu tipo=lei ic=jornal voto=sim:0
+Banca tombada | O projeto transforma toda banca de jornal antiga em patrimônio da cidade. Metade hoje vende capa de celular e água.
+- Votar a favor :: base~55 pop+5 base+4 tec-1 +lei-banca :: Bancas viram patrimônio, e a revista ganha escolta // base-3 pop+2 :: Projeto cai, e a praça ganha mais um estacionamento
+- Só bancas com jornais :: pop+3 tec+1 base-3 +lei-banca :: Donos compram dois jornais velhos para manter o selo
+- Votar contra :: tec+1 pop-5 base-3 cx+4 :: {nome} rejeita o tombamento e vira manchete na banca
+
+@lei-banca-conta onde=emu tipo=retorno ic=jornal
+A reforma da esquina | Sua lei de {leiano} impede remover uma banca no meio da faixa nova de ônibus. O ônibus não faz a curva.
+- Desviar a avenida :: cx-9 obra+1 pop+4 :: Avenida faz um S elegante em torno da banca
+- Negociar mudança :: 50% cx-4 base+4 :: Dono aceita mudar três metros com placa nova // pop-6 opo+4 :: Dono se acorrenta ao balcão de palavras cruzadas
+- Pedir laudo contra a lei :: cx+3 hon-1 pop-5 :: {nome} tenta destombar a banca que {nome} tombou
+
+@lei-banca-bumerangue onde=tod tipo=retorno ic=lupa
+Patrimônio do chaveiro | {jornalista} mostrou uma banca protegida pela sua lei que só vende chaveiro e pilha. Jornal não entra lá há anos.
+- Rir e comprar pilha :: pop+5 cx-2 :: {nome} compra pilha AA e elogia a cultura local
+- Propor revisão :: tec+1 pop+3 base-4 :: Revisão define quantas revistas fazem um patrimônio
+- Defender o jornaleiro :: base+6 pop-4 im-1 :: {nome} diz que pilha também informa, porque liga o rádio
+
+@lei-sombra onde=lmu tipo=lei ic=sol voto=sim:0
+Sombra obrigatória | Seu projeto manda plantar uma árvore a cada dez metros de muro novo. Construtoras falam em custo; o calor concorda.
+- Votar a favor :: base~52 pop+5 base-6 hon+1 +lei-sombra :: Lei da sombra passa, e a primeira muda ganha placa // pop-3 base+3 :: Projeto cai num dia de quarenta graus na sombra
+- Só em lote grande :: base-3 pop+2 +lei-sombra :: Sombra vale no condomínio. Na rua do ônibus, segue o sol
+- Engavetar :: base+6 pop-6 hon-1 :: Construtoras agradecem de dentro do ar-condicionado
+
+@lei-sombra-conta onde=emu tipo=retorno ic=sol
+A poda que não acaba | Sua lei de {leiano} encheu a cidade de árvores, e agora toda chuva derruba galho na fiação. A conta da poda é sua.
+- Dobrar a equipe de poda :: cx-8 pop+6 :: Caminhão de poda de {nome} vira figurinha no bairro
+- Pedir mutirão :: 45% pop+5 cx+2 :: Vizinhos podam juntos e fazem café na calçada // pop-7 opo+4 :: Galho cai no carro da reportagem durante o mutirão
+- Culpar a empresa de luz :: base+4 pop-5 opo+3 :: Empresa e prefeitura trocam ofício embaixo do galho
+
+@lei-sombra-acerto onde=tod tipo=retorno ic=sol
+A avenida refrescou | Anos depois, as árvores da sua lei cresceram e derrubaram o calor da avenida. Virou lugar de caminhada.
+- Caminhar na sombra :: pop+6 sau+4 !urna:3 :: {nome} caminha na avenida e ninguém pergunta do calor
+- Posar com a primeira muda :: nome+6 rede+4 :: Árvore agora tem oito metros e mais sombra que o palanque
+- Lembrar quem votou contra :: com+1 nome+8 base-5 :: {nome} publica a lista dos contrários em pleno verão
+
+@lei-sombra-bumerangue onde=tod tipo=retorno ic=opo
+Raiz na calçada | A árvore da sua lei levantou o muro e o portão de três casas. {rival} foi lá medir a rachadura com trena.
+- Ajudar no conserto :: cx-5 pop+5 :: {nome} paga o reboco e ganha um pé de acerola
+- Explicar a espécie certa :: tec+1 pop-4 :: {nome} culpa a muda errada, e o muro segue torto
+- Abraçar a árvore :: 45% pop+6 rede+5 :: Foto do abraço emociona a rede // pop-6 opo+4 :: {nome} abraça a árvore, e o portão cai atrás
+
+@lei-bicicleta onde=lmu tipo=lei ic=onibus voto=sim:0
+Vaga de pedal | O projeto obriga prédio comercial a trocar três vagas de carro por bicicletário. Motoristas buzinam em coro.
+- Votar a favor :: base~52 pop-6 tec+1 hon+1 +lei-bicicleta :: Lei do pedal passa, e a garagem ganha campainha // base-3 pop+3 :: Projeto cai, e a bicicleta segue amarrada no poste
+- Só em prédio novo :: pop-3 base+3 +lei-bicicleta :: Prédio velho fica com o carro. Prédio novo fica com o pedal
+- Votar contra :: pop+5 tec-1 :: {nome} defende a vaga e chega de carro ao plenário
+
+@lei-bicicleta-acerto onde=tod tipo=retorno ic=onibus
+Fila de bicicletas | Anos depois, os bicicletários da sua lei vivem cheios e o trânsito do centro melhorou. Até lojista elogia.
+- Pedalar até a praça :: pop+6 sau+4 !urna:2 :: {nome} chega de capacete e sem perder o fôlego
+- Receber prêmio urbano :: nome+6 tec+1 :: {nome} ganha troféu em formato de guidão
+- Agradecer aos ciclistas :: base+6 pop+3 :: Grupo de pedal convida {nome} para a subida do morro
+
+@lei-bicicleta-bumerangue onde=tod tipo=retorno ic=jornal
+Bicicletário vazio | {jornalista} fotografou um bicicletário da sua lei virando depósito de caixa de papelão. O prédio cobra aluguel.
+- Cobrar fiscalização :: hon+1 pop+4 base-4 :: Prédio tira as caixas e põe duas bicicletas de enfeite
+- Visitar de bicicleta :: 50% pop+6 rede+4 :: {nome} estaciona no meio das caixas e ri // pop-5 im-1 :: {nome} fura o pneu na rampa da garagem
+- Dizer que leva tempo :: tec+1 pop-5 :: {nome} pede paciência, e o carro estaciona no lugar
+
+# === LEIS ESTADUAIS (4 les) ===
+
+@lei-pedagio onde=les tipo=lei ic=onibus voto=sim:0
+Cancela levantada | Seu projeto manda levantar a cancela do pedágio estadual se a fila passar de dez carros. Concessionárias tremem.
+- Votar a favor :: base~54 pop+8 base-5 opo+3 +lei-pedagio :: Lei da cancela passa, e o motorista aprende a contar até dez // base-4 pop+3 :: Projeto cai, e a fila segue até o próximo município
+- Só em feriado :: pop+4 base+2 opo+3 +lei-pedagio :: Cancela sobe no feriado. Na segunda, volta a cobrar juro
+- Engavetar :: base+6 pop-6 hon-1 :: Concessionária agradece em nota discreta
+
+@lei-pedagio-conta onde=ees tipo=retorno ic=caixa
+A fatura da estrada | Sua lei de {leiano} levantou tanta cancela que a concessionária cobra reequilíbrio do estado. A conta é gorda.
+- Pagar o reequilíbrio :: cx-9 tec+1 pop-3 :: Estado paga a cancela aberta, e o asfalto ganha remendo
+- Brigar na Justiça :: 45% cx+5 pop+5 :: Justiça manda a empresa engolir a fila // cx-7 opo+5 :: Estado perde a ação e paga com juros de estrada
+- Rever a regra da fila :: base+5 pop-7 hon-1 :: Fila mínima sobe para cem carros, e ninguém conta
+
+@lei-pedagio-bumerangue onde=tod tipo=retorno ic=opo
+Fila de onze | Motoristas combinaram de andar devagar só para bater onze carros e passar grátis pela sua lei. {rival} aplaudiu.
+- Elogiar a criatividade :: pop+5 com+1 base-5 :: {nome} diz que o povo sempre acha o atalho
+- Defender ajuste técnico :: tec+1 pop-5 :: {nome} propõe medir por tempo, e o relógio atrasa
+- Passar no pedágio :: 50% pop+6 rede+4 :: {nome} pega fila de doze e passa sem pagar // pop-5 opo+4 :: {nome} é o décimo carro e paga por toda a fila
+
+@lei-cantina onde=les tipo=lei ic=escola voto=sim:0
+Cantina sem fritura | O projeto proíbe salgado frito e refrigerante nas escolas estaduais. Estudantes fazem abaixo-assinado pela coxinha.
+- Votar a favor :: base~52 pop-6 sau+3 hon+1 +lei-cantina :: Lei da fruta passa, e a coxinha entra na clandestinidade // pop+3 base-3 :: Coxinha vence no plenário por maioria absoluta
+- Liberar só na sexta :: pop-3 base+3 +lei-cantina :: Sexta vira feriado informal da coxinha na escola
+- Votar contra :: pop+6 sau-2 :: {nome} salva a coxinha e ganha apelido no recreio
+
+@lei-cantina-conta onde=ees tipo=retorno ic=escola
+O preço da maçã | Sua lei de {leiano} trocou salgado por fruta fresca em mil escolas do estado. A fruta estraga antes do recreio.
+- Comprar geladeiras :: cx-8 obra+1 pop+6 :: Escolas ganham geladeira, e a maçã chega gelada
+- Voltar ao biscoito :: cx+4 pop-5 hon-1 :: Biscoito integral vence por prazo de validade
+- Visitar a merenda :: 50% pop+6 sau+2 :: {nome} come maçã com os alunos e vira meme bom // pop-6 opo+4 :: {nome} morde uma maçã azeda ao vivo
+
+@lei-cantina-acerto onde=tod tipo=retorno ic=saude
+Recreio saudável | Estudo estadual aponta melhora na saúde escolar desde a sua lei da cantina. Pais e diretores elogiam a medida.
+- Visitar uma escola :: pop+6 nome+4 !urna:3 :: Alunos recebem {nome} com salada de frutas e cartaz
+- Cobrar expansão :: tec+1 base+5 :: {nome} leva a receita para outros estados
+- Lembrar da vaia :: com+1 nome+6 base-4 :: {nome} mostra o abaixo-assinado antigo e ri
+
+@lei-cantina-bumerangue onde=tod tipo=retorno ic=jornal
+Contrabando no portão | {jornalista} flagrou aluno comprando coxinha pela grade por causa da sua lei. O preço dobrou.
+- Rir do mercado :: pop+4 com+1 hon-1 :: {nome} admite que a coxinha é mais forte que o Diário Oficial
+- Pedir fiscalização :: tec+1 pop-5 base-3 :: Fiscal aparece no portão, e a coxinha muda para o muro
+- Comprar uma coxinha :: 45% pop+7 rede+5 :: {nome} fura a própria lei e conquista o recreio // pop-6 hon-1 :: Foto da coxinha na mão de {nome} vira capa
+
+@lei-fila onde=les tipo=lei ic=saude voto=sim:0
+Fila transparente | Seu projeto cria fila única pela internet para exame nos hospitais do estado. Acaba o bilhetinho de gabinete.
+- Votar a favor :: base~52 base-8 pop+7 hon+1 +lei-fila :: Fila única passa, e o bilhetinho perde validade // base+3 pop-4 :: Projeto cai, e o telefone do gabinete volta a tocar
+- Deixar cota de urgência :: base-3 pop+2 +lei-fila :: Fila única passa com uma porta lateral bem sinalizada
+- Engavetar :: base+7 pop-6 hon-1 :: Colegas respiram aliviados e conferem a agenda
+
+@lei-fila-conta onde=ees tipo=retorno ic=saude
+A fila tem número | Sua lei de {leiano} botou a fila toda no site. Agora o estado inteiro vê que faltam exames, e a cobrança é sua.
+- Contratar mutirão :: cx-9 pop+8 obra+1 :: Mutirão de {nome} zera a fila em dois meses
+- Culpar o sistema antigo :: base+4 pop-6 im-1 :: Site ganha aviso de manutenção em letra grande
+- Explicar no jornal :: 45% im+1 pop+5 :: Transparência de {nome} ganha elogio // pop-7 opo+5 :: Repórter lê o tamanho da fila no ar, número por número
+
+@lei-fila-acerto onde=tod tipo=retorno ic=saude
+Ninguém fura mais | Sua fila única de exames derrubou o tempo de espera e acabou com o tráfico de senhas. Virou modelo no país.
+- Mostrar o resultado :: pop+6 nome+5 !urna:3 :: {nome} recebe abraço na porta do posto de saúde
+- Premiar a equipe :: base+6 hon+1 :: Técnicos do sistema ganham medalha e folga
+- Provocar quem votou contra :: com+1 nome+8 base-5 :: {nome} pergunta se alguém sente falta do bilhetinho
+
+@lei-fila-bumerangue onde=tod tipo=retorno ic=lupa
+Senha 404 | O site da sua fila única travou na segunda. {jornalista} mostrou paciente voltando para casa sem senha.
+- Cobrar suporte rápido :: tec+1 pop+4 base-3 :: Site volta ao ar à tarde, com fila de espera para o site
+- Defender o papel reserva :: pop+4 tec-1 :: {nome} sugere caderninho de apoio para o sistema digital
+- Testar no ar :: 45% pop+6 im+1 :: Sistema abre na frente da câmera // pop-7 opo+5 :: Página exibe erro 404 com o nome de {nome} no rodapé
+
+@lei-chuva onde=les tipo=lei ic=chuva voto=sim:0
+Drenagem obrigatória | O projeto exige drenagem reserva em toda obra estadual de avenida e encosta. Obra fica mais cara e demora mais.
+- Votar a favor :: base~52 base-6 pop-3 tec+1 +lei-chuva :: Lei da drenagem passa, e a inauguração perde a pressa // base+3 pop-3 :: Projeto cai no meio de uma chuva de verão
+- Só em área de risco :: base-3 tec+1 +lei-chuva :: Drenagem vale onde já alagou. Onde vai alagar, espera
+- Votar contra :: base+5 pop-5 tec-1 :: {nome} escolhe obra rápida, e a nuvem observa
+
+@lei-chuva-conta onde=ees tipo=retorno ic=chuva
+Obra sem foto | Sua lei de {leiano} mandou enterrar metade do orçamento em tubulação. Não dá foto na inauguração, e a base cobra.
+- Enterrar os tubos :: cx-8 tec+1 hon+1 :: Obra de {nome} não aparece na foto, mas seca a avenida
+- Cortar metade do tubo :: cx+4 base+4 risco+5 :: Inauguração sai antes da eleição, com olho no céu
+- Inaugurar o bueiro :: 50% pop+6 rede+4 :: {nome} corta fita de bueiro e vira meme querido // pop-5 opo+3 :: {nome} posa no bueiro, e a chuva atrapalha o discurso
+
+@lei-chuva-acerto onde=tod tipo=retorno ic=chuva
+A chuva passou reto | Caiu a maior chuva da década, e os trechos feitos na sua lei ficaram secos. A cidade lembrou de quem assinou.
+- Visitar a avenida seca :: pop+7 nome+4 !urna:3 :: {nome} vai de guarda-chuva a uma rua sem poça
+- Dividir com engenheiros :: tec+1 base+6 :: Engenharia estadual agradece a obra que ninguém via
+- Dar entrevista na chuva :: nome+6 sau-3 :: {nome} comemora a drenagem e volta com resfriado
+
+@lei-chuva-bumerangue onde=tod tipo=retorno ic=opo
+Obra travada | Três estradas do interior atrasaram um ano por causa da sua lei de drenagem. {rival} chama de lei do barro.
+- Defender a segurança :: hon+1 tec+1 pop-5 :: {nome} prefere obra lenta a estrada levada pela água
+- Propor prazo máximo :: base+5 pop+3 tec-1 :: Prazo novo aperta o projeto, e a pressa volta
+- Ir ao trecho de barro :: 45% pop+6 :: {nome} calça bota e conversa com os moradores // pop-6 opo+4 :: Carro de {nome} atola na frente das câmeras
+
+# === LEIS FEDERAIS (7 lfe,sen) ===
+
+@lei-tomada onde=lfe,sen tipo=lei ic=fogo voto=sim:0
+Tomada de quatro pinos | O projeto cria um novo padrão nacional de tomada, dito mais seguro. O país inteiro já comprou adaptador três vezes.
+- Votar a favor :: base~52 pop-8 tec+1 base+4 +lei-tomada :: Tomada de quatro pinos passa, e o adaptador sobe na bolsa // base-4 pop+4 :: Projeto cai, e os três pinos respiram aliviados
+- Prazo de dez anos :: pop-4 base+3 +lei-tomada :: Quatro pinos chegam em dez anos. A piada chega hoje
+- Votar contra :: pop+6 tec-1 base-3 :: {nome} defende o benjamim e ganha aplauso no comércio
+
+@lei-tomada-acerto onde=tod tipo=retorno ic=fogo
+Menos choque em casa | Relatório nacional mostra queda nos acidentes domésticos com a tomada da sua lei. Fabricantes elogiam o padrão.
+- Mostrar o dado :: tec+1 pop+5 !urna:2 :: {nome} exibe o relatório, e o país perdoa o adaptador
+- Posar com uma tomada :: nome+6 rede+4 :: {nome} leva a tomada no bolso e vira figurinha
+- Agradecer aos técnicos :: hon+1 base+6 :: Engenheiros aplaudem {nome} sem precisar de extensão
+
+@lei-tomada-bumerangue onde=tod tipo=retorno ic=opo
+O adaptador do adaptador | {rival} apareceu na TV com três adaptadores empilhados por causa da sua lei de {leiano}. A torre balança.
+- Levar um filtro de linha :: pop+5 cx-3 :: {nome} resolve a tomada do rival e leva a risada
+- Defender a norma :: tec+1 pop-6 :: {nome} explica o fio terra enquanto o país procura o pino
+- Brincar com a pilha :: 50% com+1 pop+6 :: {nome} batiza o adaptador e desarma a piada // pop-5 opo+4 :: {nome} tenta ligar o microfone e falta o quarto pino
+
+@lei-telemarketing onde=lfe,sen tipo=lei ic=telefone voto=sim:0
+Fim da ligação muda | O projeto multa empresa que liga e desliga em três segundos. Centrais de atendimento falam em desemprego; o país aplaude.
+- Votar a favor :: base~54 pop+8 base-5 hon+1 +lei-telemarketing :: Lei do silêncio no celular passa, e o 0303 some // base+2 pop-4 :: Projeto cai, e o telefone toca mudo no plenário
+- Multar só após cinco toques :: pop+3 base-2 +lei-telemarketing :: Empresas treinam robô para desligar no quarto toque
+- Engavetar :: base+6 pop-7 hon-1 :: Celular de {nome} toca durante o voto e desliga na cara
+
+@lei-telemarketing-conta onde=efe tipo=retorno ic=telefone
+Quem atende a multa? | Sua lei de {leiano} gerou dois milhões de queixas por mês, e a agência reguladora não tem gente para multar.
+- Ampliar a agência :: cx-8 pop+7 tec+1 :: Agência de {nome} multa a primeira central em três dias
+- Criar portal automático :: cx-4 tec+1 pop+3 :: Portal funciona tão bem que recebe ligação de oferta
+- Deixar para a Justiça :: cx+3 pop-6 im-1 :: Queixas formam fila maior que a da central
+
+@lei-telemarketing-acerto onde=tod tipo=retorno ic=telefone
+Celular em paz | Anos depois, as ligações mudas despencaram no país inteiro. Sua lei de {leiano} virou a mais lembrada da carreira.
+- Comemorar com o país :: pop+7 nome+5 !urna:3 :: {nome} recebe mil mensagens, todas de gente de verdade
+- Cobrar a mesma regra no SMS :: nome+6 base-4 :: {nome} anuncia guerra ao golpe do pacote retido
+- Pôr o celular no mudo :: sau+6 pop+3 :: {nome} descansa sem tocar nada no domingo
+
+@lei-telemarketing-bumerangue onde=tod tipo=retorno ic=jornal
+Agora é por mensagem | {jornalista} mostrou que, após sua lei de {leiano}, as empresas migraram em massa para mensagens de madrugada.
+- Propor lei das mensagens :: pop+5 nome+4 base-4 :: {nome} persegue o robô de aplicativo em aplicativo
+- Dizer que já é crime :: tec+1 pop-5 :: {nome} cita o código, e o robô manda oferta de crédito
+- Bloquear ao vivo :: 50% pop+6 rede+4 :: {nome} bloqueia quatro números na entrevista // pop-5 opo+4 :: Celular de {nome} apita seis vezes durante a resposta
+
+@lei-bagagem onde=lfe,sen tipo=lei ic=mala voto=sim:0
+Mala de volta | Seu projeto obriga companhia aérea a despachar uma mala grátis em todo voo. Empresas ameaçam subir a passagem.
+- Votar a favor :: base~55 pop+8 base-4 opo+3 +lei-bagagem :: Mala grátis passa, e o passageiro comemora no saguão // base+2 pop-4 :: Projeto cai, e o casaco volta a ir no colo
+- Só mala pequena :: pop+3 base+2 opo+2 +lei-bagagem :: Mala grátis vale até dez quilos. A balança vira juiz
+- Votar contra :: base+6 pop-7 tec+1 :: {nome} defende a tarifa livre e despacha a popularidade
+
+@lei-bagagem-conta onde=efe tipo=retorno ic=mala
+Passagem nas alturas | Com a mala grátis da sua lei de {leiano}, as aéreas subiram todas as passagens. O passageiro cobra o seu governo.
+- Negociar tarifa popular :: cx-7 pop+6 base+3 :: Passagem cai um pouco, e a mala segue no porão
+- Abrir o mercado aéreo :: tec+1 pop+4 base-6 :: Novas empresas chegam, e a disputa vai para o saguão
+- Defender a lei :: 45% pop+5 im+1 :: Passageiros lembram da mala e apoiam {nome} // pop-7 opo+5 :: {nome} explica o preço do querosene na fila do embarque
+
+@lei-bagagem-bumerangue onde=tod tipo=retorno ic=jornal
+Mala vazia | {jornalista} mostrou que, com a mala incluída na passagem, quem viaja só de mochila está pagando pela mala do vizinho.
+- Defender o passageiro :: pop+5 base-4 :: {nome} diz que ninguém devia medir mochila em gaiola
+- Propor desconto sem mala :: tec+1 pop+3 opo-3 :: Proposta de {nome} inventa de novo o que {nome} proibiu
+- Viajar de mochila :: 50% pop+6 rede+4 :: Foto de {nome} de mochila no saguão ganha curtidas // pop-5 im-1 :: Mala de {nome} aparece atrás, na mão do assessor
+
+@lei-bula onde=lfe,sen tipo=lei ic=saude voto=sim:0
+Bula sem lupa | O projeto obriga remédios a virem com bula em letra grande. A indústria diz que a caixa vai dobrar de tamanho.
+- Votar a favor :: base~53 pop+6 base-5 tec+1 +lei-bula :: Bula grande passa, e a gaveta de remédios pede reforma // pop-3 base+2 :: Projeto cai, e a lupa continua vendendo bem
+- Só no resumo :: pop+3 base-2 +lei-bula :: Resumo sai grande. Os efeitos colaterais seguem em código
+- Votar contra :: base+6 pop-6 :: Indústria agradece em letra bem legível
+
+@lei-bula-conta onde=exe tipo=retorno ic=saude
+Caixa de sapato | Sua lei de {leiano} dobrou o tamanho das caixas de remédio. O estoque público não cabe mais nos postos de saúde.
+- Ampliar os armários :: cx-8 obra+1 pop+6 :: Postos ganham prateleira nova e ninguém perde os óculos
+- Liberar bula por tela :: cx+3 tec+1 pop-5 :: Idoso no posto pergunta onde fica a tela da caixa
+- Entregar bula avulsa :: 45% cx-3 pop+5 :: Farmácia dobra a bula e resolve o espaço // pop-6 opo+4 :: Bula avulsa voa pelo corredor do posto
+
+@lei-bula-acerto onde=tod tipo=retorno ic=saude
+Leitura sem óculos | Associações de idosos homenageiam você pela lei da bula legível. Erros de dose caíram no país inteiro.
+- Receber a homenagem :: pop+6 hon+1 !urna:3 :: {nome} lê o agradecimento sem precisar de óculos
+- Exigir letra grande em banco :: nome+6 base-5 :: Bancos olham para {nome} com preocupação
+- Agradecer aos farmacêuticos :: base+6 pop+3 :: Farmácias põem foto da homenagem no balcão
+
+@lei-bula-bumerangue onde=tod tipo=retorno ic=opo
+O papel da bula | {rival} abriu ao vivo uma bula da sua lei. Tem dois metros e cobriu a mesa do estúdio.
+- Dobrar a bula ao vivo :: 50% pop+7 rede+5 :: {nome} dobra a bula em três segundos e vira lenda // pop-5 opo+4 :: {nome} tenta dobrar a bula e desaparece atrás dela
+- Defender quem não enxerga :: hon+1 pop+5 base-4 :: {nome} lembra que papel sobra, mas visão não
+- Culpar a caixa pequena :: tec+1 pop-4 :: {nome} sugere caixa maior, e a farmácia suspira
+
+@lei-meia onde=lfe,sen tipo=lei ic=estrela voto=sim:0
+Meia para quase todos | Seu projeto estende meia-entrada a doador de sangue, voluntário e aniversariante. Produtores dizem que o ingresso vai dobrar.
+- Votar a favor :: base~56 pop+8 tec-1 base+3 +lei-meia :: Meia-entrada ampliada passa, e a inteira vira peça de museu // base-4 pop+2 :: Projeto cai, e a bilheteria respira
+- Só para doador de sangue :: pop+5 hon+1 base-3 +lei-meia :: Fila do hemocentro dobra na semana do show grande
+- Votar contra :: tec+1 pop-7 hon+1 :: {nome} explica a matemática do ingresso e leva vaia
+
+@lei-meia-conta onde=efe tipo=retorno ic=caixa
+A inteira dobrou | Depois da sua lei de {leiano}, quase todo mundo paga meia e o ingresso subiu o dobro. A cultura cobra solução.
+- Criar teto de cota :: tec+1 base+5 pop-6 :: Cota de meia esgota em dois minutos e irrita a fila
+- Subsidiar teatro local :: cx-8 pop+7 :: Teatro do bairro enche, e a conta vai para o tesouro
+- Defender o mercado :: 45% tec+1 cx+4 :: Produtores baixam o preço na semana seguinte // pop-7 opo+5 :: Ingresso passa a custar um rim com direito a meia
+
+@lei-meia-bumerangue onde=tod tipo=retorno ic=jornal
+Meia do dobro | {jornalista} comparou o preço do cinema antes e depois da sua lei de {leiano}. A meia de hoje custa mais que a inteira antiga.
+- Admitir o efeito :: hon+1 pop+4 base-4 :: {nome} reconhece a conta e propõe revisão
+- Culpar os produtores :: pop+5 base-5 com+1 :: Produtores convidam {nome} para pagar o aluguel da sala
+- Ir ao cinema na quarta :: 50% pop+6 rede+4 :: {nome} pega sessão vazia e elogia a pipoca // pop-5 im-1 :: {nome} pede meia-entrada e esquece a carteirinha
+
+@lei-fuso onde=lfe,sen tipo=lei ic=relogio voto=sim:0
+Verão o ano todo | O projeto fixa o horário de verão o ano inteiro para economizar luz. Quem acorda às cinco no escuro já está bravo.
+- Votar a favor :: base~52 pop-7 tec+1 opo+4 +lei-fuso :: Relógio adianta de vez, e o galo pede reunião // base-3 pop+4 :: Projeto cai, e o despertador segue no mesmo lugar
+- Só em metade do país :: pop-4 base+3 +lei-fuso :: País ganha mais um fuso e ninguém acerta a hora do voo
+- Votar contra :: pop+6 tec-1 :: {nome} defende acordar com sol e ganha o voto da padaria
+
+@lei-fuso-acerto onde=tod tipo=retorno ic=relogio
+Fim da tarde cheia | Anos depois, comércio e parques comemoram o sol até mais tarde. A conta de luz no horário de pico caiu.
+- Tomar café no fim da tarde :: pop+6 sau+3 !urna:2 :: {nome} passeia às sete da noite com o sol no rosto
+- Mostrar a economia :: tec+1 nome+5 :: Relatório confirma queda na luz, e o relógio ganha paz
+- Lembrar das críticas :: com+1 nome+8 base-4 :: {nome} pergunta se alguém quer voltar a sair no escuro
+
+@lei-fuso-bumerangue onde=tod tipo=retorno ic=opo
+Manhã de breu | Em junho, criança vai à escola no escuro por causa da sua lei. {rival} levou lanterna ao ponto.
+- Distribuir colete reflexivo :: cx-5 pop+5 :: {nome} ilumina o ponto de ônibus antes das seis
+- Propor volta no inverno :: tec+1 pop+4 base-4 :: {nome} inventa de novo o horário de verão antigo
+- Acordar às cinco no ponto :: 50% pop+6 rede+4 :: {nome} pega ônibus no escuro e ganha respeito // pop-6 opo+4 :: {nome} perde o ônibus no breu e chega tarde ao vivo
+
+@lei-pix onde=lfe,sen tipo=lei ic=caixa voto=sim:0
+Pix com senha falada | O projeto exige confirmar em voz alta transferências altas para frear golpes. Bancos chiaram; o comércio também.
+- Votar a favor :: base~52 pop-6 tec+1 hon+1 +lei-pix :: Pix falado passa, e a fila do caixa vira coral // base-3 pop+4 :: Projeto cai, e o pagamento segue em silêncio
+- Só de madrugada :: pop-3 base+3 +lei-pix :: Pix falado vale depois das dez. O golpe muda para o almoço
+- Votar contra :: pop+5 hon-1 :: {nome} defende o silêncio na fila e apressa o troco
+
+@lei-pix-acerto onde=tod tipo=retorno ic=caixa
+Golpe travado | A polícia aponta queda forte nos golpes de transferência desde a sua lei. Bancos adotam a trava sem reclamar.
+- Divulgar o resultado :: pop+6 nome+5 !urna:3 :: {nome} celebra a queda dos golpes sem falar alto na fila
+- Agradecer à polícia :: base+6 hon+1 :: Delegados elogiam a trava que parou a quadrilha
+- Pedir mais proteção :: tec+1 nome+5 base-3 :: {nome} anuncia projeto contra boleto falso
+
+@lei-pix-bumerangue onde=tod tipo=retorno ic=jornal
+Fila do grito | {jornalista} filmou um mercado onde todo cliente grita o valor do Pix para o celular ouvir. Virou piada.
+- Rir e testar no caixa :: 50% pop+6 rede+5 :: {nome} paga o pão em voz alta e a fila aplaude // pop-5 im-1 :: Celular não entende a voz de {nome} e recusa o pão
+- Ajustar o limite :: tec+1 pop+4 base-3 :: Limite sobe, e o pão volta a ser pago em silêncio
+- Defender a segurança :: hon+1 pop-5 :: {nome} diz que vergonha passa, mas golpe não
+
+# === DECRETOS MUNICIPAIS (3 emu) ===
+
+@lei-frota onde=emu tipo=lei ic=onibus
+Prefeitura a pé | Seu decreto corta os carros oficiais dos secretários e entrega cartão de ônibus. Dois secretários pediram o mapa da linha.
+- Assinar o decreto :: base-7 pop+7 hon+1 +lei-frota :: Secretários pegam o circular das oito e descobrem o buraco da rua
+- Manter só metade :: base-3 pop+2 +lei-frota :: Metade vai de ônibus, e a outra metade briga pela chave
+- Deixar os carros :: base+6 pop-6 hon-1 :: Frota fica intacta, e o ar-condicionado agradece
+
+@lei-frota-acerto onde=tod tipo=retorno ic=onibus
+Ônibus no horário | Com secretários andando de ônibus pelo seu decreto, as linhas atrasadas foram consertadas rápido. O bairro elogia.
+- Pegar o circular :: pop+6 nome+4 !urna:2 :: {nome} passa a catraca e ganha lugar na janela
+- Premiar os motoristas :: base+6 hon+1 :: Motoristas elogiam quem sentiu o buraco no banco
+- Virar palestra :: nome+6 tec+1 :: Outras cidades ligam perguntando onde comprar o cartão
+
+@lei-frota-bumerangue onde=tod tipo=retorno ic=jornal
+Carro alugado na esquina | {jornalista} descobriu que secretários do seu decreto de {leiano} alugavam carro por fora, na verba de viagem.
+- Cobrar devolução :: hon+1 pop+5 base-6 :: {nome} manda devolver a conta, e o ônibus volta a lotar
+- Rever o decreto :: tec+1 base+4 pop-5 :: Carros voltam com adesivo grande na porta
+- Dizer que não sabia :: 45% im+1 opo-3 :: Imprensa aceita que a burla foi sem aval // pop-7 hon-1 :: Foto mostra {nome} pegando carona no carro alugado
+
+@lei-reparticao onde=emu tipo=lei ic=relogio
+Balcão às sete | Seu decreto abre toda repartição municipal às sete da manhã, sem fechar no almoço. Servidores protestam na porta.
+- Assinar o decreto :: base-7 pop+6 tec+1 +lei-reparticao :: Repartição abre às sete, e a cafeteira trabalha dobrado
+- Abrir às sete e meia :: base-3 pop+2 +lei-reparticao :: Acordo de meia hora desagrada quem acorda cedo e quem dorme tarde
+- Manter o horário :: base+6 pop-5 :: Balcão segue fechando no almoço, pontualmente
+
+@lei-reparticao-acerto onde=tod tipo=retorno ic=relogio
+Fila zerada antes do meio-dia | Quem trabalha fora agora resolve protocolo antes do expediente graças ao seu decreto. A avaliação disparou.
+- Tomar café no balcão :: pop+6 hon+1 !urna:2 :: {nome} chega às 7h05 e encontra a sala vazia
+- Elogiar os servidores :: base+7 pop+3 :: Turno da manhã ganha folga extra e bom humor
+- Exportar a ideia :: nome+6 tec+1 :: Jornal destaca o horário que acabou com a fila da tarde
+
+@lei-reparticao-bumerangue onde=tod tipo=retorno ic=opo
+Porta aberta, luz apagada | {rival} foi à repartição às sete da manhã e filmou só o vigia com sono. O sistema só liga às oito.
+- Cobrar o sistema :: tec+1 pop+4 base-4 :: Técnico adianta o servidor, e a senha sai às 7h01
+- Tomar café com o vigia :: 50% pop+6 rede+4 :: Conversa de {nome} com o vigia conquista o bairro // pop-5 opo+4 :: Vigia conta ao vivo que ninguém avisou o horário novo
+- Culpar a rotina :: base+3 pop-5 :: {nome} diz que toda mudança precisa de café forte
+
+@lei-lote onde=emu tipo=lei ic=predio
+Terreno sem muro | Seu decreto manda multar todo terreno baldio sem muro nem calçada. Donos de lotes antigos ligam revoltados.
+- Assinar o decreto :: base-6 pop+7 cx+5 +lei-lote :: Multa do mato alto chega, e a loja de tijolo comemora
+- Dar seis meses de prazo :: base-3 pop+3 +lei-lote :: Donos prometem murar em seis meses e cortam o mato hoje
+- Recuar :: base+6 pop-6 cx-3 :: Mato volta a crescer na paz do Diário Oficial
+
+@lei-lote-acerto onde=tod tipo=retorno ic=predio
+Menos mato na esquina | Anos depois, metade dos terrenos baldios ganhou muro e calçada por causa do seu decreto. A dengue caiu no bairro.
+- Caminhar pelo loteamento :: pop+6 sau+3 !urna:2 :: {nome} elogia os muros novos e ganha café no portão
+- Mostrar a queda da dengue :: tec+1 nome+5 :: Dados de saúde dão razão à multa que doeu
+- Agradecer aos vizinhos :: base+6 hon+1 :: Associação de bairro entrega placa de reconhecimento
+
+@lei-lote-bumerangue onde=tod tipo=retorno ic=lupa
+O lote da prefeitura | {jornalista} achou três terrenos baldios da própria prefeitura sem muro e com mato alto, violando o seu decreto.
+- Mandar limpar no dia :: cx-5 pop+5 :: Equipe limpa os três terrenos antes do jornal da noite
+- Pôr placa de área verde :: 45% pop+4 rede+4 :: Vizinhos adotam a piada e plantam horta ali // pop-7 im-1 :: {jornalista} mede o mato de dois metros ao lado da placa
+- Admitir o descuido :: hon+1 pop+3 base-4 :: {nome} reconhece a falha e promete multa simbólica
+
+# === DECRETOS ESTADUAIS (3 ees) ===
+
+@lei-diaria onde=ees tipo=lei ic=caixa
+Diária com recibo | Seu decreto exige nota fiscal até do cafezinho em viagem oficial do estado. Diretores falam em perseguição.
+- Assinar o decreto :: base-8 pop+6 hon+1 +lei-diaria :: Viagens oficiais caem pela metade na primeira semana
+- Só acima de certo valor :: base-3 pop+2 +lei-diaria :: Cafezinho segue livre. O jantar precisa de papel
+- Engavetar :: base+6 pop-6 hon-1 :: Diária segue sem recibo, e a agenda de viagens enche
+
+@lei-diaria-acerto onde=tod tipo=retorno ic=caixa
+Cofre respirando | O corte de viagens sem recibo economizou milhões ao estado e virou regra permanente. A imprensa cita o seu decreto.
+- Mostrar a economia :: pop+6 tec+1 !urna:2 :: {nome} apresenta a conta e ganha elogio até da oposição
+- Investir a sobra :: base+6 pop+3 :: Sobra vira ambulância, com recibo colado no vidro
+- Virar manual de gestão :: nome+6 hon+1 :: Outros estados copiam o formulário do cafezinho
+
+@lei-diaria-bumerangue onde=tod tipo=retorno ic=jornal
+A pilha de notinhas | {jornalista} mostrou uma sala cheia de funcionários conferindo notinhas de pão de queijo por causa do seu decreto.
+- Simplificar o teto :: tec+1 pop+4 base-3 :: Teto novo libera o pão de queijo e vigia o hotel
+- Defender o rigor :: hon+1 pop-5 :: {nome} diz que quem vigia o centavo vigia o milhão
+- Conferir uma pilha ao vivo :: 50% pop+6 rede+4 :: {nome} acha um erro na pilha e vira manchete boa // pop-5 im-1 :: {nome} acha uma notinha própria sem carimbo
+
+@lei-papel onde=ees tipo=lei ic=documento
+Zero papel | Seu decreto proíbe imprimir ofício nas secretarias estaduais e manda tudo para a tela. Metade dos chefes pede o botão de imprimir.
+- Assinar o decreto :: base-6 pop+5 tec+1 +lei-papel :: Impressoras do estado entram em férias coletivas
+- Manter papel no interior :: base-3 tec+1 +lei-papel :: Capital vira digital. Interior segue com carimbo azul
+- Deixar como está :: base+5 pop-4 tec-1 :: Estoque de papel A4 garante mais quatro anos de fila
+
+@lei-papel-acerto onde=tod tipo=retorno ic=documento
+Ofício em minutos | Processos que levavam meses de malote agora saem no mesmo dia graças ao seu decreto de {leiano}. Servidores aprovaram.
+- Mostrar o ganho :: tec+1 nome+6 !urna:2 :: {nome} compara a pilha antiga com uma tela limpa
+- Doar as impressoras :: pop+6 hon+1 :: Escolas ganham impressoras que sobraram do palácio
+- Treinar outros órgãos :: base+6 nome+4 :: Servidores antigos agora ensinam o atalho no teclado
+
+@lei-papel-bumerangue onde=tod tipo=retorno ic=opo
+O malote secreto | {rival} vazou fotos de chefes imprimindo processos em casa para ler no papel, burlando o seu decreto de {leiano}.
+- Rir e criar modo leitura :: tec+1 pop+5 cx-4 :: Tela ganha letra grande, e a impressora de casa descansa
+- Cobrar cumprimento :: hon+1 base-5 pop+2 :: Chefes trocam o papel por foto da tela no celular
+- Mostrar seu tablet :: 45% pop+6 rede+4 :: {nome} mostra anotações digitais sem rasura // pop-6 opo+4 :: {nome} deixa cair um maço de papéis da pasta ao vivo
+
+@lei-palacio onde=ees tipo=lei ic=palacio
+Palácio de portão aberto | Seu decreto abre os jardins do palácio estadual ao público todo domingo. A segurança estadual não gostou nada.
+- Assinar o decreto :: base-6 pop+7 nome+3 +lei-palacio :: Primeiro domingo tem piquenique, pipa e guarda confuso
+- Só com cadastro prévio :: base-3 pop+2 +lei-palacio :: Portão abre para quem enfrentou o formulário da semana
+- Manter fechado :: base+5 pop-6 :: Jardim segue impecável e visto só por quem manda
+
+@lei-palacio-acerto onde=tod tipo=retorno ic=palacio
+Domingo no jardim | O jardim aberto pelo seu decreto virou o ponto favorito das famílias no fim de semana. Ninguém quer fechar de novo.
+- Fazer piquenique lá :: pop+7 rede+4 !urna:3 :: {nome} divide bolo no gramado e tira cem fotos
+- Criar feira de livros :: nome+5 hon+1 :: Jardim ganha estante de livros e banda local
+- Agradecer à guarda :: base+6 pop+3 :: Guardas agora sabem o nome de metade das crianças
+
+@lei-palacio-bumerangue onde=tod tipo=retorno ic=jornal
+A grama sumiu | {jornalista} mostrou o gramado do palácio virando barro depois de um domingo de chuva e do seu decreto.
+- Plantar grama resistente :: cx-5 pop+5 :: Jardim reabre com grama de estádio e placa bem-humorada
+- Fechar em dia de chuva :: tec+1 pop-4 base+3 :: Regra nova consulta a previsão antes de abrir o portão
+- Jogar bola na lama :: 50% pop+7 rede+5 :: {nome} bate pênalti no barro e conquista o estado // pop-6 opo+4 :: {nome} escorrega na lama e vira figurinha do mês
+
+# === DECRETOS FEDERAIS (2 efe) ===
+
+@lei-gravata onde=efe tipo=lei ic=sol
+Sexta sem gravata | Seu decreto libera traje leve nos ministérios para subir o ar-condicionado e cortar a conta de luz. O cerimonial quase desmaia.
+- Assinar o decreto :: base-6 pop+5 tec+1 +lei-gravata :: Ministérios trabalham de manga curta, e o cerimonial usa leque
+- Só no verão :: base-3 pop+2 +lei-gravata :: Gravata tira férias de janeiro a março e volta em abril
+- Manter o terno :: base+5 pop-5 :: Ar-condicionado segue no dezesseis, com casaco no gabinete
+
+@lei-gravata-acerto onde=tod tipo=retorno ic=sol
+Conta de luz menor | O decreto do traje leve cortou a conta de energia dos prédios federais e pegou até no setor privado.
+- Mostrar a economia :: tec+1 pop+5 !urna:2 :: {nome} apresenta a conta de luz sem gravata e sem suor
+- Leiloar suas gravatas :: hon+1 pop+6 :: Gravatas antigas de {nome} rendem verba para abrigo
+- Celebrar o clima :: nome+6 sau+3 :: Brasília trabalha mais leve e com menos resfriado
+
+@lei-gravata-bumerangue onde=tod tipo=retorno ic=opo
+Bermuda na reunião | {rival} exibiu foto de um diretor recebendo delegação estrangeira de chinelo, citando o seu decreto de {leiano}.
+- Fixar regra de visitas :: tec+1 pop+4 base-3 :: Decreto ganha anexo explicando onde o chinelo para
+- Defender o conforto :: com+1 pop+7 base-5 :: {nome} diz que o país tem sol, não neve
+- Posar de chinelo :: 45% pop+7 rede+5 :: Foto descontraída de {nome} vira campanha espontânea // pop-6 opo+5 :: Embaixada manda nota diplomática sobre o calçado
+
+@lei-sigilo onde=efe tipo=lei ic=cadeado
+Fim do carimbo secreto | Seu decreto derruba o sigilo de cem anos para viagens e cartão oficial do governo. Assessores somem da sala.
+- Assinar o decreto :: base-8 pop+8 hon+2 +lei-sigilo :: Carimbo secreto vai para o museu, e o portal trava de acesso
+- Abrir só as viagens :: base-4 pop+3 hon+1 +lei-sigilo :: Passagens aparecem na tela. O jantar segue no cofre
+- Manter o sigilo :: base+7 pop-7 hon-2 :: Carimbo segue firme, com tinta recarregada
+
+@lei-sigilo-acerto onde=tod tipo=retorno ic=lupa
+Contas no sol | A abertura das despesas pelo seu decreto derrubou gastos estranhos e virou bandeira de transparência no país.
+- Defender o portal :: hon+1 pop+6 !urna:3 :: {nome} ganha prêmio de transparência sem precisar pedir
+- Cobrar dos outros poderes :: nome+7 base-5 :: {nome} sugere o mesmo portal para todo o orçamento
+- Agradecer à imprensa :: im+2 nome+5 :: Jornalistas elogiam a fonte que não pede segredo
+
+@lei-sigilo-bumerangue onde=tod tipo=retorno ic=jornal
+A nota do hotel | Com o portal aberto pelo seu decreto de {leiano}, {jornalista} achou uma diária cara sua numa viagem oficial antiga.
+- Devolver a diferença :: cx-6 hon+1 pop+5 :: {nome} publica o recibo da devolução no próprio portal
+- Explicar a agenda :: 45% im+1 pop+4 :: Agenda cheia justifica o hotel perto do evento // pop-7 opo+5 :: Repórter mostra que havia hotel mais barato na esquina
+- Dizer que a lei funciona :: com+1 nome+5 pop-4 :: {nome} elogia a própria transparência enquanto paga o mico
+
+# === NOITE DA DERROTA: PASSOU A FAIXA (5 noite-faixa-) ===
+
+@noite-faixa-foto onde=tod so ic=estrela
+A foto da rampa | A foto sua passando a faixa com calma entrou num livro escolar como exemplo de democracia. A página virou assunto.
+- Posar com o livro :: pop+6 nome+4 hon+1 :: {nome} autografa o livro de história e cobra revisão da foto
+- Mandar cópia a quem venceu :: base+6 opo-4 :: Quem recebeu a faixa agradece o gesto e repete a foto
+- Rir do cabelo na foto :: pop+5 rede+4 sau+2 :: {nome} comenta o penteado de anos atrás e conquista a rede
+
+@noite-faixa-chave onde=tod so ic=carta
+O bilhete na gaveta | Quem ganhou de você revelou numa entrevista o bilhete educado que você deixou na gaveta da mesa no dia da posse.
+- Confirmar o bilhete :: hon+1 pop+5 nome+4 :: {nome} diz que só deixou o telefone do cafezinho bom
+- Brincar com a caligrafia :: pop+5 rede+4 com+1 :: Letra de {nome} vira tema de debate sobre medicina
+- Lembrar das divergências :: nome+6 base-4 opo+2 :: {nome} avisa que educação não significa acordo político
+
+@noite-faixa-convite onde=tod so ic=aperto
+Lugar na primeira fila | Quem venceu você mandou um convite: a inauguração de uma grande obra que começou no seu mandato.
+- Ir e aplaudir :: hon+1 pop+6 nome+4 :: Duas pessoas rivais cortam a mesma fita, e o país estranha
+- Ir e cobrar o crédito :: nome+7 com+1 base-4 :: {nome} lembra a data da pedra fundamental no microfone
+- Agradecer de longe :: base+5 pop-3 opo-2 :: {nome} manda carta cordial e evita a foto lado a lado
+
+@noite-faixa-palestra onde=tod so ic=escola
+Aula de transição | Uma universidade convidou você para dar aula aberta sobre perder uma eleição sem quebrar a sala.
+- Dar a aula :: hon+1 tec+1 nome+6 :: Auditório lota para ouvir {nome} falar de derrota com calma
+- Convidar um rival junto :: 50% pop+7 opo-5 :: Mesa com dois rivais vira referência no país // pop-4 base-4 :: Rival usa a aula para repetir o jingle da campanha
+- Transformar em livro :: cx+7 nome+5 pop-3 :: Livro de {nome} vende bem entre candidatos em segundo lugar
+
+@noite-faixa-telefone onde=tod so ic=telefone
+Ligação na crise | No meio de uma crise, quem venceu você ligou à meia-noite. Queria o conselho de quem já passou por isso.
+- Ajudar sem alarde :: hon+2 base+6 sau-2 :: Conselho de {nome} acalma a crise e fica nos bastidores
+- Ajudar e avisar a imprensa :: nome+7 im+1 base-5 :: {nome} vira fonte oficial da manchete do dia
+- Pedir espaço em troca :: cx+5 base+4 hon-1 :: Conversa da meia-noite rende convite para a comissão
+
+# === NOITE DA DERROTA: SUMIU NA POSSE (5 noite-sumiu-) ===
+
+@noite-sumiu-passagem onde=tod so ic=mala
+O canhoto do voo | {jornalista} publicou o recibo do voo que você pegou na véspera da posse em que sumiu. A fila do embarque lembrou.
+- Rir e elogiar a praia :: pop+5 rede+4 hon-1 :: {nome} dá nota dez ao hotel e vira anúncio involuntário
+- Explicar que era saúde :: 45% pop+4 opo-3 :: Atestado antigo convence parte do público // pop-6 im-1 :: Foto da mesma semana mostra {nome} jogando frescobol
+- Ignorar a reportagem :: base+4 pop-4 :: {nome} não comenta o voo, e a passagem ganha reprise
+
+@noite-sumiu-apelido onde=tod so ic=megafone
+O turista da posse | {rival} passou a chamar você de “turista da posse” em toda entrevista. O apelido pegou mais rápido que proposta.
+- Adotar o apelido :: 50% pop+6 com+1 :: {nome} faz camiseta de turista e esvazia a piada // pop-5 opo+4 :: Piada de {nome} rende outra onda de montagens
+- Responder com números :: tec+1 base+4 pop-4 :: {nome} lista obras do mandato enquanto o rival mostra uma mala
+- Processar pelo apelido :: cx-4 opo+5 base+3 :: Processo dá ao apelido registro oficial em cartório
+
+@noite-sumiu-boneco onde=tod so ic=mascara
+Boneco de mala na mão | Um bloco de rua estreou um boneco gigante seu, de óculos escuros e mala de rodinha, lembrando a posse sem você.
+- Ir ver o boneco :: 50% pop+7 rede+5 :: {nome} tira foto com o boneco e rouba o desfile // pop-6 opo+4 :: Multidão canta música de aeroporto na chegada de {nome}
+- Pedir para tirar :: opo+6 pop-5 base+3 :: Pedido de {nome} faz o bloco encomendar mais dois bonecos
+- Comprar o boneco depois :: cx-5 opo-3 :: {nome} guarda o boneco na garagem e encerra o bloco
+
+@noite-sumiu-museu onde=tod so ic=predio
+A faixa sem entrega | Um museu montou exposição sobre posses e pôs uma placa vazia no ano em que você não apareceu para passar a faixa.
+- Doar um objeto seu :: hon+1 pop+5 cx-3 :: {nome} manda a caneta do mandato e preenche a vitrine
+- Criticar o museu :: base+5 pop-5 opo+3 :: Nota de {nome} dobra a fila na porta do museu
+- Visitar sem avisar :: 50% pop+6 im+1 :: {nome} assina o livro de visitas e ganha respeito // pop-5 rede+4 :: Foto de {nome} olhando a placa vazia vira meme do ano
+
+@noite-sumiu-aniversario onde=tod so ic=relogio
+Lembrança de janeiro | Todo janeiro, a internet republica a foto da rampa vazia no dia em que você faltou à posse.
+- Entrar na brincadeira :: pop+5 rede+5 hon-1 :: {nome} posta foto de mala pronta e ganha a tarde
+- Postar balanço sério :: tec+1 base+4 pop-4 :: Balanço de {nome} perde em curtidas para a rampa vazia
+- Desligar o celular :: sau+6 opo-2 :: {nome} passa a data em paz e só lê na terça
